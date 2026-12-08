@@ -22,11 +22,13 @@
           "review": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["status", "confidentiality", "third_party_rights", "license_decision", "license_identifier", "license_notes", "reviewed_by", "reviewed_at", "approved_digest"],
+            "required": ["status", "confidentiality", "third_party_rights", "rights_basis", "rights_notes", "license_decision", "license_identifier", "license_notes", "reviewed_by", "reviewed_at", "approved_digest"],
             "properties": {
               "status": { "enum": ["pending", "approved", "hold"] },
               "confidentiality": { "enum": ["pending", "cleared", "hold"] },
               "third_party_rights": { "enum": ["pending", "cleared", "not_applicable", "hold"] },
+              "rights_basis": { "enum": ["undecided", "copyrightable_expression", "database_rights", "unprotected_method_or_fact", "mixed", "other"] },
+              "rights_notes": { "type": ["string", "null"] },
               "license_decision": { "enum": ["undecided", "cc-by-4.0", "all-rights-reserved", "no-license-asserted", "mixed", "other"] },
               "license_identifier": { "type": ["string", "null"] },
               "license_notes": { "type": ["string", "null"] },
