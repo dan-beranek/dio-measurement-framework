@@ -314,6 +314,18 @@ def main():
         if BUILD.exists():
             shutil.rmtree(BUILD)
         BUILD.mkdir(parents=True)
+        markdown_outputs = {
+            "README.md": render_readme(framework, metrics),
+            "metrics/catalog.md": render_catalog(metrics),
+            "methods/catalog.md": render_methods(methods, metric_by_id),
+            "docs/architecture.md": render_architecture(framework),
+        }
+        for metric in metrics:
+            markdown_outputs["metrics/" + metric["slug"] + ".md"] = metric_markdown(metric, metric_by_id, method_by_id)
+        for relative, content in markdown_outputs.items():
+            target = BUILD / "markdown" / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(content, encoding="utf-8")
         (BUILD / "paper.md").write_text(render_paper(framework, metrics, methods, references, publication), encoding="utf-8")
         write_json(BUILD / "metrics.json", {"framework_id": framework["id"], "version": framework["version"], "metrics": metrics})
         write_json(BUILD / "methods.json", {"framework_id": framework["id"], "version": framework["version"], "methods": methods})
