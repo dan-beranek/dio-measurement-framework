@@ -8,7 +8,7 @@ Before publishing a frontend, source release, or preprint, review rights-review.
 
 The review is not a blanket decision to protect or open every item. It records a deliberate choice for each content group and publication target. A content group may be released under CC BY 4.0, left without an explicit license, marked all-rights-reserved, or assigned another or mixed regime as appropriate.
 
-The review tool fingerprints the files in each content group. Any change to reviewed content invalidates its fingerprint and prevents the affected publication target from passing the gate.
+The review tool fingerprints the files in each content group. The target fingerprint also includes the selected content groups and their recorded rights, confidentiality, third-party, and licensing decisions. A change to reviewed content or a material review decision invalidates the approval and prevents the affected publication target from passing the gate.
 
 For the preprint, run this check before uploading or publishing the Zenodo deposit:
 
