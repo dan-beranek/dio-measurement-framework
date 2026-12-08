@@ -55,6 +55,8 @@ def asset_digest(asset):
         raise ValueError(f"No files matched the review scope for asset {asset['id']}.")
 
     digest = hashlib.sha256()
+    digest.update(json.dumps(asset["paths"], sort_keys=True).encode("utf-8"))
+    digest.update(b"\0")
     for relative in sorted(files):
         content_hash = hashlib.sha256((ROOT / relative).read_bytes()).digest()
         digest.update(relative.encode("utf-8"))
@@ -64,16 +66,33 @@ def asset_digest(asset):
 
 
 def all_digests(manifest):
+    by_id = {asset["id"]: asset for asset in manifest["assets"]}
     assets = {asset["id"]: asset_digest(asset) for asset in manifest["assets"]}
     targets = {}
     for target in manifest["targets"]:
-        digest = hashlib.sha256()
+        scoped_assets = []
         for asset_id in sorted(target["required_assets"]):
-            digest.update(asset_id.encode("utf-8"))
-            digest.update(b"\0")
-            digest.update(assets[asset_id].encode("ascii"))
-            digest.update(b"\n")
-        targets[target["id"]] = digest.hexdigest()
+            review = {
+                key: value
+                for key, value in by_id[asset_id]["review"].items()
+                if key != "approved_digest"
+            }
+            scoped_assets.append({
+                "id": asset_id,
+                "content_digest": assets[asset_id],
+                "review_decision": review
+            })
+        target_scope = {
+            "id": target["id"],
+            "description": target["description"],
+            "required_assets": sorted(target["required_assets"]),
+            "decision_note": target["decision_note"],
+            "assets": scoped_assets
+        }
+        canonical = json.dumps(
+            target_scope, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+        ).encode("utf-8")
+        targets[target["id"]] = hashlib.sha256(canonical).hexdigest()
     return assets, targets
 
 
