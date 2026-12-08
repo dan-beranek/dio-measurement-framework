@@ -305,12 +305,18 @@ def main():
             return 0
         metric_by_id = {item["id"]: item for item in metrics}
         method_by_id = {item["id"]: item for item in methods}
-        (ROOT / "README.md").write_text(render_readme(framework, metrics), encoding="utf-8")
-        (ROOT / "metrics" / "catalog.md").write_text(render_catalog(metrics), encoding="utf-8")
-        (ROOT / "methods" / "catalog.md").write_text(render_methods(methods, metric_by_id), encoding="utf-8")
-        (ROOT / "docs" / "architecture.md").write_text(render_architecture(framework), encoding="utf-8")
+        tracked_markdown = {
+            "README.md": render_readme(framework, metrics),
+            "metrics/catalog.md": render_catalog(metrics),
+            "methods/catalog.md": render_methods(methods, metric_by_id),
+            "docs/architecture.md": render_architecture(framework),
+        }
         for metric in metrics:
-            (ROOT / "metrics" / f"{metric['slug']}.md").write_text(metric_markdown(metric, metric_by_id, method_by_id), encoding="utf-8")
+            tracked_markdown["metrics/" + metric["slug"] + ".md"] = metric_markdown(metric, metric_by_id, method_by_id)
+        for relative, content in tracked_markdown.items():
+            target = ROOT / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(content, encoding="utf-8")
         if BUILD.exists():
             shutil.rmtree(BUILD)
         BUILD.mkdir(parents=True)
