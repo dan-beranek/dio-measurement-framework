@@ -105,6 +105,10 @@ def assess_asset(asset, current_digest):
         problems.append("confidentiality review is not cleared")
     if review["third_party_rights"] not in {"cleared", "not_applicable"}:
         problems.append("third-party rights review is not cleared")
+    if review["rights_basis"] == "undecided":
+        problems.append("applicable rights basis is not assessed")
+    if review["rights_basis"] in {"mixed", "other"} and not review["rights_notes"]:
+        problems.append("mixed or other rights basis requires explanatory notes")
     if review["license_decision"] == "undecided":
         problems.append("license decision is still undecided")
     if review["license_decision"] == "cc-by-4.0" and review["license_identifier"] != "CC-BY-4.0":
