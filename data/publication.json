@@ -14,6 +14,10 @@
   "archive": {
     "provider": "Zenodo",
     "mode": "separate_deposit",
+    "scope": "preprint_pdf_and_supplementary_materials",
+    "doi_scope": "preprint_publication",
+    "publication_trigger": "publishing the separate Zenodo deposit",
+    "independent_of_source_repository_release": true,
     "enabled": false
   },
   "contents": [
@@ -27,5 +31,18 @@
   "doi": {
     "version": null,
     "concept": null
+  },
+  "source_repository_archive": {
+    "provider": "Zenodo GitHub integration",
+    "mode": "GitHub_release_archival",
+    "scope": "versioned_source_repository_snapshot",
+    "doi_scope": "software_snapshot",
+    "publication_trigger": "creating a GitHub Release/tag after enabling the repository in Zenodo",
+    "independent_of_preprint_publication": true,
+    "enabled": false,
+    "doi": {
+      "version": null,
+      "concept": null
+    }
   }
 }

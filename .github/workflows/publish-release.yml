@@ -27,19 +27,8 @@ jobs:
         with:
           ref: ${{ inputs.target_commitish }}
 
-      - name: Require an explicitly released preprint manifest
-        shell: bash
-        run: |
-          set -euo pipefail
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          manifest = json.loads(Path("data/publication.json").read_text(encoding="utf-8"))
-          if manifest.get("document_status") != "released" or manifest.get("release_status") != "released":
-              raise SystemExit("Release blocked: DIO-MF preprint metadata is not marked released.")
-          if not manifest.get("doi", {}).get("version"):
-              raise SystemExit("Release blocked: a version-specific preprint DOI has not been recorded.")
-          PY
+      - name: Confirm this workflow only versions the source repository
+        run: echo "This GitHub Release archives the source repository. The PDF preprint is published as a separate Zenodo deposit with its own DOI."
 
       - name: Validate tag and release notes
         id: notes
