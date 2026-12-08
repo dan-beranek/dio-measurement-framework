@@ -20,6 +20,24 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Validate canonical JSON
         run: python scripts/build.py --validate-only
+      - name: Validate rights review manifest and scopes
+        run: python scripts/check_rights_review.py --validate-only
+      - name: Verify pending review does not authorize publication
+        shell: bash
+        run: |
+          set +e
+          python scripts/check_rights_review.py --target github-release --require-approved
+          result=$?
+          set -e
+          if [[ "$result" -ne 1 ]]; then
+            echo "Expected a pending rights review to block publication with exit code 1; got $result." >&2
+            exit 1
+          fi
+      - name: Verify machine-readable pending status
+        run: |
+          python scripts/check_rights_review.py --target github-pages --github-output "$GITHUB_OUTPUT"
+          grep -qx "approved=false" "$GITHUB_OUTPUT"
+          grep -qx "review_status=pending" "$GITHUB_OUTPUT"
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
       - name: Generate publication and frontend outputs
