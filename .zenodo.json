@@ -1,0 +1,24 @@
+{
+  "title": "DIO Measurement Framework (DIO-MF)",
+  "upload_type": "publication",
+  "publication_type": "other",
+  "publication_date": "2026-12-08",
+  "version": "0.1.0",
+  "creators": [
+    {
+      "name": "Beránek, Daniel",
+      "orcid": "0009-0004-0050-0264"
+    }
+  ],
+  "description": "The DIO Measurement Framework (DIO-MF) is a multi-metric measurement and analytical framework for observing, describing, comparing, and researching digital identity configurations. It preserves metric configurations, element-level observations, distributions, relationships, and provenance. Cross-Metric Pattern Analysis is treated as a distinct analytical layer rather than a composite score. Version 0.1.0 establishes the initial architecture, conceptual observation model, cross-metric analytical approach, and provisional catalogue of twelve metric candidates. The candidates are not claimed to be empirically validated.",
+  "keywords": [
+    "Digital Identity Optimization",
+    "Ontology of Digital Identity",
+    "digital identity",
+    "measurement framework",
+    "multi-metric analysis",
+    "semantic coherence",
+    "entity resolution"
+  ],
+  "license": "cc-by-4.0"
+}

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use DIO-MF, please cite the version of the framework that you used."
+title: "DIO Measurement Framework (DIO-MF)"
+authors:
+  - family-names: "Beránek"
+    given-names: "Daniel"
+    orcid: "https://orcid.org/0009-0004-0050-0264"
+version: 0.1.0
+date-released: 2026-12-08
+license: CC-BY-4.0
+repository-code: "https://github.com/dan-beranek/dio-measurement-framework"
+url: "https://github.com/dan-beranek/dio-measurement-framework"
+abstract: >-
+  DIO-MF is a multi-metric measurement and analytical framework for observing,
+  describing, comparing, and researching digital identity configurations.
+  It preserves metric configurations, element-level observations, distributions,
+  relationships, and provenance, and treats cross-metric pattern analysis as
+  a distinct analytical layer rather than a composite score.
+keywords:
+  - Digital Identity Optimization
+  - Ontology of Digital Identity
+  - digital identity
+  - measurement framework
+  - multi-metric analysis
+  - semantic coherence
+  - entity resolution
