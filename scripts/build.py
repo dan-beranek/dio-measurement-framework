@@ -162,7 +162,8 @@ def render_readme(framework, metrics):
         "- Methods catalogue: mathematical and computational methods, distinct from metrics.",
         "- Framework architecture: research orientation, identity layers, and analytical structure.",
         "- Canonical JSON source: data/framework.json, data/metrics/, data/methods.json, data/publication.json.",
-        "- Publishing and DOI workflows: docs/publishing.md — separate Zenodo records for the source repository and the PDF preprint.", "",
+        "- Publishing and DOI workflows: docs/publishing.md — separate Zenodo records for the source repository and the PDF preprint.",
+        "- Rights and licensing review: docs/rights-and-licensing.md — an explicit, scope-bound checkpoint before publication.", "",
         "## Metric inventory", "", "| ID | Metric | Status |", "|---|---|---|"
     ]
     for metric in metrics:

@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0.0",
+  "policy": "docs/rights-and-licensing.md",
+  "principle": "No publication target is approved implicitly. Rights, confidentiality, third-party material, and licensing are reviewed before each formal publication.",
+  "assets": [
+    {
+      "id": "framework-specification",
+      "title": "Framework data and machine-readable specifications",
+      "paths": ["data/**", "schemas/**", "metrics/**", "methods/**"],
+      "review": {
+        "status": "pending",
+        "confidentiality": "pending",
+        "third_party_rights": "pending",
+        "license_decision": "undecided",
+        "license_identifier": null,
+        "license_notes": null,
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "approved_digest": null
+      }
+    },
+    {
+      "id": "documentation-and-research-text",
+      "title": "README, research documentation, release notes, and publishing guidance",
+      "paths": ["README.md", "docs/**", "RELEASE_NOTES/**", "CHANGELOG.md"],
+      "review": {
+        "status": "pending",
+        "confidentiality": "pending",
+        "third_party_rights": "pending",
+        "license_decision": "undecided",
+        "license_identifier": null,
+        "license_notes": null,
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "approved_digest": null
+      }
+    },
+    {
+      "id": "software-and-build-system",
+      "title": "Source code, tests, build tooling, and automation",
+      "paths": ["scripts/**", "tests/**", ".github/**", "requirements.txt"],
+      "review": {
+        "status": "pending",
+        "confidentiality": "pending",
+        "third_party_rights": "pending",
+        "license_decision": "undecided",
+        "license_identifier": null,
+        "license_notes": null,
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "approved_digest": null
+      }
+    },
+    {
+      "id": "publication-metadata",
+      "title": "Citation and repository archival metadata",
+      "paths": [".zenodo.json", "CITATION.cff"],
+      "review": {
+        "status": "pending",
+        "confidentiality": "pending",
+        "third_party_rights": "pending",
+        "license_decision": "undecided",
+        "license_identifier": null,
+        "license_notes": null,
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "approved_digest": null
+      }
+    }
+  ],
+  "targets": [
+    {
+      "id": "github-pages",
+      "description": "Generated public DIO-MF frontend",
+      "required_assets": ["framework-specification", "documentation-and-research-text", "software-and-build-system", "publication-metadata"],
+      "status": "pending",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "approved_digest": null,
+      "decision_note": null
+    },
+    {
+      "id": "github-release",
+      "description": "Versioned source repository snapshot and GitHub Release",
+      "required_assets": ["framework-specification", "documentation-and-research-text", "software-and-build-system", "publication-metadata"],
+      "status": "pending",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "approved_digest": null,
+      "decision_note": null
+    },
+    {
+      "id": "zenodo-preprint",
+      "description": "Preprint PDF and its supplementary deposit files",
+      "required_assets": ["framework-specification", "documentation-and-research-text", "publication-metadata"],
+      "status": "pending",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "approved_digest": null,
+      "decision_note": null
+    }
+  ]
+}
