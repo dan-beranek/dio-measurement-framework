@@ -55,7 +55,7 @@ def asset_digest(asset):
     for relative in sorted(files):
         content_hash = hashlib.sha256((ROOT / relative).read_bytes()).digest()
         digest.update(relative.encode("utf-8"))
-        digest.update(b"\\0")
+        digest.update(b"\0")
         digest.update(content_hash)
     return digest.hexdigest()
 
@@ -67,9 +67,9 @@ def all_digests(manifest):
         digest = hashlib.sha256()
         for asset_id in sorted(target["required_assets"]):
             digest.update(asset_id.encode("utf-8"))
-            digest.update(b"\\0")
+            digest.update(b"\0")
             digest.update(assets[asset_id].encode("ascii"))
-            digest.update(b"\\n")
+            digest.update(b"\n")
         targets[target["id"]] = digest.hexdigest()
     return assets, targets
 
@@ -122,7 +122,7 @@ def write_github_output(path, values):
     with Path(path).open("a", encoding="utf-8") as handle:
         for key, value in values.items():
             output = str(value).lower() if isinstance(value, bool) else value
-            handle.write(f"{key}={output}\\n")
+            handle.write(f"{key}={output}\n")
 
 
 def main():
@@ -161,10 +161,10 @@ def main():
         summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
         if summary_path:
             with Path(summary_path).open("a", encoding="utf-8") as handle:
-                handle.write(f"### Rights & Licensing Review: {args.target}\\n\\n")
-                handle.write("**Approved**\\n" if approved else "**Not approved — publication skipped.**\\n")
+                handle.write(f"### Rights & Licensing Review: {args.target}\n\n")
+                handle.write("**Approved**\n" if approved else "**Not approved — publication skipped.**\n")
                 if problems:
-                    handle.write("\\n" + "\\n".join(f"- {problem}" for problem in problems) + "\\n")
+                    handle.write("\n" + "\n".join(f"- {problem}" for problem in problems) + "\n")
 
         if args.require_approved and not approved:
             return 1
