@@ -1,0 +1,13 @@
+[
+  {
+    "id": "dio-odi-reference-model",
+    "title": "DIO/ODI Reference Model",
+    "authors": [
+      "Daniel Beránek"
+    ],
+    "year": 2026,
+    "doi": "10.5281/zenodo.24085589",
+    "url": "https://github.com/dan-beranek/dio-odi-reference-model",
+    "note": "Conceptual and semantic foundation within the DIO/ODI research corpus."
+  }
+]

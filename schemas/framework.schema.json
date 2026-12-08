@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DIO-MF Framework metadata",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "version",
+    "title",
+    "acronym",
+    "principle",
+    "abstract",
+    "research_orientations",
+    "identity_layers",
+    "commitments",
+    "paper_sections"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "id": {
+      "const": "dio-mf"
+    },
+    "version": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "acronym": {
+      "const": "DIO-MF"
+    },
+    "principle": {
+      "type": "object"
+    },
+    "abstract": {
+      "type": "string"
+    },
+    "research_orientations": {
+      "type": "array"
+    },
+    "identity_layers": {
+      "type": "array"
+    },
+    "commitments": {
+      "type": "array"
+    },
+    "paper_sections": {
+      "type": "array"
+    },
+    "relations": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": true
+}

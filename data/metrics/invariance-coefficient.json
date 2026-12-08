@@ -1,0 +1,80 @@
+{
+  "id": "IC",
+  "slug": "invariance-coefficient",
+  "name": "Invariance Coefficient",
+  "status": "operationalization_required",
+  "order": 4,
+  "area": "Semantic invariance",
+  "summary": "Examines the stability of identity interpretation across semantically equivalent prompt or query variants.",
+  "phenomenon": "Stability of extracted identity facts or elements under controlled semantic-preserving input variation.",
+  "research_questions": [
+    "Which identity elements remain stable across equivalent query formulations?",
+    "Which changes in input wording or context alter the extracted identity representation?"
+  ],
+  "equation": {
+    "type": "candidate",
+    "latex": "IC=\\frac{1}{1+D_{\\mathrm{out}}}",
+    "plain": "A possible bounded transformation of an explicitly defined output-distance aggregate; D_out is not operationally fixed.",
+    "legend": [
+      {
+        "symbol": "D_out",
+        "description": "Aggregate distance between outputs from equivalent variants; its metric and aggregation must be specified."
+      },
+      {
+        "symbol": "IC",
+        "description": "Candidate transformation that decreases as D_out increases."
+      }
+    ],
+    "notes": [
+      "Illustrative candidate transformation only.",
+      "Primary evidence should include extracted outputs and pairwise comparisons; the scalar is secondary.",
+      "Lipschitz continuity is a theoretical lens for sensitivity, not a replacement for an operational protocol."
+    ]
+  },
+  "inputs": [
+    "A set of semantically equivalent prompt or query variants.",
+    "A controlled model/system and version.",
+    "Extracted identity facts or canonical identity elements for each variant."
+  ],
+  "calculation": [
+    "Define a base query and meaning-preserving variants.",
+    "Document the semantic-equivalence rationale.",
+    "Run each variant under controlled system conditions.",
+    "Extract and normalize identity-bearing outputs.",
+    "Calculate pairwise output differences and report their distribution before any aggregate transformation."
+  ],
+  "outputs": [
+    "Candidate invariance coefficient only after protocol specification.",
+    "All prompt/query variants and raw/normalized outputs.",
+    "Extracted identity elements and pairwise distance matrix.",
+    "Model and execution metadata."
+  ],
+  "interpretation": {
+    "may_indicate": "Sensitivity of the extracted identity representation to controlled input variation; identity elements that remain stable or vary across tested variants.",
+    "must_not_establish": "Universal model robustness from one prompt set; truth or correctness of stable outputs; comparability across model versions without a controlled protocol."
+  },
+  "context": "Invariance research asks which properties persist under transformations that should preserve meaning. The input transformation, equivalence rationale, extraction protocol, and distance function define the measurement.",
+  "layers": [
+    "narrative",
+    "structural"
+  ],
+  "methods": [
+    "sensitivity-analysis",
+    "euclidean-distance",
+    "cosine-similarity"
+  ],
+  "related_metrics": [
+    "SCI",
+    "CLC",
+    "ERQ"
+  ],
+  "cross_metric_questions": [
+    "Are unstable outputs associated with low semantic coherence across sources?",
+    "Which structural elements remain stable when narrative wording changes?"
+  ],
+  "open_questions": [
+    "Define semantic-equivalence criteria and controlled variant generation.",
+    "Choose output representation and distance functions.",
+    "Assess repeatability and sensitivity to decoding randomness."
+  ]
+}

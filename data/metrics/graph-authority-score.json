@@ -1,0 +1,70 @@
+{
+  "id": "GAS",
+  "slug": "graph-authority-score",
+  "name": "Graph Authority Score",
+  "status": "operationalization_required",
+  "order": 3,
+  "area": "Graph position and influence",
+  "summary": "A candidate family of measures for describing an entity's structural position in a graph through the importance and relevance of connected nodes and relations.",
+  "phenomenon": "Graph-relative structural position and influence of an identity node in a declared graph.",
+  "research_questions": [
+    "How does the identity node relate to important or well-connected nodes?",
+    "How does its graph position change under different relation types, weights, or graph scopes?"
+  ],
+  "equation": {
+    "type": "conceptual",
+    "latex": null,
+    "plain": "No single operational formula is fixed for GAS in this version.",
+    "legend": [],
+    "notes": [
+      "Eigenvector centrality and graph neural network message passing are candidate approaches, not a single agreed GAS formula.",
+      "GAS may ultimately be a family of graph-position measurements rather than one scalar."
+    ]
+  },
+  "inputs": [
+    "A graph snapshot with typed nodes and edges.",
+    "A declared target identity node.",
+    "Edge direction, relation type, weights, and source provenance."
+  ],
+  "calculation": [
+    "Define graph boundary and target node.",
+    "Document included relation types and edge weights.",
+    "Select and justify a graph-position algorithm.",
+    "Calculate node-level outputs and retain algorithm parameters.",
+    "Evaluate whether source relevance and provenance should affect edge weights."
+  ],
+  "outputs": [
+    "No single aggregate is fixed in this version.",
+    "Node- and edge-level graph snapshot.",
+    "Edge semantics, weights, and provenance.",
+    "Algorithm outputs, parameters, and neighborhood boundary."
+  ],
+  "interpretation": {
+    "may_indicate": "Relative graph position under a declared graph construction and algorithm; connections to structurally influential nodes within the observed graph.",
+    "must_not_establish": "Intrinsic authority, trustworthiness, truth, or social legitimacy; a stable cross-domain property independent of graph scope and edge semantics."
+  },
+  "context": "Graph centrality and neighborhood aggregation can reveal relational structure not visible in text-only comparisons. Their meaning is conditional on which relations and sources are represented. GAS requires an operational contract before numerical comparison is defensible.",
+  "layers": [
+    "relational",
+    "structural"
+  ],
+  "methods": [
+    "eigenvector-centrality",
+    "gnn-message-passing"
+  ],
+  "related_metrics": [
+    "PPR",
+    "NMC",
+    "LCD",
+    "NME"
+  ],
+  "cross_metric_questions": [
+    "Do highly central nodes also have semantically coherent neighborhoods?",
+    "How sensitive is graph position to source-quality and relation-type weighting?"
+  ],
+  "open_questions": [
+    "Decide whether GAS is one metric or a family of graph-position outputs.",
+    "Define graph boundary, edge semantics, and provenance weighting.",
+    "Specify an operational formula and test stability across graph snapshots."
+  ]
+}

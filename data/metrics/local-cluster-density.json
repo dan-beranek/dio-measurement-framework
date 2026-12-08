@@ -1,0 +1,92 @@
+{
+  "id": "LCD",
+  "slug": "local-cluster-density",
+  "name": "Local Cluster Density",
+  "status": "operationalization_required",
+  "order": 5,
+  "area": "Local structure",
+  "summary": "Examines local compactness using two distinct views: geometric compactness in embedding space and topological density in a graph.",
+  "phenomenon": "Concentration of observations within a local cluster, described geometrically and topologically.",
+  "research_questions": [
+    "How compact are representations assigned to a local cluster?",
+    "How densely connected are the corresponding graph nodes?"
+  ],
+  "equation": {
+    "type": "multiple_candidate_formulas",
+    "latex": "D_{\\mathrm{geo}}(C)=\\frac{2}{m(m-1)}\\sum_{i<j}d(z_i,z_j),\\quad \\rho(C)=\\frac{2|E_C|}{m(m-1)}",
+    "plain": "Mean pairwise within-cluster distance and undirected simple-graph density, reported separately.",
+    "legend": [
+      {
+        "symbol": "C",
+        "description": "Declared local cluster."
+      },
+      {
+        "symbol": "m",
+        "description": "Number of members in the cluster."
+      },
+      {
+        "symbol": "d(z_i,z_j)",
+        "description": "Declared vector-space distance between members."
+      },
+      {
+        "symbol": "E_C",
+        "description": "Edges among members in the induced undirected simple graph."
+      },
+      {
+        "symbol": "rho(C)",
+        "description": "Proportion of possible within-cluster edges that are present."
+      }
+    ],
+    "notes": [
+      "Geometric compactness and graph density are different properties and must not be blended silently.",
+      "Graph-density formula assumes an undirected simple graph without self-loops."
+    ]
+  },
+  "inputs": [
+    "A defined cluster and membership assignment.",
+    "Embeddings for the cluster members, if geometric compactness is calculated.",
+    "A graph snapshot and induced subgraph, if topological density is calculated."
+  ],
+  "calculation": [
+    "Define cluster membership and local boundary.",
+    "Calculate geometric pairwise distances where applicable.",
+    "Construct the induced graph on cluster members.",
+    "Calculate graph density under the declared convention.",
+    "Report geometric and topological results separately."
+  ],
+  "outputs": [
+    "Separate geometric compactness and topological density values; no blended LCD value is fixed.",
+    "Cluster membership and pairwise distance matrix or summary.",
+    "Induced subgraph, edge set, clustering method, and parameters.",
+    "Within-cluster distance and node-degree distributions."
+  ],
+  "interpretation": {
+    "may_indicate": "Geometric concentration of representations and relational connectedness among cluster members, reported as separate properties.",
+    "must_not_establish": "That geometric similarity implies graph connectivity or vice versa; intrinsic quality or completeness of a cluster."
+  },
+  "context": "A local cluster can be geometrically compact but sparsely connected, or graph-dense while semantically heterogeneous. Separating these dimensions preserves meaningful structural variation and avoids an arbitrary composite measure.",
+  "layers": [
+    "narrative",
+    "relational"
+  ],
+  "methods": [
+    "euclidean-distance",
+    "graph-density",
+    "clustering"
+  ],
+  "related_metrics": [
+    "GAS",
+    "PPR",
+    "NMC",
+    "SCI"
+  ],
+  "cross_metric_questions": [
+    "Which clusters are both semantically compact and relationally dense?",
+    "Do geometric outliers also occupy unusual graph positions?"
+  ],
+  "open_questions": [
+    "Specify clustering and neighborhood definitions.",
+    "Select compatible geometric and topological outputs.",
+    "Evaluate local density behavior across different graph types and representation sets."
+  ]
+}

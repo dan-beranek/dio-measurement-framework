@@ -1,10 +1,10 @@
-name: Publish versioned release
+name: Publish versioned source repository release
 
 on:
   workflow_dispatch:
     inputs:
       tag_name:
-        description: "Release tag (for example v0.1.0)"
+        description: "Source repository release tag (for example v0.1.0)"
         required: true
         default: "v0.1.0"
         type: string
@@ -19,13 +19,27 @@ permissions:
 
 jobs:
   release:
-    name: Create GitHub release
+    name: Create source repository release
     runs-on: ubuntu-latest
     steps:
       - name: Check out release target
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
         with:
           ref: ${{ inputs.target_commitish }}
+
+      - name: Require an explicitly released preprint manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("data/publication.json").read_text(encoding="utf-8"))
+          if manifest.get("document_status") != "released" or manifest.get("release_status") != "released":
+              raise SystemExit("Release blocked: DIO-MF preprint metadata is not marked released.")
+          if not manifest.get("doi", {}).get("version"):
+              raise SystemExit("Release blocked: a version-specific preprint DOI has not been recorded.")
+          PY
 
       - name: Validate tag and release notes
         id: notes
@@ -51,7 +65,7 @@ jobs:
         with:
           tag_name: ${{ inputs.tag_name }}
           target_commitish: ${{ inputs.target_commitish }}
-          name: DIO Measurement Framework ${{ inputs.tag_name }}
+          name: DIO Measurement Framework source ${{ inputs.tag_name }}
           body_path: ${{ steps.notes.outputs.path }}
           draft: false
           prerelease: false

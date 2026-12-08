@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DIO-MF publication manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "version",
+    "title",
+    "document_status",
+    "release_status",
+    "archive",
+    "doi"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "document_status": {
+      "enum": [
+        "in_development",
+        "ready_for_review",
+        "ready_for_release",
+        "released"
+      ]
+    },
+    "release_status": {
+      "enum": [
+        "not_released",
+        "release_candidate",
+        "released"
+      ]
+    },
+    "archive": {
+      "type": "object"
+    },
+    "doi": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

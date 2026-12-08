@@ -1,0 +1,89 @@
+{
+  "id": "ERQ",
+  "slug": "entity-retrieval-quality",
+  "name": "Entity Retrieval Quality",
+  "status": "candidate",
+  "order": 8,
+  "area": "Retrieval and resolution",
+  "summary": "Evaluates whether a retrieval process returns the correct or relevant entity within a ranked result list using explicit relevance judgments.",
+  "phenomenon": "Retrieval performance against a declared ground-truth or relevance-judgment set.",
+  "research_questions": [
+    "Does the retrieval system return a relevant entity within the first k results?",
+    "How highly is the first relevant entity ranked across a query set?"
+  ],
+  "equation": {
+    "type": "multiple_candidate_formulas",
+    "latex": "\\operatorname{Hit@k}(q)=\\mathbb{1}[\\operatorname{rank}_q\\leq k],\\quad \\operatorname{MRR}=\\frac{1}{|Q|}\\sum_{q\\in Q}\\frac{1}{\\operatorname{rank}_q}",
+    "plain": "Hit@k and Mean Reciprocal Rank over a declared query set.",
+    "legend": [
+      {
+        "symbol": "q",
+        "description": "A query or retrieval task."
+      },
+      {
+        "symbol": "k",
+        "description": "Cut-off rank for Hit@k."
+      },
+      {
+        "symbol": "rank_q",
+        "description": "Rank of the first relevant result; handling of no-hit queries must be specified."
+      },
+      {
+        "symbol": "Q",
+        "description": "Declared evaluation query set."
+      }
+    ],
+    "notes": [
+      "A relevance or ground-truth judgment is required; confidence scores alone do not establish correctness.",
+      "The handling of queries with no relevant result must be explicitly specified for MRR and aggregate reporting."
+    ]
+  },
+  "inputs": [
+    "A declared query/evaluation set.",
+    "Ranked retrieval result lists.",
+    "Relevance judgments or ground-truth entity labels.",
+    "Retrieval system and configuration metadata."
+  ],
+  "calculation": [
+    "Define the evaluation query set and relevance judgments.",
+    "Run the retrieval system and retain full ranked lists.",
+    "Identify the first relevant result for each query.",
+    "Calculate Hit@k for declared cut-offs and reciprocal rank for MRR.",
+    "Report per-query outcomes and aggregate values."
+  ],
+  "outputs": [
+    "Hit@k and MRR for declared query set and cut-offs.",
+    "Per-query ranked result lists and relevance judgments.",
+    "Ground-truth identifiers/version and retrieval/index configuration.",
+    "Per-query reciprocal-rank and hit/miss distributions."
+  ],
+  "interpretation": {
+    "may_indicate": "How effectively a declared retrieval system surfaces relevant entities within the evaluation scope.",
+    "must_not_establish": "Quality outside the declared query/relevance scope; correctness where ground truth is incomplete or disputed; disambiguation certainty from ranking alone."
+  },
+  "context": "Entity retrieval is a system-level task evaluated against explicit relevance judgments. ERQ separates retrieval effectiveness from candidate uncertainty and semantic similarity. Per-query evidence must remain available for re-evaluation.",
+  "layers": [
+    "structural",
+    "narrative",
+    "relational"
+  ],
+  "methods": [
+    "hnsw-nearest-neighbor-search",
+    "statistical-association"
+  ],
+  "related_metrics": [
+    "DE",
+    "SCI",
+    "IC",
+    "CLC"
+  ],
+  "cross_metric_questions": [
+    "Does semantic coherence correlate with retrieval success for the same identity set?",
+    "Which query or identity configurations produce retrieval failures?"
+  ],
+  "open_questions": [
+    "Define relevance judgment protocols and adjudication.",
+    "Specify no-hit handling and aggregation rules.",
+    "Establish evaluation datasets and baselines for intended domains."
+  ]
+}
