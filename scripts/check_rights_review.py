@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import fnmatch
 import json
 import os
 import sys
@@ -41,12 +42,14 @@ def load_and_validate():
 
 def asset_digest(asset):
     files = set()
-    for pattern in asset["paths"]:
-        for path in ROOT.glob(pattern):
-            if path.is_file():
-                relative = path.relative_to(ROOT).as_posix()
-                if not any(part in {".git", "__pycache__", ".venv", "build"} for part in Path(relative).parts):
-                    files.add(relative)
+    for path in ROOT.rglob("*"):
+        if not path.is_file():
+            continue
+        relative = path.relative_to(ROOT).as_posix()
+        if any(part in {".git", "__pycache__", ".venv", "build"} for part in Path(relative).parts):
+            continue
+        if any(fnmatch.fnmatchcase(relative, pattern) for pattern in asset["paths"]):
+            files.add(relative)
 
     if not files:
         raise ValueError(f"No files matched the review scope for asset {asset['id']}.")
