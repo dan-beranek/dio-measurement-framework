@@ -36,7 +36,7 @@ A **mixed** decision requires notes identifying the relevant components and thei
 
 The review tool calculates SHA-256 fingerprints for each declared content group and for the content scope of each publication target.
 
-Approval is tied to those fingerprints. If a reviewed file changes, the relevant fingerprint changes and the publication check returns to a pending state until the changed scope is reviewed and approved again.
+Approval is tied to those fingerprints. A target fingerprint also incorporates the selected asset groups and their recorded confidentiality, third-party-rights, and licensing decisions. If a reviewed file or one of those decisions changes, the relevant fingerprint changes and the publication check returns to a pending state until the changed scope is reviewed and approved again.
 
 To inspect the current fingerprints:
 
