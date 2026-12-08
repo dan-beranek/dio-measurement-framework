@@ -25,10 +25,11 @@ For each content group, the author records:
 
 - whether confidentiality has been reviewed and cleared;
 - whether third-party rights have been reviewed and cleared or are not applicable;
+- the assessed rights basis: copyrightable expression, database rights, unprotected methods/facts, a mixture, or another basis;
 - the licensing decision: **CC BY 4.0**, **all rights reserved**, **no license asserted**, **mixed**, or **other**;
 - the reviewer, date, any explanation, and the fingerprint of the reviewed content.
 
-These are workflow decisions, not legal conclusions that every element is necessarily protected by copyright. A decision of **no license asserted** does not mean that all content is copyright-free. Conversely, an unprotected mathematical principle or method is not made exclusively protectable by assigning a Creative Commons license to it.
+The rights-basis field records the author's preliminary assessment and is not a legal opinion. It makes the distinction between protectable expression or database rights and unprotected methods, ideas, procedures, or facts explicit before a license is selected. These are workflow decisions, not legal conclusions that every element is necessarily protected by copyright. A decision of **no license asserted** does not mean that all content is copyright-free. Conversely, an unprotected mathematical principle or method is not made exclusively protectable by assigning a Creative Commons license to it.
 
 A **mixed** decision requires notes identifying the relevant components and their respective terms. For **other**, record the applicable license identifier.
 
