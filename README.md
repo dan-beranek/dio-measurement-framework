@@ -68,10 +68,18 @@ DIO-MF is a standalone framework within the DIO/ODI research corpus. It builds o
 - Reference Model DOI: https://doi.org/10.5281/zenodo.24085589
 - Author: https://orcid.org/0009-0004-0050-0264
 
+## Releasing and obtaining a DOI
+
+Before the first release, enable this repository in the Zenodo GitHub integration. In Zenodo, open the profile menu, choose **GitHub**, select **Sync now**, and enable this repository. Zenodo archives releases created after the repository has been enabled.
+
+Then open the repository's [Publish versioned release workflow](https://github.com/dan-beranek/dio-measurement-framework/actions/workflows/publish-release.yml), select **Run workflow**, keep the tag as **v0.1.0** and the target as **main**, and start the workflow. It creates the GitHub release and tag using the versioned release notes in RELEASE_NOTES/.
+
+After Zenodo has processed the release, add the assigned version DOI and the concept DOI to this README and the citation metadata. The version DOI identifies this release; the concept DOI identifies the evolving DIO-MF record.
+
 ## License
 
 Unless stated otherwise, the documentation and framework specification in this repository are licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**. See [LICENSE](LICENSE).
 
 ## Citing this version
 
-A version-specific DOI will be assigned when release v0.1.0 is archived through Zenodo. The repository-level citation metadata is maintained in [CITATION.cff](CITATION.cff).
+A version-specific DOI will be assigned when release **v0.1.0** is archived through Zenodo. The repository-level citation metadata is maintained in [CITATION.cff](CITATION.cff).
