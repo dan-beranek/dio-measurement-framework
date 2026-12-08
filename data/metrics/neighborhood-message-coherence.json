@@ -1,0 +1,97 @@
+{
+  "id": "NMC",
+  "slug": "neighborhood-message-coherence",
+  "name": "Neighborhood Message Coherence",
+  "status": "candidate",
+  "order": 7,
+  "area": "Relational semantics",
+  "summary": "Estimates semantic compatibility between a canonical identity representation and an aggregated representation of its graph neighborhood.",
+  "phenomenon": "Semantic compatibility between an identity representation and messages or representations contributed by its neighborhood.",
+  "research_questions": [
+    "How semantically compatible is the local neighborhood with the canonical identity representation?",
+    "Which neighboring nodes or relation types contribute to local alignment or divergence?"
+  ],
+  "equation": {
+    "type": "candidate",
+    "latex": "NMC=\\operatorname{cosim}\\left(z_e,\\operatorname{Agg}\\{w_jz_j:j\\in N(e)\\}\\right)",
+    "plain": "Cosine similarity between a canonical entity embedding and a declared aggregation of weighted neighborhood embeddings.",
+    "legend": [
+      {
+        "symbol": "z_e",
+        "description": "Canonical embedding for the target identity representation."
+      },
+      {
+        "symbol": "N(e)",
+        "description": "Declared neighborhood of target entity e."
+      },
+      {
+        "symbol": "z_j",
+        "description": "Embedding of neighboring node j."
+      },
+      {
+        "symbol": "w_j",
+        "description": "Documented weight assigned to neighbor j."
+      },
+      {
+        "symbol": "Agg",
+        "description": "Declared aggregation function for weighted neighborhood embeddings."
+      },
+      {
+        "symbol": "cosim",
+        "description": "Cosine similarity between target and aggregated neighborhood vectors."
+      }
+    ],
+    "notes": [
+      "Neighborhood boundary, relation types, weights, and aggregation function are part of the metric definition.",
+      "Alternative aggregation functions may yield materially different outputs and must be versioned."
+    ]
+  },
+  "inputs": [
+    "A canonical identity embedding.",
+    "A graph neighborhood with neighbor embeddings.",
+    "Relation types and optional source/relevance weights.",
+    "A declared neighborhood aggregation function."
+  ],
+  "calculation": [
+    "Select the target identity representation and canonical embedding.",
+    "Extract the declared graph neighborhood.",
+    "Resolve and document neighbor embeddings, relation types, and weights.",
+    "Aggregate neighborhood embeddings.",
+    "Calculate cosine similarity and preserve the contribution profile."
+  ],
+  "outputs": [
+    "Cosine compatibility between canonical identity embedding and aggregated neighborhood representation.",
+    "Neighborhood node and relation identifiers.",
+    "Embeddings or reproducible references, weights, and aggregation procedure.",
+    "Contribution-level similarity distributions."
+  ],
+  "interpretation": {
+    "may_indicate": "Semantic compatibility between the target representation and its declared neighborhood; neighbor or relation categories contributing to local alignment.",
+    "must_not_establish": "Neighborhood agreement as proof of identity truth; equal relevance or quality of all neighbors."
+  },
+  "context": "Identity representations are embedded in relational environments. NMC treats neighboring entities and relations as contextual signals while making neighborhood definition and aggregation transparent. Preserving node-level contributions helps identify bridges and outliers.",
+  "layers": [
+    "relational",
+    "narrative"
+  ],
+  "methods": [
+    "cosine-similarity",
+    "gnn-message-passing"
+  ],
+  "related_metrics": [
+    "GAS",
+    "PPR",
+    "NME",
+    "SCI",
+    "CLC"
+  ],
+  "cross_metric_questions": [
+    "Do coherent neighborhoods also have high graph reachability from relevant seeds?",
+    "Which neighbor categories explain low or high NMC values?"
+  ],
+  "open_questions": [
+    "Specify canonical identity embedding construction.",
+    "Define neighborhood and aggregation alternatives.",
+    "Investigate sensitivity to noisy or duplicated neighbor evidence."
+  ]
+}

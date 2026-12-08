@@ -1,0 +1,84 @@
+{
+  "id": "LCov",
+  "slug": "layer-coverage",
+  "name": "Layer Coverage",
+  "status": "operationalization_required",
+  "order": 12,
+  "area": "Identity-element coverage",
+  "summary": "Describes observed coverage of a declared reference set of identity elements across structural, narrative, and relational layers.",
+  "phenomenon": "Presence and distribution of declared identity elements across selected representation layers.",
+  "research_questions": [
+    "Which elements from a declared study-specific reference set are observed?",
+    "How is observed coverage distributed across the structural, narrative, and relational layers?"
+  ],
+  "equation": {
+    "type": "candidate",
+    "latex": "LCov=\\frac{\\sum_{i=1}^{n}w_iI_i}{\\sum_{i=1}^{n}w_i}",
+    "plain": "Weighted coverage of a declared reference set, scoped to a research design.",
+    "legend": [
+      {
+        "symbol": "n",
+        "description": "Number of elements in the declared reference set."
+      },
+      {
+        "symbol": "w_i",
+        "description": "Documented weight assigned to element i."
+      },
+      {
+        "symbol": "I_i",
+        "description": "Observation indicator under the declared evidence rule."
+      }
+    ],
+    "notes": [
+      "The reference set must be scoped to a research question, entity type, or comparison design; it is not universal.",
+      "Absent, unknown, not applicable, and not observed must remain distinct.",
+      "Layer-specific coverage must remain inspectable."
+    ]
+  },
+  "inputs": [
+    "A declared reference set of identity elements.",
+    "Evidence sources and observed representations.",
+    "Layer assignment rules.",
+    "Observation indicators and optional documented weights."
+  ],
+  "calculation": [
+    "Define and version the reference set for the research scope.",
+    "Collect relevant representations and source evidence.",
+    "Classify each element as observed, absent, unknown, or not applicable.",
+    "Assign layer annotations and documented weights where required.",
+    "Calculate coverage and report layer-specific and element-level detail."
+  ],
+  "outputs": [
+    "Weighted or unweighted coverage over the declared reference set.",
+    "Reference-set definition/version, element evidence, and source links.",
+    "Layer assignments, weights, observation states, and missingness distinctions.",
+    "Coverage distributions by layer and element type."
+  ],
+  "interpretation": {
+    "may_indicate": "Which elements from a declared study-specific reference set are represented and how coverage is distributed across identity layers.",
+    "must_not_establish": "Universal identity deficiency; accuracy, authority, or quality; equivalence of unknown evidence and absence."
+  },
+  "context": "Coverage relates observed material to a declared reference set. The set is a research instrument, not a universal definition of what an identity should contain. Absent, unknown, not applicable, and not observed must remain distinct.",
+  "layers": [
+    "structural",
+    "narrative",
+    "relational"
+  ],
+  "methods": [
+    "statistical-association"
+  ],
+  "related_metrics": [
+    "CLC",
+    "SCI",
+    "ERQ"
+  ],
+  "cross_metric_questions": [
+    "Are low-coverage elements also associated with retrieval failures or cross-layer conflicts?",
+    "Which layer gaps co-occur across otherwise similar identity profiles?"
+  ],
+  "open_questions": [
+    "Develop reference-set design and versioning rules.",
+    "Specify evidence thresholds and missingness categories.",
+    "Test layer-specific coverage under different source-availability conditions."
+  ]
+}

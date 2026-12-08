@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dio-mf",
+  "version": "0.1.0",
+  "status": "methodological_draft",
+  "title": "DIO Measurement Framework",
+  "acronym": "DIO-MF",
+  "subtitle": "A Multi-Metric Methodology for Observing Digital Identity Configurations",
+  "author": {
+    "name": "Daniel Beránek",
+    "orcid": "0009-0004-0050-0264"
+  },
+  "principle": {
+    "cs": "Metrická hodnota je agregovaný popis. Metrická konfigurace je předmět pozorování. Vzájemné konfigurace napříč metrikami jsou předmětem výzkumu.",
+    "en": "A metric value is an aggregate description. A metric configuration is the object of observation. Relationships between configurations across metrics are the subject of research."
+  },
+  "abstract": "DIO-MF is a multi-metric measurement and analytical framework for observing, describing, comparing, and researching digital identity configurations. It preserves the element-level observations, distributions, relations, and provenance behind aggregate metric values. Cross-Metric Pattern Analysis studies recurring structures and relationships across metric outputs. The framework supports empirical research and evidence-based optimization hypotheses without reducing digital identity to a composite score or prescribing a universal ideal configuration.",
+  "research_orientations": [
+    {
+      "id": "research",
+      "title": "Research",
+      "description": "Identify and understand load-bearing elements, relationships, configurations, recurring patterns, and deviations through empirical observation."
+    },
+    {
+      "id": "optimization",
+      "title": "Optimization",
+      "description": "Use observed gaps and underrepresented elements to formulate evidence-based hypotheses about potential additions or interventions, then evaluate them against subsequent observations."
+    }
+  ],
+  "identity_layers": [
+    {
+      "id": "structural",
+      "title": "Structural layer",
+      "description": "Explicit components such as names, identifiers, attributes, classifications, and factual claims."
+    },
+    {
+      "id": "narrative",
+      "title": "Narrative layer",
+      "description": "Descriptions, biographies, summaries, topical associations, and recurring semantic themes."
+    },
+    {
+      "id": "relational",
+      "title": "Relational layer",
+      "description": "Connections among entities, sources, concepts, representations, and identity elements."
+    }
+  ],
+  "commitments": [
+    "Multi-metric: complementary metrics observe different properties and dimensions.",
+    "Non-composite: metric values are not collapsed into a universal score, rank, or maturity index.",
+    "Configuration-oriented: the distributions, elements, and relations behind aggregate values remain inspectable.",
+    "Cross-metric: relationships across metric outputs are investigated in a distinct analytical layer.",
+    "Empirical: recurring configurations are discovered from observations rather than prescribed in advance.",
+    "Traceable: sources, context, method versions, parameters, and observation time are retained."
+  ],
+  "paper_sections": [
+    {
+      "id": "measurement-object",
+      "title": "Object of Measurement",
+      "body": "The primary object is a bounded set of digital identity representations associated with an entity and observed in a declared context. An entity may have multiple representations; each representation may contain multiple identity elements and relations. The framework distinguishes the entity, its representations, identity elements, relations, sources, and time-bounded observation events."
+    },
+    {
+      "id": "metric-observation",
+      "title": "Metric Observation and Configuration",
+      "body": "A metric observation is not exhausted by its aggregate output. Depending on the metric, the underlying configuration may include element-level values, probability distributions, pairwise matrices, graph structures, cluster memberships, exceptions, and source-level provenance. Retained data should make the aggregate inspectable and interpretable."
+    },
+    {
+      "id": "cross-metric",
+      "title": "Cross-Metric Pattern Analysis",
+      "body": "Cross-Metric Pattern Analysis (CMPA) examines configurations that recur or interact across multiple metric outputs: co-occurring elements, recurring combinations, associations, clusters, deviations, bridging elements, and temporal patterns. CMPA is an analytical layer, not another metric or a composite score."
+    },
+    {
+      "id": "optimization",
+      "title": "Research and Optimization",
+      "body": "Research asks which configurations occur, how they are structured, which elements or relations appear load-bearing, and whether patterns recur. Optimization uses empirical findings to formulate hypotheses about missing or potentially useful elements. Interventions are hypotheses to evaluate, not automatic consequences of a metric value."
+    },
+    {
+      "id": "comparative",
+      "title": "Comparative and Longitudinal Analysis",
+      "body": "Comparative analysis requires explicit scope and sufficiently compatible observation conditions. Differences in source coverage, sampling, language, model, method version, or time must remain visible. Longitudinal analysis distinguishes representational change from changes caused by data collection or methodology."
+    },
+    {
+      "id": "provenance",
+      "title": "Data, Provenance, and Reproducibility",
+      "body": "Observations should retain entity and representation scope, source identifiers, retrieval context, timestamps, extraction and normalization procedures, metric and method versions, parameters, transformations, exclusions, and reuse constraints."
+    },
+    {
+      "id": "development",
+      "title": "Development Status",
+      "body": "Version 0.1.0 establishes the initial architecture and provisional candidate catalogue. Catalogue inclusion does not imply empirical validation, standardization, or predictive validity. Further development requires metric-specific operational definitions, reference datasets where appropriate, repeatability and validity studies, and comparability conditions."
+    }
+  ],
+  "relations": [
+    {
+      "id": "dio-odi-reference-model",
+      "title": "DIO/ODI Reference Model",
+      "url": "https://github.com/dan-beranek/dio-odi-reference-model",
+      "doi": "10.5281/zenodo.24085589"
+    },
+    {
+      "id": "dio-odi-hub",
+      "title": "DIO/ODI research hub",
+      "url": "https://danielberanek.cz/manifest-dio/"
+    }
+  ]
+}

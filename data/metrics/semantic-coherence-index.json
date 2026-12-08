@@ -1,0 +1,82 @@
+{
+  "id": "SCI",
+  "slug": "semantic-coherence-index",
+  "name": "Semantic Coherence Index",
+  "status": "candidate",
+  "order": 1,
+  "area": "Semantic alignment",
+  "summary": "Estimates semantic alignment among multiple representations of the same identity using their embedding vectors.",
+  "phenomenon": "Pairwise semantic similarity among a declared set of identity representations.",
+  "research_questions": [
+    "How semantically aligned are the selected representations of the same entity?",
+    "Which representation pairs account for low or high overall alignment?"
+  ],
+  "equation": {
+    "type": "candidate",
+    "latex": "SCI=\\frac{2}{n(n-1)}\\sum_{i<j}\\operatorname{cosim}(z_i,z_j)",
+    "plain": "Mean pairwise cosine similarity across n representation embeddings.",
+    "legend": [
+      {
+        "symbol": "n",
+        "description": "Number of included identity representations."
+      },
+      {
+        "symbol": "z_i, z_j",
+        "description": "Embedding vectors for representations i and j in a declared compatible vector space."
+      },
+      {
+        "symbol": "cosim(z_i,z_j)",
+        "description": "Cosine similarity between the two embedding vectors."
+      }
+    ],
+    "notes": [
+      "Candidate operational definition, not an empirically validated standard.",
+      "The complete pairwise matrix is a primary observation output; the mean is an aggregate description."
+    ]
+  },
+  "inputs": [
+    "A declared set of representations associated with the same entity.",
+    "An embedding for each included representation.",
+    "Embedding model/version, language, preprocessing, and normalization metadata."
+  ],
+  "calculation": [
+    "Select and identify the representations in scope.",
+    "Apply a documented text preparation procedure.",
+    "Generate embeddings using a declared model and version.",
+    "Calculate cosine similarity for every included pair.",
+    "Retain the complete pairwise matrix and calculate the mean."
+  ],
+  "outputs": [
+    "Aggregate mean pairwise similarity.",
+    "Complete pairwise cosine-similarity matrix.",
+    "Representation identifiers and source links.",
+    "Embedding model/version and preprocessing details.",
+    "Included and excluded pairs."
+  ],
+  "interpretation": {
+    "may_indicate": "Relative semantic alignment among selected representations under the declared embedding procedure; pair-level outliers and subgroups.",
+    "must_not_establish": "Truth, factual correctness, completeness, authority, or legitimacy of a representation; universal identity coherence independent of model, language, or source set."
+  },
+  "context": "The pairwise matrix is richer than the average alone: it can reveal subgroups, outliers, and asymmetric patterns hidden by aggregation. Cross-language and cross-model comparisons require explicit compatibility evidence.",
+  "layers": [
+    "narrative",
+    "structural"
+  ],
+  "methods": [
+    "cosine-similarity"
+  ],
+  "related_metrics": [
+    "CLC",
+    "NMC",
+    "IC"
+  ],
+  "cross_metric_questions": [
+    "Do low-SCI pairs also show cross-layer contradictions?",
+    "Do semantically distant representations occupy distinct graph neighborhoods?"
+  ],
+  "open_questions": [
+    "Define compatible embedding spaces for cross-language and cross-model comparison.",
+    "Specify representation selection and duplicate handling.",
+    "Evaluate sensitivity to document length, chunking, and repeated source material."
+  ]
+}

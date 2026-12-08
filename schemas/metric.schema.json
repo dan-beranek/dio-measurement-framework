@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DIO-MF Metric",
+  "type": "object",
+  "required": [
+    "id",
+    "slug",
+    "name",
+    "status",
+    "order",
+    "area",
+    "summary",
+    "phenomenon",
+    "research_questions",
+    "equation",
+    "inputs",
+    "calculation",
+    "outputs",
+    "interpretation",
+    "context",
+    "layers",
+    "methods",
+    "related_metrics",
+    "cross_metric_questions",
+    "open_questions"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "candidate",
+        "operationalization_required",
+        "experimental",
+        "operational",
+        "validated_for_declared_scope"
+      ]
+    },
+    "order": {
+      "type": "integer"
+    },
+    "area": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "phenomenon": {
+      "type": "string"
+    },
+    "research_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "equation": {
+      "type": "object",
+      "required": [
+        "type",
+        "latex",
+        "plain",
+        "legend",
+        "notes"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "candidate",
+            "multiple_candidate_formulas",
+            "conceptual"
+          ]
+        },
+        "latex": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "plain": {
+          "type": "string"
+        },
+        "legend": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "symbol",
+              "description"
+            ],
+            "properties": {
+              "symbol": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "calculation": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "interpretation": {
+      "type": "object",
+      "required": [
+        "may_indicate",
+        "must_not_establish"
+      ],
+      "properties": {
+        "may_indicate": {
+          "type": "string"
+        },
+        "must_not_establish": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "string"
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "methods": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "related_metrics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cross_metric_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

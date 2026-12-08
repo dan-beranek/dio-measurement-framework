@@ -1,0 +1,82 @@
+{
+  "id": "NME",
+  "slug": "neighborhood-message-entropy",
+  "name": "Neighborhood Message Entropy",
+  "status": "candidate",
+  "order": 11,
+  "area": "Relational diversity",
+  "summary": "Describes the entropy of semantic or relation categories represented in an identity node's declared neighborhood.",
+  "phenomenon": "Diversity or concentration of category assignments among neighboring nodes or messages.",
+  "research_questions": [
+    "How diverse are categories represented in the target identity's neighborhood?",
+    "Which categories contribute most to neighborhood diversity or concentration?"
+  ],
+  "equation": {
+    "type": "candidate",
+    "latex": "NME=-\\sum_{i=1}^{k}p(c_i)\\log_2p(c_i)",
+    "plain": "Shannon entropy over a declared distribution of neighbor or relation categories.",
+    "legend": [
+      {
+        "symbol": "c_i",
+        "description": "A category in the declared neighbor/message taxonomy."
+      },
+      {
+        "symbol": "p(c_i)",
+        "description": "Relative frequency or probability of category i."
+      },
+      {
+        "symbol": "k",
+        "description": "Number of categories with non-zero probability."
+      }
+    ],
+    "notes": [
+      "The category taxonomy, assignment procedure, and neighborhood boundary are part of the metric definition.",
+      "Raw and normalized entropy answer different questions and should be identified explicitly."
+    ]
+  },
+  "inputs": [
+    "A target identity node and declared neighborhood.",
+    "A category taxonomy for neighbor nodes, messages, or relation types.",
+    "A category assignment and counting procedure."
+  ],
+  "calculation": [
+    "Define target node and neighborhood boundary.",
+    "Assign neighbor nodes or messages to categories under a declared taxonomy.",
+    "Calculate the category probability/frequency distribution.",
+    "Calculate Shannon entropy and optionally a normalized value.",
+    "Retain the complete distribution and contributing nodes."
+  ],
+  "outputs": [
+    "Shannon entropy over the category distribution; optional normalized entropy where appropriate.",
+    "Category taxonomy and assignments; neighborhood node/message identifiers.",
+    "Frequency/probability distribution and graph snapshot.",
+    "Category frequencies and per-category entropy contributions."
+  ],
+  "interpretation": {
+    "may_indicate": "Diversity or concentration of categories represented in the declared neighborhood.",
+    "must_not_establish": "That higher diversity is universally better; that entropy captures neighbor relevance or quality; comparability across different taxonomies without mapping."
+  },
+  "context": "Neighborhood diversity complements graph position and neighborhood coherence: diversity, centrality, and semantic compatibility are distinct relational properties.",
+  "layers": [
+    "relational"
+  ],
+  "methods": [
+    "shannon-entropy"
+  ],
+  "related_metrics": [
+    "GAS",
+    "PPR",
+    "NMC",
+    "LCD",
+    "DE"
+  ],
+  "cross_metric_questions": [
+    "Do high-diversity neighborhoods also exhibit high semantic coherence?",
+    "Which relation types bridge otherwise separated clusters?"
+  ],
+  "open_questions": [
+    "Define category taxonomies and multi-label handling.",
+    "Specify neighborhood boundaries and normalization.",
+    "Study category entropy across graph density and size."
+  ]
+}

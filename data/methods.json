@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0.0",
+  "methods": [
+    {
+      "id": "cosine-similarity",
+      "name": "Cosine Similarity",
+      "category": "Vector comparison",
+      "description": "Compares the orientation of two non-zero vectors using their normalized dot product.",
+      "formula": "\\operatorname{cosim}(x,y)=\\frac{x\\cdot y}{\\|x\\|\\|y\\|}",
+      "used_by": [
+        "SCI",
+        "NMC",
+        "IC",
+        "CLC"
+      ],
+      "considerations": [
+        "Conditional on embedding space and representation procedure.",
+        "High similarity does not establish factual agreement."
+      ]
+    },
+    {
+      "id": "euclidean-distance",
+      "name": "Euclidean Distance",
+      "category": "Vector comparison",
+      "description": "Measures straight-line distance between points in a declared vector space.",
+      "formula": "d(x,y)=\\sqrt{\\sum_{i=1}^{d}(x_i-y_i)^2}",
+      "used_by": [
+        "IC",
+        "LCD"
+      ],
+      "considerations": [
+        "Depends on scale and geometry of the representation space.",
+        "Not directly comparable across incompatible embeddings."
+      ]
+    },
+    {
+      "id": "shannon-entropy",
+      "name": "Shannon Entropy",
+      "category": "Information theory",
+      "description": "Describes uncertainty or diversity in a declared probability distribution.",
+      "formula": "H(X)=-\\sum_i p(x_i)\\log_2p(x_i)",
+      "used_by": [
+        "DE",
+        "NME"
+      ],
+      "considerations": [
+        "Describes distribution shape, not correctness or relevance.",
+        "Candidate/category construction defines the observed distribution."
+      ]
+    },
+    {
+      "id": "eigenvector-centrality",
+      "name": "Eigenvector Centrality",
+      "category": "Graph analysis",
+      "description": "Assigns node importance recursively from the importance of connected nodes.",
+      "formula": "Ax=\\lambda x",
+      "used_by": [
+        "GAS"
+      ],
+      "considerations": [
+        "Graph-relative and dependent on graph construction.",
+        "Directed edges and disconnected components require explicit treatment."
+      ]
+    },
+    {
+      "id": "personalized-pagerank",
+      "name": "Personalized PageRank",
+      "category": "Graph analysis",
+      "description": "Computes a stationary graph-walk distribution biased toward a declared restart/seed distribution.",
+      "formula": "r=\\alpha P^{\\mathsf T}r+(1-\\alpha)v",
+      "used_by": [
+        "PPR"
+      ],
+      "considerations": [
+        "Seed distribution is part of measurement context.",
+        "Does not establish intrinsic trustworthiness."
+      ]
+    },
+    {
+      "id": "gnn-message-passing",
+      "name": "Graph Neural Network Message Passing",
+      "category": "Graph learning",
+      "description": "Aggregates information from graph neighborhoods through repeated node-update operations.",
+      "formula": "h_v^{(t+1)}=\\operatorname{UPDATE}(h_v^{(t)},\\operatorname{AGG}\\{h_u^{(t)}:u\\in N(v)\\})",
+      "used_by": [
+        "GAS",
+        "NMC"
+      ],
+      "considerations": [
+        "Depends on architecture, training data, and objective.",
+        "Can mix heterogeneous relation types unless modelled separately."
+      ]
+    },
+    {
+      "id": "graph-density",
+      "name": "Graph Density",
+      "category": "Graph analysis",
+      "description": "Measures the proportion of possible edges present under a declared graph convention.",
+      "formula": "\\rho=\\frac{2|E|}{n(n-1)}",
+      "used_by": [
+        "LCD"
+      ],
+      "considerations": [
+        "This formula assumes an undirected simple graph without self-loops.",
+        "Affected by graph size and boundary selection."
+      ]
+    },
+    {
+      "id": "hnsw-nearest-neighbor-search",
+      "name": "Nearest-Neighbor Search / HNSW",
+      "category": "Information retrieval",
+      "description": "Retrieves approximate nearest vectors; HNSW is a graph-based approximate nearest-neighbor indexing approach.",
+      "formula": null,
+      "used_by": [
+        "ERQ"
+      ],
+      "considerations": [
+        "Approximate retrieval introduces index/search trade-offs.",
+        "Evaluation requires explicit relevance judgments."
+      ]
+    },
+    {
+      "id": "clustering",
+      "name": "Clustering",
+      "category": "Unsupervised analysis",
+      "description": "Groups observations under a declared distance, similarity, density, or graph-based procedure.",
+      "formula": null,
+      "used_by": [
+        "SCI",
+        "LCD"
+      ],
+      "considerations": [
+        "Cluster assignments depend on method and parameters.",
+        "Clusters are descriptive groupings, not automatically natural identity categories."
+      ]
+    },
+    {
+      "id": "statistical-association",
+      "name": "Statistical Association",
+      "category": "Statistical analysis",
+      "description": "Quantifies relationships among variables or metric outputs under an explicitly selected statistical design.",
+      "formula": null,
+      "used_by": [
+        "ERQ",
+        "CLC",
+        "LCov"
+      ],
+      "considerations": [
+        "Association does not imply causation.",
+        "Confounding and multiple comparisons should be considered."
+      ]
+    },
+    {
+      "id": "attention-weight-extraction",
+      "name": "Attention-Weight Extraction",
+      "category": "Model-internal analysis",
+      "description": "Extracts attention tensors/distributions from a model-specific execution interface for controlled analysis.",
+      "formula": null,
+      "used_by": [
+        "ABI"
+      ],
+      "considerations": [
+        "Architecture-specific.",
+        "Attention weights are not synonymous with causal importance or model understanding."
+      ]
+    },
+    {
+      "id": "sensitivity-analysis",
+      "name": "Sensitivity Analysis",
+      "category": "Robustness analysis",
+      "description": "Examines output changes under controlled perturbations of inputs, parameters, or model conditions.",
+      "formula": null,
+      "used_by": [
+        "IC",
+        "ABI"
+      ],
+      "considerations": [
+        "Perturbations should preserve or explicitly alter the property under study.",
+        "Findings are conditional on the perturbation family."
+      ]
+    }
+  ]
+}

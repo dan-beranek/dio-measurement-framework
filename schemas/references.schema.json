@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DIO-MF references",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "title",
+      "authors",
+      "year",
+      "url"
+    ],
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "authors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "year": {
+        "type": "integer"
+      },
+      "doi": {
+        "type": "string"
+      },
+      "url": {
+        "type": "string"
+      },
+      "note": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  }
+}

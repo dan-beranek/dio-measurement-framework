@@ -1,0 +1,84 @@
+{
+  "id": "PPR",
+  "slug": "personalized-pagerank-reachability",
+  "name": "Personalized PageRank Reachability",
+  "status": "candidate",
+  "order": 6,
+  "area": "Graph reachability",
+  "summary": "Describes graph reachability from an explicitly defined set of trusted or relevant seed nodes using Personalized PageRank.",
+  "phenomenon": "Distribution of PageRank probability mass in a graph relative to a declared seed distribution.",
+  "research_questions": [
+    "How strongly is an identity node reached from a specified seed set?",
+    "How does the reachability profile change when seed sets or graph relations change?"
+  ],
+  "equation": {
+    "type": "candidate",
+    "latex": "r=\\alpha P^{\\mathsf T}r+(1-\\alpha)v",
+    "plain": "Personalized PageRank stationary distribution with restart distribution v and damping parameter alpha.",
+    "legend": [
+      {
+        "symbol": "r",
+        "description": "Stationary PageRank score vector."
+      },
+      {
+        "symbol": "P",
+        "description": "Transition matrix derived from the declared graph and edge-weight convention."
+      },
+      {
+        "symbol": "alpha",
+        "description": "Damping parameter controlling continuation through graph transitions."
+      },
+      {
+        "symbol": "v",
+        "description": "Personalized restart/seed distribution over graph nodes."
+      }
+    ],
+    "notes": [
+      "The score is conditional on graph snapshot, transition rules, and seed distribution.",
+      "Reachability is graph-relative probability mass, not evidence of factual truth or trustworthiness."
+    ]
+  },
+  "inputs": [
+    "A graph snapshot with declared transition rules.",
+    "A seed set or restart distribution with documented rationale.",
+    "A target identity node or set of target nodes."
+  ],
+  "calculation": [
+    "Build the graph snapshot and transition matrix.",
+    "Define and normalize the personalized seed distribution.",
+    "Run Personalized PageRank with documented parameters and convergence criteria.",
+    "Extract target node scores and retain graph context."
+  ],
+  "outputs": [
+    "PageRank score for the target identity node under a declared graph and seed distribution.",
+    "Seed set and rationale; graph snapshot and edge weights.",
+    "Transition matrix conventions, score vector, and algorithm parameters.",
+    "Node-level score distribution."
+  ],
+  "interpretation": {
+    "may_indicate": "Relative graph reachability from the selected seed distribution and the target node's position relative to a declared starting set.",
+    "must_not_establish": "Intrinsic trustworthiness or authority of the target entity; reachability independent of seed-set selection or graph coverage."
+  },
+  "context": "Personalized PageRank provides a graph-relative view of reachability from a selected starting distribution. A change in seeds can change the result even when the graph is unchanged; seed definition and provenance belong in every result record.",
+  "layers": [
+    "relational"
+  ],
+  "methods": [
+    "personalized-pagerank"
+  ],
+  "related_metrics": [
+    "GAS",
+    "NMC",
+    "NME",
+    "LCD"
+  ],
+  "cross_metric_questions": [
+    "Do nodes reachable from relevant seeds also exhibit coherent neighborhood semantics?",
+    "Which relation categories carry most reachability mass?"
+  ],
+  "open_questions": [
+    "Define seed-set selection and relevance criteria.",
+    "Specify handling of dangling nodes and disconnected components.",
+    "Test sensitivity to graph coverage and edge weighting."
+  ]
+}

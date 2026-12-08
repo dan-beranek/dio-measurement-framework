@@ -1,0 +1,38 @@
+name: Build DIO-MF preprint PDF
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install JSON build dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Generate paper source
+        run: python scripts/build.py
+      - name: Install Pandoc and XeLaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc texlive-xetex texlive-latex-extra texlive-fonts-recommended
+      - name: Render PDF
+        run: |
+          pandoc build/paper.md --standalone --from markdown+tex_math_dollars+pipe_tables \
+            --pdf-engine=xelatex -V papersize=a4 -V geometry:margin=25mm \
+            -V mainfont="Liberation Sans" \
+            -o "build/DIO-MF-v0.1.0.pdf"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dio-mf-preprint-v0.1.0
+          path: |
+            build/DIO-MF-v0.1.0.pdf
+            build/paper.md
+            build/metrics.json
+            build/methods.json
+            build/references.json
+          if-no-files-found: error

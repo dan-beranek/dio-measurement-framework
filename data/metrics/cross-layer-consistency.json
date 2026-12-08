@@ -1,0 +1,86 @@
+{
+  "id": "CLC",
+  "slug": "cross-layer-consistency",
+  "name": "Cross-Layer Consistency",
+  "status": "operationalization_required",
+  "order": 9,
+  "area": "Cross-layer relations",
+  "summary": "Examines consistency of identity assertions across structural, narrative, and relational layers.",
+  "phenomenon": "Agreement, complementarity, conflict, or unresolved mismatch among corresponding identity assertions across layers.",
+  "research_questions": [
+    "Which identity assertions are consistent across layers?",
+    "Where do cross-layer contradictions or unresolved correspondences appear?"
+  ],
+  "equation": {
+    "type": "candidate",
+    "latex": "CLC=\\frac{\\sum_{(i,j)\\in A}w_{ij}I(c_{ij})}{\\sum_{(i,j)\\in A}w_{ij}}",
+    "plain": "Candidate weighted aggregate over corresponding assertion pairs; correspondence and consistency rules remain to be specified.",
+    "legend": [
+      {
+        "symbol": "A",
+        "description": "Set of assertion pairs judged to correspond across layers."
+      },
+      {
+        "symbol": "w_ij",
+        "description": "Documented weight assigned to assertion pair (i,j)."
+      },
+      {
+        "symbol": "I(c_ij)",
+        "description": "Indicator or score assigned by declared consistency classification."
+      }
+    ],
+    "notes": [
+      "Candidate aggregation shape, not an operational definition.",
+      "Assertion matching, conflict taxonomy, partial consistency, and missing evidence must be specified.",
+      "Consequential contradictions must not be hidden by a high aggregate value."
+    ]
+  },
+  "inputs": [
+    "Identity assertions/elements assigned to representation layers.",
+    "A correspondence procedure linking related assertions across layers.",
+    "A consistency/conflict classification scheme.",
+    "Optional weights with documented rationale."
+  ],
+  "calculation": [
+    "Extract assertions and assign analytical layer annotations.",
+    "Identify candidate correspondences across structural, narrative, and relational layers.",
+    "Classify pairs as consistent, complementary, conflicting, or unresolved.",
+    "Retain pair-level evidence and optionally calculate a transparent aggregate.",
+    "Report consequential conflicts separately."
+  ],
+  "outputs": [
+    "Candidate consistency aggregate only after operational rules are fixed.",
+    "Original assertions and source locations; layer assignments.",
+    "Pairwise correspondences; conflict labels and evidence.",
+    "Weights, unresolved and ambiguous cases; conflict distributions."
+  ],
+  "interpretation": {
+    "may_indicate": "Patterns of agreement or conflict among corresponding identity assertions across layers.",
+    "must_not_establish": "Factual truth; that every difference across layers is a contradiction; that unresolved evidence equals inconsistency."
+  },
+  "context": "Digital identity is expressed through different representational layers. Cross-layer analysis can reveal whether attributes, narrative descriptions, and relational context align, complement, or conflict. A scalar cannot replace the underlying conflict map.",
+  "layers": [
+    "structural",
+    "narrative",
+    "relational"
+  ],
+  "methods": [
+    "cosine-similarity",
+    "statistical-association"
+  ],
+  "related_metrics": [
+    "SCI",
+    "IC",
+    "ERQ",
+    "LCov"
+  ],
+  "cross_metric_questions": [
+    "Do low semantic-alignment pairs also contain cross-layer contradictions?",
+    "Are missing layers associated with unresolved assertion correspondences?"
+  ],
+  "open_questions": [
+    "Define an assertion-level ontology and cross-layer correspondence procedure.",
+    "Develop a taxonomy for consistency, conflict, complementarity, and unknown.",
+    "Specify weighting without hiding consequential conflicts."
+  ]
+}

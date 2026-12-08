@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dio-mf-preprint",
+  "version": "0.1.0",
+  "title": "DIO Measurement Framework",
+  "subtitle": "A Multi-Metric Methodology for Observing Digital Identity Configurations",
+  "document_status": "in_development",
+  "release_status": "not_released",
+  "main_artifact": "DIO-MF-v0.1.0.pdf",
+  "author": {
+    "name": "Daniel Beránek",
+    "orcid": "0009-0004-0050-0264"
+  },
+  "archive": {
+    "provider": "Zenodo",
+    "mode": "separate_deposit",
+    "enabled": false
+  },
+  "contents": [
+    "DIO-MF-v0.1.0.pdf",
+    "paper.md",
+    "metrics.json",
+    "methods.json",
+    "references.json",
+    "schemas/"
+  ],
+  "doi": {
+    "version": null,
+    "concept": null
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "ABI",
+  "slug": "attention-binding-indicator",
+  "name": "Attention Binding Indicator",
+  "status": "experimental",
+  "order": 10,
+  "area": "Experimental model-internal signals",
+  "summary": "A theoretical candidate concerning attention-weight patterns associated with identity elements or identity-bearing context within a model.",
+  "phenomenon": "Distribution of model-internal attention signals associated with declared identity-bearing tokens or spans.",
+  "research_questions": [
+    "Can attention distributions provide a reproducible signal related to identity-bearing context?",
+    "How stable are extracted signals across model layers, heads, and input conditions?"
+  ],
+  "equation": {
+    "type": "conceptual",
+    "latex": null,
+    "plain": "No general-purpose operational equation is defined for ABI in this version.",
+    "legend": [],
+    "notes": [
+      "Attention weights are model-internal signals and their interpretation is architecture- and implementation-dependent.",
+      "ABI is experimental and must not be treated as a general measure of identity importance, truth, or model understanding."
+    ]
+  },
+  "inputs": [
+    "A model with documented access to attention outputs.",
+    "A controlled input containing declared identity-bearing tokens or spans.",
+    "Model architecture, layer/head indexing, tokenizer, and execution metadata."
+  ],
+  "calculation": [
+    "Define the experimental task and identity-bearing spans.",
+    "Extract attention tensors using a documented model-specific interface.",
+    "Map tokens and attention distributions to declared spans.",
+    "Analyze distributions under controlled perturbations and baselines.",
+    "Report raw signals without asserting semantic causality."
+  ],
+  "outputs": [
+    "No standardized aggregate is defined.",
+    "Attention tensors, token/span mappings, model metadata, prompts, and controls.",
+    "Extraction code and parameters; per-layer, per-head, and token-level distributions."
+  ],
+  "interpretation": {
+    "may_indicate": "Patterns in model-internal attention distributions under the declared experiment.",
+    "must_not_establish": "Attention weight as causal importance, understanding, truth, or identity salience; cross-model comparability without validation."
+  },
+  "context": "Attention mechanisms expose internal computational weights that can be inspected experimentally. Their explanatory meaning depends on architecture and task. ABI is retained as a research direction, not an operational metric.",
+  "layers": [
+    "narrative",
+    "structural"
+  ],
+  "methods": [
+    "attention-weight-extraction",
+    "sensitivity-analysis"
+  ],
+  "related_metrics": [
+    "IC",
+    "SCI"
+  ],
+  "cross_metric_questions": [
+    "Do attention patterns change under semantically equivalent variants?",
+    "Do attention signals align with independently extracted identity elements?"
+  ],
+  "open_questions": [
+    "Define a controlled task and extraction interface.",
+    "Assess reproducibility and construct relevance.",
+    "Review interpretability evidence before proposing a scalar indicator."
+  ]
+}
