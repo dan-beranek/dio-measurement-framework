@@ -14,10 +14,11 @@ The review is organized around content groups rather than requiring a separate d
 
 - **Framework specification:** canonical JSON, metric and method records, schemas, and generated catalogues.
 - **Documentation and research text:** README, research documentation, release notes, and publishing guidance.
-- **Software and build system:** generator, tests, dependencies, and GitHub Actions.
-- **Publication metadata:** citation and repository archival metadata.
+- **Software and build system:** generator, tests, dependencies, GitHub Actions, and repository configuration.
+- **Publication metadata:** citation metadata, repository archival metadata, and the custom-domain declaration.
+- **Archived initial drafts:** historical architecture, observation-model, metric-catalogue, and CMPA drafts. These are included in a versioned source release, but not in the generated frontend or the preprint scope.
 
-Each publication target declares which content groups it includes. The current targets are GitHub Pages, a versioned GitHub Release, and a separate Zenodo preprint deposit.
+Each publication target declares which content groups it includes. The current targets are GitHub Pages, a versioned GitHub Release, and a separate Zenodo preprint deposit. The target scope is intentional: approving the generated frontend does not approve a source release or a preprint deposit.
 
 ## Decisions available
 
