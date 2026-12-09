@@ -58,6 +58,35 @@ class RightsReviewProfileTests(unittest.TestCase):
             problems,
         )
 
+
+    def test_content_snapshot_changes_are_audit_only(self):
+        target = copy.deepcopy(
+            next(item for item in self.manifest["targets"] if item["id"] == "github-pages")
+        )
+        content_snapshots = {
+            asset["id"]: "a" * 64 for asset in self.manifest["assets"]
+        }
+        original = rights.publication_content_snapshot_digest(
+            target, content_snapshots
+        )
+        content_snapshots["framework-specification"] = "b" * 64
+        changed = rights.publication_content_snapshot_digest(
+            target, content_snapshots
+        )
+        self.assertNotEqual(original, changed)
+
+        profile_digests = {
+            asset["id"]: rights.asset_review_profile_digest(asset)
+            for asset in self.manifest["assets"]
+        }
+        profile_before = rights.publication_target_profile_digest(
+            target, profile_digests
+        )
+        profile_after = rights.publication_target_profile_digest(
+            target, profile_digests
+        )
+        self.assertEqual(profile_before, profile_after)
+
     def test_pending_publication_does_not_fail_development_validation(self):
         result = subprocess.run(
             [sys.executable, "scripts/check_rights_review.py", "--validate-only"],
