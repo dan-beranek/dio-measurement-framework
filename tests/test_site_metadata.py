@@ -69,6 +69,36 @@ class SiteMetadataTests(unittest.TestCase):
                 self.assertIn(f'<h1>{title}</h1>', page)
                 self.assertIn('<p class="page-hero-lead">', page)
 
+    def test_methodology_identity_and_page_specific_seo_metadata(self):
+        pages = build.render_site(
+            self.framework, self.metrics, self.methods, self.config,
+            self.registry, self.records
+        )
+        self.assertEqual(self.config["site_name"], "DIO Measurement Methodology")
+        self.assertIn("DIO Measurement Methodology", pages["index.html"])
+        self.assertIn("DIO Methodology</title>", pages["index.html"])
+        descriptions = []
+        for path, page in pages.items():
+            if not path.endswith(".html"):
+                continue
+            start = page.find('<meta name="description" content="')
+            self.assertGreaterEqual(start, 0, path)
+            end = page.find('">', start)
+            descriptions.append(page[start:end])
+            self.assertIn('property="og:description"', page, path)
+            self.assertIn('name="twitter:description"', page, path)
+        metric_pages = [pages[f"metrics/{m['slug']}/index.html"] for m in self.metrics]
+        metric_descriptions = []
+        for page in metric_pages:
+            start = page.find('<meta name="description" content="')
+            end = page.find('">', start)
+            metric_descriptions.append(page[start:end])
+        self.assertEqual(len(metric_descriptions), len(set(metric_descriptions)))
+        self.assertTrue(all("DIO Measurement Framework" not in page for page in pages.values()))
+        head = render_head(self.config, "Metric catalogue", "Specific description", "/metrics/")
+        self.assertIn('"name":"DIO Measurement Methodology"', head)
+        self.assertIn("https://github.com/dan-beranek/dio-measurement-framework", head)
+
     def test_sitemap_is_valid_xml(self):
         outputs = generate_discovery(
             self.framework, self.metrics, self.methods, self.config, self.records
