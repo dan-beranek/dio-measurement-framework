@@ -38,7 +38,6 @@ class SiteMetadataTests(unittest.TestCase):
 
     def test_every_page_head_has_canonical_social_and_jsonld_metadata(self):
         head = render_head(self.config, "Metric catalogue", "Description", "/metrics/")
-        self.assertIn('rel="canonical"', head) if False else None
         self.assertIn('property="og:url"', head)
         self.assertIn('property="og:image"', head)
         self.assertIn('name="twitter:card"', head)
