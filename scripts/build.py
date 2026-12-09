@@ -224,7 +224,7 @@ def render_paper(framework, metrics, methods, references, publication):
         f"**Version:** {publication['version']}  ", "**Document status:** Methodological preprint draft", "",
         "## Methodological Principle", "", f"> **{framework['principle']['cs']}**", "",
         f"> {framework['principle']['en']}", "",
-        "DIO-MF is not a single-index model. It is a multi-metric measurement and analytical framework in which metric configurations and relationships across metric outputs constitute primary objects of observation and research.", "",
+        "DIO-MF is not a single-index model. It is a multi-metric measurement and analytical methodology in which metric configurations and relationships across metric outputs constitute primary objects of observation and research.", "",
         "## Abstract", "", framework["abstract"], "", "## Scope and research orientation", ""
     ]
     for item in framework["research_orientations"]:
@@ -236,7 +236,7 @@ def render_paper(framework, metrics, methods, references, publication):
         parts += [f"## {section['title']}", "", section["body"], ""]
         if section["id"] == "measurement-object":
             parts += [
-                "### Core measurement objects", "", "| Object | Role in the framework |", "|---|---|",
+                "### Core measurement objects", "", "| Object | Role in the methodology |", "|---|---|",
                 "| Entity | The referent whose identity is being studied. |",
                 "| Representation | A source-dependent expression or portrayal of an entity. |",
                 "| Identity element | An identifiable claim, attribute, name, description, role, or identifier. |",
@@ -275,7 +275,7 @@ def render_paper(framework, metrics, methods, references, publication):
             parts += ["$$", method["formula"], "$$", ""]
         parts += ["Methodological considerations:", md_list(method["considerations"]), ""]
     parts += ["## References and related DIO/ODI works", "",
-              "The initial reference registry records the DIO/ODI framework relationship. Individual metric constructs and calculation methods require targeted literature review before this draft is treated as a literature-grounded or empirically validated methodology.", ""]
+              "The initial reference registry records the DIO/ODI research-corpus relationship. Individual metric constructs and calculation methods require targeted literature review before this draft is treated as a literature-grounded or empirically validated methodology.", ""]
     for reference in references:
         doi = " https://doi.org/" + reference["doi"] if reference.get("doi") else ""
         parts.append(f"- {reference['authors'][0]} ({reference['year']}). *{reference['title']}*. {reference['url']}.{doi}")
