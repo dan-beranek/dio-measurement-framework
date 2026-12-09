@@ -10,7 +10,9 @@
     "document_status",
     "release_status",
     "archive",
-    "doi"
+    "doi",
+    "web_publication",
+    "pdf_export"
   ],
   "properties": {
     "schema_version": {
@@ -45,6 +47,45 @@
     },
     "doi": {
       "type": "object"
+    },
+    "web_publication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slug",
+        "format"
+      ],
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "format": {
+          "const": "html"
+        }
+      }
+    },
+    "pdf_export": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "artifact",
+        "workflow"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "artifact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workflow": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     }
   },
   "additionalProperties": true
