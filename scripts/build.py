@@ -5,6 +5,7 @@ import argparse, html, json, shutil, sys
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 from jsonschema import Draft202012Validator
+from site_metadata import generate_discovery, render_head
 from publications import (
     export_publications_index,
     load_publication_records,
@@ -328,6 +329,7 @@ def html_page(title, body, site_config, active_page, canonical_path, base=".", d
         description or "DIO Measurement Framework: a multi-metric methodology for observing digital identity configurations.",
         quote=True,
     )
+    metadata_head = render_head(site_config, title, description, canonical_path)
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{page_description}">
@@ -440,6 +442,13 @@ def main():
         write_json(BUILD / "publications.json", export_publications_index(publication_records))
         for relative, content in render_site(
             framework, metrics, methods, site_config, publication_registry, publication_records
+        ).items():
+            target = BUILD / "site" / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(content, encoding="utf-8")
+
+        for relative, content in generate_discovery(
+            framework, metrics, methods, site_config, publication_records
         ).items():
             target = BUILD / "site" / relative
             target.parent.mkdir(parents=True, exist_ok=True)
