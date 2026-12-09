@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "policy": "docs/rights-and-licensing.md",
   "principle": "No publication target is approved implicitly. Rights, confidentiality, third-party material, and licensing are reviewed before each formal publication.",
   "assets": [
@@ -21,7 +21,9 @@
         "license_notes": "CC BY 4.0 applies to the specification material to the extent rights subsist; it does not convert unprotected methods or facts into exclusive rights.",
         "reviewed_by": "Daniel Beránek",
         "reviewed_at": "2026-12-09T02:34:40+01:00",
-        "approved_digest": "1a481e5f43fd08e54fc22387dcacacf6039506be3a7a72459e7071b62c9f312d"
+        "approved_content_digest": "1a481e5f43fd08e54fc22387dcacacf6039506be3a7a72459e7071b62c9f312d",
+        "approved_scope_digest": null,
+        "review_trigger": "none"
       }
     },
     {
@@ -44,7 +46,9 @@
         "license_notes": "CC BY 4.0 applies to the original documentation and research text.",
         "reviewed_by": "Daniel Beránek",
         "reviewed_at": "2026-12-09T02:34:40+01:00",
-        "approved_digest": "53ec6fdea9e9f64d436a8edef6a3804fca477d97168eb11e133ce20ea4f528ad"
+        "approved_content_digest": "53ec6fdea9e9f64d436a8edef6a3804fca477d97168eb11e133ce20ea4f528ad",
+        "approved_scope_digest": null,
+        "review_trigger": "none"
       }
     },
     {
@@ -63,13 +67,15 @@
         "confidentiality": "cleared",
         "third_party_rights": "cleared",
         "rights_basis": "copyrightable_expression",
-        "rights_notes": "Original build scripts, tests, workflow configuration, repository configuration, and authored frontend presentation. The current frontend revision adds directory-based route generation and canonical URLs, plus HTML-safe escaping of TeX expressions for MathJax (including the SCI and Local Cluster Density equations). No third-party source files or datasets are vendored. Referenced GitHub Actions and the Python jsonschema dependency are MIT-licensed; MathJax remains loaded from its upstream CDN under Apache-2.0. Upstream components remain under their own licenses and are not relicensed here. Renewed review of this updated software/build-system scope is pending.",
+        "rights_notes": "Original build scripts, tests, workflow configuration, repository configuration, and authored frontend presentation. Ordinary changes to authored content, generated frontend output, CSS, templates, tests, and build implementation are covered by this existing rights profile and do not trigger a new review. No third-party source files or datasets are vendored. The currently recorded external components remain the GitHub Actions references, the Python jsonschema dependency, and MathJax loaded from its upstream CDN; upstream components remain under their own licenses and are not relicensed here. The current review remains pending only as a one-time migration from content-hash approval to the stable rights-profile model; no new third-party material, rightsholder, license basis, or confidentiality change has been identified.",
         "license_decision": "no-license-asserted",
         "license_identifier": null,
         "license_notes": "No software reuse license is asserted in this review. A dedicated software license decision can be made separately.",
         "reviewed_by": null,
         "reviewed_at": null,
-        "approved_digest": null
+        "approved_content_digest": null,
+        "approved_scope_digest": null,
+        "review_trigger": "none"
       }
     },
     {
@@ -91,7 +97,9 @@
         "license_notes": "No reuse license is asserted for the metadata bundle.",
         "reviewed_by": "Daniel Beránek",
         "reviewed_at": "2026-12-09T02:34:40+01:00",
-        "approved_digest": "a16dacdb727f003528d509086a820dd53085657ae3a2aa0de44a64f9c82005d9"
+        "approved_content_digest": "a16dacdb727f003528d509086a820dd53085657ae3a2aa0de44a64f9c82005d9",
+        "approved_scope_digest": null,
+        "review_trigger": "none"
       }
     },
     {
@@ -111,7 +119,9 @@
         "license_notes": "CC BY 4.0 applies to the archived authored text.",
         "reviewed_by": "Daniel Beránek",
         "reviewed_at": "2026-12-09T02:34:40+01:00",
-        "approved_digest": "6a10d26212e673ce042c37e1e2c35f05a3f7b91a308dfef8ba2140e63b757d3d"
+        "approved_content_digest": "6a10d26212e673ce042c37e1e2c35f05a3f7b91a308dfef8ba2140e63b757d3d",
+        "approved_scope_digest": null,
+        "review_trigger": "none"
       }
     }
   ],
@@ -125,11 +135,12 @@
         "software-and-build-system",
         "publication-metadata"
       ],
-      "decision_note": "Pending renewed review of the updated generated frontend after the directory-route, canonical URL, and MathJax equation-rendering changes. This pending decision does not authorize deployment, a GitHub source release, or a Zenodo preprint deposit.",
+      "decision_note": "The generated frontend is approved as a publication category when the included rights profiles and publication purpose remain unchanged. Ordinary revisions to authored content, metrics, methods, CSS, HTML, navigation, and generated assets do not require renewed rights approval. A new review is required only when an explicit rights-review trigger or publication-scope change is recorded.",
       "status": "pending",
       "reviewed_by": null,
       "reviewed_at": null,
-      "approved_digest": null
+      "approved_content_digest": null,
+      "approved_scope_digest": null
     },
     {
       "id": "github-release",
@@ -144,8 +155,9 @@
       "status": "pending",
       "reviewed_by": null,
       "reviewed_at": null,
-      "approved_digest": null,
-      "decision_note": null
+      "decision_note": null,
+      "approved_content_digest": null,
+      "approved_scope_digest": null
     },
     {
       "id": "zenodo-preprint",
@@ -158,8 +170,10 @@
       "status": "pending",
       "reviewed_by": null,
       "reviewed_at": null,
-      "approved_digest": null,
-      "decision_note": null
+      "decision_note": null,
+      "approved_content_digest": null,
+      "approved_scope_digest": null
     }
-  ]
+  ],
+  "review_model": "rights-profile-v2"
 }
