@@ -6,91 +6,140 @@
     {
       "id": "framework-specification",
       "title": "Framework data and machine-readable specifications",
-      "paths": ["data/**", "schemas/**", "metrics/**", "methods/**"],
+      "paths": [
+        "data/**",
+        "schemas/**"
+      ],
       "review": {
-        "status": "pending",
-        "confidentiality": "pending",
-        "third_party_rights": "pending",
-        "rights_basis": "undecided",
-        "rights_notes": null,
-        "license_decision": "undecided",
-        "license_identifier": null,
-        "license_notes": null,
-        "reviewed_by": null,
-        "reviewed_at": null,
-        "approved_digest": null
+        "status": "approved",
+        "confidentiality": "cleared",
+        "third_party_rights": "not_applicable",
+        "rights_basis": "mixed",
+        "rights_notes": "The specification combines original authored descriptions, selection, and arrangement with mathematical formulas, methods, procedures, concepts, and facts. CC BY 4.0 applies to protectable expression and any applicable database rights; it does not assert exclusivity over unprotected methods, ideas, procedures, formulas, or facts.",
+        "license_decision": "cc-by-4.0",
+        "license_identifier": "CC-BY-4.0",
+        "license_notes": "CC BY 4.0 applies to the specification material to the extent rights subsist; it does not convert unprotected methods or facts into exclusive rights.",
+        "reviewed_by": "Daniel Beránek",
+        "reviewed_at": "2026-12-09T02:34:40+01:00",
+        "approved_digest": "1a481e5f43fd08e54fc22387dcacacf6039506be3a7a72459e7071b62c9f312d"
       }
     },
     {
       "id": "documentation-and-research-text",
       "title": "README, research documentation, release notes, and publishing guidance",
-      "paths": ["README.md", "docs/**", "RELEASE_NOTES/**", "CHANGELOG.md"],
+      "paths": [
+        "README.md",
+        "docs/**",
+        "RELEASE_NOTES/**",
+        "CHANGELOG.md"
+      ],
       "review": {
-        "status": "pending",
-        "confidentiality": "pending",
-        "third_party_rights": "pending",
-        "rights_basis": "undecided",
-        "rights_notes": null,
-        "license_decision": "undecided",
-        "license_identifier": null,
-        "license_notes": null,
-        "reviewed_by": null,
-        "reviewed_at": null,
-        "approved_digest": null
+        "status": "approved",
+        "confidentiality": "cleared",
+        "third_party_rights": "not_applicable",
+        "rights_basis": "copyrightable_expression",
+        "rights_notes": "Original documentation, explanatory prose, research text, and authored presentation. External sources are linked or cited rather than reproduced.",
+        "license_decision": "cc-by-4.0",
+        "license_identifier": "CC-BY-4.0",
+        "license_notes": "CC BY 4.0 applies to the original documentation and research text.",
+        "reviewed_by": "Daniel Beránek",
+        "reviewed_at": "2026-12-09T02:34:40+01:00",
+        "approved_digest": "53ec6fdea9e9f64d436a8edef6a3804fca477d97168eb11e133ce20ea4f528ad"
       }
     },
     {
       "id": "software-and-build-system",
-      "title": "Source code, tests, build tooling, and automation",
-      "paths": ["scripts/**", "tests/**", ".github/**", "requirements.txt"],
+      "title": "Source code, tests, build tooling, repository configuration, and automation",
+      "paths": [
+        "scripts/**",
+        "tests/**",
+        ".github/**",
+        "requirements.txt",
+        ".gitignore"
+      ],
       "review": {
-        "status": "pending",
-        "confidentiality": "pending",
-        "third_party_rights": "pending",
-        "rights_basis": "undecided",
-        "rights_notes": null,
-        "license_decision": "undecided",
+        "status": "approved",
+        "confidentiality": "cleared",
+        "third_party_rights": "cleared",
+        "rights_basis": "copyrightable_expression",
+        "rights_notes": "Original build scripts, tests, workflow configuration, and repository configuration. No third-party source files or datasets are vendored. Referenced GitHub Actions and the Python jsonschema dependency are MIT-licensed; MathJax is loaded from its upstream CDN under Apache-2.0. Upstream components remain under their own licenses and are not relicensed here.",
+        "license_decision": "no-license-asserted",
         "license_identifier": null,
-        "license_notes": null,
-        "reviewed_by": null,
-        "reviewed_at": null,
-        "approved_digest": null
+        "license_notes": "No software reuse license is asserted in this review. A dedicated software license decision can be made separately.",
+        "reviewed_by": "Daniel Beránek",
+        "reviewed_at": "2026-12-09T02:34:40+01:00",
+        "approved_digest": "8d7bb101cbaa6bbfc81ac6818ed56ba2bb5593ce5da3f9a93c6c8b8036848af1"
       }
     },
     {
       "id": "publication-metadata",
-      "title": "Citation and repository archival metadata",
-      "paths": [".zenodo.json", "CITATION.cff"],
+      "title": "Citation, repository archival, and custom-domain metadata",
+      "paths": [
+        ".zenodo.json",
+        "CITATION.cff",
+        "CNAME"
+      ],
       "review": {
-        "status": "pending",
-        "confidentiality": "pending",
-        "third_party_rights": "pending",
-        "rights_basis": "undecided",
-        "rights_notes": null,
-        "license_decision": "undecided",
+        "status": "approved",
+        "confidentiality": "cleared",
+        "third_party_rights": "not_applicable",
+        "rights_basis": "mixed",
+        "rights_notes": "Includes original descriptive metadata and authored arrangement together with factual identifiers, author/ORCID details, version data, repository URLs, and the custom-domain declaration. No third-party metadata records are copied into this group.",
+        "license_decision": "no-license-asserted",
         "license_identifier": null,
-        "license_notes": null,
-        "reviewed_by": null,
-        "reviewed_at": null,
-        "approved_digest": null
+        "license_notes": "No reuse license is asserted for the metadata bundle.",
+        "reviewed_by": "Daniel Beránek",
+        "reviewed_at": "2026-12-09T02:34:40+01:00",
+        "approved_digest": "a16dacdb727f003528d509086a820dd53085657ae3a2aa0de44a64f9c82005d9"
+      }
+    },
+    {
+      "id": "archived-initial-drafts",
+      "title": "Historical initial-draft research and specification documents",
+      "paths": [
+        "archive/initial-draft/**"
+      ],
+      "review": {
+        "status": "approved",
+        "confidentiality": "cleared",
+        "third_party_rights": "not_applicable",
+        "rights_basis": "copyrightable_expression",
+        "rights_notes": "Historical drafts in archive/initial-draft are authored DIO-MF research and specification text. They are retained as an explicit version-history record and are not generated into the frontend.",
+        "license_decision": "cc-by-4.0",
+        "license_identifier": "CC-BY-4.0",
+        "license_notes": "CC BY 4.0 applies to the archived authored text.",
+        "reviewed_by": "Daniel Beránek",
+        "reviewed_at": "2026-12-09T02:34:40+01:00",
+        "approved_digest": "6a10d26212e673ce042c37e1e2c35f05a3f7b91a308dfef8ba2140e63b757d3d"
       }
     }
   ],
   "targets": [
     {
       "id": "github-pages",
-      "description": "Generated public DIO-MF frontend",
-      "required_assets": ["framework-specification", "documentation-and-research-text", "software-and-build-system", "publication-metadata"],
-      "status": "pending",
-      "reviewed_by": null,
-      "reviewed_at": null,
-      "approved_digest": null,
-      "decision_note": null
+      "description": "Generated public DIO-MF frontend at method.danielberanek.cz",
+      "required_assets": [
+        "framework-specification",
+        "documentation-and-research-text",
+        "software-and-build-system",
+        "publication-metadata"
+      ],
+      "decision_note": "Approved for the generated public frontend only. This approval does not authorize a GitHub source release or a Zenodo preprint deposit.",
+      "status": "approved",
+      "reviewed_by": "Daniel Beránek",
+      "reviewed_at": "2026-12-09T02:34:40+01:00",
+      "approved_digest": "ecea22d852b21abc9bb72b2d87f7eacc30c51ee656bda7192e1729564b41cb35"
     },
     {
       "id": "github-release",
       "description": "Versioned source repository snapshot and GitHub Release",
-      "required_assets": ["framework-specification", "documentation-and-research-text", "software-and-build-system", "publication-metadata"],
+      "required_assets": [
+        "framework-specification",
+        "documentation-and-research-text",
+        "software-and-build-system",
+        "publication-metadata",
+        "archived-initial-drafts"
+      ],
       "status": "pending",
       "reviewed_by": null,
       "reviewed_at": null,
@@ -100,7 +149,11 @@
     {
       "id": "zenodo-preprint",
       "description": "Preprint PDF and its supplementary deposit files",
-      "required_assets": ["framework-specification", "documentation-and-research-text", "publication-metadata"],
+      "required_assets": [
+        "framework-specification",
+        "documentation-and-research-text",
+        "publication-metadata"
+      ],
       "status": "pending",
       "reviewed_by": null,
       "reviewed_at": null,
