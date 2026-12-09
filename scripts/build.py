@@ -303,11 +303,12 @@ def render_project_navigation(site_config, base, active_page):
 
 
 def html_page(title, body, site_config, active_page, canonical_path, base="."):
+    canonical_url = html.escape(site_config["site_url"].rstrip("/") + canonical_path, quote=True)
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="DIO Measurement Framework: a multi-metric methodology for observing digital identity configurations.">
 <meta name="theme-color" content="#111113">
-<title>{html.escape(title)} | DIO-MF</title><link rel="canonical" href="{html.escape(site_config["site_url"].rstrip("/") + canonical_path, quote=True)}"><link rel="stylesheet" href="{base}/assets/site.css">
+<title>{html.escape(title)} | DIO-MF</title><link rel="canonical" href="{canonical_url}"><link rel="stylesheet" href="{base}/assets/site.css">
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head>
 <body class="page page--home">
 <header class="mf-header">{render_primary_navigation(site_config)}{render_project_navigation(site_config, base, active_page)}</header>
