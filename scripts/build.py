@@ -295,7 +295,7 @@ def render_page_hero(kicker, title, lead):
     )
 
 
-def render_primary_navigation(site_config):
+def render_primary_navigation(site_config, canonical_path="/"):
     navigation = site_config["primary_navigation"]
     active_id = navigation["active_item_id"]
     source_site_url = navigation["source_site_url"]
@@ -306,7 +306,7 @@ def render_primary_navigation(site_config):
         href = urljoin(source_site_url, item["href"])
         attrs = [f'href="{html.escape(href, quote=True)}"']
         if item["id"] == active_id:
-            attrs.append('aria-current="page"')
+            attrs.append('aria-current="page"' if canonical_path == "/" else 'aria-current="location"')
         if item.get("target") == "_blank":
             attrs.extend(['target="_blank"', 'rel="noopener noreferrer"'])
         links.append(f'<a {" ".join(attrs)}>{html.escape(item["label"])}</a>')
@@ -356,7 +356,7 @@ def html_page(title, body, site_config, active_page, canonical_path, base=".", d
 {head_extra}
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head>
 <body class="page {html.escape(body_class, quote=True)}">
-<header class="mf-header">{render_primary_navigation(site_config)}{render_project_navigation(site_config, base, active_page)}</header>
+<header class="mf-header">{render_primary_navigation(site_config, canonical_path)}{render_project_navigation(site_config, base, active_page)}</header>
 <main class="portal-main mf-main">{body}</main>
 <footer class="portal-footer mf-footer"><span>{html.escape(site_config["site_name"])} · Methodological framework</span><a href="https://danielberanek.cz/manifest-dio/">DIO/ODI research corpus</a></footer>
 </body></html>"""
