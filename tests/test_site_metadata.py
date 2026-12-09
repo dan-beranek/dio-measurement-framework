@@ -98,6 +98,20 @@ class SiteMetadataTests(unittest.TestCase):
         head = render_head(self.config, "Metric catalogue", "Specific description", "/metrics/")
         self.assertIn('"name":"DIO Measurement Methodology"', head)
         self.assertIn("https://github.com/dan-beranek/dio-measurement-framework", head)
+        for path, page in pages.items():
+            if path.endswith(".html"):
+                self.assertIn('name="keywords"', page, path)
+                self.assertIn('name="dio-odi:keyword-profile"', page, path)
+                self.assertIn('name="dio-odi:keyword-registry-version" content="2.12.0"', page, path)
+                self.assertIn('data-dio-odi-keyword-surface="true"', page, path)
+        keyword_metadata = build.load_keyword_surface_profiles(self.config)["manifest"]
+        self.assertEqual(len(keyword_metadata["artifacts"]), 16)
+        self.assertEqual(keyword_metadata["keyword_registry"]["registry_version"], "2.12.0")
+        self.assertEqual(keyword_metadata["keyword_registry"]["source_sha256"], "ba85c2626d376b4dccd7b4b86f0a0a928a5ed815bc960f52a90f5dc5c0a16f23")
+        self.assertEqual(keyword_metadata["artifacts"][0]["keywords"][:6], [
+            "Digital Identity Optimization", "DIO", "Ontology of Digital Identity",
+            "ODI", "digital identity", "identity reconstruction"
+        ])
 
     def test_sitemap_is_valid_xml(self):
         outputs = generate_discovery(
