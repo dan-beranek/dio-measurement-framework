@@ -1,5 +1,5 @@
 {
-  "title": "DIO Measurement Framework (DIO-MF)",
+  "title": "DIO Measurement Methodology (DIO-MF)",
   "upload_type": "software",
   "publication_date": "2026-12-08",
   "creators": [
@@ -8,5 +8,5 @@
       "orcid": "0009-0004-0050-0264"
     }
   ],
-  "description": "JSON-first source repository for DIO-MF, including canonical framework data, metric and method specifications, JSON Schemas, validation and generation tooling, and a multi-output publishing pipeline. Inclusion in the metric catalogue does not imply empirical validation."
+  "description": "JSON-first source repository for DIO Measurement Methodology, including canonical methodological data, metric and method specifications, JSON Schemas, validation and generation tooling, and a multi-output publishing pipeline. Inclusion in the metric catalogue does not imply empirical validation."
 }
