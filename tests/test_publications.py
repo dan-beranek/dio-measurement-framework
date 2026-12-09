@@ -1,5 +1,7 @@
 import copy
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -32,6 +34,31 @@ class WebPublicationTests(unittest.TestCase):
             self.records[0]["route"],
             "publications/dio-measurement-framework/0.1.0/",
         )
+
+    def test_web_release_does_not_require_a_zenodo_doi(self):
+        manifest = copy.deepcopy(self.primary)
+        manifest["document_status"] = "released"
+        manifest["release_status"] = "released"
+        manifest["published_at"] = "2026-12-09T03:30:00+01:00"
+        manifest["archive"]["enabled"] = False
+        manifest["doi"]["version"] = None
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            data_root = Path(temp_dir)
+            (data_root / "preprint.json").write_text(
+                json.dumps(manifest), encoding="utf-8"
+            )
+            registry = {
+                "records": [
+                    {"id": manifest["id"], "manifest": "preprint.json", "primary": True}
+                ]
+            }
+            records = load_publication_records(
+                data_root,
+                registry,
+                build.read_json(ROOT / "schemas" / "publication.schema.json"),
+            )
+        self.assertEqual(records[0]["manifest"]["release_status"], "released")
 
     def test_registry_rejects_duplicate_publication_ids(self):
         duplicate_registry = copy.deepcopy(self.registry)
