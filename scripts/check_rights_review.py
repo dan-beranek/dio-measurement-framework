@@ -120,6 +120,20 @@ def publication_target_profile_digest(target, asset_profile_digests):
     return canonical_digest(target_scope)
 
 
+def publication_content_snapshot_digest(target, content_snapshots):
+    """Fingerprint the current bytes included in a target; audit-only."""
+    target_content = {
+        "id": target["id"],
+        "description": target["description"],
+        "required_assets": sorted(target["required_assets"]),
+        "asset_content_snapshots": {
+            asset_id: content_snapshots[asset_id]
+            for asset_id in sorted(target["required_assets"])
+        },
+    }
+    return canonical_digest(target_content)
+
+
 def all_digests(manifest):
     content_snapshots = {
         asset["id"]: asset_content_digest(asset) for asset in manifest["assets"]
@@ -127,11 +141,15 @@ def all_digests(manifest):
     asset_profiles = {
         asset["id"]: asset_review_profile_digest(asset) for asset in manifest["assets"]
     }
+    target_content_snapshots = {
+        target["id"]: publication_content_snapshot_digest(target, content_snapshots)
+        for target in manifest["targets"]
+    }
     target_profiles = {
         target["id"]: publication_target_profile_digest(target, asset_profiles)
         for target in manifest["targets"]
     }
-    return content_snapshots, asset_profiles, target_profiles
+    return content_snapshots, asset_profiles, target_content_snapshots, target_profiles
 
 
 def assess_asset(asset, current_profile_digest):
@@ -226,7 +244,12 @@ def main():
 
     try:
         manifest = load_and_validate()
-        content_snapshots, asset_profiles, target_profiles = all_digests(manifest)
+        (
+            content_snapshots,
+            asset_profiles,
+            target_content_snapshots,
+            target_profiles,
+        ) = all_digests(manifest)
 
         if args.validate_only:
             print(
@@ -238,6 +261,7 @@ def main():
         if args.print_digests:
             print(json.dumps({
                 "content_snapshots_audit_only": content_snapshots,
+                "publication_content_snapshots_audit_only": target_content_snapshots,
                 "asset_review_profiles": asset_profiles,
                 "publication_target_profiles": target_profiles,
             }, indent=2))
