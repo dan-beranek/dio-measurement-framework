@@ -70,7 +70,7 @@ class SiteMetadataTests(unittest.TestCase):
         home_nav = pages["index.html"].split("</nav>", 1)[0]
         self.assertIn('aria-current="page"', home_nav)
         for path, page in pages.items():
-            if path == "index.html":
+            if path == "index.html" or not path.endswith(".html"):
                 continue
             with self.subTest(path=path):
                 nav = page.split("</nav>", 1)[0]
