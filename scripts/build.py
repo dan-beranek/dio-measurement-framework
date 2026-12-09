@@ -329,7 +329,13 @@ def html_page(title, body, site_config, active_page, canonical_path, base=".", d
         description or "DIO Measurement Framework: a multi-metric methodology for observing digital identity configurations.",
         quote=True,
     )
-    metadata_head = render_head(site_config, title, description, canonical_path)
+    page_type = (
+        "ScholarlyArticle" if canonical_path.startswith("/publications/") else
+        "TechArticle" if canonical_path.startswith("/metrics/") and canonical_path != "/metrics/" else
+        "CollectionPage" if canonical_path in ("/metrics/", "/methods/", "/publications/") else
+        "WebPage"
+    )
+    metadata_head = render_head(site_config, title, description, canonical_path, page_type)
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{page_description}">
