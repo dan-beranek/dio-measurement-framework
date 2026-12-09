@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
   "policy": "docs/rights-and-licensing.md",
-  "principle": "No publication target is approved implicitly. Rights, confidentiality, third-party material, and licensing are reviewed before each formal publication.",
+  "principle": "No publication target is approved implicitly. Rights profiles and publication scopes are reviewed when established and whenever an explicit re-review trigger occurs; ordinary revisions within an approved scope do not require renewed review.",
   "assets": [
     {
       "id": "framework-specification",
