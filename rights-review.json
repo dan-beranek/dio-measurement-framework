@@ -82,7 +82,7 @@
           {
             "id": "github-actions",
             "kind": "tooling",
-            "source": "actions/checkout, actions/setup-python, actions/upload-artifact, actions/upload-pages-artifact, actions/deploy-pages, and softprops/action-gh-release referenced by .github/workflows/*.yml",
+            "source": "GitHub Actions used in .github/workflows/*.yml: checkout, setup-python, upload-artifact, upload-pages-artifact, deploy-pages, and action-gh-release.",
             "use": "CI, build, Pages deployment, and source-release automation. Action source is fetched by GitHub Actions and is not vendored in this repository.",
             "license": "MIT",
             "distribution": "external workflow reference; not vendored"
@@ -90,7 +90,7 @@
           {
             "id": "python-jsonschema",
             "kind": "dependency",
-            "source": "jsonschema>=4.23,<5 in requirements.txt",
+            "source": "The jsonschema Python package declared in requirements.txt.",
             "use": "JSON Schema validation for canonical data and the Rights Review manifest.",
             "license": "MIT",
             "distribution": "build-time Python dependency; not vendored"
@@ -98,7 +98,7 @@
           {
             "id": "mathjax",
             "kind": "dependency",
-            "source": "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js",
+            "source": "The MathJax JavaScript typesetting library referenced from the jsDelivr CDN.",
             "use": "Browser-side rendering of TeX equations in generated frontend pages.",
             "license": "Apache-2.0",
             "distribution": "runtime CDN reference; not vendored"
