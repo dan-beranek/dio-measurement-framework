@@ -45,6 +45,13 @@ class SiteMetadataTests(unittest.TestCase):
         self.assertIn("https://orcid.org/0009-0004-0050-0264", head)
         self.assertIn("https://method.danielberanek.cz/metrics/", head)
 
+    def test_head_advertises_domain_discovery_and_image_alternatives(self):
+        head = render_head(self.config, "Metric catalogue", "Description", "/metrics/")
+        self.assertIn('rel="ard" href="/.well-known/ard.json"', head)
+        self.assertIn('rel="ai-catalog" href="/.well-known/ai-catalog.json"', head)
+        self.assertIn('property="og:image:alt"', head)
+        self.assertIn('name="twitter:image:alt"', head)
+
     def test_catalogue_pages_use_the_shared_page_hero(self):
         pages = build.render_site(
             self.framework, self.metrics, self.methods, self.config,
