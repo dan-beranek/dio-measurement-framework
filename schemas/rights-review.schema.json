@@ -3,38 +3,172 @@
   "title": "DIO-MF Rights and Licensing Review",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "policy", "principle", "assets", "targets"],
+  "required": [
+    "schema_version",
+    "review_model",
+    "policy",
+    "principle",
+    "assets",
+    "targets"
+  ],
   "properties": {
-    "schema_version": { "type": "string" },
-    "policy": { "type": "string" },
-    "principle": { "type": "string" },
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "policy": {
+      "type": "string"
+    },
+    "principle": {
+      "type": "string"
+    },
     "assets": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "title", "paths", "review"],
+        "required": [
+          "id",
+          "title",
+          "paths",
+          "review"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
-          "title": { "type": "string" },
-          "paths": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "paths": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
           "review": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["status", "confidentiality", "third_party_rights", "rights_basis", "rights_notes", "license_decision", "license_identifier", "license_notes", "reviewed_by", "reviewed_at", "approved_digest"],
+            "required": [
+              "status",
+              "confidentiality",
+              "third_party_rights",
+              "rights_basis",
+              "rights_notes",
+              "license_decision",
+              "license_identifier",
+              "license_notes",
+              "reviewed_by",
+              "reviewed_at",
+              "review_trigger",
+              "approved_content_digest",
+              "approved_scope_digest"
+            ],
             "properties": {
-              "status": { "enum": ["pending", "approved", "hold"] },
-              "confidentiality": { "enum": ["pending", "cleared", "hold"] },
-              "third_party_rights": { "enum": ["pending", "cleared", "not_applicable", "hold"] },
-              "rights_basis": { "enum": ["undecided", "copyrightable_expression", "database_rights", "unprotected_method_or_fact", "mixed", "other"] },
-              "rights_notes": { "type": ["string", "null"] },
-              "license_decision": { "enum": ["undecided", "cc-by-4.0", "all-rights-reserved", "no-license-asserted", "mixed", "other"] },
-              "license_identifier": { "type": ["string", "null"] },
-              "license_notes": { "type": ["string", "null"] },
-              "reviewed_by": { "type": ["string", "null"] },
-              "reviewed_at": { "type": ["string", "null"], "format": "date-time" },
-              "approved_digest": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" }
+              "status": {
+                "enum": [
+                  "pending",
+                  "approved",
+                  "hold"
+                ]
+              },
+              "confidentiality": {
+                "enum": [
+                  "pending",
+                  "cleared",
+                  "hold"
+                ]
+              },
+              "third_party_rights": {
+                "enum": [
+                  "pending",
+                  "cleared",
+                  "not_applicable",
+                  "hold"
+                ]
+              },
+              "rights_basis": {
+                "enum": [
+                  "undecided",
+                  "copyrightable_expression",
+                  "database_rights",
+                  "unprotected_method_or_fact",
+                  "mixed",
+                  "other"
+                ]
+              },
+              "rights_notes": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "license_decision": {
+                "enum": [
+                  "undecided",
+                  "cc-by-4.0",
+                  "all-rights-reserved",
+                  "no-license-asserted",
+                  "mixed",
+                  "other"
+                ]
+              },
+              "license_identifier": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "license_notes": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reviewed_by": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reviewed_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "review_trigger": {
+                "enum": [
+                  "none",
+                  "new_third_party_material",
+                  "new_external_dependency",
+                  "new_rightsholder_or_contributor",
+                  "license_or_rights_basis_change",
+                  "confidentiality_or_disclosure_change",
+                  "publication_scope_change"
+                ],
+                "description": "Explicit re-review trigger. Ordinary authored updates and CSS/frontend changes use none."
+              },
+              "approved_content_digest": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[a-f0-9]{64}$",
+                "description": "Historical content snapshot for audit only; not used to gate publication."
+              },
+              "approved_scope_digest": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[a-f0-9]{64}$",
+                "description": "Digest of the reviewed rights profile; stable across ordinary content and implementation changes."
+              }
             }
           }
         }
@@ -46,18 +180,83 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "description", "required_assets", "status", "reviewed_by", "reviewed_at", "approved_digest", "decision_note"],
+        "required": [
+          "id",
+          "description",
+          "required_assets",
+          "status",
+          "reviewed_by",
+          "reviewed_at",
+          "decision_note",
+          "approved_content_digest",
+          "approved_scope_digest"
+        ],
         "properties": {
-          "id": { "enum": ["github-pages", "github-release", "zenodo-preprint"] },
-          "description": { "type": "string" },
-          "required_assets": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
-          "status": { "enum": ["pending", "approved", "hold"] },
-          "reviewed_by": { "type": ["string", "null"] },
-          "reviewed_at": { "type": ["string", "null"], "format": "date-time" },
-          "approved_digest": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
-          "decision_note": { "type": ["string", "null"] }
+          "id": {
+            "enum": [
+              "github-pages",
+              "github-release",
+              "zenodo-preprint"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "required_assets": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "approved",
+              "hold"
+            ]
+          },
+          "reviewed_by": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reviewed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "decision_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "approved_content_digest": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "Historical publication content snapshot for audit only; not used to gate later revisions."
+          },
+          "approved_scope_digest": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "Digest of the approved publication target and its included rights profiles."
+          }
         }
       }
+    },
+    "review_model": {
+      "const": "rights-profile-v2"
     }
   }
 }
