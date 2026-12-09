@@ -45,7 +45,7 @@ A new review is required when the rights basis or publication permission may mat
 
 A citation, link, or bibliographic reference alone is not imported third-party material. The trigger concerns material that is copied, incorporated, bundled, distributed, or otherwise included in the published work.
 
-When a trigger occurs, set the relevant asset's \`review.review_trigger\` to the corresponding value and its review status to \`pending\` or \`hold\`. Record the source, applicable terms, and reason in the review notes. The relevant publication target will remain on HOLD until the trigger has been reviewed, cleared, and the profile approval updated.
+When a trigger occurs, set the relevant asset's \`review.review_trigger\` to the corresponding value and its review status to \`pending\` or \`hold\`. Add the material, dependency, or rightsholder to that asset's \`review.external_materials\` inventory where applicable, including its source, use, license, and distribution mode. Record the reason in the review notes. The inventory is part of the rights profile, so adding or changing an item automatically changes the profile digest. The relevant publication target will remain on HOLD until the trigger has been reviewed, cleared, and the profile approval updated.
 
 The PR template provides a lightweight declaration for routine changes versus changes that introduce one of these triggers. The process relies on an explicit provenance declaration; it does not attempt to infer legal risk from arbitrary text diffs or CSS changes.
 
@@ -57,6 +57,8 @@ Two kinds of fingerprints are maintained:
 
 1. **Content snapshot digests** — SHA-256 of the current files in a category and the current content included in a publication target. These are informational and audit-only. They record what the repository contains at a point in time and do not invalidate approval when ordinary authored content changes.
 2. **Rights profile digests** — SHA-256 of the category's declared paths and rights conditions: confidentiality, third-party-rights status, rights basis, licensing decision, license identifier and notes, and explicit re-review trigger. This is the approval fingerprint.
+
+Each category's rights profile includes its explicit \`external_materials\` inventory. Use an empty array when the category contains no third-party material or external dependencies. A source that is only cited or linked is not an imported component; material that is reproduced, bundled, or loaded at runtime is recorded with its applicable terms.
 
 The publication target approval digest is derived from the target identity, its declared purpose, included category IDs, and their rights profile digests. It is not derived from every byte of the public website.
 
