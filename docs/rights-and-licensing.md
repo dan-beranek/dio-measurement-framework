@@ -2,62 +2,88 @@
 
 ## Purpose
 
-DIO-MF uses a deliberate rights and licensing checkpoint in its publication workflow. The purpose is not to place every concept, method, or file behind restrictive terms. It is to ensure that the author consciously reviews the contents and intended conditions of each publication before it is released.
+DIO-MF uses a deliberate rights and licensing checkpoint in its publication workflow. The checkpoint protects the legal and publication conditions under which the project is released. It is not a content-change approval queue and must not interrupt ordinary development.
 
 The governing principle is:
 
-> No publication target is approved implicitly. Rights, confidentiality, third-party material, and licensing are reviewed before each formal publication.
+> Review the rights and publication scope, not every revision of material already covered by that scope.
 
 ## What the review covers
 
-The review is organized around content groups rather than requiring a separate decision for every file:
+The review is organized around stable categories rather than individual file revisions:
 
 - **Framework specification:** canonical JSON, metric and method records, schemas, and generated catalogues.
 - **Documentation and research text:** README, research documentation, release notes, and publishing guidance.
-- **Software and build system:** generator, tests, dependencies, GitHub Actions, and repository configuration.
+- **Software and build system:** generator, tests, dependencies, GitHub Actions, repository configuration, and authored frontend presentation.
 - **Publication metadata:** citation metadata, repository archival metadata, and the custom-domain declaration.
 - **Archived initial drafts:** historical architecture, observation-model, metric-catalogue, and CMPA drafts. These are included in a versioned source release, but not in the generated frontend or the preprint scope.
 
-Each publication target declares which content groups it includes. The current targets are GitHub Pages, a versioned GitHub Release, and a separate Zenodo preprint deposit. The target scope is intentional: approving the generated frontend does not approve a source release or a preprint deposit.
+Each publication target declares which categories it includes. The current targets are GitHub Pages, a versioned GitHub Release, and a separate Zenodo preprint deposit. Approval of one target does not approve another.
 
-## Decisions available
+## Changes covered by an existing review
 
-For each content group, the author records:
+An approved rights profile continues to cover ordinary revisions within its declared category. These changes do not, by themselves, require a new Rights Review:
 
-- whether confidentiality has been reviewed and cleared;
-- whether third-party rights have been reviewed and cleared or are not applicable;
-- the assessed rights basis: copyrightable expression, database rights, unprotected methods/facts, a mixture, or another basis;
-- the licensing decision: **CC BY 4.0**, **all rights reserved**, **no license asserted**, **mixed**, or **other**;
-- the reviewer, date, any explanation, and the fingerprint of the reviewed content.
+- new or revised original text, definitions, metric records, methods, schemas, and research descriptions;
+- changes to the generated HTML, CSS, navigation, templates, and other authored frontend assets;
+- refactoring, tests, build scripts, repository configuration, and routine workflow maintenance;
+- generated output changes resulting from the above;
+- adding or updating ordinary citations and links where external material is referenced rather than reproduced.
 
-The rights-basis field records the author's preliminary assessment and is not a legal opinion. It makes the distinction between protectable expression or database rights and unprotected methods, ideas, procedures, or facts explicit before a license is selected. These are workflow decisions, not legal conclusions that every element is necessarily protected by copyright. A decision of **no license asserted** does not mean that all content is copyright-free. Conversely, an unprotected mathematical principle or method is not made exclusively protectable by assigning a Creative Commons license to it.
+In particular, changing public CSS or frontend assets is not a legal review trigger. A content or implementation diff is not evidence that the underlying rights, license, confidentiality status, or publication permission has changed.
 
-A **mixed** decision requires notes identifying the relevant components and their respective terms. For **other**, record the applicable license identifier.
+## Explicit re-review triggers
 
-## Content fingerprints and re-review
+A new review is required when the rights basis or publication permission may materially change. The trigger is intentionally narrow and should be declared when one of the following occurs:
 
-The review tool calculates SHA-256 fingerprints for each declared content group and for the content scope of each publication target.
+- externally authored text, images, datasets, code, or other third-party material is added to the repository or reproduced in a public output;
+- a new external dependency or component is introduced into the build or public runtime, or an existing component's license or terms of use materially change;
+- a new contributor, co-author, rightsholder, or other party with rights in the material is introduced;
+- the license decision, rights basis, or permissions change;
+- confidential, restricted, or otherwise non-public information is introduced;
+- the publication target or the set of material included in that target changes.
 
-Approval is tied to those fingerprints. A target fingerprint also incorporates the selected asset groups and their recorded confidentiality, third-party-rights, and licensing decisions. If a reviewed file or one of those decisions changes, the relevant fingerprint changes and the publication check returns to a pending state until the changed scope is reviewed and approved again.
+A citation, link, or bibliographic reference alone is not imported third-party material. The trigger concerns material that is copied, incorporated, bundled, distributed, or otherwise included in the published work.
 
-To inspect the current fingerprints:
+When a trigger occurs, set the relevant asset's `review.review_trigger` to the corresponding value and its review status to `pending` or `hold`. Add the material, dependency, or rightsholder to that asset's `review.external_materials` inventory where applicable, including its source, use, license, and distribution mode. Record the reason in the review notes. The inventory is part of the rights profile, so adding or changing an item automatically changes the profile digest. The relevant publication target will remain on HOLD until the trigger has been reviewed, cleared, and the profile approval updated.
+
+The PR template provides a lightweight declaration for routine changes versus changes that introduce one of these triggers. The process relies on an explicit provenance declaration; it does not attempt to infer legal risk from arbitrary text diffs or CSS changes.
+
+## Stable rights profiles and fingerprints
+
+The machine-readable record uses `review_model: rights-profile-v2`.
+
+Two kinds of fingerprints are maintained:
+
+1. **Content snapshot digests** — SHA-256 of the current files in a category and the current content included in a publication target. These are informational and audit-only. They record what the repository contains at a point in time and do not invalidate approval when ordinary authored content changes.
+2. **Rights profile digests** — SHA-256 of the category's declared paths and rights conditions: confidentiality, third-party-rights status, rights basis, licensing decision, license identifier and notes, and explicit re-review trigger. This is the approval fingerprint.
+
+Each category's rights profile includes its explicit `external_materials` inventory. Use an empty array when the category contains no third-party material or external dependencies. A source that is only cited or linked is not an imported component; material that is reproduced, bundled, or loaded at runtime is recorded with its applicable terms.
+
+The publication target approval digest is derived from the target identity, its declared purpose, included category IDs, and their rights profile digests. It is not derived from every byte of the public website.
+
+Consequently, a CSS edit, a new original paragraph, a revised metric equation, or a generated HTML change updates the content snapshot but leaves the approved rights profile unchanged. A change to the reviewed rights conditions, an explicit re-review trigger, or a publication target's included categories changes the relevant profile and returns the target to HOLD.
+
+To inspect both sets of fingerprints:
 
     python scripts/check_rights_review.py --print-digests
 
-After reviewing a content group, record its current fingerprint in the corresponding asset's review.approved_digest field, set the review status to approved, clear the confidentiality and third-party checks, choose a licensing decision, and record the reviewer and timestamp. Then record the publication target fingerprint in targets.approved_digest, approve that target, and record the target reviewer and timestamp.
+To validate the manifest and schema:
 
-To check a target locally:
+    python scripts/check_rights_review.py --validate-only
 
-    python scripts/check_rights_review.py --target github-pages
-    python scripts/check_rights_review.py --target github-release --require-approved
-    python scripts/check_rights_review.py --target zenodo-preprint --require-approved
+After a triggered review is completed, clear the trigger to `none`, set the review status to `approved`, confirm confidentiality and third-party rights, record the reviewer and timestamp, update `approved_content_digest` to the current content snapshot for audit, and update `approved_scope_digest` using the current rights profile digest. Only the scope digest is compared by the publication gate.
+
+A publication target is approved separately. After reviewing its purpose and included rights profiles, set its status to `approved`, record the reviewer and timestamp, update `approved_content_digest` to the current target content snapshot for audit, and update `approved_scope_digest` using the current publication target profile digest.
 
 ## Publication behavior
 
-- Internal validation and local generation remain available while a review is pending.
-- GitHub Pages deployment is skipped unless its target review and all required content-group reviews are approved.
-- GitHub Release creation stops unless its target review is approved.
+- CI validates the manifest and builds the project regardless of whether a publication target is pending.
+- GitHub Pages builds on ordinary changes. Deployment is skipped only when the target or one of its required rights profiles is pending, held, or inconsistent.
+- GitHub Release creation stops unless its target review and all included rights profiles are approved.
 - The Zenodo preprint workflow is manual; run the Zenodo target check before uploading or publishing the deposit, then explicitly select the approved license in Zenodo. Do not rely on Zenodo's default license selection.
+
+A pending publication decision must not turn a routine development or pull-request validation into a failed build. The publication gate and the development test suite are separate controls.
 
 ## Important scope limitation
 
@@ -65,4 +91,4 @@ The GitHub repository is public. This review gate controls formal publication ac
 
 ## Review record
 
-The machine-readable review record is rights-review.json; its structure is validated by schemas/rights-review.schema.json. The same checkpoint should be adopted by other DIO/ODI publication pipelines so that publication decisions are explicit and traceable across the corpus.
+The machine-readable review record is `rights-review.json`; its structure is validated by `schemas/rights-review.schema.json`. The process is intended to be reused across DIO/ODI publication pipelines so that rights and publication decisions remain explicit and traceable without imposing a new review on every ordinary revision.

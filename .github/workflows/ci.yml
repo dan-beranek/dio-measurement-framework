@@ -1,7 +1,7 @@
 name: Validate and build DIO-MF
 on:
   push:
-    branches: [main, "feat/**"]
+    branches: [main, "feat/**", "refactor/**", "chore/**"]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -33,19 +33,15 @@ jobs:
             echo "Expected a pending rights review to block publication with exit code 1; got $result." >&2
             exit 1
           fi
-      - name: Verify frontend publication gate and pending preprint decision
+      - name: Verify publication gate output without failing development CI
         shell: bash
         run: |
           pages_review="$RUNNER_TEMP/pages-review"
           python scripts/check_rights_review.py --target github-pages --github-output "$pages_review"
-          if [[ "$GITHUB_REF" == "refs/heads/main" ]]; then
-            grep -qx "approved=true" "$pages_review"
-            grep -qx "review_status=approved" "$pages_review"
-          else
-            grep -Eq '^approved=(true|false)$' "$pages_review"
-            echo "Feature-branch validation does not publish. The Pages workflow enforces approval on main."
-            cat "$pages_review"
-          fi
+          grep -Eq '^approved=(true|false)$' "$pages_review"
+          grep -Eq '^review_status=(approved|pending)$' "$pages_review"
+          echo "Development validation is independent of publication approval. The Pages deployment job enforces the target gate."
+          cat "$pages_review"
           python scripts/check_rights_review.py --target zenodo-preprint --github-output "$RUNNER_TEMP/zenodo-review"
           grep -qx "approved=false" "$RUNNER_TEMP/zenodo-review"
           grep -qx "review_status=pending" "$RUNNER_TEMP/zenodo-review"
