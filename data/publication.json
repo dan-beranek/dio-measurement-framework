@@ -6,7 +6,7 @@
   "subtitle": "A Multi-Metric Methodology for Observing Digital Identity Configurations",
   "document_status": "in_development",
   "release_status": "not_released",
-  "main_artifact": "DIO-MF-v0.1.0.pdf",
+  "main_artifact": "web-publication",
   "author": {
     "name": "Daniel Beránek",
     "orcid": "0009-0004-0050-0264"
@@ -14,19 +14,20 @@
   "archive": {
     "provider": "Zenodo",
     "mode": "separate_deposit",
-    "scope": "preprint_pdf_and_supplementary_materials",
+    "scope": "web_preprint_and_optional_pdf_supplementary_materials",
     "doi_scope": "preprint_publication",
     "publication_trigger": "publishing the separate Zenodo deposit",
     "independent_of_source_repository_release": true,
     "enabled": false
   },
   "contents": [
-    "DIO-MF-v0.1.0.pdf",
+    "web-publication",
     "paper.md",
     "metrics.json",
     "methods.json",
     "references.json",
-    "schemas/"
+    "schemas/",
+    "optional: DIO-MF-v0.1.0.pdf"
   ],
   "doi": {
     "version": null,
@@ -44,5 +45,14 @@
       "version": null,
       "concept": null
     }
+  },
+  "web_publication": {
+    "slug": "dio-measurement-framework",
+    "format": "html"
+  },
+  "pdf_export": {
+    "enabled": true,
+    "artifact": "DIO-MF-v0.1.0.pdf",
+    "workflow": ".github/workflows/build-preprint.yml"
   }
 }
