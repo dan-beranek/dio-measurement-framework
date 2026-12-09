@@ -281,6 +281,12 @@ def render_primary_navigation(site_config):
     return '<nav class="site-nav" aria-label="Primary navigation">' + "".join(links) + "</nav>"
 
 
+def render_math_equation(latex):
+    """Wrap TeX in a MathJax display block without exposing raw HTML delimiters."""
+    escaped_latex = html.escape(latex, quote=False)
+    return f'<div class="equation">\\[{escaped_latex}\\]</div>'
+
+
 def render_project_navigation(site_config, base, active_page):
     links = []
     for item in site_config["project_navigation"]["items"]:
@@ -296,12 +302,13 @@ def render_project_navigation(site_config, base, active_page):
     return '<nav class="project-nav" aria-label="DIO-MF navigation">' + "".join(links) + "</nav>"
 
 
-def html_page(title, body, site_config, active_page, base="."):
+def html_page(title, body, site_config, active_page, canonical_path, base="."):
+    canonical_url = html.escape(site_config["site_url"].rstrip("/") + canonical_path, quote=True)
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="DIO Measurement Framework: a multi-metric methodology for observing digital identity configurations.">
 <meta name="theme-color" content="#111113">
-<title>{html.escape(title)} | DIO-MF</title><link rel="stylesheet" href="{base}/assets/site.css">
+<title>{html.escape(title)} | DIO-MF</title><link rel="canonical" href="{canonical_url}"><link rel="stylesheet" href="{base}/assets/site.css">
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head>
 <body class="page page--home">
 <header class="mf-header">{render_primary_navigation(site_config)}{render_project_navigation(site_config, base, active_page)}</header>
@@ -317,20 +324,20 @@ def render_site(framework, metrics, methods, site_config):
     output = {}
     cards, rows = [], []
     for metric in metrics:
-        cards.append(f'<a class="metric-card" href="metrics/{metric["slug"]}/index.html"><span class="metric-id">{html.escape(metric["id"])}</span><span class="status">{html.escape(STATUS[metric["status"]])}</span><h3>{html.escape(metric["name"])}</h3><p>{html.escape(metric["summary"])}</p><small>{html.escape(metric["area"])}</small></a>')
-        rows.append(f'<a class="metric-row" href="{metric["slug"]}/index.html"><span class="metric-id">{html.escape(metric["id"])}</span><span class="metric-name"><strong>{html.escape(metric["name"])}</strong><small>{html.escape(metric["area"])}</small></span><span class="status">{html.escape(STATUS[metric["status"]])}</span></a>')
-    hero = f'<section class="page-hero"><p class="page-hero-kicker">Digital Identity Optimization / Ontology of Digital Identity</p><h1>{html.escape(framework["title"])}</h1><p class="page-hero-lead">{html.escape(framework["subtitle"])}</p><div class="mf-principle"><p class="eyebrow">Methodological principle</p><strong>{html.escape(framework["principle"]["cs"])}</strong><p>{html.escape(framework["principle"]["en"])}</p></div><p class="lead">{html.escape(framework["abstract"])}</p><p><a href="metrics/index.html">Explore metrics →</a></p></section>'
+        cards.append(f'<a class="metric-card" href="metrics/{metric["slug"]}/"><span class="metric-id">{html.escape(metric["id"])}</span><span class="status">{html.escape(STATUS[metric["status"]])}</span><h3>{html.escape(metric["name"])}</h3><p>{html.escape(metric["summary"])}</p><small>{html.escape(metric["area"])}</small></a>')
+        rows.append(f'<a class="metric-row" href="{metric["slug"]}/"><span class="metric-id">{html.escape(metric["id"])}</span><span class="metric-name"><strong>{html.escape(metric["name"])}</strong><small>{html.escape(metric["area"])}</small></span><span class="status">{html.escape(STATUS[metric["status"]])}</span></a>')
+    hero = f'<section class="page-hero"><p class="page-hero-kicker">Digital Identity Optimization / Ontology of Digital Identity</p><h1>{html.escape(framework["title"])}</h1><p class="page-hero-lead">{html.escape(framework["subtitle"])}</p><div class="mf-principle"><p class="eyebrow">Methodological principle</p><strong>{html.escape(framework["principle"]["cs"])}</strong><p>{html.escape(framework["principle"]["en"])}</p></div><p class="lead">{html.escape(framework["abstract"])}</p><p><a href="metrics/">Explore metrics →</a></p></section>'
     orientations = "".join(f'<section><p class="eyebrow">{html.escape(item["title"])}</p><p>{html.escape(item["description"])}</p></section>' for item in framework["research_orientations"])
     layers = "".join(f'<article><h3>{html.escape(item["title"])}</h3><p>{html.escape(item["description"])}</p></article>' for item in framework["identity_layers"])
     body = hero + f'<section><h2>Complementary observations, not one index</h2><p>{len(metrics)} initial metric specifications</p><div class="mf-grid">{"".join(cards)}</div></section><div class="mf-two-col">{orientations}</div><section><h2>Identity representation layers</h2><div class="mf-layer-grid">{layers}</div></section><section class="mf-note"><h2>Specification maturity</h2><p>Catalogue inclusion does not imply empirical validation. Each metric records its own status, inputs, calculation approach, interpretation boundaries, and open questions.</p></section>'
-    output["index.html"] = html_page(framework["title"], body, site_config, "overview")
-    output["metrics/index.html"] = html_page("Metric catalogue", '<p class="eyebrow">Metric architecture</p><h1>Metric catalogue</h1><p class="lead">Complementary metrics for observing different properties of digital identity configurations. Status indicates specification maturity, not relative quality.</p><div class="metric-list">' + "".join(rows) + "</div>", site_config, "metrics", "..")
+    output["index.html"] = html_page(framework["title"], body, site_config, "overview", "/")
+    output["metrics/index.html"] = html_page("Metric catalogue", '<p class="eyebrow">Metric architecture</p><h1>Metric catalogue</h1><p class="lead">Complementary metrics for observing different properties of digital identity configurations. Status indicates specification maturity, not relative quality.</p><div class="metric-list">' + "".join(rows) + "</div>", site_config, "metrics", "/metrics/", "..")
     for metric in metrics:
         latex = metric["equation"].get("latex")
-        eq_html = f'<div class="equation">\\[{latex}\\]</div>' if latex else f'<p class="note">{html.escape(metric["equation"]["plain"])}</p>'
+        eq_html = render_math_equation(latex) if latex else f'<p class="note">{html.escape(metric["equation"]["plain"])}</p>'
         legend = "".join(f'<tr><td><code>{html.escape(item["symbol"])}</code></td><td>{html.escape(item["description"])}</td></tr>' for item in metric["equation"]["legend"])
         body = (
-            f'<p class="eyebrow"><a href="../index.html">Metrics</a> / {html.escape(metric["id"])}</p><div class="metric-heading"><span class="metric-id">{html.escape(metric["id"])}</span><div><h1>{html.escape(metric["name"])}</h1><p class="subtitle">{html.escape(metric["area"])} · {html.escape(STATUS[metric["status"]])}</p></div></div>'
+            f'<p class="eyebrow"><a href="../">Metrics</a> / {html.escape(metric["id"])}</p><div class="metric-heading"><span class="metric-id">{html.escape(metric["id"])}</span><div><h1>{html.escape(metric["name"])}</h1><p class="subtitle">{html.escape(metric["area"])} · {html.escape(STATUS[metric["status"]])}</p></div></div>'
             f'<p class="lead">{html.escape(metric["summary"])}</p><section><h2>What it observes</h2><p>{html.escape(metric["phenomenon"])}</p></section>'
             f'<section><h2>Equation</h2>{eq_html}<p>{html.escape(metric["equation"]["plain"])}</p><h3>Equation legend</h3><div class="table-wrap"><table><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody>{legend}</tbody></table></div><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in metric["equation"]["notes"])}</ul></section>'
             f'<section><h2>Inputs</h2><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in metric["inputs"])}</ul></section>'
@@ -341,12 +348,12 @@ def render_site(framework, metrics, methods, site_config):
             f'<section><h2>Related metrics and methods</h2><p><strong>Metrics:</strong> {html.escape(", ".join(metric["related_metrics"]))}</p><p><strong>Methods:</strong> {html.escape(", ".join(metric["methods"]))}</p><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in metric["cross_metric_questions"])}</ul></section>'
             f'<section><h2>Open specification questions</h2><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in metric["open_questions"])}</ul></section>'
         )
-        output[f"metrics/{metric['slug']}/index.html"] = html_page(metric["name"], body, site_config, "metrics", "../..")
+        output[f"metrics/{metric['slug']}/index.html"] = html_page(metric["name"], body, site_config, "metrics", f"/metrics/{metric['slug']}/", "../..")
     method_sections = []
     for method in methods:
-        formula = f'<div class="equation">\\[{method["formula"]}\\]</div>' if method.get("formula") else ""
+        formula = render_math_equation(method["formula"]) if method.get("formula") else ""
         method_sections.append(f'<section><h2>{html.escape(method["name"])}</h2><p class="eyebrow">{html.escape(method["category"])}</p><p>{html.escape(method["description"])}</p>{formula}<p><strong>Used by:</strong> {html.escape(", ".join(method["used_by"]))}</p><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in method["considerations"])}</ul></section>')
-    output["methods/index.html"] = html_page("Methods catalogue", '<p class="eyebrow">Calculation layer</p><h1>Mathematical and computational methods</h1><p class="lead">Methods are not metrics. One method may support several metrics, and one metric may combine several methods.</p>' + "".join(method_sections), site_config, "methods", "..")
+    output["methods/index.html"] = html_page("Methods catalogue", '<p class="eyebrow">Calculation layer</p><h1>Mathematical and computational methods</h1><p class="lead">Methods are not metrics. One method may support several metrics, and one metric may combine several methods.</p>' + "".join(method_sections), site_config, "methods", "/methods/", "..")
     output["assets/site.css"] = CSS
     return output
 
