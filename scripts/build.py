@@ -295,7 +295,7 @@ def render_page_hero(kicker, title, lead):
     )
 
 
-def render_primary_navigation(site_config, canonical_path):
+def render_primary_navigation(site_config, canonical_path="/"):
     navigation = site_config["primary_navigation"]
     active_id = navigation["active_item_id"]
     source_site_url = navigation["source_site_url"]
