@@ -130,6 +130,22 @@ def source_paths(evidence: dict) -> set[str]:
     return {item["path"] for item in evidence["sources"] if item["kind"] == "canonical_data"}
 
 
+def verify_evidence_integrity(evidence: dict) -> None:
+    validate_schema(evidence, ROOT / "schemas" / "editorial-evidence.schema.json")
+    package_body = dict(evidence)
+    recorded_digest = package_body.pop("package_sha256", None)
+    actual_digest = sha256_bytes(canonical_json(package_body).encode("utf-8"))
+    if not recorded_digest or recorded_digest != actual_digest:
+        raise ValueError("Evidence package digest is invalid.")
+    for source in evidence["sources"]:
+        path = (ROOT / source["path"]).resolve()
+        if not path.is_relative_to(ROOT) or not path.is_file():
+            raise ValueError(f"Evidence source is missing or outside the repository: {source['path']}")
+        actual_source_digest = sha256_bytes(path.read_bytes())
+        if actual_source_digest != source["sha256"]:
+            raise ValueError(f"Evidence source changed after package generation: {source['path']}")
+
+
 def validate_source_refs(refs: list[str], evidence: dict) -> None:
     available = source_paths(evidence)
     for ref in refs:
@@ -139,6 +155,7 @@ def validate_source_refs(refs: list[str], evidence: dict) -> None:
 
 
 def validate_draft(evidence: dict, draft: dict) -> None:
+    verify_evidence_integrity(evidence)
     validate_schema(draft, ROOT / "schemas" / "editorial-draft.schema.json")
     if draft["evidence_package_sha256"] != evidence["package_sha256"]:
         raise ValueError("Draft is bound to a different evidence package.")
@@ -156,6 +173,8 @@ def validate_draft(evidence: dict, draft: dict) -> None:
             value = equation.get(key)
             if value and value not in manuscript:
                 raise ValueError(f"Protected equation text missing or altered for metric {metric['id']} ({key}).")
+    for change in draft["editorial_change_log"]:
+        validate_source_refs(change["source_refs"], evidence)
     for claim in draft["claims"]:
         if claim["claim_class"] not in evidence["allowed_claim_classes"]:
             raise ValueError(f"Prohibited or unsupported claim class: {claim['claim_class']}")
@@ -170,11 +189,12 @@ def validate_review(evidence: dict, draft: dict, review: dict) -> None:
     draft_digest = sha256_bytes(canonical_json(draft).encode("utf-8"))
     if review["draft_sha256"] != draft_digest:
         raise ValueError("Review is bound to a different editorial draft.")
-    if review["reviewer"] == AUTHOR:
+    if review["reviewer"].strip().casefold() == AUTHOR.casefold():
         raise ValueError("Critical review must be independent of the named author.")
     expected = {claim["id"] for claim in draft["claims"]}
-    audited = {item["claim_id"] for item in review["claim_audit"]}
-    if expected != audited:
+    audit_ids = [item["claim_id"] for item in review["claim_audit"]]
+    audited = set(audit_ids)
+    if len(audit_ids) != len(audited) or expected != audited:
         raise ValueError("Every draft claim must appear exactly once in the independent claim audit.")
     if review["review_status"] != "complete":
         raise ValueError("Independent critical review is not complete.")
