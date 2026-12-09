@@ -179,6 +179,10 @@ def render_publication_page_content(
         else ""
     )
     status = publication_status_label(publication)
+    published_line = (
+        f'<p><strong>Published:</strong> {html.escape(publication["published_at"])}</p>'
+        if publication.get("published_at") else ""
+    )
     body = [
         '<article class="publication-article">',
         '<header class="page-hero publication-hero">',
@@ -191,6 +195,7 @@ def render_publication_page_content(
         f'{html.escape(author["name"])}</a></p>',
         f'<p><strong>Version:</strong> {html.escape(publication["version"])}</p>',
         f'<p><strong>Status:</strong> {html.escape(status)}</p>',
+        published_line,
         doi_line,
         '</div></header>',
         '<nav class="publication-toc" aria-label="Contents"><strong>On this page</strong><ol>',
@@ -366,13 +371,17 @@ def render_publications_index_content(registry, publication_records):
             heading = f'<h2><a href="{html.escape(href, quote=True)}">{title}</a></h2>'
         else:
             heading = f"<h2>{title}</h2>"
+        published_line = (
+            f'<p class="publication-card-meta">Published: {html.escape(publication["published_at"])}</p>'
+            if publication.get("published_at") else ""
+        )
         cards.append(
             '<article class="publication-card">'
             f'<div class="publication-card-top"><span class="publication-version">v{version}</span>'
             f'<span class="publication-status">{html.escape(status)}</span></div>'
             f'{heading}<p class="publication-subtitle">{subtitle}</p>'
             f'<p class="publication-card-meta">Author: {html.escape(publication["author"]["name"])} · Version {version}</p>'
-            '</article>'
+            f'{published_line}</article>'
         )
     return (
         '<section class="page-hero"><p class="page-hero-kicker">DIO-MF research output</p>'
