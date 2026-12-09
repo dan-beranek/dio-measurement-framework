@@ -42,24 +42,7 @@ jobs:
             grep -qx "approved=true" "$pages_review"
             grep -qx "review_status=approved" "$pages_review"
           else
-            grep -Eq '^approved=(true|false)      - name: Run unit tests
-        run: python -m unittest discover -s tests -v
-      - name: Generate publication and frontend outputs
-        run: python scripts/build.py
-      - name: Verify generated outputs
-        run: |
-          test -s build/paper.md
-          test -s build/metrics.json
-          test -s build/methods.json
-          test -s build/site/index.html
-          test -s build/site/metrics/index.html
-          test -s build/site/methods/index.html
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dio-mf-generated-outputs
-          path: build/
-          if-no-files-found: error
- "$pages_review"
+            grep -Eq '^approved=(true|false)$' "$pages_review"
             echo "Feature-branch validation does not publish. The Pages workflow enforces approval on main."
             cat "$pages_review"
           fi
