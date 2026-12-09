@@ -62,6 +62,10 @@ def load_publication_records(data_root, registry, publication_schema):
                 raise ValueError(
                     f"Released publication {manifest['id']} must have a version-specific DOI."
                 )
+            if not manifest.get("published_at"):
+                raise ValueError(
+                    f"Released publication {manifest['id']} must have a publication date."
+                )
         elif manifest["document_status"] == "released":
             raise ValueError(
                 f"Publication {manifest['id']} cannot be marked released while release_status is not released."
@@ -200,6 +204,7 @@ def render_publication_page_content(
         '<li><a href="#methods">Mathematical and computational methods</a></li>',
         '<li><a href="#references">References</a></li>',
         '<li><a href="#development">Development status</a></li>',
+        '<li><a href="#next-steps">Next research steps</a></li>',
         '</ol></nav>',
         f'<section id="abstract"><h2>Abstract</h2>'
         f'<p class="publication-lead">{html.escape(framework["abstract"])}</p></section>',
@@ -303,7 +308,7 @@ def render_publication_page_content(
         )
     body.append('</ol></section>')
     body.append(
-        '<section id="development"><h2>Development status and next research steps</h2>'
+        '<section id="next-steps"><h2>Next research steps</h2>'
         '<p>This initial version establishes the data model, methodological architecture, and '
         'provisional metric/method inventories. It does not claim that all listed metrics are '
         'operationally specified or empirically validated.</p>'
@@ -330,6 +335,8 @@ def render_publication_page_content(
     }
     if doi.get("version"):
         structured_data["identifier"] = "https://doi.org/" + doi["version"]
+    if publication.get("published_at"):
+        structured_data["datePublished"] = publication["published_at"]
     head_extra = (
         '<script type="application/ld+json">'
         + json.dumps(structured_data, ensure_ascii=False).replace("</", "<\\/")
