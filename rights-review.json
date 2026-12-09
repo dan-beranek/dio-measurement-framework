@@ -135,7 +135,7 @@
         "software-and-build-system",
         "publication-metadata"
       ],
-      "decision_note": "The generated frontend is approved as a publication category when the included rights profiles and publication purpose remain unchanged. Ordinary revisions to authored content, metrics, methods, CSS, HTML, navigation, and generated assets do not require renewed rights approval. A new review is required only when an explicit rights-review trigger or publication-scope change is recorded.",
+      "decision_note": "The generated frontend is a declared publication category. Once the GitHub Pages target and its included rights profiles are approved, ordinary revisions to authored content, metrics, methods, CSS, HTML, navigation, and generated assets remain covered and do not require renewed rights approval. A new review is required only when an explicit rights-review trigger or publication-scope change is recorded.",
       "status": "pending",
       "reviewed_by": null,
       "reviewed_at": null,
