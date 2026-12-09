@@ -1,60 +1,85 @@
 # DIO-MF publication and DOI workflows
 
-DIO-MF has two independently publishable artefacts. They may share the same framework version and underlying commit, but they are different records with different publication triggers and different DOIs. Every formal publication also passes through the Rights and Licensing Review.
+DIO-MF uses a web-first publication model. The canonical JSON source generates versioned HTML preprints that are collected under the **Publications** section of the project website. A PDF is an optional export of the same manuscript source; it is not the primary publication format.
+
+Every formal publication passes through the Rights and Licensing Review. The website, source repository release, and Zenodo deposit remain separate publication targets.
 
 ## 0. Rights and licensing review
 
-Before publishing a frontend, source release, or preprint, review rights-review.json and follow docs/rights-and-licensing.md.
+Before publishing the website or a separate source/preprint record, review `rights-review.json` and follow `docs/rights-and-licensing.md`.
 
-The review is not a blanket decision to protect or open every item. It records a deliberate choice for each content group and publication target. A content group may be released under CC BY 4.0, left without an explicit license, marked all-rights-reserved, or assigned another or mixed regime as appropriate.
+The review records a deliberate choice for each content group and publication target. Ordinary changes within an approved rights profile—including new authored text, metrics, methods, HTML, and CSS—do not trigger a new review. A new review is required only when an explicit rights-review trigger or publication-scope change occurs.
 
-The review tool fingerprints the files in each content group. The target fingerprint also includes the selected content groups and their recorded rights, confidentiality, third-party, and licensing decisions. A change to reviewed content or a material review decision invalidates the approval and prevents the affected publication target from passing the gate.
+For the generated website, run:
 
-For the preprint, run this check before uploading or publishing the Zenodo deposit:
+    python scripts/check_rights_review.py --target github-pages --require-approved
+
+For a separate Zenodo preprint deposit, run:
 
     python scripts/check_rights_review.py --target zenodo-preprint --require-approved
 
-Zenodo's license selection must be checked explicitly against the approved review decision. Do not rely on the platform's preselected default.
+## 1. Web-first preprints
 
-## 1. Versioned source repository
+**Primary artefact:** a versioned HTML publication at:
+
+    https://method.danielberanek.cz/publications/{slug}/{version}/
+
+**Catalogue:** `/publications/`
+
+The publication registry is `data/publications.json`. It points to one manifest per publication record. Each manifest defines the title, version, status, web slug, optional PDF export, and any separate archive metadata. The publication body is generated from the canonical framework, metric, method, and reference records; it is not manually maintained as a second copy.
+
+The build always creates a review preview under `build/previews/publications/`. A page is copied into the public frontend only when both `document_status` and `release_status` are explicitly set to `released`. Unreleased records remain visible in the Publications catalogue with their current status, but do not expose a public article URL.
+
+To add another publication record, create its manifest in `data/` and register it in `data/publications.json`. The registry rejects duplicate IDs, duplicate manifests, duplicate publication paths, and an ambiguous primary record.
+
+## 2. Optional PDF export
+
+The PDF is generated from the same manuscript content as the web preprint:
+
+    python scripts/build.py
+
+The manual workflow **Build DIO-MF preprint PDF** exports the manuscript as PDF when needed. The PDF export setting and expected artifact name are recorded in the publication manifest. No PDF is generated or published automatically by the Pages workflow.
+
+## 3. Versioned source repository
 
 **Artefact:** the GitHub repository snapshot, including canonical JSON, schemas, build tooling, generated Markdown, and frontend source.
 
 **Publication sequence:**
 
-1. Finalize the repository's .zenodo.json metadata. The title, description, creator details, and keywords must meet the established DIO/ODI metadata standard. Keywords are selected through the Reference Model registry, not added ad hoc.
-2. Complete and approve the github-release rights review.
+1. Finalize the repository's `.zenodo.json` metadata. The title, description, creator details, and keywords must meet the established DIO/ODI metadata standard. Keywords are selected through the Reference Model registry, not added ad hoc.
+2. Complete and approve the `github-release` rights review.
 3. Enable the repository in Zenodo's GitHub integration.
-4. Run the GitHub Actions workflow **Publish versioned source repository release** with the intended tag (for example, v0.2.0). The workflow checks the review approval before creating a release.
+4. Run the GitHub Actions workflow **Publish versioned source repository release** with the intended tag (for example, `v0.2.0`). The workflow checks the review approval before creating a release.
 5. Zenodo archives the tagged source snapshot and assigns its software-record DOI. The first archive also establishes the concept DOI for the repository's release series.
 
 The source-repository release does **not** require a preprint DOI.
 
-## 2. Methodological preprint
+## 4. Separate Zenodo preprint deposit
 
-**Artefact:** the rendered DIO-MF PDF, accompanied by the relevant machine-readable source data and supplementary materials.
+**Artefact:** a Zenodo record for the web-first preprint and its supplementary source material. The PDF may be attached as an optional convenience format.
 
 **Publication sequence:**
 
-1. Build the paper and PDF from the approved canonical JSON state.
-2. Review the PDF, equations, legends, metric descriptions, references, and supporting files.
-3. Complete and approve the zenodo-preprint rights review, then run the gate command above.
-4. Create and publish a separate Zenodo deposit for the preprint and its supplementary materials, selecting the license recorded in the approved review.
-5. Zenodo assigns the preprint its own publication DOI and concept DOI.
+1. Release the corresponding web preprint and review its rendered HTML.
+2. Export a PDF only when a downloadable document is useful.
+3. Complete and approve the `zenodo-preprint` rights review, then run the gate command above.
+4. Create and publish a separate Zenodo deposit, selecting the license recorded in the approved review.
+5. Zenodo assigns the preprint its own publication DOI and concept DOI. Add the DOI to the publication manifest and rebuild the website so the web record exposes the identifier.
 
-The preprint deposit does **not** require a GitHub Release. It is not created automatically by the build and PDF-generation workflow.
+The Zenodo deposit does **not** require a GitHub Release. It is not created automatically by the build or PDF-export workflow.
 
 ## Recommended ordering
 
-If the paper should cite the archived software version, publish the source-repository snapshot first, record its DOI in the paper's software/reference metadata, then render and publish the preprint. This is a citation-order preference, not a technical dependency.
+If the paper should cite the archived software version, publish the source-repository snapshot first, record its DOI in the paper's software/reference metadata, then release the web preprint and create its Zenodo record. This is a citation-order preference, not a technical dependency.
 
 There is no circular DOI dependency:
 
 - GitHub Release → Zenodo software snapshot DOI.
-- Zenodo preprint deposit publication → preprint DOI.
+- Web-first preprint → optional Zenodo preprint DOI.
+- Optional PDF export → downloadable representation of the same preprint content.
 
 Each record may cite or relate to the other once both exist. Neither DOI is a prerequisite for creating the other.
 
 ## Current state
 
-Both publication tracks remain unpublished while the methodology, metadata, keyword selection, and preprint content are being prepared. Rights review is intentionally pending until the author makes an explicit decision for each publication target. No release or Zenodo deposit is created by the build and validation workflows.
+The initial DIO-MF preprint remains in development. Its HTML review preview is generated from canonical data but is not included in the public frontend until the publication manifest explicitly marks it as released. The separate GitHub Release and Zenodo deposit also remain unpublished until their respective review and publication steps are completed.

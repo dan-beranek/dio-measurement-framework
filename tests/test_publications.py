@@ -1,0 +1,133 @@
+import copy
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import build
+from publications import load_publication_records, render_publication_page_content
+
+
+class WebPublicationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        (
+            cls.framework,
+            cls.metrics,
+            cls.methods,
+            cls.references,
+            cls.primary,
+            cls.records,
+            cls.registry,
+        ) = build.load_and_validate()
+        cls.site_config = build.load_site_config()
+
+    def test_registry_loads_a_single_explicit_primary_record(self):
+        self.assertEqual(len(self.records), 1)
+        self.assertTrue(self.records[0]["primary"])
+        self.assertEqual(self.records[0]["manifest"]["id"], "dio-mf-preprint")
+        self.assertEqual(
+            self.records[0]["route"],
+            "publications/dio-measurement-framework/0.1.0/",
+        )
+
+    def test_web_release_does_not_require_a_zenodo_doi(self):
+        manifest = copy.deepcopy(self.primary)
+        manifest["document_status"] = "released"
+        manifest["release_status"] = "released"
+        manifest["published_at"] = "2026-12-09T03:30:00+01:00"
+        manifest["archive"]["enabled"] = False
+        manifest["doi"]["version"] = None
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            data_root = Path(temp_dir)
+            (data_root / "preprint.json").write_text(
+                json.dumps(manifest), encoding="utf-8"
+            )
+            registry = {
+                "records": [
+                    {"id": manifest["id"], "manifest": "preprint.json", "primary": True}
+                ]
+            }
+            records = load_publication_records(
+                data_root,
+                registry,
+                build.read_json(ROOT / "schemas" / "publication.schema.json"),
+            )
+        self.assertEqual(records[0]["manifest"]["release_status"], "released")
+
+    def test_registry_rejects_duplicate_publication_ids(self):
+        duplicate_registry = copy.deepcopy(self.registry)
+        duplicate_registry["records"].append(copy.deepcopy(duplicate_registry["records"][0]))
+        with self.assertRaisesRegex(ValueError, "Duplicate publication IDs"):
+            load_publication_records(
+                build.DATA,
+                duplicate_registry,
+                build.read_json(ROOT / "schemas" / "publication.schema.json"),
+            )
+
+    def test_publication_page_contains_the_canonical_methodological_content(self):
+        page = render_publication_page_content(
+            self.framework,
+            self.metrics,
+            self.methods,
+            self.references,
+            self.primary,
+            build.render_math_equation,
+            build.STATUS,
+            self.site_config,
+        )
+        self.assertEqual(
+            page["canonical_path"],
+            "/publications/dio-measurement-framework/0.1.0/",
+        )
+        self.assertIn("A metric value is an aggregate description", page["body"])
+        self.assertIn("Cross-Metric Pattern Analysis", page["body"])
+        self.assertIn("Initial metric catalogue", page["body"])
+        self.assertIn("@type", page["head_extra"])
+        self.assertIn("ScholarlyArticle", page["head_extra"])
+        self.assertEqual(page["body"].count('id="development"'), 1)
+        self.assertIn('id="next-steps"', page["body"])
+
+    def test_math_is_escaped_for_html_before_mathjax(self):
+        page = render_publication_page_content(
+            self.framework,
+            self.metrics,
+            self.methods,
+            self.references,
+            self.primary,
+            build.render_math_equation,
+            build.STATUS,
+            self.site_config,
+        )
+        self.assertIn("&lt;", page["body"])
+        self.assertNotIn("i<j", page["body"])
+
+    def test_unreleased_record_appears_in_catalogue_but_article_is_preview_only(self):
+        rendered = build.render_site(
+            self.framework,
+            self.metrics,
+            self.methods,
+            self.site_config,
+            self.registry,
+            self.records,
+        )
+        self.assertIn("Publications", rendered["publications/index.html"])
+        self.assertIn("In development", rendered["publications/index.html"])
+        self.assertNotIn(
+            "publications/dio-measurement-framework/0.1.0/index.html",
+            rendered,
+        )
+
+    def test_project_navigation_contains_publications(self):
+        nav = build.render_project_navigation(self.site_config, ".", "publications")
+        self.assertIn('href="./publications/"', nav)
+        self.assertIn('aria-current="page"', nav)
+
+
+if __name__ == "__main__":
+    unittest.main()

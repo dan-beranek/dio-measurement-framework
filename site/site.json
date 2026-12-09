@@ -112,6 +112,11 @@
         "href": "methods/"
       },
       {
+        "id": "publications",
+        "label": "Publications",
+        "href": "publications/"
+      },
+      {
         "id": "repository",
         "label": "GitHub",
         "href": "https://github.com/dan-beranek/dio-measurement-framework",

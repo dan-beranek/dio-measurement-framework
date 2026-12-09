@@ -34,9 +34,11 @@ class CanonicalDataTests(unittest.TestCase):
 class GeneratedFrontendTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        framework, metrics, methods, _, _ = build_script.load_and_validate()
+        framework, metrics, methods, references, publication, publication_records, publication_registry = build_script.load_and_validate()
         site_config = build_script.load_site_config()
-        generated = build_script.render_site(framework, metrics, methods, site_config)
+        generated = build_script.render_site(
+            framework, metrics, methods, site_config, publication_registry, publication_records
+        )
         cls.pages = {path: content for path, content in generated.items() if path.endswith(".html")}
 
     def test_internal_frontend_links_do_not_expose_index_html(self):

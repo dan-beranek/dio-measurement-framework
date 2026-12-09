@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Publications",
+  "description": "Versioned web-first preprints generated from the canonical DIO-MF source data.",
+  "records": [
+    {
+      "id": "dio-mf-preprint",
+      "manifest": "publication.json",
+      "primary": true
+    }
+  ]
+}
