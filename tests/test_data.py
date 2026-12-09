@@ -34,7 +34,7 @@ class CanonicalDataTests(unittest.TestCase):
 class GeneratedFrontendTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        framework, metrics, methods, _, _ = build_script.load_and_validate()
+        framework, metrics, methods, _, _, _, _ = build_script.load_and_validate()
         site_config = build_script.load_site_config()
         generated = build_script.render_site(framework, metrics, methods, site_config)
         cls.pages = {path: content for path, content in generated.items() if path.endswith(".html")}
