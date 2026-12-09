@@ -160,7 +160,7 @@ def render_publication_metric(metric, render_math_equation, status_labels):
 
 
 def render_publication_page_content(
-    framework, metrics, methods, references, publication, render_math_equation, status_labels
+    framework, metrics, methods, references, publication, render_math_equation, status_labels, site_config
 ):
     """Return page body, canonical path and head metadata for a publication record."""
     route = publication_route(publication)
@@ -218,7 +218,7 @@ def render_publication_page_content(
         '<section id="commitments"><h2>Foundational commitments</h2>'
         f'{render_html_list(framework["commitments"])}</section>',
         '<section id="identity-layers"><h2>Identity representation layers</h2>'
-        '<div class="mf-layer-grid>',
+        '<div class="mf-layer-grid">',
     ])
     for layer in framework["identity_layers"]:
         body.append(
@@ -326,7 +326,7 @@ def render_publication_page_content(
             "name": author["name"],
             "sameAs": f'https://orcid.org/{author["orcid"]}',
         },
-        "url": route,
+        "url": site_config["site_url"].rstrip("/") + canonical_path,
     }
     if doi.get("version"):
         structured_data["identifier"] = "https://doi.org/" + doi["version"]
