@@ -71,3 +71,5 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+# Source-switch verification: this workflow can be triggered by an explicit workflow_dispatch.
