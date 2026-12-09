@@ -3,7 +3,6 @@
 from __future__ import annotations
 import html
 import json
-from datetime import date
 from xml.etree.ElementTree import Element, SubElement, tostring
 
 SITE = "https://method.danielberanek.cz"
