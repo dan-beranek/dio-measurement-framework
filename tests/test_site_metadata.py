@@ -62,6 +62,21 @@ class SiteMetadataTests(unittest.TestCase):
                 self.assertIn(f'<h1>{title}</h1>', page)
                 self.assertIn('<p class="page-hero-lead">', page)
 
+    def test_global_methodology_navigation_uses_location_on_local_subpages(self):
+        pages = build.render_site(
+            self.framework, self.metrics, self.methods, self.config,
+            self.registry, self.records
+        )
+        home_nav = pages["index.html"].split("</nav>", 1)[0]
+        self.assertIn('aria-current="page"', home_nav)
+        for path, page in pages.items():
+            if path == "index.html":
+                continue
+            with self.subTest(path=path):
+                nav = page.split("</nav>", 1)[0]
+                self.assertIn('aria-current="location"', nav)
+                self.assertNotIn('aria-current="page"', nav)
+
     def test_sitemap_is_valid_xml(self):
         outputs = generate_discovery(
             self.framework, self.metrics, self.methods, self.config, self.records
