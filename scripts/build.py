@@ -3,6 +3,7 @@
 from __future__ import annotations
 import argparse, html, json, shutil, sys
 from pathlib import Path
+from urllib.parse import urljoin, urlparse
 from jsonschema import Draft202012Validator
 from publications import (
     export_publications_index,
@@ -31,6 +32,14 @@ def load_site_config():
     if config.get("site_id") != "measurement-framework":
         raise ValueError("Unexpected site configuration identifier.")
     navigation = config.get("primary_navigation", {})
+    source_site_url = navigation.get("source_site_url")
+    parsed_source_url = urlparse(source_site_url or "")
+    if (
+        parsed_source_url.scheme not in {"http", "https"}
+        or not parsed_source_url.netloc
+        or not source_site_url.endswith("/")
+    ):
+        raise ValueError("Primary navigation source_site_url must be an absolute site URL ending in '/'.")
     items = navigation.get("items", [])
     item_ids = [item.get("id") for item in items]
     if not items or len(item_ids) != len(set(item_ids)):
@@ -277,9 +286,13 @@ def render_paper(framework, metrics, methods, references, publication):
 def render_primary_navigation(site_config):
     navigation = site_config["primary_navigation"]
     active_id = navigation["active_item_id"]
+    source_site_url = navigation["source_site_url"]
     links = []
     for item in navigation["items"]:
-        attrs = [f'href="{html.escape(item["href"], quote=True)}"']
+        # Navigation paths belong to the source site (Vocab), not this
+        # deployment (Method). urljoin preserves absolute external URLs.
+        href = urljoin(source_site_url, item["href"])
+        attrs = [f'href="{html.escape(href, quote=True)}"']
         if item["id"] == active_id:
             attrs.append('aria-current="page"')
         if item.get("target") == "_blank":
