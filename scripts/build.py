@@ -335,6 +335,7 @@ def html_page(title, body, site_config, active_page, canonical_path, base=".", d
 <meta name="description" content="{page_description}">
 <meta name="theme-color" content="#111113">
 <title>{html.escape(title)} | DIO-MF</title><link rel="canonical" href="{canonical_url}"><link rel="stylesheet" href="{base}/assets/site.css">
+{metadata_head}
 {head_extra}
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head>
 <body class="page {html.escape(body_class, quote=True)}">
