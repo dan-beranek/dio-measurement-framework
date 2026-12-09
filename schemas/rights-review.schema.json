@@ -65,7 +65,8 @@
               "reviewed_at",
               "review_trigger",
               "approved_content_digest",
-              "approved_scope_digest"
+              "approved_scope_digest",
+              "external_materials"
             ],
             "properties": {
               "status": {
@@ -168,6 +169,54 @@
                 ],
                 "pattern": "^[a-f0-9]{64}$",
                 "description": "Digest of the reviewed rights profile; stable across ordinary content and implementation changes."
+              },
+              "external_materials": {
+                "type": "array",
+                "description": "Explicit inventory of third-party material, assets, data, dependencies, and tooling included or referenced by this category.",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "kind",
+                    "source",
+                    "use",
+                    "license",
+                    "distribution"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$"
+                    },
+                    "kind": {
+                      "enum": [
+                        "content",
+                        "dataset",
+                        "asset",
+                        "dependency",
+                        "tooling",
+                        "other"
+                      ]
+                    },
+                    "source": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "use": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "license": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "distribution": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
               }
             }
           }
