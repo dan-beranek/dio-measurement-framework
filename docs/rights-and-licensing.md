@@ -12,7 +12,7 @@ The governing principle is:
 
 The review is organized around stable categories rather than individual file revisions:
 
-- **Framework specification:** canonical JSON, metric and method records, schemas, and generated catalogues.
+- **Methodology specification:** canonical JSON, metric and method records, schemas, and generated catalogues.
 - **Documentation and research text:** README, research documentation, release notes, and publishing guidance.
 - **Software and build system:** generator, tests, CI and GitHub Pages workflows, dependencies, repository configuration, release automation, and authored frontend presentation.
 - **Preprint build tooling:** the separate PDF-rendering workflow and its external toolchain. This category is included in source-release and Zenodo-preprint review, but excluded from the generated GitHub Pages scope.
