@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Generate discovery, crawler, social and structured metadata for DIO-MF."""
+from __future__ import annotations
+import html
+import json
+from xml.etree.ElementTree import Element, SubElement, tostring
+
+SITE = "https://method.danielberanek.cz"
+AUTHOR = "https://danielberanek.cz/#person"
+HUB = "https://danielberanek.cz/manifest-dio/"
+OG_IMAGE = "https://vocab.danielberanek.cz/assets/social/og-image.png"
+FAVICON = "/favicon.svg"
+
+def _url(path):
+    return SITE + (path if path.startswith("/") else "/" + path)
+
+def render_head(site_config, title, description, canonical_path, page_type="WebPage"):
+    name = site_config["site_name"]
+    canonical = _url(canonical_path)
+    desc = description or "DIO Measurement Framework: a multi-metric methodology for observing digital identity configurations."
+    graph = [
+        {"@type":"WebSite","@id":SITE+"/#website","url":SITE+"/","name":name,"inLanguage":"en","publisher":{"@id":AUTHOR}},
+        {"@type":"Person","@id":AUTHOR,"name":"Daniel Beránek","url":"https://danielberanek.cz/","sameAs":["https://orcid.org/0009-0004-0050-0264","https://danielberanek.cz/manifest-dio/"]},
+        {"@type":"CreativeWork","@id":SITE+"/#framework","name":"DIO Measurement Framework","alternateName":"DIO-MF","url":SITE+"/","description":"A multi-metric methodology for observing digital identity configurations.","author":{"@id":AUTHOR},"isPartOf":{"@id":"https://danielberanek.cz/manifest-dio/"},"about":[{"@type":"Thing","name":"Digital Identity Optimization"},{"@type":"Thing","name":"Ontology of Digital Identity"},{"@type":"Thing","name":"Digital identity measurement"}],"identifier":[{"@type":"PropertyValue","propertyID":"GitHub repository","value":"https://github.com/dan-beranek/dio-measurement-framework"}]},
+        {"@type":page_type,"@id":canonical+"#webpage","url":canonical,"name":title,"description":desc,"inLanguage":"en","isPartOf":{"@id":SITE+"/#website"},"about":{"@id":SITE+"/#framework"},"author":{"@id":AUTHOR},"publisher":{"@id":AUTHOR},"primaryImageOfPage":{"@type":"ImageObject","url":OG_IMAGE}}
+    ]
+    payload = json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False,separators=(",",":")).replace("</","<\\/")
+    esc = html.escape
+    return (
+        f'<meta name="author" content="Daniel Beránek">\n'
+        f'<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">\n'
+        f'<meta property="og:type" content="website"><meta property="og:site_name" content="{esc(name, quote=True)}">\n'
+        f'<meta property="og:title" content="{esc(title, quote=True)}"><meta property="og:description" content="{esc(desc, quote=True)}">\n'
+        f'<meta property="og:url" content="{esc(canonical, quote=True)}"><meta property="og:image" content="{OG_IMAGE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
+        f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title, quote=True)}"><meta name="twitter:description" content="{esc(desc, quote=True)}"><meta name="twitter:image" content="{OG_IMAGE}">\n'
+        f'<link rel="icon" href="{FAVICON}" type="image/svg+xml">\n'
+        f'<link rel="manifest" href="/site.webmanifest"><link rel="sitemap" type="application/xml" href="/sitemap.xml">\n'
+        f'<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM site summary"><link rel="alternate" type="text/plain" href="/llms-full.txt" title="Full LLM site description">\n'
+        f'<script type="application/ld+json">{payload}</script>'
+    )
+
+def _xml_sitemap(urls):
+    root=Element("urlset",{"xmlns":"http://www.sitemaps.org/schemas/sitemap/0.9"})
+    for path in sorted(set(urls)):
+        node=SubElement(root,"url"); SubElement(node,"loc").text=_url(path)
+    return '<?xml version="1.0" encoding="UTF-8"?>\n'+tostring(root,encoding="unicode")
+
+def generate_discovery(framework, metrics, methods, site_config, publication_records):
+    site_name=site_config["site_name"]
+    pages=["/","/metrics/","/methods/","/publications/"]
+    pages += [f'/metrics/{m["slug"]}/' for m in metrics]
+    for record in publication_records:
+        manifest=record["manifest"]
+        if manifest.get("release_status")=="released" and manifest.get("document_status")=="released":
+            pages.append("/"+record["route"])
+    metric_url=_url("/data/metrics.json")
+    methods_url=_url("/data/methods.json")
+    pubs_url=_url("/data/publications.json")
+    framework_url=_url("/")
+    entries=[
+      {"@context":"https://agenticresourcediscovery.org/context/v1","identifier":"urn:air:method.danielberanek.cz:framework:dio-mf","displayName":"DIO Measurement Framework","type":"text/html","url":framework_url,"description":framework["abstract"],"version":framework["version"],"tags":["DIO","DIO-MF","digital identity","measurement framework","multi-metric methodology","cross-metric pattern analysis"]},
+      {"@context":"https://agenticresourcediscovery.org/context/v1","identifier":"urn:air:method.danielberanek.cz:dataset:dio-mf-metrics","displayName":"DIO-MF Metric Specifications","type":"application/json","url":metric_url,"description":f"Canonical machine-readable collection of {len(metrics)} provisional metric specifications, including observation targets, equations, inputs, calculation procedures, outputs and interpretation boundaries.","version":framework["version"],"tags":["DIO-MF","metrics","measurement","digital identity"]},
+      {"@context":"https://agenticresourcediscovery.org/context/v1","identifier":"urn:air:method.danielberanek.cz:dataset:dio-mf-methods","displayName":"DIO-MF Mathematical and Computational Methods","type":"application/json","url":methods_url,"description":f"Machine-readable catalogue of {len(methods)} mathematical and computational methods used by DIO-MF metrics.","version":framework["version"],"tags":["DIO-MF","methods","computation","measurement"]},
+      {"@context":"https://agenticresourcediscovery.org/context/v1","identifier":"urn:air:method.danielberanek.cz:registry:dio-mf-publications","displayName":"DIO-MF Publications Registry","type":"application/json","url":pubs_url,"description":"Registry of versioned web-first DIO-MF publications and their release status.","tags":["DIO-MF","publications","preprint","research outputs"]},
+      {"@context":"https://agenticresourcediscovery.org/context/v1","identifier":"urn:air:danielberanek.cz:mcp:dio-odi-reference","displayName":"DIO/ODI MCP Reference Service","type":"application/mcp-server-card+json","url":"https://mcp.danielberanek.cz/mcp/server-card","description":"Related read-only MCP service exposing the DIO/ODI Reference Model, vocabulary and selected application mappings.","tags":["DIO/ODI","MCP","reference model"]}
+    ]
+    catalog={"specVersion":"0.9","host":{"displayName":"DIO Measurement Framework","identifier":"method.danielberanek.cz","documentationUrl":SITE+"/"},"entries":[{k:v for k,v in e.items() if k!="_context" and k!="@context"} for e in entries]}
+    llms=[
+      "# DIO Measurement Framework (DIO-MF)","",
+      "> A multi-metric methodology for observing, describing, comparing, and researching digital identity configurations. Maintained by Daniel Beránek.","",
+      "## Canonical entry points","",
+      f"- Overview: {SITE}/",
+      f"- Metric catalogue: {SITE}/metrics/",
+      f"- Methods catalogue: {SITE}/methods/",
+      f"- Publications registry: {SITE}/publications/",
+      f"- GitHub source repository: https://github.com/dan-beranek/dio-measurement-framework",
+      f"- DIO/ODI research hub: {HUB}",
+      "- DIO/ODI Reference Model and vocabulary: https://vocab.danielberanek.cz/",
+      "- DIO/ODI MCP: https://mcp.danielberanek.cz/",
+      "- Full machine-readable context: "+SITE+"/llms-full.txt","",
+      "## Framework","",
+      f"- Version: {framework['version']} (status: {framework['status']})",
+      f"- Title: {framework['title']}",
+      f"- Subtitle: {framework['subtitle']}",
+      f"- Author: Daniel Beránek — {AUTHOR}",
+      f"- ORCID: https://orcid.org/0009-0004-0050-0264",
+      f"- Abstract: {framework['abstract']}",
+      f"- Methodological principle: {framework['principle']['en']}",
+      "- Metrics are complementary observations, not components of a universal composite score.",
+      "- Metric configurations, element-level observations, distributions, relations and provenance remain inspectable.",
+      "- Cross-Metric Pattern Analysis studies recurring structures and relationships across metric outputs.",
+      "- Catalogue inclusion does not imply empirical validation or operational readiness.","",
+      "## Machine-readable datasets","",
+      f"- Metrics JSON: {metric_url}",
+      f"- Methods JSON: {methods_url}",
+      f"- Publications JSON: {pubs_url}",
+      f"- Agent Resource Discovery: {_url('/.well-known/ard.json')}",
+      f"- AI Catalog: {_url('/.well-known/ai-catalog.json')}",
+      f"- Sitemap: {_url('/sitemap.xml')}","",
+      "## Metric catalogue",""
+    ]
+    for m in metrics: llms.append(f"- {m['id']} — {m['name']}: {m['summary']} (status: {m['status']}; {metric_url}#"+m["id"]+")")
+    llms += ["","## Mathematical and computational methods",""]
+    for m in methods: llms.append(f"- {m['name']} ({m['id']}): {m['description']}")
+    llms += ["","## Related DIO/ODI infrastructure","",
+      "- Reference Model: https://vocab.danielberanek.cz/",
+      "- Canonical vocabulary: https://vocab.danielberanek.cz/dio-odi/",
+      "- MCP reference service: https://mcp.danielberanek.cz/",
+      "- Research hub and manifesto: "+HUB,
+      "- Author profile: https://danielberanek.cz/",""]
+    full=llms+["## Detailed metric specifications",""]
+    for m in metrics:
+      full += [f"### {m['id']} — {m['name']}","",m["summary"],"",f"Observation target: {m['phenomenon']}","",f"Equation: {m['equation'].get('plain','')}","", "Inputs: "+"; ".join(m["inputs"]),"","Calculation: "+"; ".join(m["calculation"]),"","Outputs: "+"; ".join(m["outputs"]),"", "Interpretation may indicate: "+m["interpretation"]["may_indicate"],"","Must not establish: "+m["interpretation"]["must_not_establish"],"","Research questions: "+"; ".join(m["research_questions"]),"","Open questions: "+"; ".join(m["open_questions"]),""] 
+    full += ["## Detailed method specifications",""]
+    for m in methods: full += [f"### {m['name']}","",m["description"],"", "Category: "+m["category"],"", "Used by: "+", ".join(m["used_by"]),"", "Considerations: "+"; ".join(m["considerations"]),""]
+
+    result={
+      "robots.txt":"User-agent: *\nAllow: /\n\nSitemap: "+_url("/sitemap.xml")+"\nAgentmap: "+_url("/.well-known/ard.json")+"\n",
+      "sitemap.xml":_xml_sitemap(pages),
+      "llms.txt":"\n".join(llms)+"\n",
+      "llms-full.txt":"\n".join(full)+"\n",
+      ".well-known/ard.json":json.dumps({"entries":entries},ensure_ascii=False,indent=2)+"\n",
+      ".well-known/ai-catalog.json":json.dumps(catalog,ensure_ascii=False,indent=2)+"\n",
+      "favicon.svg":'''<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="DIO/ODI"><g fill="none" stroke="#154cff" stroke-width="1.6" stroke-linecap="round"><path d="M20 7 33 16 28 31 12 31 7 16Z M20 20 20 7 M20 20 33 16 M20 20 28 31 M20 20 12 31 M20 20 7 16"/></g><g fill="#f7f8fb" stroke="#080b12" stroke-width="1.6"><circle cx="20" cy="7" r="3"/><circle cx="33" cy="16" r="3"/><circle cx="28" cy="31" r="3"/><circle cx="12" cy="31" r="3"/><circle cx="7" cy="16" r="3"/><circle cx="20" cy="20" r="3"/></g></svg>''',
+      "site.webmanifest":json.dumps({"name":site_name,"short_name":"DIO-MF","start_url":"/","display":"standalone","background_color":"#080b12","theme_color":"#111113","icons":[{"src":"/favicon.svg","sizes":"any","type":"image/svg+xml"}]},indent=2)+"\n"
+    }
+    return result
