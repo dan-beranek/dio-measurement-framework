@@ -16,17 +16,6 @@ MANIFEST_PATH = ROOT / "rights-review.json"
 SCHEMA_PATH = ROOT / "schemas" / "rights-review.schema.json"
 
 REVIEW_MODEL = "rights-profile-v2"
-REVIEW_TRIGGERS = {
-    "none",
-    "new_third_party_material",
-    "new_external_dependency",
-    "new_rightsholder_or_contributor",
-    "license_or_rights_basis_change",
-    "confidentiality_or_disclosure_change",
-    "publication_scope_change",
-}
-
-
 def canonical_digest(value):
     canonical = json.dumps(
         value, ensure_ascii=False, sort_keys=True, separators=(",", ":")
@@ -188,6 +177,11 @@ def assess_asset(asset, current_profile_digest):
         problems.append(
             f"re-review trigger is active: {review['review_trigger']}"
         )
+    for material in review["external_materials"]:
+        if material["license"].strip().casefold() in {"unknown", "unassessed", "pending", "tbd"}:
+            problems.append(
+                f"external material license is not assessed: {material['id']}"
+            )
     if not review["reviewed_by"] or not review["reviewed_at"]:
         problems.append("reviewer and review timestamp are required")
     if review["approved_scope_digest"] != current_profile_digest:
