@@ -59,17 +59,17 @@
         "site/**"
       ],
       "review": {
-        "status": "approved",
+        "status": "pending",
         "confidentiality": "cleared",
         "third_party_rights": "cleared",
         "rights_basis": "copyrightable_expression",
-        "rights_notes": "Original build scripts, tests, workflow configuration, and repository configuration. No third-party source files or datasets are vendored. Referenced GitHub Actions and the Python jsonschema dependency are MIT-licensed; MathJax is loaded from its upstream CDN under Apache-2.0. Upstream components remain under their own licenses and are not relicensed here.",
+        "rights_notes": "Original build scripts, tests, workflow configuration, repository configuration, and authored frontend presentation. The current frontend revision adds directory-based route generation and canonical URLs, plus HTML-safe escaping of TeX expressions for MathJax (including the SCI and Local Cluster Density equations). No third-party source files or datasets are vendored. Referenced GitHub Actions and the Python jsonschema dependency are MIT-licensed; MathJax remains loaded from its upstream CDN under Apache-2.0. Upstream components remain under their own licenses and are not relicensed here. Renewed review of this updated software/build-system scope is pending.",
         "license_decision": "no-license-asserted",
         "license_identifier": null,
         "license_notes": "No software reuse license is asserted in this review. A dedicated software license decision can be made separately.",
-        "reviewed_by": "Daniel Beránek",
-        "reviewed_at": "2026-12-09T02:34:40+01:00",
-        "approved_digest": "8d7bb101cbaa6bbfc81ac6818ed56ba2bb5593ce5da3f9a93c6c8b8036848af1"
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "approved_digest": null
       }
     },
     {
@@ -125,11 +125,11 @@
         "software-and-build-system",
         "publication-metadata"
       ],
-      "decision_note": "Approved for the generated public frontend only. This approval does not authorize a GitHub source release or a Zenodo preprint deposit.",
-      "status": "approved",
-      "reviewed_by": "Daniel Beránek",
-      "reviewed_at": "2026-12-09T02:34:40+01:00",
-      "approved_digest": "ecea22d852b21abc9bb72b2d87f7eacc30c51ee656bda7192e1729564b41cb35"
+      "decision_note": "Pending renewed review of the updated generated frontend after the directory-route, canonical URL, and MathJax equation-rendering changes. This pending decision does not authorize deployment, a GitHub source release, or a Zenodo preprint deposit.",
+      "status": "pending",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "approved_digest": null
     },
     {
       "id": "github-release",
