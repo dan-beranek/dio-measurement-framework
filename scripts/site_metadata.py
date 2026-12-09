@@ -21,7 +21,7 @@ def render_head(site_config, title, description, canonical_path, page_type="WebP
     graph = [
         {"@type":"WebSite","@id":SITE+"/#website","url":SITE+"/","name":name,"inLanguage":"en","publisher":{"@id":AUTHOR}},
         {"@type":"Person","@id":AUTHOR,"name":"Daniel Beránek","url":"https://danielberanek.cz/","sameAs":["https://orcid.org/0009-0004-0050-0264","https://danielberanek.cz/manifest-dio/"]},
-        {"@type":"CreativeWork","@id":SITE+"/#framework","name":"DIO Measurement Methodology","alternateName":"DIO-MF","url":SITE+"/","description":"A multi-metric methodology for observing digital identity configurations.","author":{"@id":AUTHOR},"isPartOf":{"@id":"https://danielberanek.cz/manifest-dio/"},"about":[{"@type":"Thing","name":"Digital Identity Optimization"},{"@type":"Thing","name":"Ontology of Digital Identity"},{"@type":"Thing","name":"Digital identity measurement"}],"identifier":[{"@type":"PropertyValue","propertyID":"GitHub repository","value":"https://github.com/dan-beranek/dio-measurement-methodology"}]},
+        {"@type":"CreativeWork","@id":SITE+"/#framework","name":"DIO Measurement Methodology","alternateName":"DIO-MF","url":SITE+"/","description":"A multi-metric methodology for observing digital identity configurations.","author":{"@id":AUTHOR},"isPartOf":{"@id":"https://danielberanek.cz/manifest-dio/"},"about":[{"@type":"Thing","name":"Digital Identity Optimization"},{"@type":"Thing","name":"Ontology of Digital Identity"},{"@type":"Thing","name":"Digital identity measurement"}],"identifier":[{"@type":"PropertyValue","propertyID":"GitHub repository","value":"https://github.com/dan-beranek/dio-measurement-framework"}]},
         {"@type":page_type,"@id":canonical+"#webpage","url":canonical,"name":title,"description":desc,"inLanguage":"en","isPartOf":{"@id":SITE+"/#website"},"about":{"@id":SITE+"/#framework"},"author":{"@id":AUTHOR},"publisher":{"@id":AUTHOR},"primaryImageOfPage":{"@type":"ImageObject","url":OG_IMAGE}}
     ]
     payload = json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False,separators=(",",":")).replace("</","<\\/")
@@ -77,12 +77,12 @@ def generate_discovery(framework, metrics, methods, site_config, publication_rec
       f"- Metric catalogue: {SITE}/metrics/",
       f"- Methods catalogue: {SITE}/methods/",
       f"- Publications registry: {SITE}/publications/",
-      f"- GitHub source repository: https://github.com/dan-beranek/dio-measurement-methodology",
+      f"- GitHub source repository: https://github.com/dan-beranek/dio-measurement-framework",
       f"- DIO/ODI research hub: {HUB}",
       "- DIO/ODI Reference Model and vocabulary: https://vocab.danielberanek.cz/",
       "- DIO/ODI MCP: https://mcp.danielberanek.cz/",
       "- Full machine-readable context: "+SITE+"/llms-full.txt","",
-      "## Framework","",
+      "## Methodology","",
       f"- Version: {framework['version']} (status: {framework['status']})",
       f"- Title: {framework['title']}",
       f"- Subtitle: {framework['subtitle']}",
