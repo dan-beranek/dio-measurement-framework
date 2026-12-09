@@ -33,8 +33,12 @@ def render_head(site_config, title, description, canonical_path, page_type="WebP
         f'<meta property="og:title" content="{esc(title, quote=True)}"><meta property="og:description" content="{esc(desc, quote=True)}">\n'
         f'<meta property="og:url" content="{esc(canonical, quote=True)}"><meta property="og:image" content="{OG_IMAGE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
         f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title, quote=True)}"><meta name="twitter:description" content="{esc(desc, quote=True)}"><meta name="twitter:image" content="{OG_IMAGE}">\n'
+        f'<meta property="og:image:alt" content="DIO/ODI Reference Model — six-node network symbol on a dark background">\n'
+        f'<meta name="twitter:image:alt" content="DIO/ODI Reference Model — six-node network symbol on a dark background">\n'
         f'<link rel="icon" href="{FAVICON}" type="image/svg+xml">\n'
         f'<link rel="manifest" href="/site.webmanifest"><link rel="sitemap" type="application/xml" href="/sitemap.xml">\n'
+        f'<link rel="ard" href="/.well-known/ard.json" type="application/json">\n'
+        f'<link rel="ai-catalog" href="/.well-known/ai-catalog.json" type="application/ai-catalog+json">\n'
         f'<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM site summary"><link rel="alternate" type="text/plain" href="/llms-full.txt" title="Full LLM site description">\n'
         f'<script type="application/ld+json">{payload}</script>'
     )
