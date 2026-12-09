@@ -444,25 +444,26 @@ def main():
                 STATUS,
                 site_config,
             )
-            page_html = html_page(
-                page["title"],
-                page["body"],
-                site_config,
-                "publications",
-                page["canonical_path"],
-                page["base"],
-                description=page["description"],
-                head_extra=page["head_extra"],
-                body_class=page["body_class"],
-            )
+            page_args = {
+                "title": page["title"],
+                "body": page["body"],
+                "site_config": site_config,
+                "active_page": "publications",
+                "canonical_path": page["canonical_path"],
+                "description": page["description"],
+                "head_extra": page["head_extra"],
+                "body_class": page["body_class"],
+            }
+            preview_html = html_page(**page_args, base="../../../site")
             relative = record["route"] + "index.html"
             preview_target = BUILD / "previews" / relative
             preview_target.parent.mkdir(parents=True, exist_ok=True)
-            preview_target.write_text(page_html, encoding="utf-8")
+            preview_target.write_text(preview_html, encoding="utf-8")
             if manifest["release_status"] == "released" and manifest["document_status"] == "released":
+                public_html = html_page(**page_args, base=page["base"])
                 public_target = BUILD / "site" / relative
                 public_target.parent.mkdir(parents=True, exist_ok=True)
-                public_target.write_text(page_html, encoding="utf-8")
+                public_target.write_text(public_html, encoding="utf-8")
         write_json(BUILD / "site" / "data" / "metrics.json", {"framework_id": framework["id"], "version": framework["version"], "metrics": metrics})
         write_json(BUILD / "site" / "data" / "methods.json", {"framework_id": framework["id"], "version": framework["version"], "methods": methods})
         write_json(BUILD / "site" / "data" / "publications.json", export_publications_index(publication_records))
