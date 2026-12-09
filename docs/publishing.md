@@ -26,7 +26,7 @@ For a separate Zenodo preprint deposit, run:
 
 **Catalogue:** `/publications/`
 
-The publication registry is `data/publications.json`. It points to one manifest per publication record. Each manifest defines the title, version, status, web slug, optional PDF export, and any separate archive metadata. The publication body is generated from the canonical framework, metric, method, and reference records; it is not manually maintained as a second copy.
+The publication registry is `data/publications.json`. It points to one manifest per publication record. Each manifest defines the title, version, status, web slug, optional PDF export, and any separate archive metadata. The publication body is generated from the canonical methodology, metric, method, and reference records; it is not manually maintained as a second copy.
 
 The build always creates a review preview under `build/previews/publications/`. A page is copied into the public frontend only when both `document_status` and `release_status` are explicitly set to `released`. Unreleased records remain visible in the Publications catalogue with their current status, but do not expose a public article URL.
 
