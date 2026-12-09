@@ -84,6 +84,8 @@ class EditorialPipelineTests(unittest.TestCase):
             "evidence_package_sha256": self.evidence["package_sha256"],
             "draft_sha256": editorial.sha256_bytes(editorial.canonical_json(draft).encode("utf-8")),
             "reviewer": "Independent reviewer",
+            "reviewer_type": "human",
+            "independence_basis": "Separate reviewer with no authorship role in this manuscript.",
             "reviewed_at": "2026-12-09T05:00:00+01:00",
             "review_status": "complete",
             "findings": [],
@@ -96,6 +98,38 @@ class EditorialPipelineTests(unittest.TestCase):
         editorial.validate_review(self.evidence, draft, review)
         review["reviewer"] = "Daniel Beránek"
         with self.assertRaisesRegex(ValueError, "independent"):
+            editorial.validate_review(self.evidence, draft, review)
+
+    def test_tampered_evidence_package_is_rejected(self):
+        evidence = copy.deepcopy(self.evidence)
+        evidence["framework"]["title"] = "Tampered"
+        with self.assertRaisesRegex(ValueError, "digest is invalid"):
+            editorial.verify_evidence_integrity(evidence)
+
+    def test_change_log_cannot_cite_unknown_source(self):
+        draft = self.valid_draft()
+        draft["editorial_change_log"][0]["source_refs"] = ["data/not-in-evidence.json"]
+        with self.assertRaisesRegex(ValueError, "absent from the evidence package"):
+            editorial.validate_draft(self.evidence, draft)
+
+    def test_duplicate_claim_audit_rows_are_rejected(self):
+        draft = self.valid_draft()
+        review = {
+            "schema_version": "1.0.0",
+            "evidence_package_sha256": self.evidence["package_sha256"],
+            "draft_sha256": editorial.sha256_bytes(editorial.canonical_json(draft).encode("utf-8")),
+            "reviewer": "Independent reviewer",
+            "reviewer_type": "human",
+            "independence_basis": "Separate reviewer.",
+            "reviewed_at": "2026-12-09T05:00:00+01:00",
+            "review_status": "complete",
+            "findings": [],
+            "claim_audit": [
+                {"claim_id": "C-001", "disposition": "supported", "rationale": "Checked."},
+                {"claim_id": "C-001", "disposition": "supported", "rationale": "Duplicate."}
+            ],
+        }
+        with self.assertRaisesRegex(ValueError, "Every draft claim"):
             editorial.validate_review(self.evidence, draft, review)
 
 
