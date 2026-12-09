@@ -4,7 +4,7 @@ All notable changes to DIO-MF are documented here.
 
 ## [0.1.0] — 2026-12-08
 
-Initial standalone research-framework draft.
+Initial standalone research-methodology draft.
 
 - Established the multi-metric, non-composite and configuration-oriented foundations.
 - Defined the initial architecture and structural, narrative, and relational representation layers.

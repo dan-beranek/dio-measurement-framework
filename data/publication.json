@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "id": "dio-mf-preprint",
   "version": "0.1.0",
-  "title": "DIO Measurement Framework",
+  "title": "DIO Measurement Methodology",
   "subtitle": "A Multi-Metric Methodology for Observing Digital Identity Configurations",
   "document_status": "in_development",
   "release_status": "not_released",

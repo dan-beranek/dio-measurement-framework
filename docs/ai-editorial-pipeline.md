@@ -4,7 +4,7 @@
 
 AI is an editorial instrument, not an autonomous author of record, research validator, rights reviewer, or publisher. The pipeline separates deterministic evidence extraction from model-assisted composition and independent criticism. It does not call a provider, publish a page, create a release, deposit to Zenodo, or assign a DOI.
 
-The canonical JSON records remain the source of truth for framework definitions, metric and method specifications, references, equations, statuses, and publication state.
+The canonical JSON records remain the source of truth for methodology definitions, metric and method specifications, references, equations, statuses, and publication state.
 
 ## Stages
 

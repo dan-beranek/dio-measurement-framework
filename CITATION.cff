@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use DIO-MF source data or build tooling, please cite the version of the repository that you used."
-title: "DIO Measurement Framework (DIO-MF)"
+title: "DIO Measurement Methodology (DIO-MF)"
 authors:
   - family-names: "Beránek"
     given-names: "Daniel"

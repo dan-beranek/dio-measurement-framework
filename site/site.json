@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "site_id": "measurement-framework",
-  "site_name": "DIO Measurement Framework",
+  "site_name": "DIO Measurement Methodology",
   "site_url": "https://method.danielberanek.cz/",
   "design_system": {
     "name": "DIO/ODI Reference Model site system",

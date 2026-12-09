@@ -17,11 +17,11 @@ def _url(path):
 def render_head(site_config, title, description, canonical_path, page_type="WebPage"):
     name = site_config["site_name"]
     canonical = _url(canonical_path)
-    desc = description or "DIO Measurement Framework: a multi-metric methodology for observing digital identity configurations."
+    desc = description or "DIO Measurement Methodology: digital identity metrics, measurement constructs, computational methods, and cross-metric pattern analysis."
     graph = [
         {"@type":"WebSite","@id":SITE+"/#website","url":SITE+"/","name":name,"inLanguage":"en","publisher":{"@id":AUTHOR}},
         {"@type":"Person","@id":AUTHOR,"name":"Daniel Beránek","url":"https://danielberanek.cz/","sameAs":["https://orcid.org/0009-0004-0050-0264","https://danielberanek.cz/manifest-dio/"]},
-        {"@type":"CreativeWork","@id":SITE+"/#framework","name":"DIO Measurement Framework","alternateName":"DIO-MF","url":SITE+"/","description":"A multi-metric methodology for observing digital identity configurations.","author":{"@id":AUTHOR},"isPartOf":{"@id":"https://danielberanek.cz/manifest-dio/"},"about":[{"@type":"Thing","name":"Digital Identity Optimization"},{"@type":"Thing","name":"Ontology of Digital Identity"},{"@type":"Thing","name":"Digital identity measurement"}],"identifier":[{"@type":"PropertyValue","propertyID":"GitHub repository","value":"https://github.com/dan-beranek/dio-measurement-framework"}]},
+        {"@type":"CreativeWork","@id":SITE+"/#framework","name":"DIO Measurement Methodology","alternateName":"DIO-MF","url":SITE+"/","description":"A multi-metric methodology for observing digital identity configurations.","author":{"@id":AUTHOR},"isPartOf":{"@id":"https://danielberanek.cz/manifest-dio/"},"about":[{"@type":"Thing","name":"Digital Identity Optimization"},{"@type":"Thing","name":"Ontology of Digital Identity"},{"@type":"Thing","name":"Digital identity measurement"}],"identifier":[{"@type":"PropertyValue","propertyID":"GitHub repository","value":"https://github.com/dan-beranek/dio-measurement-framework"}]},
         {"@type":page_type,"@id":canonical+"#webpage","url":canonical,"name":title,"description":desc,"inLanguage":"en","isPartOf":{"@id":SITE+"/#website"},"about":{"@id":SITE+"/#framework"},"author":{"@id":AUTHOR},"publisher":{"@id":AUTHOR},"primaryImageOfPage":{"@type":"ImageObject","url":OG_IMAGE}}
     ]
     payload = json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False,separators=(",",":")).replace("</","<\\/")
@@ -62,15 +62,15 @@ def generate_discovery(framework, metrics, methods, site_config, publication_rec
     pubs_url=_url("/data/publications.json")
     framework_url=_url("/")
     entries=[
-      {"@context":"https://agenticresourcediscovery.org/context/v1","identifier":"urn:air:method.danielberanek.cz:framework:dio-mf","displayName":"DIO Measurement Framework","type":"text/html","url":framework_url,"description":framework["abstract"],"version":framework["version"],"tags":["DIO","DIO-MF","digital identity","measurement framework","multi-metric methodology","cross-metric pattern analysis"]},
+      {"@context":"https://agenticresourcediscovery.org/context/v1","identifier":"urn:air:method.danielberanek.cz:framework:dio-mf","displayName":"DIO Measurement Methodology","type":"text/html","url":framework_url,"description":framework["abstract"],"version":framework["version"],"tags":["DIO","DIO-MF","digital identity","measurement methodology","multi-metric methodology","cross-metric pattern analysis"]},
       {"@context":"https://agenticresourcediscovery.org/context/v1","identifier":"urn:air:method.danielberanek.cz:dataset:dio-mf-metrics","displayName":"DIO-MF Metric Specifications","type":"application/json","url":metric_url,"description":f"Canonical machine-readable collection of {len(metrics)} provisional metric specifications, including observation targets, equations, inputs, calculation procedures, outputs and interpretation boundaries.","version":framework["version"],"tags":["DIO-MF","metrics","measurement","digital identity"]},
       {"@context":"https://agenticresourcediscovery.org/context/v1","identifier":"urn:air:method.danielberanek.cz:dataset:dio-mf-methods","displayName":"DIO-MF Mathematical and Computational Methods","type":"application/json","url":methods_url,"description":f"Machine-readable catalogue of {len(methods)} mathematical and computational methods used by DIO-MF metrics.","version":framework["version"],"tags":["DIO-MF","methods","computation","measurement"]},
       {"@context":"https://agenticresourcediscovery.org/context/v1","identifier":"urn:air:method.danielberanek.cz:registry:dio-mf-publications","displayName":"DIO-MF Publications Registry","type":"application/json","url":pubs_url,"description":"Registry of versioned web-first DIO-MF publications and their release status.","tags":["DIO-MF","publications","preprint","research outputs"]},
       {"@context":"https://agenticresourcediscovery.org/context/v1","identifier":"urn:air:danielberanek.cz:mcp:dio-odi-reference","displayName":"DIO/ODI MCP Reference Service","type":"application/mcp-server-card+json","url":"https://mcp.danielberanek.cz/mcp/server-card","description":"Related read-only MCP service exposing the DIO/ODI Reference Model, vocabulary and selected application mappings.","tags":["DIO/ODI","MCP","reference model"]}
     ]
-    catalog={"specVersion":"0.9","host":{"displayName":"DIO Measurement Framework","identifier":"method.danielberanek.cz","documentationUrl":SITE+"/"},"entries":[{k:v for k,v in e.items() if k!="_context" and k!="@context"} for e in entries]}
+    catalog={"specVersion":"0.9","host":{"displayName":"DIO Measurement Methodology","identifier":"method.danielberanek.cz","documentationUrl":SITE+"/"},"entries":[{k:v for k,v in e.items() if k!="_context" and k!="@context"} for e in entries]}
     llms=[
-      "# DIO Measurement Framework (DIO-MF)","",
+      "# DIO Measurement Methodology (DIO-MF)","",
       "> A multi-metric methodology for observing, describing, comparing, and researching digital identity configurations. Maintained by Daniel Beránek.","",
       "## Canonical entry points","",
       f"- Overview: {SITE}/",
@@ -82,7 +82,7 @@ def generate_discovery(framework, metrics, methods, site_config, publication_rec
       "- DIO/ODI Reference Model and vocabulary: https://vocab.danielberanek.cz/",
       "- DIO/ODI MCP: https://mcp.danielberanek.cz/",
       "- Full machine-readable context: "+SITE+"/llms-full.txt","",
-      "## Framework","",
+      "## Methodology","",
       f"- Version: {framework['version']} (status: {framework['status']})",
       f"- Title: {framework['title']}",
       f"- Subtitle: {framework['subtitle']}",

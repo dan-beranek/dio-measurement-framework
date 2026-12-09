@@ -193,10 +193,10 @@ def render_readme(framework, metrics):
         f"**{framework['subtitle']}**", "",
         "## Methodological principle", "",
         f"> **{framework['principle']['cs']}**", "", f"> {framework['principle']['en']}", "",
-        framework["abstract"], "", "## Explore the framework", "",
+        framework["abstract"], "", "## Explore the methodology", "",
         "- Metric catalogue: individual metric specifications, equations, legends, interpretation, context, and open questions.",
         "- Methods catalogue: mathematical and computational methods, distinct from metrics.",
-        "- Framework architecture: research orientation, identity layers, and analytical structure.",
+        "- Methodology architecture: research orientation, identity layers, and analytical structure.",
         "- Canonical JSON source: data/framework.json, data/metrics/, data/methods.json, data/publications.json, and the publication manifests it references.",
         "- Publications: versioned web-first preprints generated from canonical source data; PDF is an optional export. See docs/publishing.md.",
         "- Rights and licensing review: docs/rights-and-licensing.md — an explicit, scope-bound checkpoint before publication.", "",
@@ -224,7 +224,7 @@ def render_paper(framework, metrics, methods, references, publication):
         f"**Version:** {publication['version']}  ", "**Document status:** Methodological preprint draft", "",
         "## Methodological Principle", "", f"> **{framework['principle']['cs']}**", "",
         f"> {framework['principle']['en']}", "",
-        "DIO-MF is not a single-index model. It is a multi-metric measurement and analytical framework in which metric configurations and relationships across metric outputs constitute primary objects of observation and research.", "",
+        "DIO-MF is not a single-index model. It is a multi-metric measurement and analytical methodology in which metric configurations and relationships across metric outputs constitute primary objects of observation and research.", "",
         "## Abstract", "", framework["abstract"], "", "## Scope and research orientation", ""
     ]
     for item in framework["research_orientations"]:
@@ -236,7 +236,7 @@ def render_paper(framework, metrics, methods, references, publication):
         parts += [f"## {section['title']}", "", section["body"], ""]
         if section["id"] == "measurement-object":
             parts += [
-                "### Core measurement objects", "", "| Object | Role in the framework |", "|---|---|",
+                "### Core measurement objects", "", "| Object | Role in the methodology |", "|---|---|",
                 "| Entity | The referent whose identity is being studied. |",
                 "| Representation | A source-dependent expression or portrayal of an entity. |",
                 "| Identity element | An identifiable claim, attribute, name, description, role, or identifier. |",
@@ -275,7 +275,7 @@ def render_paper(framework, metrics, methods, references, publication):
             parts += ["$$", method["formula"], "$$", ""]
         parts += ["Methodological considerations:", md_list(method["considerations"]), ""]
     parts += ["## References and related DIO/ODI works", "",
-              "The initial reference registry records the DIO/ODI framework relationship. Individual metric constructs and calculation methods require targeted literature review before this draft is treated as a literature-grounded or empirically validated methodology.", ""]
+              "The initial reference registry records the DIO/ODI research-corpus relationship. Individual metric constructs and calculation methods require targeted literature review before this draft is treated as a literature-grounded or empirically validated methodology.", ""]
     for reference in references:
         doi = " https://doi.org/" + reference["doi"] if reference.get("doi") else ""
         parts.append(f"- {reference['authors'][0]} ({reference['year']}). *{reference['title']}*. {reference['url']}.{doi}")
@@ -331,13 +331,13 @@ def render_project_navigation(site_config, base, active_page):
         if item.get("external"):
             attrs.extend(['target="_blank"', 'rel="noopener noreferrer"'])
         links.append(f'<a {" ".join(attrs)}>{html.escape(item["label"])}</a>')
-    return '<nav class="project-nav" aria-label="DIO-MF navigation">' + "".join(links) + "</nav>"
+    return '<nav class="project-nav" aria-label="DIO methodology navigation">' + "".join(links) + "</nav>"
 
 
 def html_page(title, body, site_config, active_page, canonical_path, base=".", description=None, head_extra="", body_class="page--home"):
     canonical_url = html.escape(site_config["site_url"].rstrip("/") + canonical_path, quote=True)
     page_description = html.escape(
-        description or "DIO Measurement Framework: a multi-metric methodology for observing digital identity configurations.",
+        description or "DIO Measurement Methodology: digital identity metrics, measurement constructs, computational methods, and cross-metric pattern analysis.",
         quote=True,
     )
     page_type = (
@@ -351,14 +351,14 @@ def html_page(title, body, site_config, active_page, canonical_path, base=".", d
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{page_description}">
 <meta name="theme-color" content="#111113">
-<title>{html.escape(title)} | DIO-MF</title><link rel="canonical" href="{canonical_url}"><link rel="stylesheet" href="{base}/assets/site.css">
+<title>{html.escape(title)} | DIO Methodology</title><link rel="canonical" href="{canonical_url}"><link rel="stylesheet" href="{base}/assets/site.css">
 {metadata_head}
 {head_extra}
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head>
 <body class="page {html.escape(body_class, quote=True)}">
 <header class="mf-header">{render_primary_navigation(site_config)}{render_project_navigation(site_config, base, active_page)}</header>
 <main class="portal-main mf-main">{body}</main>
-<footer class="portal-footer mf-footer"><span>{html.escape(site_config["site_name"])} · Methodological framework</span><a href="https://danielberanek.cz/manifest-dio/">DIO/ODI research corpus</a></footer>
+<footer class="portal-footer mf-footer"><span>{html.escape(site_config["site_name"])} · Measurement methodology</span><a href="https://danielberanek.cz/manifest-dio/">DIO/ODI research corpus</a></footer>
 </body></html>"""
 
 
@@ -375,7 +375,7 @@ def render_site(framework, metrics, methods, site_config, publication_registry, 
     orientations = "".join(f'<section><p class="eyebrow">{html.escape(item["title"])}</p><p>{html.escape(item["description"])}</p></section>' for item in framework["research_orientations"])
     layers = "".join(f'<article><h3>{html.escape(item["title"])}</h3><p>{html.escape(item["description"])}</p></article>' for item in framework["identity_layers"])
     body = hero + f'<section><h2>Complementary observations, not one index</h2><p>{len(metrics)} initial metric specifications</p><div class="mf-grid">{"".join(cards)}</div></section><div class="mf-two-col">{orientations}</div><section><h2>Identity representation layers</h2><div class="mf-layer-grid">{layers}</div></section><section class="mf-note"><h2>Specification maturity</h2><p>Catalogue inclusion does not imply empirical validation. Each metric records its own status, inputs, calculation approach, interpretation boundaries, and open questions.</p></section>'
-    output["index.html"] = html_page(framework["title"], body, site_config, "overview", "/")
+    output["index.html"] = html_page(framework["title"], body, site_config, "overview", "/", description="DIO Measurement Methodology: digital identity metrics, semantic alignment, entity disambiguation, graph structure, retrieval quality, and cross-metric analysis.")
     metrics_body = (
         render_page_hero(
             "Metric architecture",
@@ -385,7 +385,7 @@ def render_site(framework, metrics, methods, site_config, publication_registry, 
         + '<div class="metric-list" aria-label="Metric specifications">' + "".join(rows) + "</div>"
     )
     output["metrics/index.html"] = html_page(
-        "Metric catalogue", metrics_body, site_config, "metrics", "/metrics/", ".."
+        "Digital Identity Metrics", metrics_body, site_config, "metrics", "/metrics/", "..", description=f"{len(metrics)} DIO measurement metrics covering semantic alignment, disambiguation, graph structure, retrieval quality, invariance, and cross-layer consistency."
     )
     for metric in metrics:
         latex = metric["equation"].get("latex")
@@ -403,7 +403,7 @@ def render_site(framework, metrics, methods, site_config, publication_registry, 
             f'<section><h2>Related metrics and methods</h2><p><strong>Metrics:</strong> {html.escape(", ".join(metric["related_metrics"]))}</p><p><strong>Methods:</strong> {html.escape(", ".join(metric["methods"]))}</p><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in metric["cross_metric_questions"])}</ul></section>'
             f'<section><h2>Open specification questions</h2><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in metric["open_questions"])}</ul></section>'
         )
-        output[f"metrics/{metric['slug']}/index.html"] = html_page(metric["name"], body, site_config, "metrics", f"/metrics/{metric['slug']}/", "../..")
+        output[f"metrics/{metric['slug']}/index.html"] = html_page(f"{metric['name']} ({metric['id']})", body, site_config, "metrics", f"/metrics/{metric['slug']}/", "../..", description=(f"{metric['name']}: {metric['summary']}")[:160].rsplit(" ", 1)[0])
     method_sections = []
     for method in methods:
         formula = render_math_equation(method["formula"]) if method.get("formula") else ""
@@ -417,7 +417,7 @@ def render_site(framework, metrics, methods, site_config, publication_registry, 
         + "".join(method_sections)
     )
     output["methods/index.html"] = html_page(
-        "Methods catalogue", methods_body, site_config, "methods", "/methods/", ".."
+        "Mathematical and Computational Methods", methods_body, site_config, "methods", "/methods/", "..", description="Mathematical, statistical, information-theoretic, vector, graph, and retrieval methods used to calculate and interpret DIO digital identity metrics."
     )
     publications_body = render_publications_index_content(publication_registry, publication_records)
     output["publications/index.html"] = html_page(
