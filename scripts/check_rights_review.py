@@ -54,6 +54,13 @@ def load_and_validate():
         raise ValueError("Duplicate publication target identifiers in rights-review.json.")
 
     known_assets = set(asset_ids)
+    for asset in manifest["assets"]:
+        external_ids = [item["id"] for item in asset["review"]["external_materials"]]
+        if len(external_ids) != len(set(external_ids)):
+            raise ValueError(
+                f"Duplicate external material identifiers in asset {asset['id']}."
+            )
+
     for target in manifest["targets"]:
         unknown = set(target["required_assets"]) - known_assets
         if unknown:
@@ -102,6 +109,9 @@ def asset_review_profile_digest(asset):
         "license_decision": review["license_decision"],
         "license_identifier": review["license_identifier"],
         "license_notes": review["license_notes"],
+        "external_materials": sorted(
+            review["external_materials"], key=lambda item: item["id"]
+        ),
         "review_trigger": review["review_trigger"],
     }
     return canonical_digest(profile)
