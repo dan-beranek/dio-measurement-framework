@@ -23,7 +23,8 @@
         "reviewed_at": "2026-12-09T02:34:40+01:00",
         "approved_content_digest": "1a481e5f43fd08e54fc22387dcacacf6039506be3a7a72459e7071b62c9f312d",
         "approved_scope_digest": "52e943ed7bf50d5af79710b4563bdb134cdbf8f6954f918100f046865bf25147",
-        "review_trigger": "none"
+        "review_trigger": "none",
+        "external_materials": []
       }
     },
     {
@@ -48,7 +49,8 @@
         "reviewed_at": "2026-12-09T02:34:40+01:00",
         "approved_content_digest": "53ec6fdea9e9f64d436a8edef6a3804fca477d97168eb11e133ce20ea4f528ad",
         "approved_scope_digest": "0ed9495a7f7d68f7a70a16f1acde586dc639bd045c16515edc0c1b9496677db9",
-        "review_trigger": "none"
+        "review_trigger": "none",
+        "external_materials": []
       }
     },
     {
@@ -75,7 +77,33 @@
         "reviewed_at": null,
         "approved_content_digest": null,
         "approved_scope_digest": null,
-        "review_trigger": "none"
+        "review_trigger": "none",
+        "external_materials": [
+          {
+            "id": "github-actions",
+            "kind": "tooling",
+            "source": "actions/checkout, actions/setup-python, actions/upload-artifact, actions/upload-pages-artifact, actions/deploy-pages, and softprops/action-gh-release referenced by .github/workflows/*.yml",
+            "use": "CI, build, Pages deployment, and source-release automation. Action source is fetched by GitHub Actions and is not vendored in this repository.",
+            "license": "MIT",
+            "distribution": "external workflow reference; not vendored"
+          },
+          {
+            "id": "python-jsonschema",
+            "kind": "dependency",
+            "source": "jsonschema>=4.23,<5 in requirements.txt",
+            "use": "JSON Schema validation for canonical data and the Rights Review manifest.",
+            "license": "MIT",
+            "distribution": "build-time Python dependency; not vendored"
+          },
+          {
+            "id": "mathjax",
+            "kind": "dependency",
+            "source": "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js",
+            "use": "Browser-side rendering of TeX equations in generated frontend pages.",
+            "license": "Apache-2.0",
+            "distribution": "runtime CDN reference; not vendored"
+          }
+        ]
       }
     },
     {
@@ -99,7 +127,8 @@
         "reviewed_at": "2026-12-09T02:34:40+01:00",
         "approved_content_digest": "a16dacdb727f003528d509086a820dd53085657ae3a2aa0de44a64f9c82005d9",
         "approved_scope_digest": "8c4390f62a56d2ca24105a4031c13887bb2eae89125773332a625afca28622b4",
-        "review_trigger": "none"
+        "review_trigger": "none",
+        "external_materials": []
       }
     },
     {
@@ -121,7 +150,8 @@
         "reviewed_at": "2026-12-09T02:34:40+01:00",
         "approved_content_digest": "6a10d26212e673ce042c37e1e2c35f05a3f7b91a308dfef8ba2140e63b757d3d",
         "approved_scope_digest": "5e8a845e4109ee2a5026b252c5279de21a64caf6741ded082b501e1b26c81c9c",
-        "review_trigger": "none"
+        "review_trigger": "none",
+        "external_materials": []
       }
     }
   ],
