@@ -46,6 +46,27 @@ class GeneratedFrontendTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertNotIn("index.html", document)
 
+    def test_primary_navigation_links_resolve_to_vocab_domain(self):
+        navigation = build_script.render_primary_navigation(build_script.load_site_config())
+        expected_urls = [
+            "https://vocab.danielberanek.cz/",
+            "https://vocab.danielberanek.cz/dio-odi/",
+            "https://vocab.danielberanek.cz/mappings/",
+            "https://vocab.danielberanek.cz/metadata/",
+            "https://vocab.danielberanek.cz/research-genealogy/",
+            "https://vocab.danielberanek.cz/external-reception/",
+            "https://vocab.danielberanek.cz/semantic-change-feed/",
+            "https://method.danielberanek.cz/",
+            "https://mcp.danielberanek.cz/",
+            "https://danielberanek.cz/manifest-dio/",
+        ]
+        for url in expected_urls:
+            with self.subTest(url=url):
+                self.assertIn(f'href="{url}"', navigation)
+        self.assertNotIn('href="/dio-odi/"', navigation)
+        self.assertNotIn('href="/mappings/"', navigation)
+        self.assertIn('aria-current="page"', navigation)
+
     def test_canonical_urls_use_directory_routes(self):
         self.assertIn('href="https://method.danielberanek.cz/"', self.pages["index.html"])
         self.assertIn('href="https://method.danielberanek.cz/metrics/"', self.pages["metrics/index.html"])
