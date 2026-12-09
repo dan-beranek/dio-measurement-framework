@@ -63,6 +63,8 @@ class WebPublicationTests(unittest.TestCase):
         self.assertIn("Initial metric catalogue", page["body"])
         self.assertIn("@type", page["head_extra"])
         self.assertIn("ScholarlyArticle", page["head_extra"])
+        self.assertEqual(page["body"].count('id="development"'), 1)
+        self.assertIn('id="next-steps"', page["body"])
 
     def test_math_is_escaped_for_html_before_mathjax(self):
         page = render_publication_page_content(
