@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -66,7 +67,8 @@ def build_evidence_package() -> dict:
         "schema_version": "1.0.0",
         "pipeline_version": PIPELINE_VERSION,
         "framework_version": framework["version"],
-        "generated_from_commit": None,
+        "generated_from_commit": os.environ.get("GITHUB_SHA"),
+        "source_repository": "https://github.com/dan-beranek/dio-measurement-framework",
         "sources": sources,
         "framework": framework,
         "metrics": metrics,
