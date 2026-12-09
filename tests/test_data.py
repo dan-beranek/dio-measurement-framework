@@ -5,6 +5,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import build as build_script
 
 class CanonicalDataTests(unittest.TestCase):
     def test_schema_and_references_validate(self):
@@ -26,6 +28,39 @@ class CanonicalDataTests(unittest.TestCase):
         data = json.loads((ROOT / "data" / "publication.json").read_text(encoding="utf-8"))
         self.assertEqual(data["release_status"], "not_released")
         self.assertFalse(data["archive"]["enabled"])
+
+
+
+class GeneratedFrontendTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        framework, metrics, methods, _, _ = build_script.load_and_validate()
+        site_config = build_script.load_site_config()
+        generated = build_script.render_site(framework, metrics, methods, site_config)
+        cls.pages = {path: content for path, content in generated.items() if path.endswith(".html")}
+
+    def test_internal_frontend_links_do_not_expose_index_html(self):
+        for path, document in self.pages.items():
+            with self.subTest(path=path):
+                self.assertNotIn("index.html", document)
+
+    def test_canonical_urls_use_directory_routes(self):
+        self.assertIn('href="https://method.danielberanek.cz/"', self.pages["index.html"])
+        self.assertIn('href="https://method.danielberanek.cz/metrics/"', self.pages["metrics/index.html"])
+        self.assertIn('href="https://method.danielberanek.cz/methods/"', self.pages["methods/index.html"])
+        metric_page = self.pages["metrics/semantic-coherence-index/index.html"]
+        self.assertIn(
+            'href="https://method.danielberanek.cz/metrics/semantic-coherence-index/"',
+            metric_page
+        )
+
+    def test_mathjax_equations_escape_html_angle_brackets(self):
+        sci_page = self.pages["metrics/semantic-coherence-index/index.html"]
+        self.assertIn(r"\\sum_{i&lt;j}", sci_page)
+        self.assertNotIn(r"\\sum_{i<j}", sci_page)
+        escaped = build_script.render_math_equation(r"x_i<x_j")
+        self.assertIn(r"x_i&lt;x_j", escaped)
+
 
 if __name__ == "__main__":
     unittest.main()
