@@ -12,7 +12,8 @@
     "archive",
     "doi",
     "web_publication",
-    "pdf_export"
+    "pdf_export",
+    "published_at"
   ],
   "properties": {
     "schema_version": {
