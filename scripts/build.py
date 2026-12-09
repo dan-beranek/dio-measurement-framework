@@ -59,6 +59,146 @@ def write_json(path: Path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+
+KEYWORD_CHUNK_ORDER = [
+    "C0_identity_invariant",
+    "C1_reconstruction_environments",
+    "C2_work_positioning",
+    "C3_reconstruction_mechanics",
+    "C4_k6",
+    "C5_failures_robustness",
+    "C6_machine_readable_representation",
+]
+
+
+def load_keyword_surface_profiles(site_config):
+    """Resolve the pinned canonical C0-C6 registry projection for public pages."""
+    snapshot = read_json(DATA / "keyword_surface_profiles.json")
+    source = snapshot.get("source", {})
+    if snapshot.get("schema_version") != "1.0.0":
+        raise ValueError("Unsupported keyword surface snapshot schema.")
+    if source.get("registry_status") != "canonical-approved":
+        raise ValueError("The pinned DIO/ODI keyword registry is not canonical-approved.")
+    if source.get("registry_version") != "2.12.0":
+        raise ValueError("Unexpected canonical keyword registry version.")
+    if len(source.get("source_sha256", "")) != 64 or any(
+        ch not in "0123456789abcdef" for ch in source.get("source_sha256", "")
+    ):
+        raise ValueError("The pinned canonical keyword registry SHA-256 is invalid.")
+    if len(source.get("source_commit", "")) != 40:
+        raise ValueError("The pinned canonical keyword registry commit is invalid.")
+
+    profiles = snapshot.get("surface_profiles", {})
+    if len(profiles) != 16:
+        raise ValueError(f"Expected 16 methodology page keyword profiles; found {len(profiles)}.")
+    chunks = snapshot.get("chunks", {})
+    base_url = site_config["site_url"].rstrip("/")
+    by_path, artifacts = {}, []
+    used_page_keys, used_urls = set(), set()
+
+    for profile_id, profile in profiles.items():
+        if profile.get("status") != "canonical-approved" or profile.get("scope") != "derived-public-webpage":
+            raise ValueError(f"{profile_id}: surface profile is not canonical-approved for a public webpage.")
+        surface = profile.get("surface", {})
+        if surface.get("repository") != "dan-beranek/dio-measurement-framework":
+            raise ValueError(f"{profile_id}: profile is assigned to the wrong repository.")
+        paths, urls = surface.get("paths"), surface.get("urls")
+        if not isinstance(paths, list) or len(paths) != 1 or not isinstance(urls, list) or len(urls) != 1:
+            raise ValueError(f"{profile_id}: exactly one page path and canonical URL are required.")
+        path, page_url = paths[0], urls[0]
+        if path == "index.html":
+            expected_url = base_url + "/"
+        elif isinstance(path, str) and path.endswith("/index.html"):
+            expected_url = base_url + "/" + path[:-len("index.html")]
+        else:
+            raise ValueError(f"{profile_id}: page path must point to an index.html file.")
+        if page_url != expected_url:
+            raise ValueError(f"{profile_id}: path/URL binding mismatch: {path} -> {page_url}.")
+        page_key = surface.get("page_key")
+        if not page_key or page_key in used_page_keys or page_url in used_urls or path in by_path:
+            raise ValueError(f"{profile_id}: duplicate or missing page identity.")
+        used_page_keys.add(page_key)
+        used_urls.add(page_url)
+
+        selectors = profile.get("chunks", {})
+        if set(selectors) != set(KEYWORD_CHUNK_ORDER):
+            raise ValueError(f"{profile_id}: chunk selectors must exactly match C0-C6.")
+        if selectors.get("C0_identity_invariant") != "all":
+            raise ValueError(f"{profile_id}: C0 must be exported in full and first.")
+        if not isinstance(selectors.get("C1_reconstruction_environments"), list):
+            raise ValueError(f"{profile_id}: C1 must be an explicit ordered selection.")
+        if selectors.get("C4_k6") not in ("all", "none"):
+            raise ValueError(f"{profile_id}: K6 must be complete or absent.")
+
+        resolved, resolved_chunks, seen = [], {}, set()
+        for chunk_name in KEYWORD_CHUNK_ORDER:
+            canonical_terms = chunks.get(chunk_name, {}).get("terms")
+            if not isinstance(canonical_terms, list):
+                raise ValueError(f"{profile_id}: canonical chunk {chunk_name} is missing.")
+            selector = selectors[chunk_name]
+            if selector == "all":
+                selected = list(canonical_terms)
+            elif selector == "none":
+                selected = []
+            elif isinstance(selector, list):
+                selected = selector
+                if chunk_name != "C2_work_positioning":
+                    positions = [canonical_terms.index(term) if term in canonical_terms else -1 for term in selected]
+                    if -1 in positions or positions != sorted(positions) or len(set(selected)) != len(selected):
+                        raise ValueError(f"{profile_id}: {chunk_name} violates canonical term order or membership.")
+                elif len({term.casefold() for term in selected}) != len(selected):
+                    raise ValueError(f"{profile_id}: C2 contains duplicate terms.")
+            else:
+                raise ValueError(f"{profile_id}: invalid selector for {chunk_name}.")
+            resolved_chunks[chunk_name] = selected
+            for term in selected:
+                folded = term.casefold()
+                if folded not in seen:
+                    seen.add(folded)
+                    resolved.append(term)
+
+        c0 = set(chunks["C0_identity_invariant"]["terms"])
+        rationales = profile.get("term_rationales", {})
+        required = set(resolved) - c0
+        if set(rationales) != required or any(not str(rationales.get(term, "")).strip() for term in required):
+            raise ValueError(f"{profile_id}: rationale coverage does not match the resolved keyword sequence.")
+        if len(resolved) != len({term.casefold() for term in resolved}):
+            raise ValueError(f"{profile_id}: resolved keyword sequence contains duplicates.")
+
+        artifact = {
+            "id": profile_id,
+            "page_key": page_key,
+            "path": path,
+            "url": page_url,
+            "purpose": profile.get("purpose", ""),
+            "scope": profile.get("scope"),
+            "keyword_chunks": resolved_chunks,
+            "keywords": resolved,
+            "keyword_rationales": rationales,
+            "profile_status": profile.get("status"),
+            "registry_version": source["registry_version"],
+        }
+        by_path[path] = {
+            "profile_id": profile_id,
+            "registry_version": source["registry_version"],
+            "keywords": resolved,
+        }
+        artifacts.append(artifact)
+
+    artifacts.sort(key=lambda item: item["url"])
+    manifest = {
+        "schema_version": "1.0.0",
+        "site": {
+            "id": base_url + "/#website",
+            "url": base_url + "/",
+            "name": site_config["site_name"],
+            "repository": "dan-beranek/dio-measurement-framework",
+        },
+        "keyword_registry": source,
+        "artifacts": artifacts,
+    }
+    return {"by_path": by_path, "manifest": manifest}
+
 def md_list(items):
     return "\n".join(f"- {item}" for item in items) if items else "_Not specified._"
 
@@ -334,7 +474,7 @@ def render_project_navigation(site_config, base, active_page):
     return '<nav class="project-nav" aria-label="DIO methodology navigation">' + "".join(links) + "</nav>"
 
 
-def html_page(title, body, site_config, active_page, canonical_path, base=".", description=None, head_extra="", body_class="page--home"):
+def html_page(title, body, site_config, active_page, canonical_path, base=".", description=None, head_extra="", body_class="page--home", keyword_metadata=None):
     canonical_url = html.escape(site_config["site_url"].rstrip("/") + canonical_path, quote=True)
     page_description = html.escape(
         description or "DIO Measurement Methodology: digital identity metrics, measurement constructs, computational methods, and cross-metric pattern analysis.",
@@ -346,7 +486,7 @@ def html_page(title, body, site_config, active_page, canonical_path, base=".", d
         "CollectionPage" if canonical_path in ("/metrics/", "/methods/", "/publications/") else
         "WebPage"
     )
-    metadata_head = render_head(site_config, title, description, canonical_path, page_type)
+    metadata_head = render_head(site_config, title, description, canonical_path, page_type, keyword_metadata=keyword_metadata)
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{page_description}">
@@ -365,8 +505,10 @@ def html_page(title, body, site_config, active_page, canonical_path, base=".", d
 CSS = (ROOT / "site" / "site.css").read_text(encoding="utf-8")
 
 
-def render_site(framework, metrics, methods, site_config, publication_registry, publication_records):
+def render_site(framework, metrics, methods, site_config, publication_registry, publication_records, keyword_profiles=None):
     output = {}
+    keyword_profiles = keyword_profiles or load_keyword_surface_profiles(site_config)
+    page_profiles = keyword_profiles["by_path"]
     cards, rows = [], []
     for metric in metrics:
         cards.append(f'<a class="metric-card" href="metrics/{metric["slug"]}/"><span class="metric-id">{html.escape(metric["id"])}</span><span class="status">{html.escape(STATUS[metric["status"]])}</span><h3>{html.escape(metric["name"])}</h3><p>{html.escape(metric["summary"])}</p><small>{html.escape(metric["area"])}</small></a>')
@@ -375,7 +517,7 @@ def render_site(framework, metrics, methods, site_config, publication_registry, 
     orientations = "".join(f'<section><p class="eyebrow">{html.escape(item["title"])}</p><p>{html.escape(item["description"])}</p></section>' for item in framework["research_orientations"])
     layers = "".join(f'<article><h3>{html.escape(item["title"])}</h3><p>{html.escape(item["description"])}</p></article>' for item in framework["identity_layers"])
     body = hero + f'<section><h2>Complementary observations, not one index</h2><p>{len(metrics)} initial metric specifications</p><div class="mf-grid">{"".join(cards)}</div></section><div class="mf-two-col">{orientations}</div><section><h2>Identity representation layers</h2><div class="mf-layer-grid">{layers}</div></section><section class="mf-note"><h2>Specification maturity</h2><p>Catalogue inclusion does not imply empirical validation. Each metric records its own status, inputs, calculation approach, interpretation boundaries, and open questions.</p></section>'
-    output["index.html"] = html_page(framework["title"], body, site_config, "overview", "/", description="DIO Measurement Methodology: digital identity metrics, semantic alignment, entity disambiguation, graph structure, retrieval quality, and cross-metric analysis.")
+    output["index.html"] = html_page(framework["title"], body, site_config, "overview", "/", description="DIO Measurement Methodology: digital identity metrics, semantic alignment, entity disambiguation, graph structure, retrieval quality, and cross-metric analysis.", keyword_metadata=page_profiles["index.html"])
     metrics_body = (
         render_page_hero(
             "Metric architecture",
@@ -385,7 +527,7 @@ def render_site(framework, metrics, methods, site_config, publication_registry, 
         + '<div class="metric-list" aria-label="Metric specifications">' + "".join(rows) + "</div>"
     )
     output["metrics/index.html"] = html_page(
-        "Digital Identity Metrics", metrics_body, site_config, "metrics", "/metrics/", "..", description=f"{len(metrics)} DIO measurement metrics covering semantic alignment, disambiguation, graph structure, retrieval quality, invariance, and cross-layer consistency."
+        "Digital Identity Metrics", metrics_body, site_config, "metrics", "/metrics/", "..", description=f"{len(metrics)} DIO measurement metrics covering semantic alignment, disambiguation, graph structure, retrieval quality, invariance, and cross-layer consistency.", keyword_metadata=page_profiles["metrics/index.html"]
     )
     for metric in metrics:
         latex = metric["equation"].get("latex")
@@ -403,7 +545,7 @@ def render_site(framework, metrics, methods, site_config, publication_registry, 
             f'<section><h2>Related metrics and methods</h2><p><strong>Metrics:</strong> {html.escape(", ".join(metric["related_metrics"]))}</p><p><strong>Methods:</strong> {html.escape(", ".join(metric["methods"]))}</p><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in metric["cross_metric_questions"])}</ul></section>'
             f'<section><h2>Open specification questions</h2><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in metric["open_questions"])}</ul></section>'
         )
-        output[f"metrics/{metric['slug']}/index.html"] = html_page(f"{metric['name']} ({metric['id']})", body, site_config, "metrics", f"/metrics/{metric['slug']}/", "../..", description=(f"{metric['name']}: {metric['summary']}")[:160].rsplit(" ", 1)[0])
+        output[f"metrics/{metric['slug']}/index.html"] = html_page(f"{metric['name']} ({metric['id']})", body, site_config, "metrics", f"/metrics/{metric['slug']}/", "../..", description=(f"{metric['name']}: {metric['summary']}")[:160].rsplit(" ", 1)[0], keyword_metadata=page_profiles[f"metrics/{metric['slug']}/index.html"])
     method_sections = []
     for method in methods:
         formula = render_math_equation(method["formula"]) if method.get("formula") else ""
@@ -417,7 +559,7 @@ def render_site(framework, metrics, methods, site_config, publication_registry, 
         + "".join(method_sections)
     )
     output["methods/index.html"] = html_page(
-        "Mathematical and Computational Methods", methods_body, site_config, "methods", "/methods/", "..", description="Mathematical, statistical, information-theoretic, vector, graph, and retrieval methods used to calculate and interpret DIO digital identity metrics."
+        "Mathematical and Computational Methods", methods_body, site_config, "methods", "/methods/", "..", description="Mathematical, statistical, information-theoretic, vector, graph, and retrieval methods used to calculate and interpret DIO digital identity metrics.", keyword_metadata=page_profiles["methods/index.html"]
     )
     publications_body = render_publications_index_content(publication_registry, publication_records)
     output["publications/index.html"] = html_page(
@@ -429,6 +571,7 @@ def render_site(framework, metrics, methods, site_config, publication_registry, 
         "..",
         description=publication_registry["description"],
         body_class="page--publications",
+        keyword_metadata=page_profiles["publications/index.html"],
     )
     output["assets/site.css"] = CSS
     return output
@@ -440,6 +583,7 @@ def main():
     try:
         framework, metrics, methods, references, publication, publication_records, publication_registry = load_and_validate()
         site_config = load_site_config()
+        keyword_profiles = load_keyword_surface_profiles(site_config)
         if args.validate_only:
             print(f"Validated {len(metrics)} metric specifications, {len(methods)} methods, and {len(references)} references.")
             return 0
@@ -479,7 +623,7 @@ def main():
         write_json(BUILD / "publication.json", publication)
         write_json(BUILD / "publications.json", export_publications_index(publication_records))
         for relative, content in render_site(
-            framework, metrics, methods, site_config, publication_registry, publication_records
+            framework, metrics, methods, site_config, publication_registry, publication_records, keyword_profiles
         ).items():
             target = BUILD / "site" / relative
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -527,6 +671,7 @@ def main():
         write_json(BUILD / "site" / "data" / "metrics.json", {"framework_id": framework["id"], "version": framework["version"], "metrics": metrics})
         write_json(BUILD / "site" / "data" / "methods.json", {"framework_id": framework["id"], "version": framework["version"], "methods": methods})
         write_json(BUILD / "site" / "data" / "publications.json", export_publications_index(publication_records))
+        write_json(BUILD / "site" / "data" / "keyword-metadata.json", keyword_profiles["manifest"])
         print(f"Generated {len(metrics)} metric specifications, the paper draft, web-publication previews, JSON exports, and static frontend.")
         return 0
     except Exception as exc:
