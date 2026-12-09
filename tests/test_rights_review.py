@@ -43,6 +43,42 @@ class RightsReviewProfileTests(unittest.TestCase):
             original,
         )
 
+    def test_external_material_inventory_change_changes_profile(self):
+        asset = self.asset("software-and-build-system")
+        original = rights.asset_review_profile_digest(asset)
+
+        asset["review"]["external_materials"].append({
+            "id": "new-library",
+            "kind": "dependency",
+            "source": "new-library in requirements.txt",
+            "use": "New build dependency.",
+            "license": "MIT",
+            "distribution": "build-time dependency; not vendored",
+        })
+
+        self.assertNotEqual(
+            rights.asset_review_profile_digest(asset),
+            original,
+        )
+
+    def test_external_material_with_unassessed_license_blocks_review(self):
+        asset = self.asset("software-and-build-system")
+        asset["review"]["status"] = "approved"
+        asset["review"]["reviewed_by"] = "Test reviewer"
+        asset["review"]["reviewed_at"] = "2026-12-09T03:00:00+01:00"
+        asset["review"]["external_materials"][0]["license"] = "unassessed"
+        asset["review"]["approved_scope_digest"] = rights.asset_review_profile_digest(asset)
+
+        problems = rights.assess_asset(
+            asset,
+            rights.asset_review_profile_digest(asset),
+        )
+
+        self.assertTrue(
+            any("external material license is not assessed" in item for item in problems),
+            problems,
+        )
+
     def test_explicit_re_review_trigger_blocks_even_when_profile_digest_matches(self):
         asset = self.asset()
         asset["review"]["review_trigger"] = "new_third_party_material"
