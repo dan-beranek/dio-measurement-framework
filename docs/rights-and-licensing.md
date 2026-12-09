@@ -53,12 +53,12 @@ The PR template provides a lightweight declaration for routine changes versus ch
 
 The machine-readable record uses \`review_model: rights-profile-v2\`.
 
-Two different fingerprints are maintained:
+Two kinds of fingerprints are maintained:
 
-1. **Content snapshot digest** — SHA-256 of the current files in a category. This is informational and audit-only. It records what the repository contains at a point in time and does not invalidate approval when ordinary authored content changes.
-2. **Rights profile digest** — SHA-256 of the category's declared paths and rights conditions: confidentiality, third-party-rights status, rights basis, licensing decision, license identifier and notes, and explicit re-review trigger. This is the approval fingerprint.
+1. **Content snapshot digests** — SHA-256 of the current files in a category and the current content included in a publication target. These are informational and audit-only. They record what the repository contains at a point in time and do not invalidate approval when ordinary authored content changes.
+2. **Rights profile digests** — SHA-256 of the category's declared paths and rights conditions: confidentiality, third-party-rights status, rights basis, licensing decision, license identifier and notes, and explicit re-review trigger. This is the approval fingerprint.
 
-The publication target digest is derived from the target identity, its declared purpose, included category IDs, and their rights profile digests. It is not derived from every byte of the public website.
+The publication target approval digest is derived from the target identity, its declared purpose, included category IDs, and their rights profile digests. It is not derived from every byte of the public website.
 
 Consequently, a CSS edit, a new original paragraph, a revised metric equation, or a generated HTML change updates the content snapshot but leaves the approved rights profile unchanged. A change to the reviewed rights conditions, an explicit re-review trigger, or a publication target's included categories changes the relevant profile and returns the target to HOLD.
 
@@ -70,9 +70,9 @@ To validate the manifest and schema:
 
     python scripts/check_rights_review.py --validate-only
 
-After a triggered review is completed, clear the trigger to \`none\`, set the review status to \`approved\`, confirm confidentiality and third-party rights, record the reviewer and timestamp, and update \`approved_scope_digest\` using the current rights profile digest. Keep \`approved_content_digest\` as the historical snapshot that was reviewed; it is not compared against the current files.
+After a triggered review is completed, clear the trigger to \`none\`, set the review status to \`approved\`, confirm confidentiality and third-party rights, record the reviewer and timestamp, update \`approved_content_digest\` to the current content snapshot for audit, and update \`approved_scope_digest\` using the current rights profile digest. Only the scope digest is compared by the publication gate.
 
-A publication target is approved separately. After reviewing its purpose and included rights profiles, set its status to \`approved\`, record the reviewer and timestamp, and update \`approved_scope_digest\` using the current publication target profile digest.
+A publication target is approved separately. After reviewing its purpose and included rights profiles, set its status to \`approved\`, record the reviewer and timestamp, update \`approved_content_digest\` to the current target content snapshot for audit, and update \`approved_scope_digest\` using the current publication target profile digest.
 
 ## Publication behavior
 
