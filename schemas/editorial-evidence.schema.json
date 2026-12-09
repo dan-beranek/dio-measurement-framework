@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DIO-MF deterministic editorial evidence package",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "pipeline_version",
+    "framework_version",
+    "sources",
+    "framework",
+    "metrics",
+    "methods",
+    "references",
+    "publication",
+    "publication_boundary",
+    "protected_invariants",
+    "allowed_claim_classes",
+    "prohibited_claim_classes",
+    "editorial_constraints",
+    "package_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "pipeline_version": {
+      "type": "string"
+    },
+    "framework_version": {
+      "type": "string"
+    },
+    "generated_from_commit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256",
+          "kind"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "kind": {
+            "enum": [
+              "canonical_data",
+              "schema"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "framework": {
+      "type": "object"
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "methods": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "references": {
+      "type": "array"
+    },
+    "publication": {
+      "type": "object"
+    },
+    "publication_boundary": {
+      "type": "object"
+    },
+    "protected_invariants": {
+      "type": "object"
+    },
+    "allowed_claim_classes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "prohibited_claim_classes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "editorial_constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "package_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "additionalProperties": true
+}
