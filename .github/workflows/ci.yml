@@ -58,6 +58,17 @@ jobs:
           test -s build/site/metrics/index.html
           test -s build/site/methods/index.html
           test -s build/site/publications/index.html
+          test -s build/site/robots.txt
+          test -s build/site/sitemap.xml
+          test -s build/site/llms.txt
+          test -s build/site/llms-full.txt
+          test -s build/site/.well-known/ard.json
+          test -s build/site/.well-known/ai-catalog.json
+          test -s build/site/favicon.svg
+          test -s build/site/site.webmanifest
+          grep -q 'application/ld+json' build/site/index.html
+          grep -q 'og:image' build/site/index.html
+          grep -q 'https://method.danielberanek.cz/sitemap.xml' build/site/robots.txt
           test -s build/previews/publications/dio-measurement-framework/0.1.0/index.html
           test ! -e build/site/publications/dio-measurement-framework/0.1.0/index.html
       - uses: actions/upload-artifact@v4
