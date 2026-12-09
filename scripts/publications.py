@@ -58,10 +58,6 @@ def load_publication_records(data_root, registry, publication_schema):
                 raise ValueError(
                     f"Released publication {manifest['id']} must have document_status=released."
                 )
-            if not manifest["doi"].get("version"):
-                raise ValueError(
-                    f"Released publication {manifest['id']} must have a version-specific DOI."
-                )
             if not manifest.get("published_at"):
                 raise ValueError(
                     f"Released publication {manifest['id']} must have a publication date."
