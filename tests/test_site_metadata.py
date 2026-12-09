@@ -45,6 +45,23 @@ class SiteMetadataTests(unittest.TestCase):
         self.assertIn("https://orcid.org/0009-0004-0050-0264", head)
         self.assertIn("https://method.danielberanek.cz/metrics/", head)
 
+    def test_catalogue_pages_use_the_shared_page_hero(self):
+        pages = build.render_site(
+            self.framework, self.metrics, self.methods, self.config,
+            self.registry, self.records
+        )
+        expected = {
+            "metrics/index.html": ("Metric architecture", "Metric catalogue"),
+            "methods/index.html": ("Calculation layer", "Mathematical and computational methods"),
+        }
+        for path, (kicker, title) in expected.items():
+            with self.subTest(path=path):
+                page = pages[path]
+                self.assertIn('<section class="page-hero">', page)
+                self.assertIn(f'<p class="page-hero-kicker">{kicker}</p>', page)
+                self.assertIn(f'<h1>{title}</h1>', page)
+                self.assertIn('<p class="page-hero-lead">', page)
+
     def test_sitemap_is_valid_xml(self):
         outputs = generate_discovery(
             self.framework, self.metrics, self.methods, self.config, self.records

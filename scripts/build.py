@@ -284,6 +284,17 @@ def render_paper(framework, metrics, methods, references, publication):
               "The next stages are to complete metric-specific operational contracts, review the literature supporting each construct and calculation method, define evaluation datasets and ground truth where applicable, test repeatability, and record comparability conditions. Results should continue to preserve metric configurations and cross-metric patterns rather than collapsing them into a single index.", ""]
     return "\n".join(parts)
 
+def render_page_hero(kicker, title, lead):
+    """Render the shared catalogue/publication hero component."""
+    return (
+        '<section class="page-hero">'
+        f'<p class="page-hero-kicker">{html.escape(kicker)}</p>'
+        f'<h1>{html.escape(title)}</h1>'
+        f'<p class="page-hero-lead">{html.escape(lead)}</p>'
+        '</section>'
+    )
+
+
 def render_primary_navigation(site_config):
     navigation = site_config["primary_navigation"]
     active_id = navigation["active_item_id"]
@@ -365,7 +376,17 @@ def render_site(framework, metrics, methods, site_config, publication_registry, 
     layers = "".join(f'<article><h3>{html.escape(item["title"])}</h3><p>{html.escape(item["description"])}</p></article>' for item in framework["identity_layers"])
     body = hero + f'<section><h2>Complementary observations, not one index</h2><p>{len(metrics)} initial metric specifications</p><div class="mf-grid">{"".join(cards)}</div></section><div class="mf-two-col">{orientations}</div><section><h2>Identity representation layers</h2><div class="mf-layer-grid">{layers}</div></section><section class="mf-note"><h2>Specification maturity</h2><p>Catalogue inclusion does not imply empirical validation. Each metric records its own status, inputs, calculation approach, interpretation boundaries, and open questions.</p></section>'
     output["index.html"] = html_page(framework["title"], body, site_config, "overview", "/")
-    output["metrics/index.html"] = html_page("Metric catalogue", '<p class="eyebrow">Metric architecture</p><h1>Metric catalogue</h1><p class="lead">Complementary metrics for observing different properties of digital identity configurations. Status indicates specification maturity, not relative quality.</p><div class="metric-list">' + "".join(rows) + "</div>", site_config, "metrics", "/metrics/", "..")
+    metrics_body = (
+        render_page_hero(
+            "Metric architecture",
+            "Metric catalogue",
+            "Complementary metrics for observing different properties of digital identity configurations. Status indicates specification maturity, not relative quality.",
+        )
+        + '<div class="metric-list" aria-label="Metric specifications">' + "".join(rows) + "</div>"
+    )
+    output["metrics/index.html"] = html_page(
+        "Metric catalogue", metrics_body, site_config, "metrics", "/metrics/", ".."
+    )
     for metric in metrics:
         latex = metric["equation"].get("latex")
         eq_html = render_math_equation(latex) if latex else f'<p class="note">{html.escape(metric["equation"]["plain"])}</p>'
@@ -387,7 +408,17 @@ def render_site(framework, metrics, methods, site_config, publication_registry, 
     for method in methods:
         formula = render_math_equation(method["formula"]) if method.get("formula") else ""
         method_sections.append(f'<section><h2>{html.escape(method["name"])}</h2><p class="eyebrow">{html.escape(method["category"])}</p><p>{html.escape(method["description"])}</p>{formula}<p><strong>Used by:</strong> {html.escape(", ".join(method["used_by"]))}</p><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in method["considerations"])}</ul></section>')
-    output["methods/index.html"] = html_page("Methods catalogue", '<p class="eyebrow">Calculation layer</p><h1>Mathematical and computational methods</h1><p class="lead">Methods are not metrics. One method may support several metrics, and one metric may combine several methods.</p>' + "".join(method_sections), site_config, "methods", "/methods/", "..")
+    methods_body = (
+        render_page_hero(
+            "Calculation layer",
+            "Mathematical and computational methods",
+            "Methods are not metrics. One method may support several metrics, and one metric may combine several methods.",
+        )
+        + "".join(method_sections)
+    )
+    output["methods/index.html"] = html_page(
+        "Methods catalogue", methods_body, site_config, "methods", "/methods/", ".."
+    )
     publications_body = render_publications_index_content(publication_registry, publication_records)
     output["publications/index.html"] = html_page(
         publication_registry["title"],

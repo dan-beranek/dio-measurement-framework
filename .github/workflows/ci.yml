@@ -1,7 +1,7 @@
 name: Validate and build DIO-MF
 on:
   push:
-    branches: [main, "feat/**", "refactor/**", "chore/**"]
+    branches: [main, "feat/**", "fix/**", "refactor/**", "chore/**"]
   pull_request:
     branches: [main]
   workflow_dispatch:
