@@ -1225,3 +1225,36 @@ iframe {
   .publication-list { grid-template-columns: 1fr; }
   .publication-card, .publication-metric { padding: .9rem; }
 }
+
+
+/* Keep metric equation legends inside their own content column. */
+.mf-main .equation-legend-wrap {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  box-sizing: border-box;
+}
+
+.mf-main table.equation-legend {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  table-layout: fixed;
+}
+
+.mf-main table.equation-legend th:first-child,
+.mf-main table.equation-legend td:first-child {
+  width: 24%;
+}
+
+.mf-main table.equation-legend th,
+.mf-main table.equation-legend td {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
