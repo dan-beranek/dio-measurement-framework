@@ -59,7 +59,9 @@
       "paths": [
         "scripts/**",
         "tests/**",
-        ".github/**",
+        ".github/workflows/ci.yml",
+        ".github/workflows/pages.yml",
+        ".github/workflows/publish-release.yml",
         "requirements.txt",
         ".gitignore",
         "site/**"
@@ -153,6 +155,54 @@
         "review_trigger": "none",
         "external_materials": []
       }
+    },
+    {
+      "id": "preprint-build-tooling",
+      "title": "PDF preprint build workflow and external rendering toolchain",
+      "paths": [
+        ".github/workflows/build-preprint.yml"
+      ],
+      "review": {
+        "status": "pending",
+        "confidentiality": "cleared",
+        "third_party_rights": "cleared",
+        "rights_basis": "copyrightable_expression",
+        "rights_notes": "Original workflow configuration for the separate PDF preprint build. External tools are installed on an ephemeral GitHub-hosted runner; their source code is not vendored in this repository. The generated PDF is a separate publication target.",
+        "license_decision": "no-license-asserted",
+        "license_identifier": null,
+        "license_notes": "No software reuse license is asserted for the authored workflow configuration. External rendering tools retain their own upstream licenses, recorded in the external materials inventory.",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "approved_content_digest": null,
+        "approved_scope_digest": null,
+        "review_trigger": "new_external_dependency",
+        "external_materials": [
+          {
+            "id": "github-actions-preprint",
+            "kind": "tooling",
+            "source": "GitHub Actions referenced by .github/workflows/build-preprint.yml: actions/checkout@v4, actions/setup-python@v5, and actions/upload-artifact@v4.",
+            "use": "Checkout, Python environment setup, and temporary artifact upload during PDF preprint generation.",
+            "license": "MIT",
+            "distribution": "External workflow references; action source is fetched by GitHub Actions and is not vendored in this repository."
+          },
+          {
+            "id": "pandoc",
+            "kind": "tooling",
+            "source": "Pandoc installed from Ubuntu package repositories by apt in .github/workflows/build-preprint.yml; upstream license: https://github.com/jgm/pandoc/blob/main/COPYRIGHT.",
+            "use": "Converts generated Markdown manuscript into the PDF-rendering input.",
+            "license": "GPL-2.0-or-later",
+            "distribution": "Installed on an ephemeral GitHub-hosted runner; not vendored or bundled into the website or generated PDF."
+          },
+          {
+            "id": "texlive-toolchain",
+            "kind": "tooling",
+            "source": "TeX Live packages installed by apt in .github/workflows/build-preprint.yml: texlive-xetex, texlive-latex-extra, and texlive-fonts-recommended; package-level license references: https://ctan.org/license and Debian TeX Live copyright metadata.",
+            "use": "XeLaTeX PDF composition, LaTeX packages, and font support for the preprint.",
+            "license": "Mixed package-specific free-software licenses; TeX Live has no single aggregate license.",
+            "distribution": "Installed on an ephemeral GitHub-hosted runner; package sources are not vendored or bundled into the repository or generated PDF."
+          }
+        ]
+      }
     }
   ],
   "targets": [
@@ -180,7 +230,8 @@
         "documentation-and-research-text",
         "software-and-build-system",
         "publication-metadata",
-        "archived-initial-drafts"
+        "archived-initial-drafts",
+        "preprint-build-tooling"
       ],
       "status": "pending",
       "reviewed_by": null,
@@ -195,7 +246,8 @@
       "required_assets": [
         "framework-specification",
         "documentation-and-research-text",
-        "publication-metadata"
+        "publication-metadata",
+        "preprint-build-tooling"
       ],
       "status": "pending",
       "reviewed_by": null,
