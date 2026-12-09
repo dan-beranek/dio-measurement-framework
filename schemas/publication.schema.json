@@ -86,6 +86,14 @@
           "minLength": 1
         }
       }
+    },
+    "published_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Publication date/time; required for a released publication."
     }
   },
   "additionalProperties": true
