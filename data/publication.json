@@ -54,5 +54,6 @@
     "enabled": true,
     "artifact": "DIO-MF-v0.1.0.pdf",
     "workflow": ".github/workflows/build-preprint.yml"
-  }
+  },
+  "published_at": null
 }
