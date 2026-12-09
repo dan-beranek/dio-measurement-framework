@@ -56,8 +56,8 @@ class GeneratedFrontendTests(unittest.TestCase):
 
     def test_mathjax_equations_escape_html_angle_brackets(self):
         sci_page = self.pages["metrics/semantic-coherence-index/index.html"]
-        self.assertIn(r"\sum_{i&lt;j}", sci_page)
-        self.assertNotIn(r"\sum_{i<j}", sci_page)
+        self.assertIn(chr(92) + "sum_{i&lt;j}", sci_page)
+        self.assertNotIn(chr(92) + "sum_{i<j}", sci_page)
         escaped = build_script.render_math_equation(r"x_i<x_j")
         self.assertIn(r"x_i&lt;x_j", escaped)
 
