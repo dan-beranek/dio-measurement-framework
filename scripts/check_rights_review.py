@@ -107,6 +107,19 @@ def asset_review_profile_digest(asset):
     return canonical_digest(profile)
 
 
+def publication_target_profile_digest(target, asset_profile_digests):
+    target_scope = {
+        "id": target["id"],
+        "description": target["description"],
+        "required_assets": sorted(target["required_assets"]),
+        "asset_review_profiles": {
+            asset_id: asset_profile_digests[asset_id]
+            for asset_id in sorted(target["required_assets"])
+        },
+    }
+    return canonical_digest(target_scope)
+
+
 def all_digests(manifest):
     content_snapshots = {
         asset["id"]: asset_content_digest(asset) for asset in manifest["assets"]
@@ -114,20 +127,10 @@ def all_digests(manifest):
     asset_profiles = {
         asset["id"]: asset_review_profile_digest(asset) for asset in manifest["assets"]
     }
-
-    target_profiles = {}
-    for target in manifest["targets"]:
-        target_scope = {
-            "id": target["id"],
-            "description": target["description"],
-            "required_assets": sorted(target["required_assets"]),
-            "asset_review_profiles": {
-                asset_id: asset_profiles[asset_id]
-                for asset_id in sorted(target["required_assets"])
-            },
-        }
-        target_profiles[target["id"]] = canonical_digest(target_scope)
-
+    target_profiles = {
+        target["id"]: publication_target_profile_digest(target, asset_profiles)
+        for target in manifest["targets"]
+    }
     return content_snapshots, asset_profiles, target_profiles
 
 
