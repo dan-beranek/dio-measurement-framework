@@ -4,6 +4,12 @@ from __future__ import annotations
 import argparse, html, json, shutil, sys
 from pathlib import Path
 from jsonschema import Draft202012Validator
+from publications import (
+    export_publications_index,
+    load_publication_records,
+    render_publication_page_content,
+    render_publications_index_content,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -59,8 +65,8 @@ def load_and_validate():
     metrics = [read_json(path) for path in sorted((DATA / "metrics").glob("*.json"))]
     methods = read_json(DATA / "methods.json")["methods"]
     references = read_json(DATA / "references.json")
-    publication = read_json(DATA / "publication.json")
-    names = ("framework", "metric", "method", "references", "publication")
+    publication_registry = read_json(DATA / "publications.json")
+    names = ("framework", "metric", "method", "references", "publication", "publications")
     schemas = {name: read_json(ROOT / "schemas" / (name + ".schema.json")) for name in names}
     for schema in schemas.values():
         Draft202012Validator.check_schema(schema)
@@ -72,7 +78,12 @@ def load_and_validate():
     for method in methods:
         method_validator.validate(method)
     Draft202012Validator(schemas["references"]).validate(references)
-    Draft202012Validator(schemas["publication"]).validate(publication)
+    Draft202012Validator(schemas["publications"]).validate(publication_registry)
+    publication_records = load_publication_records(
+        DATA, publication_registry, schemas["publication"]
+    )
+    publication = next(item["manifest"] for item in publication_records if item["primary"])
+
     metric_ids = [item["id"] for item in metrics]
     method_ids = [item["id"] for item in methods]
     if len(metric_ids) != len(set(metric_ids)):
@@ -91,13 +102,9 @@ def load_and_validate():
     for method in methods:
         if set(method["used_by"]) - known_metrics:
             raise ValueError("Unknown metric in method " + method["id"])
-    if publication["release_status"] == "released" and not publication["doi"].get("version"):
-        raise ValueError("A released preprint must have a version-specific DOI.")
-    if publication["archive"].get("enabled") and publication["release_status"] != "released":
-        raise ValueError("Zenodo archive cannot be enabled before publication release.")
     metrics.sort(key=lambda item: item["order"])
     methods.sort(key=lambda item: item["name"].casefold())
-    return framework, metrics, methods, references, publication
+    return framework, metrics, methods, references, publication, publication_records, publication_registry
 
 def equation_markdown(metric):
     latex = metric["equation"].get("latex")
@@ -180,8 +187,8 @@ def render_readme(framework, metrics):
         "- Metric catalogue: individual metric specifications, equations, legends, interpretation, context, and open questions.",
         "- Methods catalogue: mathematical and computational methods, distinct from metrics.",
         "- Framework architecture: research orientation, identity layers, and analytical structure.",
-        "- Canonical JSON source: data/framework.json, data/metrics/, data/methods.json, data/publication.json.",
-        "- Publishing and DOI workflows: docs/publishing.md — separate Zenodo records for the source repository and the PDF preprint.",
+        "- Canonical JSON source: data/framework.json, data/metrics/, data/methods.json, data/publications.json, and the publication manifests it references.",
+        "- Publications: versioned web-first preprints generated from canonical source data; PDF is an optional export. See docs/publishing.md.",
         "- Rights and licensing review: docs/rights-and-licensing.md — an explicit, scope-bound checkpoint before publication.", "",
         "## Metric inventory", "", "| ID | Metric | Status |", "|---|---|---|"
     ]
@@ -189,7 +196,7 @@ def render_readme(framework, metrics):
         lines.append(f"| {metric['id']} | {metric['name']} | {STATUS[metric['status']]} |")
     lines += [
         "", "## One source, multiple outputs", "",
-        "Canonical JSON records are validated against JSON Schema. The build pipeline generates repository-facing Markdown, a methodological paper draft, consolidated JSON exports, and a static frontend. PDF and Zenodo publication remain disabled until the methodology and its references are ready for release.", "",
+        "Canonical JSON records are validated against JSON Schema. The build pipeline generates repository-facing Markdown, a methodological paper draft, consolidated JSON exports, a Publications catalogue, and versioned web-preprint previews. Released web preprints are published as HTML; PDF remains an optional manual export, and Zenodo deposits remain a separate publication step.", "",
         "Run locally: python -m pip install -r requirements.txt && python scripts/build.py", "",
         "Build outputs are written to build/.", "", "## DIO/ODI research corpus", "",
         "- " + framework["relations"][1]["url"],
@@ -302,15 +309,20 @@ def render_project_navigation(site_config, base, active_page):
     return '<nav class="project-nav" aria-label="DIO-MF navigation">' + "".join(links) + "</nav>"
 
 
-def html_page(title, body, site_config, active_page, canonical_path, base="."):
+def html_page(title, body, site_config, active_page, canonical_path, base=".", description=None, head_extra="", body_class="page--home"):
     canonical_url = html.escape(site_config["site_url"].rstrip("/") + canonical_path, quote=True)
+    page_description = html.escape(
+        description or "DIO Measurement Framework: a multi-metric methodology for observing digital identity configurations.",
+        quote=True,
+    )
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="DIO Measurement Framework: a multi-metric methodology for observing digital identity configurations.">
+<meta name="description" content="{page_description}">
 <meta name="theme-color" content="#111113">
 <title>{html.escape(title)} | DIO-MF</title><link rel="canonical" href="{canonical_url}"><link rel="stylesheet" href="{base}/assets/site.css">
+{head_extra}
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head>
-<body class="page page--home">
+<body class="page {html.escape(body_class, quote=True)}">
 <header class="mf-header">{render_primary_navigation(site_config)}{render_project_navigation(site_config, base, active_page)}</header>
 <main class="portal-main mf-main">{body}</main>
 <footer class="portal-footer mf-footer"><span>{html.escape(site_config["site_name"])} · Methodological framework</span><a href="https://danielberanek.cz/manifest-dio/">DIO/ODI research corpus</a></footer>
@@ -320,7 +332,7 @@ def html_page(title, body, site_config, active_page, canonical_path, base="."):
 CSS = (ROOT / "site" / "site.css").read_text(encoding="utf-8")
 
 
-def render_site(framework, metrics, methods, site_config):
+def render_site(framework, metrics, methods, site_config, publication_registry, publication_records):
     output = {}
     cards, rows = [], []
     for metric in metrics:
@@ -354,6 +366,17 @@ def render_site(framework, metrics, methods, site_config):
         formula = render_math_equation(method["formula"]) if method.get("formula") else ""
         method_sections.append(f'<section><h2>{html.escape(method["name"])}</h2><p class="eyebrow">{html.escape(method["category"])}</p><p>{html.escape(method["description"])}</p>{formula}<p><strong>Used by:</strong> {html.escape(", ".join(method["used_by"]))}</p><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in method["considerations"])}</ul></section>')
     output["methods/index.html"] = html_page("Methods catalogue", '<p class="eyebrow">Calculation layer</p><h1>Mathematical and computational methods</h1><p class="lead">Methods are not metrics. One method may support several metrics, and one metric may combine several methods.</p>' + "".join(method_sections), site_config, "methods", "/methods/", "..")
+    publications_body = render_publications_index_content(publication_registry, publication_records)
+    output["publications/index.html"] = html_page(
+        publication_registry["title"],
+        publications_body,
+        site_config,
+        "publications",
+        "/publications/",
+        "..",
+        description=publication_registry["description"],
+        body_class="page--publications",
+    )
     output["assets/site.css"] = CSS
     return output
 
@@ -362,7 +385,7 @@ def main():
     parser.add_argument("--validate-only", action="store_true")
     args = parser.parse_args()
     try:
-        framework, metrics, methods, references, publication = load_and_validate()
+        framework, metrics, methods, references, publication, publication_records, publication_registry = load_and_validate()
         site_config = load_site_config()
         if args.validate_only:
             print(f"Validated {len(metrics)} metric specifications, {len(methods)} methods, and {len(references)} references.")
@@ -401,13 +424,49 @@ def main():
         write_json(BUILD / "methods.json", {"framework_id": framework["id"], "version": framework["version"], "methods": methods})
         write_json(BUILD / "references.json", references)
         write_json(BUILD / "publication.json", publication)
-        for relative, content in render_site(framework, metrics, methods, site_config).items():
+        write_json(BUILD / "publications.json", export_publications_index(publication_records))
+        for relative, content in render_site(
+            framework, metrics, methods, site_config, publication_registry, publication_records
+        ).items():
             target = BUILD / "site" / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(content, encoding="utf-8")
+
+        for record in publication_records:
+            manifest = record["manifest"]
+            page = render_publication_page_content(
+                framework,
+                metrics,
+                methods,
+                references,
+                manifest,
+                render_math_equation,
+                STATUS,
+                site_config,
+            )
+            page_html = html_page(
+                page["title"],
+                page["body"],
+                site_config,
+                "publications",
+                page["canonical_path"],
+                page["base"],
+                description=page["description"],
+                head_extra=page["head_extra"],
+                body_class=page["body_class"],
+            )
+            relative = record["route"] + "index.html"
+            preview_target = BUILD / "previews" / relative
+            preview_target.parent.mkdir(parents=True, exist_ok=True)
+            preview_target.write_text(page_html, encoding="utf-8")
+            if manifest["release_status"] == "released" and manifest["document_status"] == "released":
+                public_target = BUILD / "site" / relative
+                public_target.parent.mkdir(parents=True, exist_ok=True)
+                public_target.write_text(page_html, encoding="utf-8")
         write_json(BUILD / "site" / "data" / "metrics.json", {"framework_id": framework["id"], "version": framework["version"], "metrics": metrics})
         write_json(BUILD / "site" / "data" / "methods.json", {"framework_id": framework["id"], "version": framework["version"], "methods": methods})
-        print(f"Generated {len(metrics)} metric specifications, the paper draft, JSON exports, and static frontend.")
+        write_json(BUILD / "site" / "data" / "publications.json", export_publications_index(publication_records))
+        print(f"Generated {len(metrics)} metric specifications, the paper draft, web-publication previews, JSON exports, and static frontend.")
         return 0
     except Exception as exc:
         print(f"DIO-MF build failed: {exc}", file=sys.stderr)
