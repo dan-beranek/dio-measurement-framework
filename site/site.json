@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0.0",
+  "site_id": "measurement-framework",
+  "site_name": "DIO Measurement Framework",
+  "site_url": "https://method.danielberanek.cz/",
+  "design_system": {
+    "name": "DIO/ODI Reference Model site system",
+    "source_repository": "https://github.com/dan-beranek/dio-odi-reference-model",
+    "source_path": "assets/site.css",
+    "source_blob_sha": "7da8da16a9f584fad2a50d7313e294eb63c8c624",
+    "vendor_path": "site/site.css"
+  },
+  "primary_navigation": {
+    "source_repository": "https://github.com/dan-beranek/dio-odi-reference-model",
+    "source_path": "metadata.json#/site_navigation",
+    "source_blob_sha": "2ebc901c6aae6cd55c60a41911d77d55c11cd697",
+    "active_item_id": "measurement-framework",
+    "items": [
+      {
+        "id": "reference-model",
+        "label": "DIO/ODI Reference Model",
+        "href": "/",
+        "current_paths": [
+          "/"
+        ]
+      },
+      {
+        "id": "reference-vocabulary",
+        "label": "Reference Vocabulary",
+        "href": "/dio-odi/",
+        "current_paths": [
+          "/dio-odi/"
+        ]
+      },
+      {
+        "id": "application-mappings",
+        "label": "Application Mappings",
+        "href": "/mappings/",
+        "current_paths": [
+          "/mappings/",
+          "/mappings/rag-pipeline/",
+          "/mappings/hem-dio/",
+          "/mappings/commit-boundary-policy/",
+          "/mappings/agentic-er-architecture/"
+        ]
+      },
+      {
+        "id": "corpus-metadata",
+        "label": "Corpus Metadata",
+        "href": "/metadata/",
+        "current_paths": [
+          "/metadata/"
+        ]
+      },
+      {
+        "id": "research-genealogy",
+        "label": "Research Genealogy",
+        "href": "/research-genealogy/",
+        "current_paths": [
+          "/research-genealogy/"
+        ]
+      },
+      {
+        "id": "external-reception",
+        "label": "External Reception",
+        "href": "/external-reception/",
+        "current_paths": [
+          "/external-reception/"
+        ]
+      },
+      {
+        "id": "semantic-change-feed",
+        "label": "Semantic Change Feed",
+        "href": "/semantic-change-feed/",
+        "current_paths": [
+          "/semantic-change-feed/"
+        ]
+      },
+      {
+        "id": "measurement-framework",
+        "label": "DIO Measurement Framework",
+        "href": "https://method.danielberanek.cz/"
+      },
+      {
+        "id": "mcp",
+        "label": "MCP",
+        "href": "https://mcp.danielberanek.cz/"
+      },
+      {
+        "id": "dio-odi-hub",
+        "label": "DIO/ODI Hub",
+        "href": "https://danielberanek.cz/manifest-dio/",
+        "target": "_blank"
+      }
+    ]
+  },
+  "project_navigation": {
+    "items": [
+      {
+        "id": "overview",
+        "label": "Overview",
+        "href": "index.html"
+      },
+      {
+        "id": "metrics",
+        "label": "Metrics",
+        "href": "metrics/index.html"
+      },
+      {
+        "id": "methods",
+        "label": "Methods",
+        "href": "methods/index.html"
+      },
+      {
+        "id": "repository",
+        "label": "GitHub",
+        "href": "https://github.com/dan-beranek/dio-measurement-framework",
+        "external": true
+      }
+    ]
+  }
+}
