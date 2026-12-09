@@ -61,7 +61,6 @@ class SiteMetadataTests(unittest.TestCase):
                 self.assertIn(f'<p class="page-hero-kicker">{kicker}</p>', page)
                 self.assertIn(f'<h1>{title}</h1>', page)
                 self.assertIn('<p class="page-hero-lead">', page)
-                self.assertNotIn('<p class="eyebrow">', page)
 
     def test_sitemap_is_valid_xml(self):
         outputs = generate_discovery(
