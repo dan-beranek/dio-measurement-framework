@@ -36,11 +36,11 @@ def render_head(site_config, title, description, canonical_path, page_type="WebP
         }
         keyword_payload = json.dumps(keyword_node, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         keyword_head = (
-            f'<meta name="keywords" content="{esc(", ".join(keyword_list), quote=True)}">\\n'
-            f'<meta name="dio-odi:keyword-profile" content="{esc(keyword_metadata["profile_id"], quote=True)}">\\n'
-            f'<meta name="dio-odi:keyword-registry-version" content="{esc(keyword_metadata["registry_version"], quote=True)}">\\n'
-            '<link rel="describedby" type="application/json" href="/data/keyword-metadata.json" title="Resolved page metadata and keyword profiles">\\n'
-            '<script type="application/ld+json" data-dio-odi-keyword-surface="true">' + keyword_payload + '</script>\\n'
+            f'<meta name="keywords" content="{esc(", ".join(keyword_list), quote=True)}">\n'
+            f'<meta name="dio-odi:keyword-profile" content="{esc(keyword_metadata["profile_id"], quote=True)}">\n'
+            f'<meta name="dio-odi:keyword-registry-version" content="{esc(keyword_metadata["registry_version"], quote=True)}">\n'
+            '<link rel="describedby" type="application/json" href="/data/keyword-metadata.json" title="Resolved page metadata and keyword profiles">\n'
+            '<script type="application/ld+json" data-dio-odi-keyword-surface="true">' + keyword_payload + '</script>\n'
         )
     return (
         f'<meta name="author" content="Daniel Beránek">\n'
