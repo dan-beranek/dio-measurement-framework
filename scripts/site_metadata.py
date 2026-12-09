@@ -14,7 +14,7 @@ FAVICON = "/favicon.svg"
 def _url(path):
     return SITE + (path if path.startswith("/") else "/" + path)
 
-def render_head(site_config, title, description, canonical_path, page_type="WebPage"):
+def render_head(site_config, title, description, canonical_path, page_type="WebPage", keyword_metadata=None):
     name = site_config["site_name"]
     canonical = _url(canonical_path)
     desc = description or "DIO Measurement Methodology: digital identity metrics, measurement constructs, computational methods, and cross-metric pattern analysis."
@@ -26,9 +26,26 @@ def render_head(site_config, title, description, canonical_path, page_type="WebP
     ]
     payload = json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False,separators=(",",":")).replace("</","<\\/")
     esc = html.escape
+    keyword_head = ""
+    if keyword_metadata:
+        keyword_list = keyword_metadata["keywords"]
+        keyword_node = {
+            "@context": "https://schema.org",
+            "@id": canonical + "#webpage",
+            "keywords": keyword_list,
+        }
+        keyword_payload = json.dumps(keyword_node, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        keyword_head = (
+            f'<meta name="keywords" content="{esc(", ".join(keyword_list), quote=True)}">\\n'
+            f'<meta name="dio-odi:keyword-profile" content="{esc(keyword_metadata["profile_id"], quote=True)}">\\n'
+            f'<meta name="dio-odi:keyword-registry-version" content="{esc(keyword_metadata["registry_version"], quote=True)}">\\n'
+            '<link rel="describedby" type="application/json" href="/data/keyword-metadata.json" title="Resolved page metadata and keyword profiles">\\n'
+            '<script type="application/ld+json" data-dio-odi-keyword-surface="true">' + keyword_payload + '</script>\\n'
+        )
     return (
         f'<meta name="author" content="Daniel Beránek">\n'
         f'<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">\n'
+        f'{keyword_head}'
         f'<meta property="og:type" content="website"><meta property="og:site_name" content="{esc(name, quote=True)}">\n'
         f'<meta property="og:title" content="{esc(title, quote=True)}"><meta property="og:description" content="{esc(desc, quote=True)}">\n'
         f'<meta property="og:url" content="{esc(canonical, quote=True)}"><meta property="og:image" content="{OG_IMAGE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
