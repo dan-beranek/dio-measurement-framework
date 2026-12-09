@@ -22,7 +22,7 @@
         "reviewed_by": "Daniel Beránek",
         "reviewed_at": "2026-12-09T02:34:40+01:00",
         "approved_content_digest": "1a481e5f43fd08e54fc22387dcacacf6039506be3a7a72459e7071b62c9f312d",
-        "approved_scope_digest": "52e943ed7bf50d5af79710b4563bdb134cdbf8f6954f918100f046865bf25147",
+        "approved_scope_digest": "eb1ce7c752d58453861a238850dceaba70be16556efb33452e765fd9900547f1",
         "review_trigger": "none",
         "external_materials": []
       }
@@ -48,7 +48,7 @@
         "reviewed_by": "Daniel Beránek",
         "reviewed_at": "2026-12-09T02:34:40+01:00",
         "approved_content_digest": "53ec6fdea9e9f64d436a8edef6a3804fca477d97168eb11e133ce20ea4f528ad",
-        "approved_scope_digest": "0ed9495a7f7d68f7a70a16f1acde586dc639bd045c16515edc0c1b9496677db9",
+        "approved_scope_digest": "c98d9555545389aa08dd7b7180f536a089f091ef5cc7fc0d4c6b6833ecc9d31d",
         "review_trigger": "none",
         "external_materials": []
       }
@@ -126,7 +126,7 @@
         "reviewed_by": "Daniel Beránek",
         "reviewed_at": "2026-12-09T02:34:40+01:00",
         "approved_content_digest": "a16dacdb727f003528d509086a820dd53085657ae3a2aa0de44a64f9c82005d9",
-        "approved_scope_digest": "8c4390f62a56d2ca24105a4031c13887bb2eae89125773332a625afca28622b4",
+        "approved_scope_digest": "ddfb6e06bfc3ac9c6ff3d977c8f874739a02712e55bd080b2f45c476587b769c",
         "review_trigger": "none",
         "external_materials": []
       }
@@ -149,7 +149,7 @@
         "reviewed_by": "Daniel Beránek",
         "reviewed_at": "2026-12-09T02:34:40+01:00",
         "approved_content_digest": "6a10d26212e673ce042c37e1e2c35f05a3f7b91a308dfef8ba2140e63b757d3d",
-        "approved_scope_digest": "5e8a845e4109ee2a5026b252c5279de21a64caf6741ded082b501e1b26c81c9c",
+        "approved_scope_digest": "26e8bc52fbb3c03c23172510e273dd54fffeaaafe0555d949f340aa97e35c9f5",
         "review_trigger": "none",
         "external_materials": []
       }
