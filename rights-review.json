@@ -55,7 +55,8 @@
         "tests/**",
         ".github/**",
         "requirements.txt",
-        ".gitignore"
+        ".gitignore",
+        "site/**"
       ],
       "review": {
         "status": "approved",

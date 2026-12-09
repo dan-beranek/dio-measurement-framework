@@ -20,6 +20,25 @@ def read_json(path: Path):
     with path.open("r", encoding="utf-8") as handle:
         return json.load(handle)
 
+def load_site_config():
+    config = read_json(ROOT / "site" / "site.json")
+    if config.get("site_id") != "measurement-framework":
+        raise ValueError("Unexpected site configuration identifier.")
+    navigation = config.get("primary_navigation", {})
+    items = navigation.get("items", [])
+    item_ids = [item.get("id") for item in items]
+    if not items or len(item_ids) != len(set(item_ids)):
+        raise ValueError("Primary navigation must contain unique, non-empty items.")
+    if navigation.get("active_item_id") not in item_ids:
+        raise ValueError("Primary navigation active_item_id must match an item.")
+    local_items = config.get("project_navigation", {}).get("items", [])
+    local_ids = [item.get("id") for item in local_items]
+    if not local_items or len(local_ids) != len(set(local_ids)):
+        raise ValueError("Project navigation must contain unique, non-empty items.")
+    if not config.get("site_name") or not config.get("site_url"):
+        raise ValueError("Site name and canonical site URL are required.")
+    return config
+
 def write_json(path: Path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -248,29 +267,64 @@ def render_paper(framework, metrics, methods, references, publication):
               "The next stages are to complete metric-specific operational contracts, review the literature supporting each construct and calculation method, define evaluation datasets and ground truth where applicable, test repeatability, and record comparability conditions. Results should continue to preserve metric configurations and cross-metric patterns rather than collapsing them into a single index.", ""]
     return "\n".join(parts)
 
-def html_page(title, body, base="."):
+def render_primary_navigation(site_config):
+    navigation = site_config["primary_navigation"]
+    active_id = navigation["active_item_id"]
+    links = []
+    for item in navigation["items"]:
+        attrs = [f'href="{html.escape(item["href"], quote=True)}"']
+        if item["id"] == active_id:
+            attrs.append('aria-current="page"')
+        if item.get("target") == "_blank":
+            attrs.extend(['target="_blank"', 'rel="noopener noreferrer"'])
+        links.append(f'<a {" ".join(attrs)}>{html.escape(item["label"])}</a>')
+    return '<nav class="site-nav" aria-label="Primary navigation">' + "".join(links) + "</nav>"
+
+
+def render_project_navigation(site_config, base, active_page):
+    links = []
+    for item in site_config["project_navigation"]["items"]:
+        href = item["href"]
+        if not item.get("external"):
+            href = f'{base.rstrip("/")}/{href}'
+        attrs = [f'href="{html.escape(href, quote=True)}"']
+        if item["id"] == active_page:
+            attrs.append('aria-current="page"')
+        if item.get("external"):
+            attrs.extend(['target="_blank"', 'rel="noopener noreferrer"'])
+        links.append(f'<a {" ".join(attrs)}>{html.escape(item["label"])}</a>')
+    return '<nav class="project-nav" aria-label="DIO-MF navigation">' + "".join(links) + "</nav>"
+
+
+def html_page(title, body, site_config, active_page, base="."):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="DIO Measurement Framework: a multi-metric methodology for observing digital identity configurations.">
+<meta name="theme-color" content="#111113">
 <title>{html.escape(title)} | DIO-MF</title><link rel="stylesheet" href="{base}/assets/site.css">
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head>
-<body><header><a class="brand" href="{base}/index.html">DIO-MF</a><nav><a href="{base}/index.html">Overview</a><a href="{base}/metrics/index.html">Metrics</a><a href="{base}/methods/index.html">Methods</a><a href="https://github.com/dan-beranek/dio-measurement-framework">GitHub</a></nav></header>
-<main>{body}</main><footer><span>DIO Measurement Framework · Methodological draft</span><a href="https://danielberanek.cz/manifest-dio/">DIO/ODI research corpus</a></footer></body></html>"""
+<body class="page page--home">
+<header class="mf-header">{render_primary_navigation(site_config)}{render_project_navigation(site_config, base, active_page)}</header>
+<main class="portal-main mf-main">{body}</main>
+<footer class="portal-footer mf-footer"><span>{html.escape(site_config["site_name"])} · Methodological framework</span><a href="https://danielberanek.cz/manifest-dio/">DIO/ODI research corpus</a></footer>
+</body></html>"""
 
-CSS = """*{box-sizing:border-box}html{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#151515;background:#fff;line-height:1.62}body{margin:0}header{min-height:64px;border-bottom:1px solid #e8e8e8;display:flex;align-items:center;justify-content:space-between;padding:12px max(24px,calc((100vw - 1120px)/2));gap:24px}.brand{font-weight:800;letter-spacing:-.04em;font-size:20px;color:#111;text-decoration:none}nav{display:flex;gap:22px;flex-wrap:wrap}nav a,footer a{color:#333;text-decoration:none;font-size:14px}main{max-width:1120px;margin:0 auto;padding:52px 24px 80px}.hero{max-width:900px;padding:24px 0 42px}h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.055em;line-height:1.06;margin:0 0 16px}h2{font-size:27px;letter-spacing:-.035em;line-height:1.2}.subtitle{font-size:20px;color:#555;margin:0 0 24px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.11em;font-weight:700;color:#686868}.lead{font-size:18px;max-width:850px;color:#303030}.principle{border-left:3px solid #222;padding:16px 22px;margin:30px 0;background:#f7f7f7}.principle strong{font-size:21px;line-height:1.45}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.metric-card{display:block;color:inherit;text-decoration:none;border:1px solid #e5e5e5;border-radius:8px;padding:19px;background:#fff}.metric-card:hover{border-color:#999;background:#fafafa}.metric-card h3{font-size:18px;line-height:1.25;margin:14px 0 8px}.metric-card p{color:#555;font-size:14px}.status{font-size:11px;color:#666}.metric-list{border-top:1px solid #ddd;margin-top:28px}.metric-row{display:flex;align-items:center;gap:18px;padding:17px 12px;border-bottom:1px solid #e5e5e5;text-decoration:none;color:#111}.metric-name{flex:1}.metric-name small{display:block;color:#777}.metric-id{font-size:12px;font-weight:800;background:#eee;border-radius:4px;padding:5px 8px}.metric-heading{display:flex;align-items:center;gap:18px;margin-bottom:22px}.metric-heading h1{font-size:40px;margin-bottom:6px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:38px}.layer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.layer-grid article{border-top:1px solid #ccc;padding:18px 0}.note{border:1px solid #ddd;padding:22px;border-radius:6px;margin:44px 0}section{margin:36px 0}li{margin:5px 0}.equation{overflow-x:auto;background:#f8f8f8;padding:18px;border-radius:5px;margin:16px 0}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #e5e5e5;vertical-align:top}th{background:#f7f7f7}footer{border-top:1px solid #e5e5e5;padding:20px max(24px,calc((100vw - 1120px)/2));display:flex;justify-content:space-between;gap:20px;color:#777;font-size:13px}@media(max-width:760px){header{align-items:flex-start;flex-direction:column}nav{gap:14px}.grid,.layer-grid,.two-col{grid-template-columns:1fr}.metric-heading h1{font-size:31px}main{padding-top:32px}}"""
 
-def render_site(framework, metrics, methods):
+CSS = (ROOT / "site" / "site.css").read_text(encoding="utf-8")
+
+
+def render_site(framework, metrics, methods, site_config):
     output = {}
     cards, rows = [], []
     for metric in metrics:
         cards.append(f'<a class="metric-card" href="metrics/{metric["slug"]}/index.html"><span class="metric-id">{html.escape(metric["id"])}</span><span class="status">{html.escape(STATUS[metric["status"]])}</span><h3>{html.escape(metric["name"])}</h3><p>{html.escape(metric["summary"])}</p><small>{html.escape(metric["area"])}</small></a>')
         rows.append(f'<a class="metric-row" href="{metric["slug"]}/index.html"><span class="metric-id">{html.escape(metric["id"])}</span><span class="metric-name"><strong>{html.escape(metric["name"])}</strong><small>{html.escape(metric["area"])}</small></span><span class="status">{html.escape(STATUS[metric["status"]])}</span></a>')
-    hero = f'<section class="hero"><p class="eyebrow">Digital Identity Optimization / Ontology of Digital Identity</p><h1>{html.escape(framework["title"])}</h1><p class="subtitle">{html.escape(framework["subtitle"])}</p><div class="principle"><p class="eyebrow">Methodological principle</p><strong>{html.escape(framework["principle"]["cs"])}</strong><p>{html.escape(framework["principle"]["en"])}</p></div><p class="lead">{html.escape(framework["abstract"])}</p><p><a href="metrics/index.html">Explore metrics →</a></p></section>'
+    hero = f'<section class="page-hero"><p class="page-hero-kicker">Digital Identity Optimization / Ontology of Digital Identity</p><h1>{html.escape(framework["title"])}</h1><p class="page-hero-lead">{html.escape(framework["subtitle"])}</p><div class="mf-principle"><p class="eyebrow">Methodological principle</p><strong>{html.escape(framework["principle"]["cs"])}</strong><p>{html.escape(framework["principle"]["en"])}</p></div><p class="lead">{html.escape(framework["abstract"])}</p><p><a href="metrics/index.html">Explore metrics →</a></p></section>'
     orientations = "".join(f'<section><p class="eyebrow">{html.escape(item["title"])}</p><p>{html.escape(item["description"])}</p></section>' for item in framework["research_orientations"])
     layers = "".join(f'<article><h3>{html.escape(item["title"])}</h3><p>{html.escape(item["description"])}</p></article>' for item in framework["identity_layers"])
-    body = hero + f'<section><h2>Complementary observations, not one index</h2><p>{len(metrics)} initial metric specifications</p><div class="grid">{"".join(cards)}</div></section><div class="two-col">{orientations}</div><section><h2>Identity representation layers</h2><div class="layer-grid">{layers}</div></section><section class="note"><h2>Specification maturity</h2><p>Catalogue inclusion does not imply empirical validation. Each metric records its own status, inputs, calculation approach, interpretation boundaries, and open questions.</p></section>'
-    output["index.html"] = html_page(framework["title"], body)
-    output["metrics/index.html"] = html_page("Metric catalogue", '<p class="eyebrow">Metric architecture</p><h1>Metric catalogue</h1><p class="lead">Complementary metrics for observing different properties of digital identity configurations. Status indicates specification maturity, not relative quality.</p><div class="metric-list">' + "".join(rows) + "</div>", "..")
+    body = hero + f'<section><h2>Complementary observations, not one index</h2><p>{len(metrics)} initial metric specifications</p><div class="mf-grid">{"".join(cards)}</div></section><div class="mf-two-col">{orientations}</div><section><h2>Identity representation layers</h2><div class="mf-layer-grid">{layers}</div></section><section class="mf-note"><h2>Specification maturity</h2><p>Catalogue inclusion does not imply empirical validation. Each metric records its own status, inputs, calculation approach, interpretation boundaries, and open questions.</p></section>'
+    output["index.html"] = html_page(framework["title"], body, site_config, "overview")
+    output["metrics/index.html"] = html_page("Metric catalogue", '<p class="eyebrow">Metric architecture</p><h1>Metric catalogue</h1><p class="lead">Complementary metrics for observing different properties of digital identity configurations. Status indicates specification maturity, not relative quality.</p><div class="metric-list">' + "".join(rows) + "</div>", site_config, "metrics", "..")
     for metric in metrics:
         latex = metric["equation"].get("latex")
         eq_html = f'<div class="equation">\\[{latex}\\]</div>' if latex else f'<p class="note">{html.escape(metric["equation"]["plain"])}</p>'
@@ -287,12 +341,12 @@ def render_site(framework, metrics, methods):
             f'<section><h2>Related metrics and methods</h2><p><strong>Metrics:</strong> {html.escape(", ".join(metric["related_metrics"]))}</p><p><strong>Methods:</strong> {html.escape(", ".join(metric["methods"]))}</p><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in metric["cross_metric_questions"])}</ul></section>'
             f'<section><h2>Open specification questions</h2><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in metric["open_questions"])}</ul></section>'
         )
-        output[f"metrics/{metric['slug']}/index.html"] = html_page(metric["name"], body, "../..")
+        output[f"metrics/{metric['slug']}/index.html"] = html_page(metric["name"], body, site_config, "metrics", "../..")
     method_sections = []
     for method in methods:
         formula = f'<div class="equation">\\[{method["formula"]}\\]</div>' if method.get("formula") else ""
         method_sections.append(f'<section><h2>{html.escape(method["name"])}</h2><p class="eyebrow">{html.escape(method["category"])}</p><p>{html.escape(method["description"])}</p>{formula}<p><strong>Used by:</strong> {html.escape(", ".join(method["used_by"]))}</p><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in method["considerations"])}</ul></section>')
-    output["methods/index.html"] = html_page("Methods catalogue", '<p class="eyebrow">Calculation layer</p><h1>Mathematical and computational methods</h1><p class="lead">Methods are not metrics. One method may support several metrics, and one metric may combine several methods.</p>' + "".join(method_sections), "..")
+    output["methods/index.html"] = html_page("Methods catalogue", '<p class="eyebrow">Calculation layer</p><h1>Mathematical and computational methods</h1><p class="lead">Methods are not metrics. One method may support several metrics, and one metric may combine several methods.</p>' + "".join(method_sections), site_config, "methods", "..")
     output["assets/site.css"] = CSS
     return output
 
@@ -302,6 +356,7 @@ def main():
     args = parser.parse_args()
     try:
         framework, metrics, methods, references, publication = load_and_validate()
+        site_config = load_site_config()
         if args.validate_only:
             print(f"Validated {len(metrics)} metric specifications, {len(methods)} methods, and {len(references)} references.")
             return 0
@@ -339,7 +394,7 @@ def main():
         write_json(BUILD / "methods.json", {"framework_id": framework["id"], "version": framework["version"], "methods": methods})
         write_json(BUILD / "references.json", references)
         write_json(BUILD / "publication.json", publication)
-        for relative, content in render_site(framework, metrics, methods).items():
+        for relative, content in render_site(framework, metrics, methods, site_config).items():
             target = BUILD / "site" / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(content, encoding="utf-8")

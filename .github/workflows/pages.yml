@@ -8,6 +8,7 @@ on:
       - "metrics/**"
       - "methods/**"
       - "scripts/**"
+      - "site/**"
       - "docs/**"
       - "README.md"
       - "CITATION.cff"
