@@ -77,6 +77,15 @@ class GeneratedFrontendTests(unittest.TestCase):
             metric_page
         )
 
+    def test_homepage_renders_methodological_principle_in_english_only(self):
+        homepage = self.pages["index.html"]
+        self.assertIn(
+            "A metric value is an aggregate description. A metric configuration is the object of observation. "
+            "Relationships between configurations across metrics are the subject of research.",
+            homepage,
+        )
+        self.assertNotIn("Metrická hodnota je agregovaný popis.", homepage)
+
     def test_equation_legends_are_contained_and_responsive(self):
         for path, document in self.pages.items():
             if not path.startswith("metrics/") or path == "metrics/index.html":
