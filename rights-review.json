@@ -67,7 +67,7 @@
         "site/**"
       ],
       "review": {
-        "status": "pending",
+        "status": "approved",
         "confidentiality": "cleared",
         "third_party_rights": "cleared",
         "rights_basis": "copyrightable_expression",
@@ -75,10 +75,10 @@
         "license_decision": "no-license-asserted",
         "license_identifier": null,
         "license_notes": "No software reuse license is asserted in this review. A dedicated software license decision can be made separately.",
-        "reviewed_by": null,
-        "reviewed_at": null,
+        "reviewed_by": "Daniel Beránek",
+        "reviewed_at": "2026-12-09T04:13:25+01:00",
         "approved_content_digest": null,
-        "approved_scope_digest": null,
+        "approved_scope_digest": "6e26481183ef0171eab78461e9028569491927ac3dc69b565531d420906d3876",
         "review_trigger": "none",
         "external_materials": [
           {
@@ -215,12 +215,12 @@
         "software-and-build-system",
         "publication-metadata"
       ],
-      "decision_note": "The generated frontend is a declared publication category. Once the GitHub Pages target and its included rights profiles are approved, ordinary revisions to authored content, metrics, methods, CSS, HTML, navigation, and generated assets remain covered and do not require renewed rights approval. A new review is required only when an explicit rights-review trigger or publication-scope change is recorded.",
-      "status": "pending",
-      "reviewed_by": null,
-      "reviewed_at": null,
+      "decision_note": "The generated frontend is a declared publication category. Once the GitHub Pages target and its included rights profiles are approved, ordinary revisions to authored content, metrics, methods, CSS, HTML, navigation, and generated assets remain covered and do not require renewed rights approval. A new review is required only when an explicit rights-review trigger or publication-scope change is recorded. Explicit rights-owner approval was recorded on 2026-12-09 for this stable publication scope. This approval covers the public GitHub Pages frontend and its listed asset profiles; it does not approve the PDF preprint build workflow, GitHub Release, or Zenodo deposit.",
+      "status": "approved",
+      "reviewed_by": "Daniel Beránek",
+      "reviewed_at": "2026-12-09T04:13:25+01:00",
       "approved_content_digest": null,
-      "approved_scope_digest": null
+      "approved_scope_digest": "39ffe7db111012555d10af46af114974a957eb0794b2157b332bd7ab9dbf596d"
     },
     {
       "id": "github-release",
