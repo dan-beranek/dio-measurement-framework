@@ -99,17 +99,17 @@
       {
         "id": "overview",
         "label": "Overview",
-        "href": "index.html"
+        "href": ""
       },
       {
         "id": "metrics",
         "label": "Metrics",
-        "href": "metrics/index.html"
+        "href": "metrics/"
       },
       {
         "id": "methods",
         "label": "Methods",
-        "href": "methods/index.html"
+        "href": "methods/"
       },
       {
         "id": "repository",
