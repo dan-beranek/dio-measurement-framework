@@ -77,6 +77,19 @@ class GeneratedFrontendTests(unittest.TestCase):
             metric_page
         )
 
+    def test_equation_legends_are_contained_and_responsive(self):
+        for path, document in self.pages.items():
+            if not path.startswith("metrics/") or path == "metrics/index.html":
+                continue
+            with self.subTest(path=path):
+                self.assertIn('class="table-wrap equation-legend-wrap"', document)
+                self.assertIn('class="equation-legend"', document)
+        css = (ROOT / "site" / "site.css").read_text(encoding="utf-8")
+        self.assertIn(".mf-main .equation-legend-wrap", css)
+        self.assertIn("overflow-x: auto", css)
+        self.assertIn("table-layout: fixed", css)
+        self.assertIn("overflow-wrap: anywhere", css)
+
     def test_mathjax_equations_escape_html_angle_brackets(self):
         sci_page = self.pages["metrics/semantic-coherence-index/index.html"]
         self.assertIn(chr(92) + "sum_{i&lt;j}", sci_page)
