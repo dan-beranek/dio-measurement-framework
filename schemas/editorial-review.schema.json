@@ -7,6 +7,8 @@
     "evidence_package_sha256",
     "draft_sha256",
     "reviewer",
+    "reviewer_type",
+    "independence_basis",
     "reviewed_at",
     "review_status",
     "findings",
@@ -100,6 +102,16 @@
         },
         "additionalProperties": false
       }
+    },
+    "reviewer_type": {
+      "enum": [
+        "human",
+        "ai_independent"
+      ]
+    },
+    "independence_basis": {
+      "type": "string",
+      "minLength": 1
     }
   },
   "additionalProperties": false
