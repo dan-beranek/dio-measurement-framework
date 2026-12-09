@@ -1,7 +1,7 @@
 name: Validate and build DIO-MF
 on:
   push:
-    branches: [main, "feat/**"]
+    branches: [main, "feat/**", "refactor/**", "chore/**"]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -33,55 +33,13 @@ jobs:
             echo "Expected a pending rights review to block publication with exit code 1; got $result." >&2
             exit 1
           fi
-      - name: Verify frontend publication gate and pending preprint decision
+      - name: Verify publication gate output without failing development CI
         shell: bash
         run: |
           pages_review="$RUNNER_TEMP/pages-review"
           python scripts/check_rights_review.py --target github-pages --github-output "$pages_review"
-          grep -Eq '^approved=(true|false)
-          python scripts/check_rights_review.py --target zenodo-preprint --github-output "$RUNNER_TEMP/zenodo-review"
-          grep -qx "approved=false" "$RUNNER_TEMP/zenodo-review"
-          grep -qx "review_status=pending" "$RUNNER_TEMP/zenodo-review"
-      - name: Run unit tests
-        run: python -m unittest discover -s tests -v
-      - name: Generate publication and frontend outputs
-        run: python scripts/build.py
-      - name: Verify generated outputs
-        run: |
-          test -s build/paper.md
-          test -s build/metrics.json
-          test -s build/methods.json
-          test -s build/site/index.html
-          test -s build/site/metrics/index.html
-          test -s build/site/methods/index.html
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dio-mf-generated-outputs
-          path: build/
-          if-no-files-found: error
- "$pages_review"
-          grep -Eq '^review_status=(approved|pending)
-          python scripts/check_rights_review.py --target zenodo-preprint --github-output "$RUNNER_TEMP/zenodo-review"
-          grep -qx "approved=false" "$RUNNER_TEMP/zenodo-review"
-          grep -qx "review_status=pending" "$RUNNER_TEMP/zenodo-review"
-      - name: Run unit tests
-        run: python -m unittest discover -s tests -v
-      - name: Generate publication and frontend outputs
-        run: python scripts/build.py
-      - name: Verify generated outputs
-        run: |
-          test -s build/paper.md
-          test -s build/metrics.json
-          test -s build/methods.json
-          test -s build/site/index.html
-          test -s build/site/metrics/index.html
-          test -s build/site/methods/index.html
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dio-mf-generated-outputs
-          path: build/
-          if-no-files-found: error
- "$pages_review"
+          grep -Eq '^approved=(true|false)$' "$pages_review"
+          grep -Eq '^review_status=(approved|pending)$' "$pages_review"
           echo "Development validation is independent of publication approval. The Pages deployment job enforces the target gate."
           cat "$pages_review"
           python scripts/check_rights_review.py --target zenodo-preprint --github-output "$RUNNER_TEMP/zenodo-review"
