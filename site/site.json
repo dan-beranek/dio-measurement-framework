@@ -13,8 +13,8 @@
   "primary_navigation": {
     "source_repository": "https://github.com/dan-beranek/dio-odi-reference-model",
     "source_path": "metadata.json#/site_navigation",
-    "source_blob_sha": "2ebc901c6aae6cd55c60a41911d77d55c11cd697",
-    "active_item_id": "measurement-framework",
+    "source_blob_sha": "PENDING",
+    "active_item_id": "methodology",
     "items": [
       {
         "id": "reference-model",
@@ -77,8 +77,8 @@
         ]
       },
       {
-        "id": "measurement-framework",
-        "label": "DIO Measurement Framework",
+        "id": "methodology",
+        "label": "Methodology",
         "href": "https://method.danielberanek.cz/"
       },
       {
