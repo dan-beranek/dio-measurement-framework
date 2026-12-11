@@ -37,9 +37,12 @@ def appendix_equations(text: str) -> dict[str, str]:
             metric_id = heading.group(1)
             if metric_id in result:
                 raise AssertionError(f"Duplicate equation entry in Appendix A: {metric_id}")
-            if index + 3 >= len(lines) or lines[index + 1].strip() != r"\[" or lines[index + 3].strip() != r"\]":
-                raise AssertionError(f"{metric_id}: expected a three-line display equation block.")
-            result[metric_id] = lines[index + 2]
+            opening_index = index + 1
+            while opening_index < len(lines) and not lines[opening_index].strip():
+                opening_index += 1
+            if opening_index + 2 >= len(lines) or lines[opening_index].strip() != r"\[" or lines[opening_index + 2].strip() != r"\]":
+                raise AssertionError(f"{metric_id}: expected a display equation block.")
+            result[metric_id] = lines[opening_index + 1]
             continue
         null_heading = re.fullmatch(r"\*\*([A-Z]+):\*\*\s+`null`.*", line.strip())
         if null_heading:
