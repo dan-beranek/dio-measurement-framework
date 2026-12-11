@@ -58,9 +58,7 @@ jobs:
       - name: Generate publication and frontend outputs
         run: python scripts/build.py
       - name: Install Pandoc for equation-render validation
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y pandoc
+        run: sudo apt-get install -y --no-install-recommends pandoc
       - name: Verify Appendix A and generated equation exports
         run: python scripts/check_preprint_appendix_equations.py
       - name: Build deterministic editorial evidence package
