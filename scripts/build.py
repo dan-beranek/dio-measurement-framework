@@ -644,7 +644,7 @@ def main():
         if published_key != indexnow_key:
             raise ValueError("The DIO-MF IndexNow verification file does not match the configured host key.")
         key_target = BUILD / "site" / (indexnow_key + ".txt")
-        key_target.write_text(indexnow_key + "\\n", encoding="utf-8")
+        key_target.write_text(indexnow_key + "\n", encoding="utf-8")
 
         for record in publication_records:
             manifest = record["manifest"]
