@@ -1,5 +1,7 @@
 name: Build DIO-MF preprint PDF
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,15 +19,19 @@ jobs:
       - name: Generate paper source
         run: python scripts/build.py
       - name: Install Pandoc and XeLaTeX
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y pandoc texlive-xetex texlive-latex-extra texlive-fonts-recommended
+        run: sudo apt-get install -y --no-install-recommends pandoc texlive-xetex texlive-latex-extra texlive-fonts-recommended fonts-lmodern lmodern poppler-utils
       - name: Render PDF
+        run: >-
+          pandoc build/paper.md --standalone --from=markdown+tex_math_dollars+pipe_tables
+          --pdf-engine=xelatex -V papersize=a4 -V geometry:margin=25mm
+          -V mainfont="Liberation Sans" -o build/DIO-MF-v0.1.0.pdf
+      - name: Verify generated PDF artifact
         run: |
-          pandoc build/paper.md --standalone --from markdown+tex_math_dollars+pipe_tables \
-            --pdf-engine=xelatex -V papersize=a4 -V geometry:margin=25mm \
-            -V mainfont="Liberation Sans" \
-            -o "build/DIO-MF-v0.1.0.pdf"
+          test -s build/DIO-MF-v0.1.0.pdf
+          pdfinfo build/DIO-MF-v0.1.0.pdf | grep -Eq '^Pages:[[:space:]]+[1-9][0-9]*$'
+          pdftotext -layout build/DIO-MF-v0.1.0.pdf "$RUNNER_TEMP/preprint.txt"
+          grep -q "MRR" "$RUNNER_TEMP/preprint.txt"
+          grep -q "NMC" "$RUNNER_TEMP/preprint.txt"
       - uses: actions/upload-artifact@v4
         with:
           name: dio-mf-preprint-v0.1.0

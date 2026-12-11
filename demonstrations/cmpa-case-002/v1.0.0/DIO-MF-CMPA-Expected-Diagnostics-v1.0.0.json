@@ -1,0 +1,1000 @@
+{
+  "protocol_version": "1.0.0",
+  "positive_case": {
+    "fixture_id": "DIO-MF-CMPA-SYN-002-v1.0.0",
+    "protocol_version": "1.0.0",
+    "case_type": "synthetic_demonstration",
+    "input_facts_sha256": "f4c79ef0a2a2b4f165503d7fb3fede3ee7f3406e988d975f7e84857d6a28b5fc",
+    "metric_outputs": {
+      "SCI_all_five": 0.78,
+      "SCI_after_source_lineage_collapse": 0.6666666667,
+      "SCI_after_lineage_collapse_and_A_only": 0.8,
+      "SCI_pairwise_matrix": {
+        "representation_order": [
+          "REP-A-OLD",
+          "REP-A-COPY-1",
+          "REP-A-COPY-2",
+          "REP-A-CURRENT",
+          "REP-B-CURRENT"
+        ],
+        "values": [
+          [
+            1.0,
+            1.0,
+            1.0,
+            0.8,
+            0.6
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            0.8,
+            0.6
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            0.8,
+            0.6
+          ],
+          [
+            0.8,
+            0.8,
+            0.8,
+            1.0,
+            0.6
+          ],
+          [
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            1.0
+          ]
+        ]
+      },
+      "DE_normalized": 0.2863969571,
+      "DE_candidate_probabilities": {
+        "ASG-B-CURRENT": 0.95,
+        "ASG-A-CURRENT": 0.05
+      },
+      "ERQ": {
+        "query_id": "QUERY-SOUTH-CURRENT",
+        "ranked_result_representation_ids": [
+          "REP-B-CURRENT",
+          "REP-A-CURRENT"
+        ],
+        "relevance_judgements": {
+          "REP-B-CURRENT": 0,
+          "REP-A-CURRENT": 1
+        },
+        "Hit@1": 0,
+        "Hit@2": 1,
+        "MRR": 0.5,
+        "denominator": 1,
+        "judgement_status": "complete"
+      }
+    },
+    "reporting_comparison": {
+      "same_input_facts_digest": "f4c79ef0a2a2b4f165503d7fb3fede3ee7f3406e988d975f7e84857d6a28b5fc",
+      "per_mode_input_facts_sha256": {
+        "aggregate_only": "f4c79ef0a2a2b4f165503d7fb3fede3ee7f3406e988d975f7e84857d6a28b5fc",
+        "ordinary_disaggregated": "f4c79ef0a2a2b4f165503d7fb3fede3ee7f3406e988d975f7e84857d6a28b5fc",
+        "cmpa_linked": "f4c79ef0a2a2b4f165503d7fb3fede3ee7f3406e988d975f7e84857d6a28b5fc"
+      },
+      "same_facts_in_all_modes": true,
+      "aggregate_only": {
+        "input_facts_digest": "f4c79ef0a2a2b4f165503d7fb3fede3ee7f3406e988d975f7e84857d6a28b5fc",
+        "displayed": "aggregate metric values only",
+        "join_execution": "none",
+        "diagnosis": "not_reconstructable_from_aggregate_values_alone"
+      },
+      "ordinary_disaggregated": {
+        "input_facts_digest": "f4c79ef0a2a2b4f165503d7fb3fede3ee7f3406e988d975f7e84857d6a28b5fc",
+        "displayed": "the complete same evidence records, metrics, assignment states, timestamps, lineage edges, cross-layer annotations, and query judgements",
+        "join_execution": "no common CMPA join rules applied; human inspection may reconstruct the diagnosis",
+        "diagnosis": "available_to_expert_inspection_but_not_emitted_as_a_standardized_linked_record"
+      },
+      "cmpa_linked": {
+        "input_facts_digest": "f4c79ef0a2a2b4f165503d7fb3fede3ee7f3406e988d975f7e84857d6a28b5fc",
+        "displayed": "the complete same evidence records plus deterministic typed joins and rule dispositions",
+        "join_execution": "CMPA-RULE-01 through CMPA-RULE-06",
+        "diagnosis": "structured_records_with_evidence_refs_including_a_DE_ERQ_cross_metric_diagnostic"
+      }
+    },
+    "diagnostic_records": [
+      {
+        "diagnosis_id": "CMPA-DIAG-REFERENT-MERGE",
+        "status": "supported",
+        "interpretation": "The resolver's single working cluster contains at least two referents independently established by evidence that is not produced by the resolver under test.",
+        "resolver_cluster_id": "CLUSTER-17",
+        "cluster_representation_ids": [
+          "REP-A-OLD",
+          "REP-A-COPY-1",
+          "REP-A-COPY-2",
+          "REP-A-CURRENT",
+          "REP-B-CURRENT"
+        ],
+        "independently_established_referent_hypothesis_ids": [
+          "REF-A",
+          "REF-B"
+        ],
+        "unresolved_assignment_hypothesis_ids": [
+          "ASG-A-COPY-1",
+          "ASG-A-COPY-2"
+        ],
+        "evidence_refs": [
+          "EV-A-INDEPENDENT-ANCHOR",
+          "EV-B-INDEPENDENT-ANCHOR",
+          "EV-RESOLVER-CLUSTER-17"
+        ],
+        "rule_id": "CMPA-RULE-01-CONFIRMED-DISTINCT-REFERENTS",
+        "non_inference": "A resolver cluster label, semantic similarity, or a disputed assignment does not independently establish a merge. In this synthetic fixture, REF-A and REF-B are stipulated to denote different fictional people and are independently anchored in the positive state; in real data, unequal referent IDs alone do not establish distinct real-world persons."
+      },
+      {
+        "diagnosis_id": "CMPA-DIAG-SOURCE-LINEAGE-LIN-A-OLD",
+        "status": "detected",
+        "interpretation": "Multiple observed representations descend from one declared source lineage; they must not be counted as independent source confirmations.",
+        "source_lineage_id": "LIN-A-OLD",
+        "representation_ids": [
+          "REP-A-OLD",
+          "REP-A-COPY-1",
+          "REP-A-COPY-2"
+        ],
+        "source_ids": [
+          "SRC-A-OLD",
+          "SRC-A-COPY-1",
+          "SRC-A-COPY-2"
+        ],
+        "evidence_refs": [
+          "EV-COPY-1-DERIVATION",
+          "EV-COPY-2-DERIVATION"
+        ],
+        "rule_id": "CMPA-RULE-02-EXPLICIT-DERIVATION-EDGES",
+        "non_inference": "Different URLs or source IDs do not establish independence when derivation evidence links them; shared lineage does not by itself make a claim false."
+      },
+      {
+        "diagnosis_id": "CMPA-DIAG-TEMPORAL-CHANGE-REF-A",
+        "status": "supported",
+        "interpretation": "The two affiliation assertions concern the same independently assigned referent and have different values in non-overlapping valid-time intervals; this supports a temporal change, not a simultaneous contradiction.",
+        "matched_assertion_pairs": [
+          {
+            "referent_hypothesis_id": "REF-A",
+            "predicate_id": "affiliation",
+            "left_assertion_id": "ASSERT-A-OLD-STRUCT",
+            "right_assertion_id": "ASSERT-A-CURRENT-STRUCT",
+            "left_correspondence_id": "PAIR-A-OLD-STRUCT-NARR",
+            "right_correspondence_id": "PAIR-A-CURRENT-STRUCT-NARR",
+            "left_assignment_hypothesis_id": "ASG-A-OLD",
+            "right_assignment_hypothesis_id": "ASG-A-CURRENT",
+            "left_valid_interval": {
+              "from": "2022-01-01",
+              "to": "2024-12-31"
+            },
+            "right_valid_interval": {
+              "from": "2025-01-01",
+              "to": null
+            },
+            "evidence_refs": [
+              "EV-A-CURRENT-NARR",
+              "EV-A-CURRENT-STRUCT",
+              "EV-A-INDEPENDENT-ANCHOR",
+              "EV-A-OLD-NARR",
+              "EV-A-OLD-STRUCT",
+              "EV-PAIR-A-CURRENT",
+              "EV-PAIR-A-OLD"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-A-CURRENT-NARR",
+          "EV-A-CURRENT-STRUCT",
+          "EV-A-INDEPENDENT-ANCHOR",
+          "EV-A-OLD-NARR",
+          "EV-A-OLD-STRUCT",
+          "EV-PAIR-A-CURRENT",
+          "EV-PAIR-A-OLD"
+        ],
+        "rule_id": "CMPA-RULE-03-SAME-REFERENT-NONOVERLAPPING-VALID-TIME",
+        "non_inference": "A temporal change is not Temporal Discontinuity unless a downstream reconstruction fails to preserve continuity across the legitimate transformation."
+      },
+      {
+        "diagnosis_id": "CMPA-DIAG-CLC-PAIR-A-OLD-STRUCT-NARR",
+        "status": "consistent",
+        "interpretation": "The paired structural and narrative assertions agree on the normalized value.",
+        "correspondence_id": "PAIR-A-OLD-STRUCT-NARR",
+        "assertion_ids": [
+          "ASSERT-A-OLD-STRUCT",
+          "ASSERT-A-OLD-NARR"
+        ],
+        "layers": [
+          "structural",
+          "narrative"
+        ],
+        "assignment_hypothesis_id": "ASG-A-OLD",
+        "referent_hypothesis_id": "REF-A",
+        "predicate_id": "affiliation",
+        "values": [
+          "North Research Institute",
+          "North Research Institute"
+        ],
+        "valid_intervals": [
+          {
+            "from": "2022-01-01",
+            "to": "2024-12-31"
+          },
+          {
+            "from": "2022-01-01",
+            "to": "2024-12-31"
+          }
+        ],
+        "unresolved_reasons": [],
+        "evidence_refs": [
+          "EV-A-INDEPENDENT-ANCHOR",
+          "EV-A-OLD-NARR",
+          "EV-A-OLD-STRUCT",
+          "EV-PAIR-A-OLD"
+        ],
+        "rule_id": "CMPA-RULE-04-ADJUDICATED-CROSS-LAYER-PAIR",
+        "non_inference": "Agreement across two representations of an assertion does not establish factual truth; an unresolved referent assignment prevents an identity-level CLC conclusion."
+      },
+      {
+        "diagnosis_id": "CMPA-DIAG-CLC-PAIR-A-CURRENT-STRUCT-NARR",
+        "status": "consistent",
+        "interpretation": "The paired structural and narrative assertions agree on the normalized value.",
+        "correspondence_id": "PAIR-A-CURRENT-STRUCT-NARR",
+        "assertion_ids": [
+          "ASSERT-A-CURRENT-STRUCT",
+          "ASSERT-A-CURRENT-NARR"
+        ],
+        "layers": [
+          "structural",
+          "narrative"
+        ],
+        "assignment_hypothesis_id": "ASG-A-CURRENT",
+        "referent_hypothesis_id": "REF-A",
+        "predicate_id": "affiliation",
+        "values": [
+          "South University",
+          "South University"
+        ],
+        "valid_intervals": [
+          {
+            "from": "2025-01-01",
+            "to": null
+          },
+          {
+            "from": "2025-01-01",
+            "to": null
+          }
+        ],
+        "unresolved_reasons": [],
+        "evidence_refs": [
+          "EV-A-CURRENT-NARR",
+          "EV-A-CURRENT-STRUCT",
+          "EV-A-INDEPENDENT-ANCHOR",
+          "EV-PAIR-A-CURRENT"
+        ],
+        "rule_id": "CMPA-RULE-04-ADJUDICATED-CROSS-LAYER-PAIR",
+        "non_inference": "Agreement across two representations of an assertion does not establish factual truth; an unresolved referent assignment prevents an identity-level CLC conclusion."
+      },
+      {
+        "diagnosis_id": "CMPA-DIAG-CLC-PAIR-B-CURRENT-STRUCT-NARR",
+        "status": "consistent",
+        "interpretation": "The paired structural and narrative assertions agree on the normalized value.",
+        "correspondence_id": "PAIR-B-CURRENT-STRUCT-NARR",
+        "assertion_ids": [
+          "ASSERT-B-CURRENT-STRUCT",
+          "ASSERT-B-CURRENT-NARR"
+        ],
+        "layers": [
+          "structural",
+          "narrative"
+        ],
+        "assignment_hypothesis_id": "ASG-B-CURRENT",
+        "referent_hypothesis_id": "REF-B",
+        "predicate_id": "affiliation",
+        "values": [
+          "North Research Institute",
+          "North Research Institute"
+        ],
+        "valid_intervals": [
+          {
+            "from": "2022-01-01",
+            "to": null
+          },
+          {
+            "from": "2022-01-01",
+            "to": null
+          }
+        ],
+        "unresolved_reasons": [],
+        "evidence_refs": [
+          "EV-B-CURRENT-NARR",
+          "EV-B-CURRENT-STRUCT",
+          "EV-B-INDEPENDENT-ANCHOR",
+          "EV-PAIR-B-CURRENT"
+        ],
+        "rule_id": "CMPA-RULE-04-ADJUDICATED-CROSS-LAYER-PAIR",
+        "non_inference": "Agreement across two representations of an assertion does not establish factual truth; an unresolved referent assignment prevents an identity-level CLC conclusion."
+      },
+      {
+        "diagnosis_id": "CMPA-DIAG-ERQ-QUERY-SOUTH-CURRENT",
+        "status": "rank_miss_at_1",
+        "interpretation": "The first-ranked representation does not satisfy the predeclared current South University criterion; the first relevant representation occurs at rank 2. This is a query-specific retrieval miss at rank 1.",
+        "query_id": "QUERY-SOUTH-CURRENT",
+        "ranked_result_representation_ids": [
+          "REP-B-CURRENT",
+          "REP-A-CURRENT"
+        ],
+        "first_relevant_representation_id": "REP-A-CURRENT",
+        "first_relevant_rank": 2,
+        "metric_values": {
+          "Hit@1": 0,
+          "Hit@2": 1,
+          "MRR": 0.5,
+          "judged_query_denominator": 1
+        },
+        "evidence_refs": [
+          "EV-A-CURRENT-NARR",
+          "EV-A-CURRENT-STRUCT",
+          "EV-B-CURRENT-NARR",
+          "EV-B-CURRENT-STRUCT",
+          "EV-QUERY-JUDGEMENTS",
+          "EV-QUERY-SPEC"
+        ],
+        "rule_id": "CMPA-RULE-05-PREDECLARED-REPRESENTATION-RELEVANCE",
+        "non_inference": "This query-specific retrieval miss does not establish that the top result is a different real-world referent; it does not establish Merge Failure or Entity Substitution without independent referent evidence and the resulting reconstruction."
+      },
+      {
+        "diagnosis_id": "CMPA-DIAG-DE-ERQ-TOP-CANDIDATE-RELEVANCE-MISMATCH",
+        "status": "supported",
+        "interpretation": "The highest-probability DE candidate is explicitly mapped to an ERQ-ranked representation, and the predeclared relevance judgement marks that representation as irrelevant to the query. The DE candidate preference and ERQ rank order do not contradict one another; the mismatch is between the system-preferred candidate and the judged query relevance. DE entropy describes the candidate distribution and does not determine this diagnosis.",
+        "metric_ids": [
+          "DE",
+          "ERQ"
+        ],
+        "query_id": "QUERY-SOUTH-CURRENT",
+        "decision_basis": [
+          "unique_highest_probability_candidate",
+          "explicit_assignment_hypothesis_to_representation_mapping",
+          "representation_present_in_ERQ_ranked_results",
+          "adjudicated_ERQ_relevance_judgement"
+        ],
+        "DE": {
+          "normalized_entropy": 0.2863969571,
+          "maximum_candidate_probability": 0.95,
+          "second_highest_candidate_probability": 0.05,
+          "dominance_margin": 0.9,
+          "candidate_probabilities": {
+            "ASG-B-CURRENT": 0.95,
+            "ASG-A-CURRENT": 0.05
+          },
+          "entropy_role": "descriptive_only; not a decision criterion for this rule"
+        },
+        "candidate_to_representation_links": [
+          {
+            "assignment_hypothesis_id": "ASG-B-CURRENT",
+            "assignment_state": "confirmed",
+            "referent_hypothesis_id": "REF-B",
+            "candidate_probability": 0.95,
+            "mapping_status": "mapped",
+            "representation_id": "REP-B-CURRENT",
+            "erq_rank": 1,
+            "erq_relevance_judgement": 0
+          },
+          {
+            "assignment_hypothesis_id": "ASG-A-CURRENT",
+            "assignment_state": "confirmed",
+            "referent_hypothesis_id": "REF-A",
+            "candidate_probability": 0.05,
+            "mapping_status": "mapped",
+            "representation_id": "REP-A-CURRENT",
+            "erq_rank": 2,
+            "erq_relevance_judgement": 1
+          }
+        ],
+        "dominant_candidate_assignment_hypothesis_id": "ASG-B-CURRENT",
+        "dominant_candidate_representation_id": "REP-B-CURRENT",
+        "dominant_candidate_erq_rank": 1,
+        "dominant_candidate_relevance_judgement": 0,
+        "erq_top_ranked_representation_id": "REP-B-CURRENT",
+        "lower_probability_relevant_links": [
+          {
+            "assignment_hypothesis_id": "ASG-A-CURRENT",
+            "representation_id": "REP-A-CURRENT",
+            "candidate_probability": 0.05,
+            "erq_rank": 2
+          }
+        ],
+        "unresolved_reasons": [],
+        "evidence_refs": [
+          "EV-A-CURRENT-NARR",
+          "EV-A-CURRENT-STRUCT",
+          "EV-A-INDEPENDENT-ANCHOR",
+          "EV-B-CURRENT-NARR",
+          "EV-B-CURRENT-STRUCT",
+          "EV-B-INDEPENDENT-ANCHOR",
+          "EV-DE-CANDIDATE-DISTRIBUTION",
+          "EV-QUERY-JUDGEMENTS",
+          "EV-QUERY-SPEC"
+        ],
+        "rule_id": "CMPA-RULE-06-TOP-CANDIDATE-RELEVANCE-MISMATCH",
+        "non_inference": "This rule evaluates the explicit candidate-hypothesis-to-representation mapping and the mapped representation's query-specific ERQ relevance judgement. The DE probability distribution identifies the system-preferred candidate; its entropy only describes distribution shape and does not decide relevance. Rank is reported as context, not as a second ranking that must agree or disagree with DE. The output does not establish probability calibration, real-world identity, causation, or a DIO/ODI failure mode."
+      }
+    ],
+    "diagnostic_summary": {
+      "referent_merge": "supported",
+      "source_lineage": "detected",
+      "temporal_change": "supported",
+      "erq_query_result": "rank_miss_at_1",
+      "top_candidate_relevance_mismatch": "supported",
+      "cross_layer_pairs": {
+        "PAIR-A-OLD-STRUCT-NARR": "consistent",
+        "PAIR-A-CURRENT-STRUCT-NARR": "consistent",
+        "PAIR-B-CURRENT-STRUCT-NARR": "consistent"
+      }
+    }
+  },
+  "negative_case": {
+    "fixture_id": "DIO-MF-CMPA-SYN-002-v1.0.0-NEGATIVE",
+    "protocol_version": "1.0.0",
+    "case_type": "synthetic_negative_test",
+    "input_facts_sha256": "c54e474087f20302f3244f6e8903bd2c535d3dd6b6510180d921f0e9396d5c96",
+    "metric_outputs": {
+      "SCI_all_five": 0.78,
+      "SCI_after_source_lineage_collapse": 0.6666666667,
+      "SCI_after_lineage_collapse_and_A_only": 0.8,
+      "SCI_pairwise_matrix": {
+        "representation_order": [
+          "REP-A-OLD",
+          "REP-A-COPY-1",
+          "REP-A-COPY-2",
+          "REP-A-CURRENT",
+          "REP-B-CURRENT"
+        ],
+        "values": [
+          [
+            1.0,
+            1.0,
+            1.0,
+            0.8,
+            0.6
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            0.8,
+            0.6
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            0.8,
+            0.6
+          ],
+          [
+            0.8,
+            0.8,
+            0.8,
+            1.0,
+            0.6
+          ],
+          [
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            1.0
+          ]
+        ]
+      },
+      "DE_normalized": 0.2863969571,
+      "DE_candidate_probabilities": {
+        "ASG-B-CURRENT": 0.95,
+        "ASG-A-CURRENT": 0.05
+      },
+      "ERQ": {
+        "query_id": "QUERY-SOUTH-CURRENT",
+        "ranked_result_representation_ids": [
+          "REP-B-CURRENT",
+          "REP-A-CURRENT"
+        ],
+        "relevance_judgements": {
+          "REP-B-CURRENT": 0,
+          "REP-A-CURRENT": 1
+        },
+        "Hit@1": 0,
+        "Hit@2": 1,
+        "MRR": 0.5,
+        "denominator": 1,
+        "judgement_status": "complete"
+      }
+    },
+    "reporting_comparison": {
+      "same_input_facts_digest": "c54e474087f20302f3244f6e8903bd2c535d3dd6b6510180d921f0e9396d5c96",
+      "per_mode_input_facts_sha256": {
+        "aggregate_only": "c54e474087f20302f3244f6e8903bd2c535d3dd6b6510180d921f0e9396d5c96",
+        "ordinary_disaggregated": "c54e474087f20302f3244f6e8903bd2c535d3dd6b6510180d921f0e9396d5c96",
+        "cmpa_linked": "c54e474087f20302f3244f6e8903bd2c535d3dd6b6510180d921f0e9396d5c96"
+      },
+      "same_facts_in_all_modes": true,
+      "aggregate_only": {
+        "input_facts_digest": "c54e474087f20302f3244f6e8903bd2c535d3dd6b6510180d921f0e9396d5c96",
+        "displayed": "aggregate metric values only",
+        "join_execution": "none",
+        "diagnosis": "not_reconstructable_from_aggregate_values_alone"
+      },
+      "ordinary_disaggregated": {
+        "input_facts_digest": "c54e474087f20302f3244f6e8903bd2c535d3dd6b6510180d921f0e9396d5c96",
+        "displayed": "the complete same evidence records, metrics, assignment states, timestamps, lineage edges, cross-layer annotations, and query judgements",
+        "join_execution": "no common CMPA join rules applied; human inspection may reconstruct the diagnosis",
+        "diagnosis": "available_to_expert_inspection_but_not_emitted_as_a_standardized_linked_record"
+      },
+      "cmpa_linked": {
+        "input_facts_digest": "c54e474087f20302f3244f6e8903bd2c535d3dd6b6510180d921f0e9396d5c96",
+        "displayed": "the complete same evidence records plus deterministic typed joins and rule dispositions",
+        "join_execution": "CMPA-RULE-01 through CMPA-RULE-06",
+        "diagnosis": "structured_records_with_evidence_refs_including_a_DE_ERQ_cross_metric_diagnostic"
+      }
+    },
+    "diagnostic_records": [
+      {
+        "diagnosis_id": "CMPA-DIAG-REFERENT-MERGE",
+        "status": "unresolved",
+        "interpretation": "The cluster may contain a second referent, but the available independent evidence does not establish that distinction. Do not classify a referent merge as confirmed.",
+        "resolver_cluster_id": "CLUSTER-17",
+        "cluster_representation_ids": [
+          "REP-A-OLD",
+          "REP-A-COPY-1",
+          "REP-A-COPY-2",
+          "REP-A-CURRENT",
+          "REP-B-CURRENT"
+        ],
+        "independently_established_referent_hypothesis_ids": [
+          "REF-A"
+        ],
+        "unresolved_assignment_hypothesis_ids": [
+          "ASG-A-COPY-1",
+          "ASG-A-COPY-2",
+          "ASG-B-CURRENT"
+        ],
+        "evidence_refs": [
+          "EV-A-INDEPENDENT-ANCHOR",
+          "EV-RESOLVER-CLUSTER-17"
+        ],
+        "rule_id": "CMPA-RULE-01-CONFIRMED-DISTINCT-REFERENTS",
+        "non_inference": "A resolver cluster label, semantic similarity, or a disputed assignment does not independently establish a merge. In this synthetic fixture, REF-A and REF-B are stipulated to denote different fictional people and are independently anchored in the positive state; in real data, unequal referent IDs alone do not establish distinct real-world persons."
+      },
+      {
+        "diagnosis_id": "CMPA-DIAG-SOURCE-LINEAGE-LIN-A-OLD",
+        "status": "detected",
+        "interpretation": "Multiple observed representations descend from one declared source lineage; they must not be counted as independent source confirmations.",
+        "source_lineage_id": "LIN-A-OLD",
+        "representation_ids": [
+          "REP-A-OLD",
+          "REP-A-COPY-1",
+          "REP-A-COPY-2"
+        ],
+        "source_ids": [
+          "SRC-A-OLD",
+          "SRC-A-COPY-1",
+          "SRC-A-COPY-2"
+        ],
+        "evidence_refs": [
+          "EV-COPY-1-DERIVATION",
+          "EV-COPY-2-DERIVATION"
+        ],
+        "rule_id": "CMPA-RULE-02-EXPLICIT-DERIVATION-EDGES",
+        "non_inference": "Different URLs or source IDs do not establish independence when derivation evidence links them; shared lineage does not by itself make a claim false."
+      },
+      {
+        "diagnosis_id": "CMPA-DIAG-TEMPORAL-CHANGE-REF-A",
+        "status": "supported",
+        "interpretation": "The two affiliation assertions concern the same independently assigned referent and have different values in non-overlapping valid-time intervals; this supports a temporal change, not a simultaneous contradiction.",
+        "matched_assertion_pairs": [
+          {
+            "referent_hypothesis_id": "REF-A",
+            "predicate_id": "affiliation",
+            "left_assertion_id": "ASSERT-A-OLD-STRUCT",
+            "right_assertion_id": "ASSERT-A-CURRENT-STRUCT",
+            "left_correspondence_id": "PAIR-A-OLD-STRUCT-NARR",
+            "right_correspondence_id": "PAIR-A-CURRENT-STRUCT-NARR",
+            "left_assignment_hypothesis_id": "ASG-A-OLD",
+            "right_assignment_hypothesis_id": "ASG-A-CURRENT",
+            "left_valid_interval": {
+              "from": "2022-01-01",
+              "to": "2024-12-31"
+            },
+            "right_valid_interval": {
+              "from": "2025-01-01",
+              "to": null
+            },
+            "evidence_refs": [
+              "EV-A-CURRENT-NARR",
+              "EV-A-CURRENT-STRUCT",
+              "EV-A-INDEPENDENT-ANCHOR",
+              "EV-A-OLD-NARR",
+              "EV-A-OLD-STRUCT",
+              "EV-PAIR-A-CURRENT",
+              "EV-PAIR-A-OLD"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-A-CURRENT-NARR",
+          "EV-A-CURRENT-STRUCT",
+          "EV-A-INDEPENDENT-ANCHOR",
+          "EV-A-OLD-NARR",
+          "EV-A-OLD-STRUCT",
+          "EV-PAIR-A-CURRENT",
+          "EV-PAIR-A-OLD"
+        ],
+        "rule_id": "CMPA-RULE-03-SAME-REFERENT-NONOVERLAPPING-VALID-TIME",
+        "non_inference": "A temporal change is not Temporal Discontinuity unless a downstream reconstruction fails to preserve continuity across the legitimate transformation."
+      },
+      {
+        "diagnosis_id": "CMPA-DIAG-CLC-PAIR-A-OLD-STRUCT-NARR",
+        "status": "consistent",
+        "interpretation": "The paired structural and narrative assertions agree on the normalized value.",
+        "correspondence_id": "PAIR-A-OLD-STRUCT-NARR",
+        "assertion_ids": [
+          "ASSERT-A-OLD-STRUCT",
+          "ASSERT-A-OLD-NARR"
+        ],
+        "layers": [
+          "structural",
+          "narrative"
+        ],
+        "assignment_hypothesis_id": "ASG-A-OLD",
+        "referent_hypothesis_id": "REF-A",
+        "predicate_id": "affiliation",
+        "values": [
+          "North Research Institute",
+          "North Research Institute"
+        ],
+        "valid_intervals": [
+          {
+            "from": "2022-01-01",
+            "to": "2024-12-31"
+          },
+          {
+            "from": "2022-01-01",
+            "to": "2024-12-31"
+          }
+        ],
+        "unresolved_reasons": [],
+        "evidence_refs": [
+          "EV-A-INDEPENDENT-ANCHOR",
+          "EV-A-OLD-NARR",
+          "EV-A-OLD-STRUCT",
+          "EV-PAIR-A-OLD"
+        ],
+        "rule_id": "CMPA-RULE-04-ADJUDICATED-CROSS-LAYER-PAIR",
+        "non_inference": "Agreement across two representations of an assertion does not establish factual truth; an unresolved referent assignment prevents an identity-level CLC conclusion."
+      },
+      {
+        "diagnosis_id": "CMPA-DIAG-CLC-PAIR-A-CURRENT-STRUCT-NARR",
+        "status": "consistent",
+        "interpretation": "The paired structural and narrative assertions agree on the normalized value.",
+        "correspondence_id": "PAIR-A-CURRENT-STRUCT-NARR",
+        "assertion_ids": [
+          "ASSERT-A-CURRENT-STRUCT",
+          "ASSERT-A-CURRENT-NARR"
+        ],
+        "layers": [
+          "structural",
+          "narrative"
+        ],
+        "assignment_hypothesis_id": "ASG-A-CURRENT",
+        "referent_hypothesis_id": "REF-A",
+        "predicate_id": "affiliation",
+        "values": [
+          "South University",
+          "South University"
+        ],
+        "valid_intervals": [
+          {
+            "from": "2025-01-01",
+            "to": null
+          },
+          {
+            "from": "2025-01-01",
+            "to": null
+          }
+        ],
+        "unresolved_reasons": [],
+        "evidence_refs": [
+          "EV-A-CURRENT-NARR",
+          "EV-A-CURRENT-STRUCT",
+          "EV-A-INDEPENDENT-ANCHOR",
+          "EV-PAIR-A-CURRENT"
+        ],
+        "rule_id": "CMPA-RULE-04-ADJUDICATED-CROSS-LAYER-PAIR",
+        "non_inference": "Agreement across two representations of an assertion does not establish factual truth; an unresolved referent assignment prevents an identity-level CLC conclusion."
+      },
+      {
+        "diagnosis_id": "CMPA-DIAG-CLC-PAIR-B-CURRENT-STRUCT-NARR",
+        "status": "unresolved",
+        "interpretation": "A cross-layer pair is recorded, but its referent assignment or correspondence conditions are not sufficiently established.",
+        "correspondence_id": "PAIR-B-CURRENT-STRUCT-NARR",
+        "assertion_ids": [
+          "ASSERT-B-CURRENT-STRUCT",
+          "ASSERT-B-CURRENT-NARR"
+        ],
+        "layers": [
+          "structural",
+          "narrative"
+        ],
+        "assignment_hypothesis_id": "ASG-B-CURRENT",
+        "referent_hypothesis_id": "HYP-B-UNRESOLVED",
+        "predicate_id": "affiliation",
+        "values": [
+          "North Research Institute",
+          "North Research Institute"
+        ],
+        "valid_intervals": [
+          {
+            "from": "2022-01-01",
+            "to": null
+          },
+          {
+            "from": "2022-01-01",
+            "to": null
+          }
+        ],
+        "unresolved_reasons": [
+          "assignment_state_disputed"
+        ],
+        "evidence_refs": [
+          "EV-B-CURRENT-NARR",
+          "EV-B-CURRENT-STRUCT",
+          "EV-PAIR-B-CURRENT"
+        ],
+        "rule_id": "CMPA-RULE-04-ADJUDICATED-CROSS-LAYER-PAIR",
+        "non_inference": "Agreement across two representations of an assertion does not establish factual truth; an unresolved referent assignment prevents an identity-level CLC conclusion."
+      },
+      {
+        "diagnosis_id": "CMPA-DIAG-ERQ-QUERY-SOUTH-CURRENT",
+        "status": "rank_miss_at_1",
+        "interpretation": "The first-ranked representation does not satisfy the predeclared current South University criterion; the first relevant representation occurs at rank 2. This is a query-specific retrieval miss at rank 1.",
+        "query_id": "QUERY-SOUTH-CURRENT",
+        "ranked_result_representation_ids": [
+          "REP-B-CURRENT",
+          "REP-A-CURRENT"
+        ],
+        "first_relevant_representation_id": "REP-A-CURRENT",
+        "first_relevant_rank": 2,
+        "metric_values": {
+          "Hit@1": 0,
+          "Hit@2": 1,
+          "MRR": 0.5,
+          "judged_query_denominator": 1
+        },
+        "evidence_refs": [
+          "EV-A-CURRENT-NARR",
+          "EV-A-CURRENT-STRUCT",
+          "EV-B-CURRENT-NARR",
+          "EV-B-CURRENT-STRUCT",
+          "EV-QUERY-JUDGEMENTS",
+          "EV-QUERY-SPEC"
+        ],
+        "rule_id": "CMPA-RULE-05-PREDECLARED-REPRESENTATION-RELEVANCE",
+        "non_inference": "This query-specific retrieval miss does not establish that the top result is a different real-world referent; it does not establish Merge Failure or Entity Substitution without independent referent evidence and the resulting reconstruction."
+      },
+      {
+        "diagnosis_id": "CMPA-DIAG-DE-ERQ-TOP-CANDIDATE-RELEVANCE-MISMATCH",
+        "status": "supported",
+        "interpretation": "The highest-probability DE candidate is explicitly mapped to an ERQ-ranked representation, and the predeclared relevance judgement marks that representation as irrelevant to the query. The DE candidate preference and ERQ rank order do not contradict one another; the mismatch is between the system-preferred candidate and the judged query relevance. DE entropy describes the candidate distribution and does not determine this diagnosis.",
+        "metric_ids": [
+          "DE",
+          "ERQ"
+        ],
+        "query_id": "QUERY-SOUTH-CURRENT",
+        "decision_basis": [
+          "unique_highest_probability_candidate",
+          "explicit_assignment_hypothesis_to_representation_mapping",
+          "representation_present_in_ERQ_ranked_results",
+          "adjudicated_ERQ_relevance_judgement"
+        ],
+        "DE": {
+          "normalized_entropy": 0.2863969571,
+          "maximum_candidate_probability": 0.95,
+          "second_highest_candidate_probability": 0.05,
+          "dominance_margin": 0.9,
+          "candidate_probabilities": {
+            "ASG-B-CURRENT": 0.95,
+            "ASG-A-CURRENT": 0.05
+          },
+          "entropy_role": "descriptive_only; not a decision criterion for this rule"
+        },
+        "candidate_to_representation_links": [
+          {
+            "assignment_hypothesis_id": "ASG-B-CURRENT",
+            "assignment_state": "disputed",
+            "referent_hypothesis_id": "HYP-B-UNRESOLVED",
+            "candidate_probability": 0.95,
+            "mapping_status": "mapped",
+            "representation_id": "REP-B-CURRENT",
+            "erq_rank": 1,
+            "erq_relevance_judgement": 0
+          },
+          {
+            "assignment_hypothesis_id": "ASG-A-CURRENT",
+            "assignment_state": "confirmed",
+            "referent_hypothesis_id": "REF-A",
+            "candidate_probability": 0.05,
+            "mapping_status": "mapped",
+            "representation_id": "REP-A-CURRENT",
+            "erq_rank": 2,
+            "erq_relevance_judgement": 1
+          }
+        ],
+        "dominant_candidate_assignment_hypothesis_id": "ASG-B-CURRENT",
+        "dominant_candidate_representation_id": "REP-B-CURRENT",
+        "dominant_candidate_erq_rank": 1,
+        "dominant_candidate_relevance_judgement": 0,
+        "erq_top_ranked_representation_id": "REP-B-CURRENT",
+        "lower_probability_relevant_links": [
+          {
+            "assignment_hypothesis_id": "ASG-A-CURRENT",
+            "representation_id": "REP-A-CURRENT",
+            "candidate_probability": 0.05,
+            "erq_rank": 2
+          }
+        ],
+        "unresolved_reasons": [],
+        "evidence_refs": [
+          "EV-A-CURRENT-NARR",
+          "EV-A-CURRENT-STRUCT",
+          "EV-A-INDEPENDENT-ANCHOR",
+          "EV-B-CURRENT-NARR",
+          "EV-B-CURRENT-STRUCT",
+          "EV-DE-CANDIDATE-DISTRIBUTION",
+          "EV-QUERY-JUDGEMENTS",
+          "EV-QUERY-SPEC"
+        ],
+        "rule_id": "CMPA-RULE-06-TOP-CANDIDATE-RELEVANCE-MISMATCH",
+        "non_inference": "This rule evaluates the explicit candidate-hypothesis-to-representation mapping and the mapped representation's query-specific ERQ relevance judgement. The DE probability distribution identifies the system-preferred candidate; its entropy only describes distribution shape and does not decide relevance. Rank is reported as context, not as a second ranking that must agree or disagree with DE. The output does not establish probability calibration, real-world identity, causation, or a DIO/ODI failure mode."
+      }
+    ],
+    "diagnostic_summary": {
+      "referent_merge": "unresolved",
+      "source_lineage": "detected",
+      "temporal_change": "supported",
+      "erq_query_result": "rank_miss_at_1",
+      "top_candidate_relevance_mismatch": "supported",
+      "cross_layer_pairs": {
+        "PAIR-A-OLD-STRUCT-NARR": "consistent",
+        "PAIR-A-CURRENT-STRUCT-NARR": "consistent",
+        "PAIR-B-CURRENT-STRUCT-NARR": "unresolved"
+      }
+    }
+  },
+  "unmapped_case": {
+    "fixture_id": "DIO-MF-CMPA-SYN-002-v1.0.0-UNMAPPED",
+    "protocol_version": "1.0.0",
+    "case_type": "synthetic_missing_mapping_regression",
+    "input_facts_sha256": "af002ab67b2b1305826dcbbc34a89ab99a9078f37fc5288e3897de0d9002a79b",
+    "metric_outputs": {
+      "SCI_all_five": 0.78,
+      "SCI_after_source_lineage_collapse": 0.6666666667,
+      "SCI_after_lineage_collapse_and_A_only": 0.8,
+      "SCI_pairwise_matrix": {
+        "representation_order": [
+          "REP-A-OLD",
+          "REP-A-COPY-1",
+          "REP-A-COPY-2",
+          "REP-A-CURRENT",
+          "REP-B-CURRENT"
+        ],
+        "values": [
+          [
+            1.0,
+            1.0,
+            1.0,
+            0.8,
+            0.6
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            0.8,
+            0.6
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            0.8,
+            0.6
+          ],
+          [
+            0.8,
+            0.8,
+            0.8,
+            1.0,
+            0.6
+          ],
+          [
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            1.0
+          ]
+        ]
+      },
+      "DE_normalized": 0.2863969571,
+      "DE_candidate_probabilities": {
+        "ASG-B-CURRENT": 0.95,
+        "ASG-A-CURRENT": 0.05
+      },
+      "ERQ": {
+        "query_id": "QUERY-SOUTH-CURRENT",
+        "ranked_result_representation_ids": [
+          "REP-B-CURRENT",
+          "REP-A-CURRENT"
+        ],
+        "relevance_judgements": {
+          "REP-B-CURRENT": 0,
+          "REP-A-CURRENT": 1
+        },
+        "Hit@1": 0,
+        "Hit@2": 1,
+        "MRR": 0.5,
+        "denominator": 1,
+        "judgement_status": "complete"
+      }
+    },
+    "reporting_comparison": {
+      "same_input_facts_digest": "af002ab67b2b1305826dcbbc34a89ab99a9078f37fc5288e3897de0d9002a79b",
+      "per_mode_input_facts_sha256": {
+        "aggregate_only": "af002ab67b2b1305826dcbbc34a89ab99a9078f37fc5288e3897de0d9002a79b",
+        "ordinary_disaggregated": "af002ab67b2b1305826dcbbc34a89ab99a9078f37fc5288e3897de0d9002a79b",
+        "cmpa_linked": "af002ab67b2b1305826dcbbc34a89ab99a9078f37fc5288e3897de0d9002a79b"
+      },
+      "same_facts_in_all_modes": true,
+      "aggregate_only": {
+        "input_facts_digest": "af002ab67b2b1305826dcbbc34a89ab99a9078f37fc5288e3897de0d9002a79b",
+        "displayed": "aggregate metric values only",
+        "join_execution": "none",
+        "diagnosis": "not_reconstructable_from_aggregate_values_alone"
+      },
+      "ordinary_disaggregated": {
+        "input_facts_digest": "af002ab67b2b1305826dcbbc34a89ab99a9078f37fc5288e3897de0d9002a79b",
+        "displayed": "the complete same evidence records, metrics, assignment states, timestamps, lineage edges, cross-layer annotations, and query judgements",
+        "join_execution": "no common CMPA join rules applied; human inspection may reconstruct the diagnosis",
+        "diagnosis": "available_to_expert_inspection_but_not_emitted_as_a_standardized_linked_record"
+      },
+      "cmpa_linked": {
+        "input_facts_digest": "af002ab67b2b1305826dcbbc34a89ab99a9078f37fc5288e3897de0d9002a79b",
+        "displayed": "the complete same evidence records plus deterministic typed joins and rule dispositions",
+        "join_execution": "CMPA-RULE-01 through CMPA-RULE-06",
+        "diagnosis": "structured_records_with_evidence_refs_including_a_DE_ERQ_cross_metric_diagnostic"
+      }
+    },
+    "diagnostic_records": [
+      {
+        "diagnosis_id": "CMPA-DIAG-REFERENT-MERGE",
+        "status": "supported",
+        "interpretation": "The resolver's single working cluster contains at least two referents independently established by evidence that is not produced by the resolver under test.",
+        "resolver_cluster_id": "CLUSTER-17",
+        "cluster_representation_ids": [
+          "REP-A-OLD",
+          "REP-A-COPY-1",
+          "REP-A-COPY-2",
+          "REP-A-CURRENT",
+          "REP-B-CURRENT"
+        ],
+        "independently_established_referent_hypothesis_ids": [
+          "REF-A",
+          "REF-B"
+        ],
+        "unresolved_assignment_hypothesis_ids": [
+          "ASG-A-COPY-1",

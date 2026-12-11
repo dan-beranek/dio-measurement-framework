@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Verify Appendix A fidelity and the generated HTML/Markdown math export paths."""
+from __future__ import annotations
+
+import html
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MANUSCRIPT = ROOT / "publications" / "DIO-MF-Preprint-Draft-0.1.0-Revision-9.md"
+METRICS_DIR = ROOT / "data" / "metrics"
+PREVIEW_HTML = ROOT / "build" / "previews" / "publications" / "dio-measurement-framework" / "0.1.0" / "index.html"
+PAPER_MARKDOWN = ROOT / "build" / "paper.md"
+PDF_WORKFLOW = ROOT / ".github" / "workflows" / "build-preprint.yml"
+
+def canonical_equations() -> dict[str, str]:
+    result: dict[str, str] = {}
+    for path in sorted(METRICS_DIR.glob("*.json")):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        metric_id = record["id"]
+        latex = record["equation"]["latex"]
+        if metric_id in result:
+            raise AssertionError(f"Duplicate canonical metric ID: {metric_id}")
+        result[metric_id] = latex if latex is not None else "null"
+    if len(result) != 12:
+        raise AssertionError(f"Expected 12 canonical metric records; found {len(result)}")
+    return result
+
+def appendix_equations(text: str) -> dict[str, str]:
+    try:
+        appendix = text.split("## Appendix A. Canonical metric equation strings", 1)[1]
+        appendix = appendix.split("## Revision note", 1)[0]
+    except IndexError as exc:
+        raise AssertionError("Appendix A or Revision note heading is missing.") from exc
+    lines = appendix.splitlines()
+    result: dict[str, str] = {}
+    for index, line in enumerate(lines):
+        stripped = line.strip()
+        if stripped.startswith("**") and stripped.endswith(":**") and stripped.count("**") == 2:
+            metric_id = stripped[2:-3]
+            if metric_id in result:
+                raise AssertionError(f"Duplicate equation entry in Appendix A: {metric_id}")
+            opening_index = index + 1
+            while opening_index < len(lines) and not lines[opening_index].strip():
+                opening_index += 1
+            if (
+                opening_index + 2 >= len(lines)
+                or lines[opening_index].strip() != chr(92) + "["
+                or lines[opening_index + 2].strip() != chr(92) + "]"
+            ):
+                raise AssertionError(f"{metric_id}: expected a display equation block.")
+            result[metric_id] = lines[opening_index + 1]
+            continue
+        if stripped.startswith("**") and ":** `null`" in stripped:
+            metric_id = stripped[2:stripped.index(":**")]
+            if metric_id in result:
+                raise AssertionError(f"Duplicate equation entry in Appendix A: {metric_id}")
+            result[metric_id] = "null"
+    return result
+
+def verify_export_rendering(equations: dict[str, str]) -> None:
+    if not PREVIEW_HTML.is_file() or not PAPER_MARKDOWN.is_file():
+        raise AssertionError("Generated preview HTML and build/paper.md must exist; run scripts/build.py first.")
+    html_output = PREVIEW_HTML.read_text(encoding="utf-8")
+    markdown_output = PAPER_MARKDOWN.read_text(encoding="utf-8")
+    mathjax_script = '<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>'
+    if mathjax_script not in html_output:
+        raise AssertionError("Generated publication preview does not load MathJax 3.")
+    non_null = {metric_id: latex for metric_id, latex in equations.items() if latex != "null"}
+    for metric_id, latex in non_null.items():
+        markdown_block = "$$" + chr(10) + latex + chr(10) + "$$"
+        if markdown_block not in markdown_output:
+            raise AssertionError(f"{metric_id}: generated paper.md does not preserve the canonical display equation.")
+        html_block = '<div class="equation">' + chr(92) + "[" + html.escape(latex, quote=False) + chr(92) + "]</div>"
+        if html_block not in html_output:
+            raise AssertionError(f"{metric_id}: generated MathJax HTML does not preserve the canonical display equation.")
+    pandoc = shutil.which("pandoc")
+    if not pandoc:
+        raise AssertionError("Pandoc is required for the equation-rendering verification step.")
+    math_source = (chr(10) + chr(10)).join("$$" + chr(10) + latex + chr(10) + "$$" for latex in non_null.values())
+    rendered = subprocess.run(
+        [pandoc, "--from=markdown+tex_math_dollars", "--to=html5", "--mathml"],
+        input=math_source,
+        text=True,
+        capture_output=True,
+        check=True,
+    ).stdout
+    math_count = rendered.count("<math ")
+    if math_count != len(non_null):
+        raise AssertionError(f"Pandoc rendered {math_count} MathML expressions; expected {len(non_null)}.")
+    for metric_id, latex in non_null.items():
+        if html.escape(latex, quote=False) not in rendered:
+            raise AssertionError(f"{metric_id}: Pandoc MathML annotation lost the canonical TeX source.")
+    workflow = PDF_WORKFLOW.read_text(encoding="utf-8")
+    if "tex_math_dollars+pipe_tables" not in workflow or "--pdf-engine=xelatex" not in workflow:
+        raise AssertionError("PDF export workflow must parse dollar-delimited TeX and render with XeLaTeX.")
+    print(
+        f"PASS: {len(equations)} Appendix entries match canonical JSON; "
+        f"{len(non_null)} equations survive Markdown, MathJax HTML, Pandoc MathML, and the XeLaTeX PDF workflow."
+    )
+
+def main() -> None:
+    manuscript = MANUSCRIPT.read_text(encoding="utf-8")
+    expected = canonical_equations()
+    actual = appendix_equations(manuscript)
+    if actual.keys() != expected.keys():
+        raise AssertionError(
+            f"Appendix metric IDs differ: missing={sorted(expected.keys() - actual.keys())}, "
+            f"extra={sorted(actual.keys() - expected.keys())}"
+        )
+    mismatches = {
+        metric_id: {"expected": expected[metric_id], "actual": actual[metric_id]}
+        for metric_id in expected
+        if expected[metric_id] != actual[metric_id]
+    }
+    if mismatches:
+        raise AssertionError(f"Appendix A differs from canonical equation.latex values: {mismatches}")
+    verify_export_rendering(expected)
+
+if __name__ == "__main__":
+    main()

@@ -47,8 +47,20 @@ jobs:
           grep -qx "review_status=pending" "$RUNNER_TEMP/zenodo-review"
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
+      - name: Reproduce frozen CMPA synthetic demonstration 1.0.2
+        run: python demonstrations/cmpa-case-002/v1.0.2/reproduce_DIO-MF-CMPA-Case-002-v1.0.2.py
+      - name: Reproduce corrected CMPA synthetic demonstration 1.0.3
+        run: python demonstrations/cmpa-case-002/v1.0.3/reproduce_DIO-MF-CMPA-Case-002-v1.0.3.py
+      - name: Verify deterministic CMPA 1.0.3 package
+        run: |
+          python demonstrations/cmpa-case-002/v1.0.3/build_DIO-MF-CMPA-Demonstration-v1.0.3.py
+          git diff --exit-code -- demonstrations/cmpa-case-002/v1.0.3/
       - name: Generate publication and frontend outputs
         run: python scripts/build.py
+      - name: Install Pandoc for equation-render validation
+        run: sudo apt-get install -y --no-install-recommends pandoc
+      - name: Verify Appendix A and generated equation exports
+        run: python scripts/check_preprint_appendix_equations.py
       - name: Build deterministic editorial evidence package
         run: python scripts/editorial_pipeline.py build-evidence
       - name: Verify evidence package output
