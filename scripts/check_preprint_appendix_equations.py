@@ -32,7 +32,7 @@ def appendix_equations(text: str) -> dict[str, str]:
     lines = appendix.splitlines()
     result: dict[str, str] = {}
     for index, line in enumerate(lines):
-        heading = re.fullmatch(r"\*\*([A-Z]+):\*\*", line.strip())
+        heading = re.fullmatch(r"\*\*([A-Za-z]+):\*\*", line.strip())
         if heading:
             metric_id = heading.group(1)
             if metric_id in result:
@@ -44,7 +44,7 @@ def appendix_equations(text: str) -> dict[str, str]:
                 raise AssertionError(f"{metric_id}: expected a display equation block.")
             result[metric_id] = lines[opening_index + 1]
             continue
-        null_heading = re.fullmatch(r"\*\*([A-Z]+):\*\*\s+`null`.*", line.strip())
+        null_heading = re.fullmatch(r"\*\*([A-Za-z]+):\*\*\s+`null`.*", line.strip())
         if null_heading:
             metric_id = null_heading.group(1)
             if metric_id in result:
