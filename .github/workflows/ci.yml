@@ -66,6 +66,8 @@ jobs:
           test -s build/site/sitemap.xml
           test -s build/site/llms.txt
           test -s build/site/llms-full.txt
+          test -s build/site/019afcc7305b13a22b2760f8f18b34b6.txt
+          grep -qx "019afcc7305b13a22b2760f8f18b34b6" build/site/019afcc7305b13a22b2760f8f18b34b6.txt
           test -s build/site/.well-known/ard.json
           test -s build/site/.well-known/ai-catalog.json
           test -s build/site/favicon.svg
