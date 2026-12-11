@@ -1,0 +1,51 @@
+{
+  "package": "DIO-MF-CMPA-Demonstration",
+  "version": "1.0.0",
+  "hash_algorithm": "SHA-256",
+  "files": [
+    {
+      "path": "DIO-MF-CMPA-Case-002-negative-v1.0.0.json",
+      "sha256": "69aef35e9b93824ab32e797a1fc234fd749964f951442ad63df031dfad2d94ab",
+      "bytes": 15921
+    },
+    {
+      "path": "DIO-MF-CMPA-Case-002-positive-v1.0.0.json",
+      "sha256": "7832cbb3cf237c3b8e57983dabbf0d8ba8ebeb21e2a64d0bf3cf5e0ebb04715e",
+      "bytes": 16037
+    },
+    {
+      "path": "DIO-MF-CMPA-Case-002-unmapped-v1.0.0.json",
+      "sha256": "ddc0e1d9ba16993b14891342473373faec6d223df284d13dd295fe77afac0d9f",
+      "bytes": 16260
+    },
+    {
+      "path": "DIO-MF-CMPA-Expected-Diagnostics-v1.0.0.json",
+      "sha256": "30100a13cf8719d4deee8f2a4e91f47dcc1a566fede55ab829021f52dd13c682",
+      "bytes": 52698
+    },
+    {
+      "path": "DIO-MF-Preprint-Draft-0.1.0-Revision-5.md",
+      "sha256": "a9efdbc5f27cfe06b3f793fe646c3d2aad6de7de8a4b2e615a64f6d80c059e80",
+      "bytes": 74831
+    },
+    {
+      "path": "DIO-MF-Red-Team-Response-Revision-5.md",
+      "sha256": "8760d8d5b2d88739dcff0177e0b7918b8412a93338c2b1e68235c551796c782f",
+      "bytes": 3365
+    },
+    {
+      "path": "README-DIO-MF-CMPA-Demonstration-v1.0.0.md",
+      "sha256": "4ce81aa1aed48619c34d5eae703e41657087c49f68dacd82c19a5212221851d4",
+      "bytes": 4941
+    },
+    {
+      "path": "reproduce_DIO-MF-CMPA-Case-002-v1.0.0.py",
+      "sha256": "3d68629b97003ec7cc33431bc1670c331d8e4cb1509da84cb3c483e41dbeb5e1",
+      "bytes": 44692
+    }
+  ],
+  "excluded_from_file_list": [
+    "DIO-MF-CMPA-Demonstration-SHA256-v1.0.0.json",
+    "DIO-MF-CMPA-Demonstration-v1.0.0.zip"
+  ]
+}
