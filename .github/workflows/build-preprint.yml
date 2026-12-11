@@ -19,7 +19,7 @@ jobs:
       - name: Generate paper source
         run: python scripts/build.py
       - name: Install Pandoc and XeLaTeX
-        run: sudo apt-get install -y --no-install-recommends pandoc texlive-xetex texlive-latex-extra texlive-fonts-recommended poppler-utils
+        run: sudo apt-get install -y --no-install-recommends pandoc texlive-xetex texlive-latex-extra texlive-fonts-recommended fonts-lmodern lmodern poppler-utils
       - name: Render PDF
         run: >-
           pandoc build/paper.md --standalone --from=markdown+tex_math_dollars+pipe_tables
