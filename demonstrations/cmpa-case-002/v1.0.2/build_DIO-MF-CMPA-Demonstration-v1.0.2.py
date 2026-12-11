@@ -31,7 +31,11 @@ def main() -> None:
         "zip_contents": [path.name for path in files] + [MANIFEST_NAME],
     }
     manifest_path = HERE / MANIFEST_NAME
-    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    # Parse the manifest back before packaging; this catches malformed JSON immediately.
+    parsed_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if parsed_manifest["version"] != VERSION or len(parsed_manifest["files"]) != len(files):
+        raise RuntimeError("Manifest round-trip validation failed.")
     archive_path = HERE / ARCHIVE_NAME
     with ZipFile(archive_path, "w", compression=ZIP_DEFLATED, compresslevel=9) as archive:
         for path in files + [manifest_path]:
