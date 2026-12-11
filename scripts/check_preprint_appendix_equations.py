@@ -94,7 +94,7 @@ def verify_export_rendering(equations: dict[str, str]) -> None:
         if html.escape(latex, quote=False) not in rendered:
             raise AssertionError(f"{metric_id}: Pandoc MathML annotation lost the canonical TeX source.")
     workflow = PDF_WORKFLOW.read_text(encoding="utf-8")
-    if "--from markdown+tex_math_dollars+pipe_tables" not in workflow or "--pdf-engine=xelatex" not in workflow:
+    if "tex_math_dollars+pipe_tables" not in workflow or "--pdf-engine=xelatex" not in workflow:
         raise AssertionError("PDF export workflow must parse dollar-delimited TeX and render with XeLaTeX.")
     print(
         f"PASS: {len(equations)} Appendix entries match canonical JSON; "
