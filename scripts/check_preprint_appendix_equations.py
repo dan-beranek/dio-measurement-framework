@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import html
 import json
-import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -38,9 +37,9 @@ def appendix_equations(text: str) -> dict[str, str]:
     lines = appendix.splitlines()
     result: dict[str, str] = {}
     for index, line in enumerate(lines):
-        heading = re.fullmatch(r"\\*\\*([A-Za-z]+):\\*\\*", line.strip())
-        if heading:
-            metric_id = heading.group(1)
+        stripped = line.strip()
+        if stripped.startswith("**") and stripped.endswith(":**") and stripped.count("**") == 2:
+            metric_id = stripped[2:-3]
             if metric_id in result:
                 raise AssertionError(f"Duplicate equation entry in Appendix A: {metric_id}")
             opening_index = index + 1
@@ -48,15 +47,14 @@ def appendix_equations(text: str) -> dict[str, str]:
                 opening_index += 1
             if (
                 opening_index + 2 >= len(lines)
-                or lines[opening_index].strip() != r"\\["
-                or lines[opening_index + 2].strip() != r"\\]"
+                or lines[opening_index].strip() != chr(92) + "["
+                or lines[opening_index + 2].strip() != chr(92) + "]"
             ):
                 raise AssertionError(f"{metric_id}: expected a display equation block.")
             result[metric_id] = lines[opening_index + 1]
             continue
-        null_heading = re.fullmatch(r"\\*\\*([A-Za-z]+):\\*\\*\\s+`null`.*", line.strip())
-        if null_heading:
-            metric_id = null_heading.group(1)
+        if stripped.startswith("**") and ":** `null`" in stripped:
+            metric_id = stripped[2:stripped.index(":**")]
             if metric_id in result:
                 raise AssertionError(f"Duplicate equation entry in Appendix A: {metric_id}")
             result[metric_id] = "null"
@@ -72,16 +70,16 @@ def verify_export_rendering(equations: dict[str, str]) -> None:
         raise AssertionError("Generated publication preview does not load MathJax 3.")
     non_null = {metric_id: latex for metric_id, latex in equations.items() if latex != "null"}
     for metric_id, latex in non_null.items():
-        markdown_block = "$$\\n" + latex + "$$"
+        markdown_block = "$$" + chr(10) + latex + chr(10) + "$$"
         if markdown_block not in markdown_output:
             raise AssertionError(f"{metric_id}: generated paper.md does not preserve the canonical display equation.")
-        html_block = '<div class="equation">\\[' + html.escape(latex, quote=False) + r'\\]</div>'
+        html_block = '<div class="equation">' + chr(92) + "[" + html.escape(latex, quote=False) + chr(92) + "]</div>"
         if html_block not in html_output:
             raise AssertionError(f"{metric_id}: generated MathJax HTML does not preserve the canonical display equation.")
     pandoc = shutil.which("pandoc")
     if not pandoc:
         raise AssertionError("Pandoc is required for the equation-rendering verification step.")
-    math_source = "\\n\\n".join("$$\\n" + latex + "\\n$$" for latex in non_null.values())
+    math_source = (chr(10) + chr(10)).join("$$" + chr(10) + latex + chr(10) + "$$" for latex in non_null.values())
     rendered = subprocess.run(
         [pandoc, "--from=markdown+tex_math_dollars", "--to=html5", "--mathml"],
         input=math_source,
@@ -93,7 +91,7 @@ def verify_export_rendering(equations: dict[str, str]) -> None:
     if math_count != len(non_null):
         raise AssertionError(f"Pandoc rendered {math_count} MathML expressions; expected {len(non_null)}.")
     for metric_id, latex in non_null.items():
-        if latex not in rendered:
+        if html.escape(latex, quote=False) not in rendered:
             raise AssertionError(f"{metric_id}: Pandoc MathML annotation lost the canonical TeX source.")
     workflow = PDF_WORKFLOW.read_text(encoding="utf-8")
     if "--from markdown+tex_math_dollars+pipe_tables" not in workflow or "--pdf-engine=xelatex" not in workflow:
