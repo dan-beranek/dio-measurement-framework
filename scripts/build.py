@@ -636,6 +636,16 @@ def main():
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(content, encoding="utf-8")
 
+        indexnow_key = "019afcc7305b13a22b2760f8f18b34b6"
+        indexnow_key_source = ROOT / "site" / (indexnow_key + ".txt")
+        if not indexnow_key_source.is_file():
+            raise FileNotFoundError(f"Missing IndexNow verification file: {indexnow_key_source}")
+        published_key = indexnow_key_source.read_text(encoding="utf-8").strip()
+        if published_key != indexnow_key:
+            raise ValueError("The DIO-MF IndexNow verification file does not match the configured host key.")
+        key_target = BUILD / "site" / (indexnow_key + ".txt")
+        key_target.write_text(indexnow_key + "\n", encoding="utf-8")
+
         for record in publication_records:
             manifest = record["manifest"]
             page = render_publication_page_content(
