@@ -1,6 +1,6 @@
 # Response to Sol red-team review — Revision 5
 
-**Disposition:** the terminology correction and missing-mapping regression are implemented. The executable package is prepared for public archival through a commit-pinned repository directory; the final public commit URL is recorded after the archive commit is created.
+**Disposition:** the terminology correction and missing-mapping regression are implemented. The executable package is committed to the public repository; its source archive is pinned to the immutable commit recorded below.
 
 ## 1. Corrected diagnostic semantics
 
@@ -28,7 +28,7 @@ Only the Python standard library is required.
 
 ## 4. Public archive
 
-The package is stored at `demonstrations/cmpa-case-002/v1.0.0/` in the public DIO-MF repository. The immutable commit-pinned path is added to this response and the manuscript after the archive commit is created. The source commit and its PR are public; this is a repository archive, not a formal GitHub Release or the preprint publication. The PDF/Zenodo publication gates remain separate.
+The source package is stored at [https://github.com/dan-beranek/dio-measurement-framework/tree/14c145c12fe24b9ecf0be21e6b7e2db707956ff2/demonstrations/cmpa-case-002/v1.0.0/](https://github.com/dan-beranek/dio-measurement-framework/tree/14c145c12fe24b9ecf0be21e6b7e2db707956ff2/demonstrations/cmpa-case-002/v1.0.0/) in the public DIO-MF repository (commit `14c145c12fe24b9ecf0be21e6b7e2db707956ff2`). The repository directory contains the three fixtures, reproducer, complete golden output, SHA-256 manifest, README and ZIP. This is an immutable repository archive, not a formal GitHub Release or the preprint publication. The PDF/Zenodo publication gates remain separate.
 
 ## 5. Remaining limitations
 

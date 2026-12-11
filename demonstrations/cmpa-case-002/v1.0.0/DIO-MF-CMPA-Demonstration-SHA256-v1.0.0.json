@@ -2,6 +2,8 @@
   "package": "DIO-MF-CMPA-Demonstration",
   "version": "1.0.0",
   "hash_algorithm": "SHA-256",
+  "repository_commit": "14c145c12fe24b9ecf0be21e6b7e2db707956ff2",
+  "repository_path": "demonstrations/cmpa-case-002/v1.0.0/",
   "files": [
     {
       "path": "DIO-MF-CMPA-Case-002-negative-v1.0.0.json",
@@ -30,13 +32,13 @@
     },
     {
       "path": "DIO-MF-Red-Team-Response-Revision-5.md",
-      "sha256": "8760d8d5b2d88739dcff0177e0b7918b8412a93338c2b1e68235c551796c782f",
-      "bytes": 3365
+      "sha256": "d8c8ec8e5918f1aca2899f55ac73f6515d5b6c0a82a2c3d87207a193457deda8",
+      "bytes": 3600
     },
     {
       "path": "README-DIO-MF-CMPA-Demonstration-v1.0.0.md",
-      "sha256": "4ce81aa1aed48619c34d5eae703e41657087c49f68dacd82c19a5212221851d4",
-      "bytes": 4941
+      "sha256": "946e8ebe931e5177806b440abd29e69f662c602b23c78aa1679919c565aef9c8",
+      "bytes": 5016
     },
     {
       "path": "reproduce_DIO-MF-CMPA-Case-002-v1.0.0.py",

@@ -2,7 +2,7 @@
 
 This package is a fixed, reproducible protocol demonstration. All data are synthetic.
 
-Planned repository archive path: `demonstrations/cmpa-case-002/v1.0.0/` in the DIO-MF repository. The public archive is stored at `demonstrations/cmpa-case-002/v1.0.0/` in the DIO-MF GitHub repository. The final review response points to the immutable commit that introduced this directory.
+**Immutable public archive:** [https://github.com/dan-beranek/dio-measurement-framework/tree/14c145c12fe24b9ecf0be21e6b7e2db707956ff2/demonstrations/cmpa-case-002/v1.0.0/](https://github.com/dan-beranek/dio-measurement-framework/tree/14c145c12fe24b9ecf0be21e6b7e2db707956ff2/demonstrations/cmpa-case-002/v1.0.0/) (commit `14c145c12fe24b9ecf0be21e6b7e2db707956ff2`).
 
 ## Run
 
