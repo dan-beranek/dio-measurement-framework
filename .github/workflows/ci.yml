@@ -47,6 +47,8 @@ jobs:
           grep -qx "review_status=pending" "$RUNNER_TEMP/zenodo-review"
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
+      - name: Reproduce CMPA synthetic demonstration 1.0.1
+        run: python demonstrations/cmpa-case-002/v1.0.1/reproduce_DIO-MF-CMPA-Case-002-v1.0.1.py
       - name: Generate publication and frontend outputs
         run: python scripts/build.py
       - name: Build deterministic editorial evidence package

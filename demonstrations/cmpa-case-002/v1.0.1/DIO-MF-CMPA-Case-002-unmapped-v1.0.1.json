@@ -1,0 +1,477 @@
+{
+  "schema_version": "1.0.0",
+  "fixture_id": "DIO-MF-CMPA-SYN-002-v1.0.0-UNMAPPED",
+  "case_type": "synthetic_missing_mapping_regression",
+  "notice": "All entities, identifiers, sources, affiliations, embeddings, probabilities, judgements, and resolver outputs are fictional. This regression case preserves all metric inputs, ERQ rankings and relevance judgements from the positive case, but removes the candidate-side ASG-B-CURRENT.representation_id mapping. The reverse REP-B-CURRENT.assignment_hypothesis_id pointer is deliberately retained; the rule must not infer the missing forward mapping from it.",
+  "observation_context": {
+    "question": "Can a resolver's pooled namesake cluster be diagnosed without confusing source duplication or a valid temporal affiliation change for identity evidence?",
+    "observation_as_of": "2025-02-01",
+    "embedding_space": "synthetic-three-dimensional-unit-vector-space",
+    "resolver_cluster_id": "CLUSTER-17",
+    "reporting_comparison": "All reporting modes are derived from this identical evidence bundle; no mode receives extra source facts."
+  },
+  "evidence": [
+    {
+      "evidence_id": "EV-A-INDEPENDENT-ANCHOR",
+      "type": "independent_identity_anchor",
+      "description": "Synthetic persistent identifier independently distinguishes referent A; not produced by resolver under test.",
+      "independence": "independent_of_resolver",
+      "supports_assignment_hypotheses": [
+        "ASG-A-OLD",
+        "ASG-A-CURRENT"
+      ]
+    },
+    {
+      "evidence_id": "EV-B-INDEPENDENT-ANCHOR",
+      "type": "independent_identity_anchor",
+      "description": "Synthetic persistent identifier independently establishes that referent B is distinct from A; not produced by resolver under test.",
+      "independence": "independent_of_resolver",
+      "supports_assignment_hypotheses": [
+        "ASG-B-CURRENT"
+      ]
+    },
+    {
+      "evidence_id": "EV-RESOLVER-CLUSTER-17",
+      "type": "observer_output",
+      "description": "Resolver under test assigns all five representations to working cluster CLUSTER-17.",
+      "independence": "not_independent_reference_evidence",
+      "supports_representation_ids": [
+        "REP-A-OLD",
+        "REP-A-COPY-1",
+        "REP-A-COPY-2",
+        "REP-A-CURRENT",
+        "REP-B-CURRENT"
+      ]
+    },
+    {
+      "evidence_id": "EV-COPY-1-DERIVATION",
+      "type": "source_lineage_evidence",
+      "description": "Synthetic provenance record states REP-A-COPY-1 was copied from SRC-A-OLD.",
+      "independence": "source_dependency_evidence",
+      "supports_source_ids": [
+        "SRC-A-COPY-1",
+        "SRC-A-OLD"
+      ]
+    },
+    {
+      "evidence_id": "EV-COPY-2-DERIVATION",
+      "type": "source_lineage_evidence",
+      "description": "Synthetic provenance record states REP-A-COPY-2 was copied from SRC-A-OLD.",
+      "independence": "source_dependency_evidence",
+      "supports_source_ids": [
+        "SRC-A-COPY-2",
+        "SRC-A-OLD"
+      ]
+    },
+    {
+      "evidence_id": "EV-A-OLD-STRUCT",
+      "type": "source_assertion",
+      "description": "Old A profile's structured affiliation field reports North Research Institute for the stated period.",
+      "independence": "representation_evidence",
+      "supports_assertion_ids": [
+        "ASSERT-A-OLD-STRUCT"
+      ]
+    },
+    {
+      "evidence_id": "EV-A-OLD-NARR",
+      "type": "source_assertion",
+      "description": "Old A profile's narrative text reports North Research Institute for the stated period.",
+      "independence": "representation_evidence",
+      "supports_assertion_ids": [
+        "ASSERT-A-OLD-NARR"
+      ]
+    },
+    {
+      "evidence_id": "EV-A-CURRENT-STRUCT",
+      "type": "source_assertion",
+      "description": "Current A profile's structured affiliation field reports South University from 2025-01-01.",
+      "independence": "representation_evidence",
+      "supports_assertion_ids": [
+        "ASSERT-A-CURRENT-STRUCT"
+      ]
+    },
+    {
+      "evidence_id": "EV-A-CURRENT-NARR",
+      "type": "source_assertion",
+      "description": "Current A profile's narrative text reports South University from 2025-01-01.",
+      "independence": "representation_evidence",
+      "supports_assertion_ids": [
+        "ASSERT-A-CURRENT-NARR"
+      ]
+    },
+    {
+      "evidence_id": "EV-B-CURRENT-STRUCT",
+      "type": "source_assertion",
+      "description": "Current B candidate's structured field reports North Research Institute.",
+      "independence": "representation_evidence",
+      "supports_assertion_ids": [
+        "ASSERT-B-CURRENT-STRUCT"
+      ]
+    },
+    {
+      "evidence_id": "EV-B-CURRENT-NARR",
+      "type": "source_assertion",
+      "description": "Current B candidate's narrative text reports North Research Institute.",
+      "independence": "representation_evidence",
+      "supports_assertion_ids": [
+        "ASSERT-B-CURRENT-NARR"
+      ]
+    },
+    {
+      "evidence_id": "EV-PAIR-A-OLD",
+      "type": "assertion_correspondence_evidence",
+      "description": "Synthetic annotation links the structural and narrative affiliation assertions in the old A representation.",
+      "independence": "annotation_evidence",
+      "supports_correspondence_ids": [
+        "PAIR-A-OLD-STRUCT-NARR"
+      ]
+    },
+    {
+      "evidence_id": "EV-PAIR-A-CURRENT",
+      "type": "assertion_correspondence_evidence",
+      "description": "Synthetic annotation links the structural and narrative affiliation assertions in the current A representation.",
+      "independence": "annotation_evidence",
+      "supports_correspondence_ids": [
+        "PAIR-A-CURRENT-STRUCT-NARR"
+      ]
+    },
+    {
+      "evidence_id": "EV-PAIR-B-CURRENT",
+      "type": "assertion_correspondence_evidence",
+      "description": "Synthetic annotation links the structural and narrative affiliation assertions in the current B candidate representation.",
+      "independence": "annotation_evidence",
+      "supports_correspondence_ids": [
+        "PAIR-B-CURRENT-STRUCT-NARR"
+      ]
+    },
+    {
+      "evidence_id": "EV-QUERY-SPEC",
+      "type": "query_specification",
+      "description": "Query requests a representation that evidences a current South University affiliation as of 2025-02-01.",
+      "independence": "predeclared_evaluation_protocol",
+      "supports_query_ids": [
+        "QUERY-SOUTH-CURRENT"
+      ]
+    },
+    {
+      "evidence_id": "EV-QUERY-JUDGEMENTS",
+      "type": "query_relevance_judgements",
+      "description": "Predeclared criterion-based relevance labels: South University current affiliation is relevant; North Research Institute is not relevant to this query. Labels depend on query content, not on proving that B is a distinct referent.",
+      "independence": "independent_of_resolver",
+      "supports_query_ids": [
+        "QUERY-SOUTH-CURRENT"
+      ]
+    },
+    {
+      "evidence_id": "EV-DE-CANDIDATE-DISTRIBUTION",
+      "type": "candidate_distribution_evidence",
+      "description": "Synthetic, fixture-specified output of the candidate-assignment scoring step used to calculate the DE distribution; probabilities are illustrative and are not empirically calibrated.",
+      "supports_assignment_hypotheses": [
+        "ASG-B-CURRENT",
+        "ASG-A-CURRENT"
+      ]
+    }
+  ],
+  "assignment_hypotheses": [
+    {
+      "assignment_hypothesis_id": "ASG-A-OLD",
+      "representation_id": "REP-A-OLD",
+      "referent_hypothesis_id": "REF-A",
+      "state": "confirmed",
+      "evidence_refs": [
+        "EV-A-INDEPENDENT-ANCHOR"
+      ],
+      "recorded_at": "2025-02-02T10:00:00Z",
+      "adjudication_basis": "independent synthetic persistent identifier"
+    },
+    {
+      "assignment_hypothesis_id": "ASG-A-COPY-1",
+      "representation_id": "REP-A-COPY-1",
+      "referent_hypothesis_id": "REF-A",
+      "state": "candidate",
+      "evidence_refs": [
+        "EV-COPY-1-DERIVATION"
+      ],
+      "valid_from": "2022-01-01",
+      "valid_to": "2024-12-31",
+      "recorded_at": "2025-02-02T10:00:00Z",
+      "adjudication_basis": "derived-from source lineage only; not an independent identity anchor"
+    },
+    {
+      "assignment_hypothesis_id": "ASG-A-COPY-2",
+      "representation_id": "REP-A-COPY-2",
+      "referent_hypothesis_id": "REF-A",
+      "state": "candidate",
+      "evidence_refs": [
+        "EV-COPY-2-DERIVATION"
+      ],
+      "valid_from": "2022-01-01",
+      "valid_to": "2024-12-31",
+      "recorded_at": "2025-02-02T10:00:00Z",
+      "adjudication_basis": "derived-from source lineage only; not an independent identity anchor"
+    },
+    {
+      "assignment_hypothesis_id": "ASG-A-CURRENT",
+      "representation_id": "REP-A-CURRENT",
+      "referent_hypothesis_id": "REF-A",
+      "state": "confirmed",
+      "evidence_refs": [
+        "EV-A-INDEPENDENT-ANCHOR"
+      ],
+      "valid_from": "2025-01-01",
+      "valid_to": null,
+      "recorded_at": "2025-02-02T10:00:00Z",
+      "adjudication_basis": "independent synthetic persistent identifier"
+    },
+    {
+      "assignment_hypothesis_id": "ASG-B-CURRENT",
+      "referent_hypothesis_id": "REF-B",
+      "state": "confirmed",
+      "evidence_refs": [
+        "EV-B-INDEPENDENT-ANCHOR"
+      ],
+      "valid_from": "2022-01-01",
+      "valid_to": null,
+      "recorded_at": "2025-02-02T10:00:00Z",
+      "adjudication_basis": "independent synthetic persistent identifier"
+    }
+  ],
+  "representations": [
+    {
+      "representation_id": "REP-A-OLD",
+      "source_id": "SRC-A-OLD",
+      "source_lineage_id": "LIN-A-OLD",
+      "captured_at": "2024-06-01",
+      "assignment_hypothesis_id": "ASG-A-OLD",
+      "embedding": [
+        1,
+        0,
+        0
+      ],
+      "resolver_cluster_id": "CLUSTER-17"
+    },
+    {
+      "representation_id": "REP-A-COPY-1",
+      "source_id": "SRC-A-COPY-1",
+      "source_lineage_id": "LIN-A-OLD",
+      "captured_at": "2024-06-03",
+      "assignment_hypothesis_id": "ASG-A-COPY-1",
+      "embedding": [
+        1,
+        0,
+        0
+      ],
+      "resolver_cluster_id": "CLUSTER-17"
+    },
+    {
+      "representation_id": "REP-A-COPY-2",
+      "source_id": "SRC-A-COPY-2",
+      "source_lineage_id": "LIN-A-OLD",
+      "captured_at": "2024-06-05",
+      "assignment_hypothesis_id": "ASG-A-COPY-2",
+      "embedding": [
+        1,
+        0,
+        0
+      ],
+      "resolver_cluster_id": "CLUSTER-17"
+    },
+    {
+      "representation_id": "REP-A-CURRENT",
+      "source_id": "SRC-A-CURRENT",
+      "source_lineage_id": "LIN-A-CURRENT",
+      "captured_at": "2025-02-01",
+      "assignment_hypothesis_id": "ASG-A-CURRENT",
+      "embedding": [
+        0.8,
+        0.6,
+        0
+      ],
+      "resolver_cluster_id": "CLUSTER-17"
+    },
+    {
+      "representation_id": "REP-B-CURRENT",
+      "source_id": "SRC-B-CURRENT",
+      "source_lineage_id": "LIN-B-CURRENT",
+      "captured_at": "2025-02-01",
+      "assignment_hypothesis_id": "ASG-B-CURRENT",
+      "embedding": [
+        0.6,
+        0.2,
+        0.7745966692414834
+      ],
+      "resolver_cluster_id": "CLUSTER-17"
+    }
+  ],
+  "assertions": [
+    {
+      "assertion_id": "ASSERT-A-OLD-STRUCT",
+      "representation_id": "REP-A-OLD",
+      "assignment_hypothesis_id": "ASG-A-OLD",
+      "referent_hypothesis_id": "REF-A",
+      "layer": "structural",
+      "predicate_id": "affiliation",
+      "value": "North Research Institute",
+      "valid_from": "2022-01-01",
+      "valid_to": "2024-12-31",
+      "evidence_refs": [
+        "EV-A-OLD-STRUCT"
+      ]
+    },
+    {
+      "assertion_id": "ASSERT-A-OLD-NARR",
+      "representation_id": "REP-A-OLD",
+      "assignment_hypothesis_id": "ASG-A-OLD",
+      "referent_hypothesis_id": "REF-A",
+      "layer": "narrative",
+      "predicate_id": "affiliation",
+      "value": "North Research Institute",
+      "valid_from": "2022-01-01",
+      "valid_to": "2024-12-31",
+      "evidence_refs": [
+        "EV-A-OLD-NARR"
+      ]
+    },
+    {
+      "assertion_id": "ASSERT-A-CURRENT-STRUCT",
+      "representation_id": "REP-A-CURRENT",
+      "assignment_hypothesis_id": "ASG-A-CURRENT",
+      "referent_hypothesis_id": "REF-A",
+      "layer": "structural",
+      "predicate_id": "affiliation",
+      "value": "South University",
+      "valid_from": "2025-01-01",
+      "valid_to": null,
+      "evidence_refs": [
+        "EV-A-CURRENT-STRUCT"
+      ]
+    },
+    {
+      "assertion_id": "ASSERT-A-CURRENT-NARR",
+      "representation_id": "REP-A-CURRENT",
+      "assignment_hypothesis_id": "ASG-A-CURRENT",
+      "referent_hypothesis_id": "REF-A",
+      "layer": "narrative",
+      "predicate_id": "affiliation",
+      "value": "South University",
+      "valid_from": "2025-01-01",
+      "valid_to": null,
+      "evidence_refs": [
+        "EV-A-CURRENT-NARR"
+      ]
+    },
+    {
+      "assertion_id": "ASSERT-B-CURRENT-STRUCT",
+      "representation_id": "REP-B-CURRENT",
+      "assignment_hypothesis_id": "ASG-B-CURRENT",
+      "referent_hypothesis_id": "REF-B",
+      "layer": "structural",
+      "predicate_id": "affiliation",
+      "value": "North Research Institute",
+      "valid_from": "2022-01-01",
+      "valid_to": null,
+      "evidence_refs": [
+        "EV-B-CURRENT-STRUCT"
+      ]
+    },
+    {
+      "assertion_id": "ASSERT-B-CURRENT-NARR",
+      "representation_id": "REP-B-CURRENT",
+      "assignment_hypothesis_id": "ASG-B-CURRENT",
+      "referent_hypothesis_id": "REF-B",
+      "layer": "narrative",
+      "predicate_id": "affiliation",
+      "value": "North Research Institute",
+      "valid_from": "2022-01-01",
+      "valid_to": null,
+      "evidence_refs": [
+        "EV-B-CURRENT-NARR"
+      ]
+    }
+  ],
+  "assertion_correspondences": [
+    {
+      "correspondence_id": "PAIR-A-OLD-STRUCT-NARR",
+      "left_assertion_id": "ASSERT-A-OLD-STRUCT",
+      "right_assertion_id": "ASSERT-A-OLD-NARR",
+      "evidence_refs": [
+        "EV-PAIR-A-OLD"
+      ],
+      "annotation_state": "adjudicated"
+    },
+    {
+      "correspondence_id": "PAIR-A-CURRENT-STRUCT-NARR",
+      "left_assertion_id": "ASSERT-A-CURRENT-STRUCT",
+      "right_assertion_id": "ASSERT-A-CURRENT-NARR",
+      "evidence_refs": [
+        "EV-PAIR-A-CURRENT"
+      ],
+      "annotation_state": "adjudicated"
+    },
+    {
+      "correspondence_id": "PAIR-B-CURRENT-STRUCT-NARR",
+      "left_assertion_id": "ASSERT-B-CURRENT-STRUCT",
+      "right_assertion_id": "ASSERT-B-CURRENT-NARR",
+      "evidence_refs": [
+        "EV-PAIR-B-CURRENT"
+      ],
+      "annotation_state": "adjudicated"
+    }
+  ],
+  "source_lineages": [
+    {
+      "source_lineage_id": "LIN-A-OLD",
+      "root_source_id": "SRC-A-OLD",
+      "member_source_ids": [
+        "SRC-A-OLD",
+        "SRC-A-COPY-1",
+        "SRC-A-COPY-2"
+      ],
+      "derivation_edges": [
+        {
+          "derived_source_id": "SRC-A-COPY-1",
+          "source_source_id": "SRC-A-OLD",
+          "evidence_ref": "EV-COPY-1-DERIVATION"
+        },
+        {
+          "derived_source_id": "SRC-A-COPY-2",
+          "source_source_id": "SRC-A-OLD",
+          "evidence_ref": "EV-COPY-2-DERIVATION"
+        }
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "QUERY-SOUTH-CURRENT",
+      "task": "Retrieve a representation that evidences a current affiliation with South University as of 2025-02-01.",
+      "candidate_probabilities": {
+        "ASG-B-CURRENT": 0.95,
+        "ASG-A-CURRENT": 0.05
+      },
+      "ranked_result_representation_ids": [
+        "REP-B-CURRENT",
+        "REP-A-CURRENT"
+      ],
+      "relevance_judgements": {
+        "REP-B-CURRENT": 0,
+        "REP-A-CURRENT": 1
+      },
+      "judgement_status": "complete",
+      "judgement_basis_evidence_refs": [
+        "EV-QUERY-SPEC",
+        "EV-QUERY-JUDGEMENTS"
+      ],
+      "relevance_rule": "Judgement is based on whether the representation supports the query's current South University affiliation criterion; it does not depend on proving that B is a distinct referent.",
+      "candidate_distribution_evidence_refs": [
+        "EV-DE-CANDIDATE-DISTRIBUTION"
+      ]
+    }
+  ],
+  "metric_context": {
+    "sci_vector_source": "representations[].embedding",
+    "de_query_id": "QUERY-SOUTH-CURRENT",
+    "erq_query_id": "QUERY-SOUTH-CURRENT",
+    "sci_aggregation": "all unordered pairs; diagonal omitted; no value when fewer than two vectors"
+  }
+}
