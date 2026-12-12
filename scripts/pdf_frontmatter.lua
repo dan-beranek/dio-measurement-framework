@@ -1,6 +1,6 @@
 -- PDF-only front-matter layout.
 -- The HTML manuscript renderer continues to consume the unchanged prepared Markdown.
--- The first title, subtitle, metadata paragraph, and abstract are transformed only
+-- The title, series label, metadata paragraph, and abstract are transformed only
 -- for Pandoc's LaTeX writer; the remaining manuscript keeps the normal text measure.
 
 local function raw(text)
@@ -64,7 +64,25 @@ local function insert_contents_pages(out)
   out:insert(raw("\\newpage"))
 end
 
-local function append_body_block(out, block)
+local METRIC_EQUATION_LABELS = {
+  SCI = true, DE = true, IC = true, LCD = true, PPR = true,
+  NMC = true, ERQ = true, CLC = true, NME = true, LCov = true
+}
+
+local function append_body_block(out, block, next_block)
+  -- A bold, standalone metric ID followed by display mathematics is one
+  -- typographic unit. Do not leave its label orphaned at the page bottom.
+  if block.t == "Para" and #block.content == 1
+    and block.content[1].t == "Strong"
+    and next_block and next_block.t == "Para"
+    and #next_block.content == 1
+    and next_block.content[1].t == "Math"
+    and next_block.content[1].mathtype == "DisplayMath" then
+    local label = pandoc.utils.stringify(block):match("^%s*([%w]+):%s*$")
+    if label and METRIC_EQUATION_LABELS[label] then
+      out:insert(raw("\\Needspace{7\\baselineskip}"))
+    end
+  end
   -- Markdown reserves level 1 for the document title and level 2 for the
   -- subtitle/abstract. Shift body headings so primary sections become \section.
   if block.t == "Header" then
@@ -88,7 +106,7 @@ function Pandoc(doc)
   local out = pandoc.List()
   local stage = "title"
 
-  for _, block in ipairs(doc.blocks) do
+  for index, block in ipairs(doc.blocks) do
     if stage == "title" and block.t == "Header" and block.level == 1 then
       out:extend(centred(block, "{\\LARGE\\mdseries", "}"))
       stage = "subtitle"
@@ -129,7 +147,7 @@ function Pandoc(doc)
       else
         insert_contents_pages(out)
         stage = "body"
-        append_body_block(out, block)
+        append_body_block(out, block, doc.blocks[index + 1])
       end
 
     elseif stage == "body" then
