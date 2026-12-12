@@ -33,7 +33,7 @@ jobs:
           expected_sha256="4d9be29b5cb380c35af8ba967abcc752ad1e07be1f738a9789c33e0dd7478c92"
 
           curl --fail --location --retry 3 "$url" --output "$archive"
-          printf '%s  %s\\n' "$expected_sha256" "$archive" | sha256sum --check --strict
+          printf '%s  %s\n' "$expected_sha256" "$archive" | sha256sum --check --strict
           unzip -q "$archive" -d "$RUNNER_TEMP"
 
           font_dir="$RUNNER_TEMP/Libertinus-$version/static/OTF"
@@ -49,7 +49,7 @@ jobs:
         run: |
           set -euo pipefail
           for family in "Libertinus Serif" "Libertinus Mono" "Libertinus Math"; do
-            fc-match --format='%{family}\\n' "$family" | grep -Fq "$family"
+            fc-match --format='%{family}\n' "$family" | grep -Fq "$family"
           done
       - name: Render full-text PDF
         run: >-
