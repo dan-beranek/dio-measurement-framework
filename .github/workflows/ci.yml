@@ -93,7 +93,7 @@ jobs:
           test -s build/site/publications/dio-measurement-framework/0.1.0/full-text/index.html
           grep -q 'href="dio-measurement-framework/0.1.0/"' build/site/publications/index.html
           grep -q 'href="dio-measurement-framework/0.1.0/full-text/"' build/site/publications/index.html
-          grep -q 'DIO-MF methodological preprint' build/site/publications/dio-measurement-framework/0.1.0/index.html
+          grep -q 'Structured overview · DIO-MF preprint' build/site/publications/dio-measurement-framework/0.1.0/index.html
           grep -q 'Structured overview' build/site/publications/dio-measurement-framework/0.1.0/full-text/index.html
           grep -q 'Version and reproducibility note' build/site/publications/dio-measurement-framework/0.1.0/full-text/index.html
           grep -q '/publications/dio-measurement-framework/0.1.0/full-text/' build/site/sitemap.xml
