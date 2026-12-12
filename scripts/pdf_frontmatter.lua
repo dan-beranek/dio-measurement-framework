@@ -17,7 +17,7 @@ end
 
 local function abstract_block(block)
   return {
-    raw("\\begin{center}\n\\begin{minipage}{0.90\\textwidth}\n\\justifying\\small"),
+    raw("\\begin{center}\n\\begin{minipage}{0.90\\textwidth}\n\\small\\RaggedRight"),
     block,
     raw("\\par\n\\end{minipage}\n\\end{center}")
   }
