@@ -31,7 +31,8 @@ local function set_metric_catalogue_widths(tbl)
     end
   end
 
-  if table.concat(header, "|") == "ID|Metric|Status|Primary observation" then
+  local heading = table.concat(header, "|")
+  if heading == "ID|Metric|Status|Primary observation" then
     -- Give the machine-readable status field room to wrap without touching
     -- the observation column; the short ID column does not need 25% of the table.
     tbl.colspecs = {
@@ -39,6 +40,17 @@ local function set_metric_catalogue_widths(tbl)
       {pandoc.AlignLeft, 0.23},
       {pandoc.AlignLeft, 0.30},
       {pandoc.AlignLeft, 0.40}
+    }
+  elseif heading == "Diagnostic|Positive fixture|Negative fixture|Missing-mapping fixture|Evidence refs (examples)" then
+    -- Evidence identifiers are the longest content in this CMPA table.
+    -- Reserve a wider final column while retaining enough room for diagnostic labels
+    -- and fixture-state values.
+    tbl.colspecs = {
+      {pandoc.AlignLeft, 0.16},
+      {pandoc.AlignLeft, 0.16},
+      {pandoc.AlignLeft, 0.16},
+      {pandoc.AlignLeft, 0.16},
+      {pandoc.AlignLeft, 0.36}
     }
   end
 
