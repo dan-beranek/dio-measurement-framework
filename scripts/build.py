@@ -13,7 +13,7 @@ from publications import (
     render_publication_page_content,
     render_publications_index_content,
 )
-from markdown_to_html import render_markdown_document
+from markdown_to_html import normalize_full_text_markdown, render_markdown_document
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -693,9 +693,19 @@ def main():
             if full_text_config:
                 source_path = (ROOT / full_text_config["source"]).resolve()
                 full_text_markdown = source_path.read_text(encoding="utf-8")
+                prepared_full_text_markdown = normalize_full_text_markdown(full_text_markdown)
                 if record["primary"]:
-                    (BUILD / "full-text.md").write_text(full_text_markdown, encoding="utf-8")
-                rendered_markdown, toc_html = render_markdown_document(full_text_markdown)
+                    (BUILD / "full-text-source.md").write_text(full_text_markdown, encoding="utf-8")
+                    (BUILD / "full-text.md").write_text(prepared_full_text_markdown, encoding="utf-8")
+                rendered_markdown, toc_html = render_markdown_document(prepared_full_text_markdown)
+                manuscript_title = next(
+                    (
+                        line[2:].strip()
+                        for line in full_text_markdown.splitlines()
+                        if line.startswith("# ") and not line.startswith("## ")
+                    ),
+                    manifest["title"],
+                )
                 full_text_route = publication_full_text_route(manifest)
                 full_text_body = (
                     '<nav class="publication-format-links" aria-label="Publication views">'
@@ -706,7 +716,7 @@ def main():
                     + '<article class="full-text-document">' + rendered_markdown + '</article>'
                 )
                 full_text_args = {
-                    "title": manifest["title"] + " — Full-text manuscript",
+                    "title": manuscript_title + " — Full-text manuscript",
                     "body": full_text_body,
                     "site_config": site_config,
                     "active_page": "publications",
