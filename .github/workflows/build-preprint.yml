@@ -86,6 +86,11 @@ jobs:
           grep -Fq '\exhyphenpenalty=10000' build/DIO-MF-v0.1.0-Full-Text.tex
           grep -Fq '\begin{minipage}{0.90\textwidth}' build/DIO-MF-v0.1.0-Full-Text.tex
           grep -Fq '\allowbreak' build/DIO-MF-v0.1.0-Full-Text.tex
+          grep -Fq '\tableofcontents' build/DIO-MF-v0.1.0-Full-Text.tex
+          test "$(grep -Fc '\newpage' build/DIO-MF-v0.1.0-Full-Text.tex)" -ge 2
+          grep -Fq '\section{1. Introduction}' build/DIO-MF-v0.1.0-Full-Text.tex
+          grep -Fq '\subsection{1.1 Contributions}' build/DIO-MF-v0.1.0-Full-Text.tex
+          grep -Fq '\setlength{\mathindent}{0pt}' build/DIO-MF-v0.1.0-Full-Text.tex
           grep -Fq '\pagestyle{plain}' build/DIO-MF-v0.1.0-Full-Text.tex
           if grep -Fq '\fancyhead' build/DIO-MF-v0.1.0-Full-Text.tex; then
             echo 'Unexpected running header in PDF preamble.' >&2
@@ -96,6 +101,34 @@ jobs:
           pdfinfo build/DIO-MF-v0.1.0-Full-Text.pdf | grep -Eq '^Author:[[:space:]]+Daniel Beránek$'
           pdffonts build/DIO-MF-v0.1.0-Full-Text.pdf | grep -q 'LibertinusSerif'
           pdftotext -layout build/DIO-MF-v0.1.0-Full-Text.pdf "$RUNNER_TEMP/full-text.txt"
+          python - "$RUNNER_TEMP/full-text.txt" <<'PY'
+          import sys
+          from pathlib import Path
+
+          pages = [
+              page for page in Path(sys.argv[1]).read_text(encoding="utf-8").split("\f")
+              if page.strip()
+          ]
+          if len(pages) < 3:
+              raise SystemExit("Expected separate abstract, contents, and manuscript pages.")
+          if "Abstract" not in pages[0] or "Keywords:" not in pages[0]:
+              raise SystemExit("The first page must contain the abstract and keywords.")
+          if "1. Introduction" in pages[0]:
+              raise SystemExit("The manuscript body must not begin on the abstract page.")
+          if "Contents" not in pages[1]:
+              raise SystemExit("The table of contents must begin on the second page.")
+          body_page = next(
+              (index for index, page in enumerate(pages)
+               if "A digital entity rarely appears" in page),
+              None,
+          )
+          if body_page is None or body_page < 2:
+              raise SystemExit("The manuscript body must begin after the contents page.")
+          print(
+              f"Front matter verified: abstract page 1, contents starts page 2, "
+              f"manuscript starts page {body_page + 1}."
+          )
+          PY
           for term in MRR NMC CMPA SCI DE GAS IC LCD PPR ERQ CLC ABI NME LCov; do
             grep -q "$term" "$RUNNER_TEMP/full-text.txt"
           done

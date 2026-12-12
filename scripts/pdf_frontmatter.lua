@@ -57,6 +57,22 @@ local function set_metric_catalogue_widths(tbl)
   return tbl
 end
 
+local function insert_contents_pages(out)
+  -- The abstract/keywords block is followed by a dedicated contents page.
+  out:insert(raw("\\newpage"))
+  out:insert(raw("\\tableofcontents"))
+  out:insert(raw("\\newpage"))
+end
+
+local function append_body_block(out, block)
+  -- Markdown reserves level 1 for the document title and level 2 for the
+  -- subtitle/abstract. Shift body headings so primary sections become \section.
+  if block.t == "Header" then
+    block.level = math.max(1, block.level - 1)
+  end
+  out:insert(block)
+end
+
 function Pandoc(doc)
   local out = pandoc.List()
   local stage = "title"
@@ -84,16 +100,38 @@ function Pandoc(doc)
       and block.t == "Header"
       and block.level == 2
       and pandoc.utils.stringify(block):match("^%s*Abstract%s*$") then
-      out:extend(centred(block, "{\\large\\bfseries", "}"))
+      out:extend(centred(block, "{\\normalsize\\bfseries", "}"))
       stage = "abstract-body"
 
     elseif stage == "abstract-body" and block.t == "Para" then
       out:extend(abstract_block(block))
-      stage = "body"
+      stage = "after-abstract"
+
+    elseif stage == "after-abstract" then
+      local is_keywords = block.t == "Para"
+        and pandoc.utils.stringify(block):match("^%s*Keywords:%s*")
+      if is_keywords then
+        out:insert(raw("\\vspace{0.25em}"))
+        out:insert(block)
+        insert_contents_pages(out)
+        stage = "body"
+      else
+        insert_contents_pages(out)
+        stage = "body"
+        append_body_block(out, block)
+      end
+
+    elseif stage == "body" then
+      append_body_block(out, block)
 
     else
       out:insert(block)
     end
+  end
+
+  -- A defensive fallback for a manuscript with no separate keyword paragraph.
+  if stage == "after-abstract" then
+    insert_contents_pages(out)
   end
 
   local result = pandoc.Pandoc(out, doc.meta)
