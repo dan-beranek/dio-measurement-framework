@@ -62,5 +62,6 @@ function Pandoc(doc)
     end
   end
 
-  return pandoc.Pandoc(out, doc.meta)
+  local result = pandoc.Pandoc(out, doc.meta)
+  return result:walk({Table = set_metric_catalogue_widths})
 end
