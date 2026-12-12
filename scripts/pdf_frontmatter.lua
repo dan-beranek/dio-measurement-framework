@@ -23,6 +23,28 @@ local function abstract_block(block)
   }
 end
 
+local function set_metric_catalogue_widths(tbl)
+  local header = {}
+  if tbl.head and tbl.head.rows and tbl.head.rows[1] then
+    for _, cell in ipairs(tbl.head.rows[1].cells) do
+      table.insert(header, pandoc.utils.stringify(cell.contents))
+    end
+  end
+
+  if table.concat(header, "|") == "ID|Metric|Status|Primary observation" then
+    -- Give the machine-readable status field room to wrap without touching
+    -- the observation column; the short ID column does not need 25% of the table.
+    tbl.colspecs = {
+      {pandoc.AlignLeft, 0.07},
+      {pandoc.AlignLeft, 0.23},
+      {pandoc.AlignLeft, 0.30},
+      {pandoc.AlignLeft, 0.40}
+    }
+  end
+
+  return tbl
+end
+
 function Pandoc(doc)
   local out = pandoc.List()
   local stage = "title"
@@ -45,7 +67,7 @@ function Pandoc(doc)
     elseif stage == "abstract-heading" and block.t == "HorizontalRule" then
       -- The arXiv-style front matter does not use a divider below the metadata.
       -- Keep looking for the Abstract heading.
-      
+
     elseif stage == "abstract-heading"
       and block.t == "Header"
       and block.level == 2
