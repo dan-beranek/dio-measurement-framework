@@ -83,7 +83,14 @@ The Zenodo preprint target should require:
 
 If the v1.0.3 CMPA demonstration ZIP is included as a supplementary file, the target should additionally require its data, documentation, software, and composite-archive profiles. If it is not deposited, the manuscript may continue to link to the commit-pinned repository artifact, but long-term reproducibility is stronger when the exact demonstration package is preserved with the preprint.
 
-The source-repository Zenodo archive remains a separate software record and must use the source-code licensing decision, not the preprint's CC BY 4.0 decision.
+The source-repository Zenodo archive remains a separate software record and must use the source-code licensing decision, not the preprint's CC BY 4.0 decision. Zenodo requires a license for each record, defaults to CC BY 4.0, and explicitly supports mixed-license uploads by declaring all applicable licenses. Therefore:
+
+- never rely on Zenodo's default license selection;
+- declare every applicable license (for example CC-BY-4.0 for the paper/data and MIT for code, if MIT is ultimately selected);
+- include a per-file license manifest in the deposit so readers can see which license applies to which component;
+- do not create the Zenodo GitHub-archive deposit until every included source-code object has an explicit, reviewed licensing treatment.
+
+See the official [Zenodo guidance on licenses and mixed-license uploads](https://help.zenodo.org/docs/deposit/describe-records/licenses/).
 
 ## 6. Implementation map for the Rights Review manifest
 
