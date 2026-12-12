@@ -9,7 +9,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build
-from publications import load_publication_records, render_publication_page_content
+from publications import (
+    export_publications_index,
+    load_publication_records,
+    render_publication_page_content,
+)
+from markdown_to_html import render_markdown_document
+from site_metadata import generate_discovery
 
 
 class WebPublicationTests(unittest.TestCase):
@@ -153,6 +159,70 @@ class WebPublicationTests(unittest.TestCase):
         self.assertNotIn(
             "publications/dio-measurement-framework/0.1.0/index.html",
             rendered,
+        )
+
+    def test_publications_catalogue_links_to_both_views(self):
+        rendered = build.render_site(
+            self.framework,
+            self.metrics,
+            self.methods,
+            self.site_config,
+            self.registry,
+            self.records,
+        )
+        catalogue = rendered["publications/index.html"]
+        self.assertIn('href="dio-measurement-framework/0.1.0/"', catalogue)
+        self.assertIn(
+            'href="dio-measurement-framework/0.1.0/full-text/"',
+            catalogue,
+        )
+        structured = build.render_publication_page_content(
+            self.framework,
+            self.metrics,
+            self.methods,
+            self.references,
+            self.primary,
+            build.render_math_equation,
+            build.STATUS,
+            self.site_config,
+        )
+        self.assertIn('href="full-text/"', structured["body"])
+
+    def test_full_text_markdown_renders_long_form_structure_and_math(self):
+        source_path = ROOT / self.primary["full_text"]["source"]
+        manuscript = source_path.read_text(encoding="utf-8")
+        body, toc = render_markdown_document(manuscript)
+        self.assertIn("From Metric Values to Configurations", body)
+        self.assertIn("Version and reproducibility note", body)
+        self.assertIn("A metric value is an aggregate description", body)
+        self.assertIn('class="full-text-table"', body)
+        self.assertGreaterEqual(
+            body.count('class="math display full-text-equation"'),
+            10,
+        )
+        self.assertIn("appendix-a-canonical-metric-equation-strings", toc)
+        self.assertNotIn("Working manuscript draft", body)
+
+    def test_publication_export_and_discovery_expose_full_text_route(self):
+        exported = export_publications_index(self.records)
+        self.assertEqual(
+            exported["records"][0]["full_text_path"],
+            "/publications/dio-measurement-framework/0.1.0/full-text/",
+        )
+        discovery = generate_discovery(
+            self.framework,
+            self.metrics,
+            self.methods,
+            self.site_config,
+            self.records,
+        )
+        self.assertIn(
+            "/publications/dio-measurement-framework/0.1.0/full-text/",
+            discovery["sitemap.xml"],
+        )
+        self.assertIn(
+            "Full-text manuscript",
+            discovery["llms.txt"],
         )
 
     def test_project_navigation_contains_publications(self):
