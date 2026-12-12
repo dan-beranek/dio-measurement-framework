@@ -678,7 +678,7 @@ def main():
                 "head_extra": page["head_extra"],
                 "body_class": page["body_class"],
             }
-            preview_html = html_page(**page_args, base="../../../site")
+            preview_html = html_page(**page_args, base="../../../../site")
             relative = record["route"] + "index.html"
             preview_target = BUILD / "previews" / relative
             preview_target.parent.mkdir(parents=True, exist_ok=True)
@@ -714,7 +714,7 @@ def main():
                     "description": framework["abstract"],
                     "body_class": "page--full-text",
                 }
-                preview_full_text = html_page(**full_text_args, base="../../../../site")
+                preview_full_text = html_page(**full_text_args, base="../../../../../site")
                 full_text_relative = full_text_route + "index.html"
                 preview_full_text_target = BUILD / "previews" / full_text_relative
                 preview_full_text_target.parent.mkdir(parents=True, exist_ok=True)
