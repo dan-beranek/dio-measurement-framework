@@ -151,7 +151,7 @@ function Pandoc(doc)
       end
 
     elseif stage == "body" then
-      append_body_block(out, block)
+      append_body_block(out, block, doc.blocks[index + 1])
 
     else
       out:insert(block)
