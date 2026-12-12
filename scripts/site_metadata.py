@@ -74,6 +74,9 @@ def generate_discovery(framework, metrics, methods, site_config, publication_rec
         manifest=record["manifest"]
         if manifest.get("release_status")=="released" and manifest.get("document_status")=="released":
             pages.append("/"+record["route"])
+            full_text = manifest.get("full_text")
+            if full_text:
+                pages.append("/"+record["route"]+full_text["route"])
     metric_url=_url("/data/metrics.json")
     methods_url=_url("/data/methods.json")
     pubs_url=_url("/data/publications.json")
@@ -85,6 +88,34 @@ def generate_discovery(framework, metrics, methods, site_config, publication_rec
       {"@context":"https://agenticresourcediscovery.org/context/v1","identifier":"urn:air:method.danielberanek.cz:registry:dio-mf-publications","displayName":"DIO-MF Publications Registry","type":"application/json","url":pubs_url,"description":"Registry of versioned web-first DIO-MF publications and their release status.","tags":["DIO-MF","publications","preprint","research outputs"]},
       {"@context":"https://agenticresourcediscovery.org/context/v1","identifier":"urn:air:danielberanek.cz:mcp:dio-odi-reference","displayName":"DIO/ODI MCP Reference Service","type":"application/mcp-server-card+json","url":"https://mcp.danielberanek.cz/mcp/server-card","description":"Related read-only MCP service exposing the DIO/ODI Reference Model, vocabulary and selected application mappings.","tags":["DIO/ODI","MCP","reference model"]}
     ]
+    for record in publication_records:
+      manifest=record["manifest"]
+      if manifest.get("release_status")=="released" and manifest.get("document_status")=="released":
+        version_label=f"{manifest['title']} v{manifest['version']}"
+        structured_path="/"+record["route"]
+        entries.append({
+          "@context":"https://agenticresourcediscovery.org/context/v1",
+          "identifier":f"urn:air:method.danielberanek.cz:publication:{manifest['id']}:structured",
+          "displayName":version_label+" — Structured overview",
+          "type":"text/html",
+          "url":_url(structured_path),
+          "description":"Structured overview generated from canonical DIO-MF JSON records, including metric specifications, equations, methods and interpretation boundaries.",
+          "version":manifest["version"],
+          "tags":["DIO-MF","preprint","structured-overview","methodology"]
+        })
+        full_text=manifest.get("full_text")
+        if full_text:
+          full_text_path=structured_path+full_text["route"]
+          entries.append({
+            "@context":"https://agenticresourcediscovery.org/context/v1",
+            "identifier":f"urn:air:method.danielberanek.cz:publication:{manifest['id']}:full-text",
+            "displayName":version_label+" — Full-text manuscript",
+            "type":"text/html",
+            "url":_url(full_text_path),
+            "description":"Complete editorial manuscript for the DIO-MF preprint, including methodological argument, worked demonstration, references and appendices.",
+            "version":manifest["version"],
+            "tags":["DIO-MF","preprint","full-text","methodology"]
+          })
     catalog={"specVersion":"0.9","host":{"displayName":"DIO Measurement Methodology","identifier":"method.danielberanek.cz","documentationUrl":SITE+"/"},"entries":[{k:v for k,v in e.items() if k!="_context" and k!="@context"} for e in entries]}
     llms=[
       "# DIO Measurement Methodology (DIO-MF)","",
@@ -111,7 +142,16 @@ def generate_discovery(framework, metrics, methods, site_config, publication_rec
       "- Metric configurations, element-level observations, distributions, relations and provenance remain inspectable.",
       "- Cross-Metric Pattern Analysis studies recurring structures and relationships across metric outputs.",
       "- Catalogue inclusion does not imply empirical validation or operational readiness.","",
-      "## Machine-readable datasets","",
+      "## Current publication views",""
+    ]
+    for record in publication_records:
+      manifest=record["manifest"]
+      if manifest.get("release_status")=="released" and manifest.get("document_status")=="released":
+        llms.append(f"- {manifest['title']} v{manifest['version']} — structured overview: {_url('/'+record['route'])}")
+        full_text=manifest.get("full_text")
+        if full_text:
+          llms.append(f"- {manifest['title']} v{manifest['version']} — full-text manuscript: {_url('/'+record['route']+full_text['route'])}")
+    llms += ["","## Machine-readable datasets","",
       f"- Metrics JSON: {metric_url}",
       f"- Methods JSON: {methods_url}",
       f"- Publications JSON: {pubs_url}",
