@@ -113,6 +113,18 @@ class SiteMetadataTests(unittest.TestCase):
             "ODI", "digital identity", "identity reconstruction"
         ])
 
+    def test_stylesheet_url_uses_content_hash_for_cache_invalidation(self):
+        pages = build.render_site(
+            self.framework, self.metrics, self.methods, self.config,
+            self.registry, self.records
+        )
+        expected_asset = f"assets/site.css?v={build.CSS_VERSION}"
+        self.assertEqual(pages["assets/site.css"], build.CSS)
+        for path, page in pages.items():
+            if path.endswith(".html"):
+                with self.subTest(path=path):
+                    self.assertIn(expected_asset, page)
+
     def test_sitemap_is_valid_xml(self):
         outputs = generate_discovery(
             self.framework, self.metrics, self.methods, self.config, self.records
