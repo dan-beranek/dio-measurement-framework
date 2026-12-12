@@ -107,7 +107,7 @@ class WebPublicationTests(unittest.TestCase):
         self.assertIn("&lt;", page["body"])
         self.assertNotIn("i<j", page["body"])
 
-    def test_unreleased_record_appears_in_catalogue_but_article_is_preview_only(self):
+    def test_released_record_is_linked_and_article_is_generated(self):
         rendered = build.render_site(
             self.framework,
             self.metrics,
@@ -115,6 +115,26 @@ class WebPublicationTests(unittest.TestCase):
             self.site_config,
             self.registry,
             self.records,
+        )
+        catalogue = rendered["publications/index.html"]
+        article_path = "publications/dio-measurement-framework/0.1.0/index.html"
+        self.assertIn('href="dio-measurement-framework/0.1.0/"', catalogue)
+        self.assertIn(article_path, rendered)
+        self.assertIn("DIO Measurement Methodology", rendered[article_path])
+
+    def test_unreleased_record_appears_in_catalogue_but_article_is_preview_only(self):
+        unreleased_records = copy.deepcopy(self.records)
+        unreleased = unreleased_records[0]["manifest"]
+        unreleased["document_status"] = "in_development"
+        unreleased["release_status"] = "not_released"
+        unreleased["published_at"] = None
+        rendered = build.render_site(
+            self.framework,
+            self.metrics,
+            self.methods,
+            self.site_config,
+            self.registry,
+            unreleased_records,
         )
         self.assertIn("Publications", rendered["publications/index.html"])
         self.assertIn("In development", rendered["publications/index.html"])
