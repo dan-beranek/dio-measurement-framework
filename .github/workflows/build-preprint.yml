@@ -19,16 +19,35 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Generate publication sources
         run: python scripts/build.py
-      - name: Install Pandoc, XeLaTeX, and Libertinus
+      - name: Install Pandoc and XeLaTeX
         run: >-
           sudo apt-get install -y --no-install-recommends pandoc texlive-xetex
-          texlive-latex-extra texlive-fonts-recommended fonts-libertinus
-          poppler-utils
+          texlive-latex-extra texlive-fonts-recommended poppler-utils
+      - name: Install pinned Libertinus fonts
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="7.051"
+          archive="$RUNNER_TEMP/Libertinus-$version.zip"
+          url="https://github.com/alerque/libertinus/releases/download/v$version/Libertinus-$version.zip"
+          expected_sha256="4d9be29b5cb380c35af8ba967abcc752ad1e07be1f738a9789c33e0dd7478c92"
+
+          curl --fail --location --retry 3 "$url" --output "$archive"
+          printf '%s  %s\n' "$expected_sha256" "$archive" | sha256sum --check --strict
+          unzip -q "$archive" -d "$RUNNER_TEMP"
+
+          font_dir="$RUNNER_TEMP/Libertinus-$version/static/OTF"
+          test -s "$font_dir/LibertinusSerif-Regular.otf"
+          test -s "$font_dir/LibertinusMath-Regular.otf"
+          test -s "$font_dir/LibertinusMono-Regular.otf"
+
+          sudo install -d /usr/local/share/fonts/opentype/libertinus
+          sudo install -m 0644 "$font_dir"/*.otf /usr/local/share/fonts/opentype/libertinus/
+          sudo fc-cache -f
       - name: Verify Libertinus font availability
         shell: bash
         run: |
           set -euo pipefail
-          fc-cache -f
           for family in "Libertinus Serif" "Libertinus Mono" "Libertinus Math"; do
             fc-match --format='%{family}\n' "$family" | grep -Fq "$family"
           done
