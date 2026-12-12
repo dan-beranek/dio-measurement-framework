@@ -40,15 +40,13 @@
 }
 \urlstyle{same}
 
-% Allow inline monospace identifiers to break after underscores.
-% This preserves every character and does not introduce word hyphenation.
-\let\dioOriginalTexttt\texttt
-\newcommand{\dioTextUnderscore}{\textunderscore\allowbreak}
-\renewcommand{\texttt}[1]{%
-  \begingroup
-  \let\_\dioTextUnderscore
-  \dioOriginalTexttt{#1}%
-  \endgroup
+% Allow inline monospace code identifiers to wrap inside long technical tokens.
+% This applies only to code spans; ordinary prose keeps word hyphenation disabled.
+\\let\\dioOriginalTexttt\\texttt
+\\renewcommand{\\texttt}[1]{%
+  \\begingroup
+  \\dioOriginalTexttt{\\seqsplit{#1}}%
+  \\endgroup
 }
 
 % Consistent list rhythm.
