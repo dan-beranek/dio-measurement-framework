@@ -22,21 +22,52 @@ jobs:
       - name: Install Pandoc and XeLaTeX
         run: >-
           sudo apt-get install -y --no-install-recommends pandoc texlive-xetex
-          texlive-latex-extra texlive-fonts-recommended fonts-liberation
-          lmodern poppler-utils
+          texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils
+      - name: Install pinned Libertinus fonts
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="7.051"
+          archive="$RUNNER_TEMP/Libertinus-$version.zip"
+          url="https://github.com/alerque/libertinus/releases/download/v$version/Libertinus-$version.zip"
+          expected_sha256="4d9be29b5cb380c35af8ba967abcc752ad1e07be1f738a9789c33e0dd7478c92"
+
+          curl --fail --location --retry 3 "$url" --output "$archive"
+          printf '%s  %s\n' "$expected_sha256" "$archive" | sha256sum --check --strict
+          unzip -q "$archive" -d "$RUNNER_TEMP"
+
+          font_dir="$RUNNER_TEMP/Libertinus-$version/static/OTF"
+          test -s "$font_dir/LibertinusSerif-Regular.otf"
+          test -s "$font_dir/LibertinusMath-Regular.otf"
+          test -s "$font_dir/LibertinusMono-Regular.otf"
+
+          sudo install -d /usr/local/share/fonts/opentype/libertinus
+          sudo install -m 0644 "$font_dir"/*.otf /usr/local/share/fonts/opentype/libertinus/
+          sudo fc-cache -f
+      - name: Verify Libertinus font availability
+        shell: bash
+        run: |
+          set -euo pipefail
+          for family in "Libertinus Serif" "Libertinus Mono" "Libertinus Math"; do
+            fc-match --format='%{family}\n' "$family" | grep -Fq "$family"
+          done
       - name: Render full-text PDF
         run: >-
           pandoc build/full-text.md --standalone
           --from=markdown+tex_math_single_backslash+tex_math_dollars+pipe_tables
           --pdf-engine=xelatex -V papersize=a4 -V geometry:margin=25mm
-          -V mainfont="Liberation Sans"
+          -V fontsize=11pt -V mainfont="Libertinus Serif"
+          -V monofont="Libertinus Mono" -V mathfont="Libertinus Math" -V lang=en
+          --include-in-header=templates/pdf-preamble.tex
           -o build/DIO-MF-v0.1.0-Full-Text.pdf
       - name: Export standalone LaTeX source
         run: >-
           pandoc build/full-text.md --standalone
           --from=markdown+tex_math_single_backslash+tex_math_dollars+pipe_tables
           --to=latex -V papersize=a4 -V geometry:margin=25mm
-          -V mainfont="Liberation Sans"
+          -V fontsize=11pt -V mainfont="Libertinus Serif"
+          -V monofont="Libertinus Mono" -V mathfont="Libertinus Math" -V lang=en
+          --include-in-header=templates/pdf-preamble.tex
           -o build/DIO-MF-v0.1.0-Full-Text.tex
       - name: Verify full-text publication exports
         shell: bash
@@ -48,7 +79,11 @@ jobs:
           test -s build/DIO-MF-v0.1.0-Full-Text.tex
           grep -q '\\documentclass' build/DIO-MF-v0.1.0-Full-Text.tex
           grep -q '\\begin{document}' build/DIO-MF-v0.1.0-Full-Text.tex
+          grep -Fq '\RaggedRight' build/DIO-MF-v0.1.0-Full-Text.tex
+          grep -Fq '\hyphenpenalty=10000' build/DIO-MF-v0.1.0-Full-Text.tex
+          grep -Fq '\exhyphenpenalty=10000' build/DIO-MF-v0.1.0-Full-Text.tex
           pdfinfo build/DIO-MF-v0.1.0-Full-Text.pdf | grep -Eq '^Pages:[[:space:]]+[1-9][0-9]*$'
+          pdffonts build/DIO-MF-v0.1.0-Full-Text.pdf | grep -q 'LibertinusSerif'
           pdftotext -layout build/DIO-MF-v0.1.0-Full-Text.pdf "$RUNNER_TEMP/full-text.txt"
           for term in MRR NMC CMPA SCI DE GAS IC LCD PPR ERQ CLC ABI NME LCov; do
             grep -q "$term" "$RUNNER_TEMP/full-text.txt"
