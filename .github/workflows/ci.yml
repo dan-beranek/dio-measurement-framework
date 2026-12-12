@@ -68,6 +68,7 @@ jobs:
       - name: Verify generated outputs
         run: |
           test -s build/paper.md
+          test -s build/full-text.md
           test -s build/metrics.json
           test -s build/methods.json
           test -s build/site/index.html
@@ -89,8 +90,14 @@ jobs:
           grep -q 'https://method.danielberanek.cz/sitemap.xml' build/site/robots.txt
           test -s build/previews/publications/dio-measurement-framework/0.1.0/index.html
           test -s build/site/publications/dio-measurement-framework/0.1.0/index.html
+          test -s build/site/publications/dio-measurement-framework/0.1.0/full-text/index.html
           grep -q 'href="dio-measurement-framework/0.1.0/"' build/site/publications/index.html
+          grep -q 'href="dio-measurement-framework/0.1.0/full-text/"' build/site/publications/index.html
           grep -q 'DIO-MF methodological preprint' build/site/publications/dio-measurement-framework/0.1.0/index.html
+          grep -q 'Structured overview' build/site/publications/dio-measurement-framework/0.1.0/full-text/index.html
+          grep -q 'Version and reproducibility note' build/site/publications/dio-measurement-framework/0.1.0/full-text/index.html
+          grep -q '/publications/dio-measurement-framework/0.1.0/full-text/' build/site/sitemap.xml
+          grep -q 'Full-text manuscript' build/site/llms.txt
       - uses: actions/upload-artifact@v4
         with:
           name: dio-mf-generated-outputs
