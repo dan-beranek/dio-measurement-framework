@@ -39,7 +39,7 @@ The 40 demonstration files recur as the same object types across versions. They 
 | **Scholarly and editorial text** | \`publications/DIO-MF-Preprint-Draft-*.md\`; \`publications/DIO-MF-Preprint-Red-Team-Response-*.md\`; historical manuscript and response snapshots under \`demonstrations/**/\`; \`prompts/*.md\` | **CC BY 4.0** for original authored expression and any applicable database rights. This does not claim exclusivity over ideas, review methods, editorial procedures, or facts. | Zenodo preprint: final manuscript only. GitHub Release: all retained revisions, responses, and prompts. |
 | **Synthetic demonstration data** | \`demonstrations/**/DIO-MF-CMPA-Case-*.json\`; \`demonstrations/**/DIO-MF-CMPA-Expected-Diagnostics-*.json\`; \`demonstrations/**/DIO-MF-CMPA-Demonstration-SHA256-*.json\` | **CC BY 4.0** for authored schema/selection/arrangement and any applicable database rights. Synthetic facts, values, identifiers, and formulae are not asserted as exclusive property. | GitHub Release; optionally Zenodo as supplementary reproducibility data. |
 | **Demonstration documentation** | \`demonstrations/**/README-DIO-MF-CMPA-Demonstration-*.md\` | **CC BY 4.0**, on the same limited-expression basis as research documentation. | GitHub Release; optionally Zenodo with the demonstration package. |
-| **Demonstration software** | \`demonstrations/**/build_DIO-MF-CMPA-Demonstration-*.py\`; \`demonstrations/**/reproduce_DIO-MF-CMPA-Case-*.py\` | Keep **no license asserted** until the source-code license is chosen. Recommended permissive default: **MIT**. Consider **Apache-2.0** instead only if an explicit patent grant and its additional terms are desired. | GitHub Release; optionally Zenodo as executable supplementary material. |
+| **Software and build system** | Existing `scripts/**`, `tests/**`, CI/release workflows, plus `demonstrations/**/build_*.py` and `demonstrations/**/reproduce_*.py` | One consistent source-code decision for all original code. Keep **no license asserted** until the author chooses. Recommended permissive default: **MIT**; consider **Apache-2.0** only if an explicit patent grant is desired. | GitHub Release; selected scripts may be included in Zenodo as supplementary reproducibility material. |
 | **Composite demonstration archives** | \`demonstrations/**/DIO-MF-CMPA-Demonstration-v*.zip\` | **No independent blanket license.** Treat each archive as a container of the component licenses above. Include a machine-readable per-file license manifest in future rebuilt ZIPs. | GitHub Release; optionally Zenodo as the reproducibility package. |
 | **Repository governance** | \`.github/PULL_REQUEST_TEMPLATE.md\`; \`rights-review.json\` | **CC BY 4.0** for original explanatory wording and protectable selection/arrangement; factual review states, identifiers, timestamps, and decisions are not claimed as exclusive. | GitHub Release only; not part of the scholarly preprint. |
 
@@ -66,7 +66,7 @@ My recommendation is:
 3. Choose **Apache-2.0** only if the explicit patent grant and additional contributor terms are considered worthwhile.
 4. Keep third-party tools and libraries under their own upstream licenses. Do not copy or bundle their source as part of the project license.
 
-This decision should cover the same kind of software consistently: the existing \`scripts/\`, \`tests/\`, build workflows and the Python demonstration scripts. It should not be inferred from CC BY 4.0 applied to prose, data, or CodeMeta metadata.
+This should remain one rights profile, not separate licenses for folders: extend the existing \`software-and-build-system\` profile to include the Python demonstration scripts. The decision should cover \`scripts/\`, \`tests/\`, build workflows, and the demonstration `build_*.py` / `reproduce_*.py` files consistently. It should not be inferred from CC BY 4.0 applied to prose, data, or CodeMeta metadata.
 
 ## 5. PDF and Zenodo preprint
 
@@ -92,7 +92,7 @@ The following proposed path families are intended to group like objects across a
 - Manuscripts and editorial records: \`publications/**\` plus the historical manuscript/response snapshots under \`demonstrations/**\`.
 - Demonstration data: \`demonstrations/**/DIO-MF-CMPA-Case-*.json\`, \`demonstrations/**/DIO-MF-CMPA-Expected-Diagnostics-*.json\`, and \`demonstrations/**/DIO-MF-CMPA-Demonstration-SHA256-*.json\`.
 - Demonstration documentation: \`demonstrations/**/README-DIO-MF-CMPA-Demonstration-*.md\`.
-- Demonstration software: the versioned \`build_*.py\` and \`reproduce_*.py\` files.
+- Demonstration software: extend the existing \`software-and-build-system\` profile to include the versioned \`build_*.py\` and \`reproduce_*.py\` files; do not create a separate license decision for this folder.
 - Composite archives: the versioned demonstration ZIP files, with component-level licensing manifests.
 - Editorial prompts: \`prompts/*.md\`.
 - Governance material: \`.github/PULL_REQUEST_TEMPLATE.md\` and \`rights-review.json\`.
