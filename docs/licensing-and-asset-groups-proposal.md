@@ -17,7 +17,7 @@ The existing policy of **no project-wide license** should remain.
 
 ## 2. Current coverage gap
 
-The current repository tree has 116 tracked files. Existing profiles cover the canonical framework data and schemas, core documentation, software/build system, publication metadata, CodeMeta, archived drafts, and PDF build tooling.
+The baseline audit at main commit `7440a8ab19cea52dec60bdd7c8813e438b270b7e` covered 116 tracked files. Existing profiles cover the canonical framework data and schemas, core documentation, software/build system, publication metadata, CodeMeta, archived drafts, and PDF build tooling.
 
 The following 48 files are not currently matched by any asset profile:
 
@@ -97,7 +97,9 @@ The following proposed path families are intended to group like objects across a
 - Editorial prompts: \`prompts/*.md\`.
 - Governance material: \`.github/PULL_REQUEST_TEMPLATE.md\` and \`rights-review.json\`.
 
-The eventual manifest should give each tracked file exactly one asset profile. Overlapping broad globs should be avoided; where a ZIP contains several kinds of objects, its package-level record should describe the composition rather than override the component rules.
+The eventual manifest should give each tracked file exactly one asset profile. The historical response files in the oldest demonstration snapshots use the shorter `DIO-MF-Red-Team-Response-Revision-*.md` prefix; include that pattern explicitly. Overlapping broad globs should be avoided; where a ZIP contains several kinds of objects, its package-level record should describe the composition rather than override the component rules.
+
+For enforcement and reader clarity, publish the chosen license texts under `LICENSES/` and add a single machine-readable path-to-license map (for example, REUSE/DEP5 or an equivalent SPDX-oriented manifest). The per-file map should be generated or validated against the Rights Review groups so that the legal license inventory and publication gate cannot drift apart.
 
 ## 7. Required control improvement
 
