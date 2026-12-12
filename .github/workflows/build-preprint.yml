@@ -19,7 +19,7 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Generate publication sources
         run: python scripts/build.py
-      - name: Install Pandoc and XeLaTeX
+      - name: Install Pandoc, XeLaTeX, and Libertinus
         run: >-
           sudo apt-get install -y --no-install-recommends pandoc texlive-xetex
           texlive-latex-extra texlive-fonts-recommended fonts-libertinus
@@ -30,7 +30,7 @@ jobs:
           set -euo pipefail
           fc-cache -f
           for family in "Libertinus Serif" "Libertinus Mono" "Libertinus Math"; do
-            fc-match --format='%{family}\\n' "$family" | grep -Fq "$family"
+            fc-match --format='%{family}\n' "$family" | grep -Fq "$family"
           done
       - name: Render full-text PDF
         run: >-
@@ -60,28 +60,9 @@ jobs:
           test -s build/DIO-MF-v0.1.0-Full-Text.tex
           grep -q '\\documentclass' build/DIO-MF-v0.1.0-Full-Text.tex
           grep -q '\\begin{document}' build/DIO-MF-v0.1.0-Full-Text.tex
-          pdfinfo build/DIO-MF-v0.1.0-Full-Text.pdf | grep -Eq '^Pages:[[:space:]]+[1-9][0-9]*
-          pdftotext -layout build/DIO-MF-v0.1.0-Full-Text.pdf "$RUNNER_TEMP/full-text.txt"
-          for term in MRR NMC CMPA SCI DE GAS IC LCD PPR ERQ CLC ABI NME LCov; do
-            grep -q "$term" "$RUNNER_TEMP/full-text.txt"
-          done
-          grep -q "Version and reproducibility note" "$RUNNER_TEMP/full-text.txt"
-          grep -qE '^[[:space:]]*3[.] Measurement architecture[[:space:]]*$' "$RUNNER_TEMP/full-text.txt"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dio-mf-full-text-v0.1.0
-          path: |
-            build/DIO-MF-v0.1.0-Full-Text.pdf
-            build/DIO-MF-v0.1.0-Full-Text.tex
-            build/full-text-source.md
-            build/full-text.md
-            build/metrics.json
-            build/methods.json
-            build/references.json
-          if-no-files-found: error
-
-          pdffonts build/DIO-MF-v0.1.0-Full-Text.pdf | grep -q 'LibertinusSerif'
           grep -Fq '\\RaggedRight' build/DIO-MF-v0.1.0-Full-Text.tex
+          pdfinfo build/DIO-MF-v0.1.0-Full-Text.pdf | grep -Eq '^Pages:[[:space:]]+[1-9][0-9]*$'
+          pdffonts build/DIO-MF-v0.1.0-Full-Text.pdf | grep -q 'LibertinusSerif'
           pdftotext -layout build/DIO-MF-v0.1.0-Full-Text.pdf "$RUNNER_TEMP/full-text.txt"
           for term in MRR NMC CMPA SCI DE GAS IC LCD PPR ERQ CLC ABI NME LCov; do
             grep -q "$term" "$RUNNER_TEMP/full-text.txt"
