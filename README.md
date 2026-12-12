@@ -1,6 +1,6 @@
 # DIO Measurement Methodology (DIO-MF)
 
-**A multi-metric methodology for observing, describing, comparing, and researching digital identity configurations.**
+**A multi-metric methodology for observing, describing, comparing, and researching metric configurations derived from observations of digital identity representations.**
 
 DIO Measurement Methodology (DIO-MF) is a research and analytical framework for studying how digital identity is represented across structural, narrative, and relational layers. It treats the configuration behind a metric result—and the relationships between configurations across metrics—as the object of observation.
 
@@ -61,7 +61,7 @@ These layers provide an organizing perspective for metric definitions. They are 
 
 ## 2. Scope and interpretation limits
 
-DIO-MF is intended to support the structured observation and analysis of digital identity configurations. It is not:
+DIO-MF is intended to support the structured observation and analysis of digital identity representations and the metric configurations derived from them. It is not:
 
 - a universal identity score, ranking, maturity scale, or composite index;
 - a catalogue of universally validated metrics;
