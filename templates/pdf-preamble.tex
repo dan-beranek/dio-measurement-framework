@@ -20,8 +20,14 @@
 \usepackage{booktabs}
 \usepackage{longtable}
 
-% A ragged-right text block that retains normal hyphenation.
-\AtBeginDocument{\RaggedRight}
+% A ragged-right text block without automatic word hyphenation.
+% URL and verbatim/code line breaks are handled separately by xurl/fvextra.
+\AtBeginDocument{%
+  \RaggedRight
+  \hyphenpenalty=10000
+  \exhyphenpenalty=10000
+  \relax
+}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.45em plus 0.10em minus 0.10em}
 \setlength{\emergencystretch}{3em}
