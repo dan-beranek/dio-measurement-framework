@@ -160,7 +160,8 @@
       "id": "preprint-build-tooling",
       "title": "PDF preprint build workflow and external rendering toolchain",
       "paths": [
-        ".github/workflows/build-preprint.yml"
+        ".github/workflows/build-preprint.yml",
+        "templates/pdf-preamble.tex"
       ],
       "review": {
         "status": "pending",
@@ -196,18 +197,18 @@
           {
             "id": "texlive-toolchain",
             "kind": "tooling",
-            "source": "TeX Live and font packages installed by apt in .github/workflows/build-preprint.yml: texlive-xetex, texlive-latex-extra, texlive-fonts-recommended, and lmodern; package-level license references: https://ctan.org/license, https://github.com/debian-tex/lmodern, and Debian package copyright metadata.",
-            "use": "XeLaTeX PDF composition, LaTeX packages, and Latin Modern fallback fonts used by the Pandoc/TeX toolchain.",
+            "source": "TeX Live packages installed by apt in .github/workflows/build-preprint.yml: texlive-xetex, texlive-latex-extra, and texlive-fonts-recommended; package-level license references: https://ctan.org/license and Debian package copyright metadata.",
+            "use": "XeLaTeX PDF composition and the LaTeX packages used by the Pandoc/TeX toolchain.",
             "license": "Mixed package-specific free-software licenses. Latin Modern font files use the GUST Font License; TeX support files have LPPL maintenance status. TeX Live has no single aggregate license.",
             "distribution": "Installed on an ephemeral GitHub-hosted runner; package sources are not vendored or bundled into the repository or generated PDF."
           },
           {
-            "id": "fonts-liberation",
+            "id": "fonts-libertinus",
             "kind": "asset",
-            "source": "The fonts-liberation package installed from Ubuntu package repositories by apt in .github/workflows/build-preprint.yml; upstream font license and Debian source package information: https://sources.debian.org/src/fonts-liberation2/2.1.5-1/LICENSE/ and https://packages.debian.org/en/stable/fonts/fonts-liberation.",
-            "use": "Provides Liberation Sans as the explicitly selected main document font for XeLaTeX typesetting.",
+            "source": "The fonts-libertinus package installed from Ubuntu package repositories by apt in .github/workflows/build-preprint.yml; upstream project and package documentation: https://github.com/alerque/libertinus and https://ctan.org/pkg/libertinus-fonts.",
+            "use": "Provides Libertinus Serif, Libertinus Mono, and Libertinus Math as the explicitly selected OpenType fonts for XeLaTeX typesetting.",
             "license": "SIL Open Font License 1.1 (font software).",
-            "distribution": "Installed on an ephemeral GitHub-hosted runner; the font files are not vendored in the repository. The generated document is a PDF typeset using the fonts."
+            "distribution": "Installed on an ephemeral GitHub-hosted runner; font files are not vendored in the repository. The generated PDF may embed font subsets under the font license."
           }
         ]
       }
