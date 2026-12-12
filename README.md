@@ -123,6 +123,7 @@ The repository is **JSON-first for methodology data**. Canonical records and the
 | `rights-review.json` | Machine-readable rights profiles and publication-target approvals. |
 | `CITATION.cff` | Citation metadata for the source repository. |
 | `.zenodo.json` | Metadata used for the versioned source-repository archive. |
+| `codemeta.json` | CodeMeta 4.0 JSON-LD description of the research-software source repository; it does not describe the preprint or PDF publication. |
 | `CHANGELOG.md` and `RELEASE_NOTES/` | Project change history and version-specific source release notes. |
 | `archive/initial-draft/` | Historical development drafts retained for context; canonical current definitions live in `data/`. |
 

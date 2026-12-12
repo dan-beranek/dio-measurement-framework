@@ -1,0 +1,26 @@
+{
+  "@context": "https://w3id.org/codemeta/4.0",
+  "@type": "SoftwareSourceCode",
+  "name": "DIO Measurement Methodology (DIO-MF)",
+  "description": "Research-software source repository for DIO Measurement Methodology (DIO-MF). It provides canonical JSON records and schemas, Python-based validation and deterministic generation tooling, automated tests, and publication workflows for the structured web frontend and scholarly manuscript. It implements and maintains the machine-readable specification and publication pipeline; it is distinct from the web-first preprint and its PDF representation.",
+  "url": "https://method.danielberanek.cz/",
+  "codeRepository": "https://github.com/dan-beranek/dio-measurement-framework",
+  "issueTracker": "https://github.com/dan-beranek/dio-measurement-framework/issues",
+  "readme": "https://github.com/dan-beranek/dio-measurement-framework/blob/main/README.md",
+  "buildInstructions": "https://github.com/dan-beranek/dio-measurement-framework/blob/main/README.md#5-build-and-development",
+  "continuousIntegration": "https://github.com/dan-beranek/dio-measurement-framework/actions",
+  "developmentStatus": "active",
+  "programmingLanguage": "Python",
+  "author": {
+    "@id": "https://orcid.org/0009-0004-0050-0264",
+    "@type": "Person",
+    "givenName": "Daniel",
+    "familyName": "Beránek"
+  },
+  "maintainer": "https://orcid.org/0009-0004-0050-0264",
+  "referencePublication": {
+    "@type": "ScholarlyArticle",
+    "name": "DIO Measurement Methodology: A Multi-Metric Methodology for Observing Digital Identity Configurations",
+    "url": "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/"
+  }
+}
