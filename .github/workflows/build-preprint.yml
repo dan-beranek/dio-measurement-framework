@@ -113,7 +113,7 @@ jobs:
               page for page in Path(sys.argv[1]).read_text(encoding="utf-8").split("\f")
               if page.strip()
           ]
-          if not any("DE:" in page and "H(X)" in page for page in pages):
+          if not any("DE:" in page and "𝐻" in page and "log2" in page for page in pages):
               raise SystemExit("The DE label and its equation must remain on the same PDF page.")
           if len(pages) < 3:
               raise SystemExit("Expected separate abstract, contents, and manuscript pages.")
