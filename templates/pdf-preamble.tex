@@ -23,14 +23,16 @@
 % URL, verbatim/code, and inline technical-identifier breaks are handled separately.
 \AtBeginDocument{%
   \RaggedRight
+  \setlength{\parindent}{0pt}
+  \setlength{\parskip}{0.45em plus 0.10em minus 0.10em}
   \hyphenpenalty=10000
   \exhyphenpenalty=10000
   \relax
 }
-% Match the article-class paragraph rhythm used by the Constraining reference.
-% Retain a modest first-line indent instead of blank-line paragraph spacing.
-\setlength{\parindent}{1.5em}
-\setlength{\parskip}{0pt}
+% Keep paragraphs visibly distinct without first-line indentation.
+% Apply these after ragged-right setup, which resets the paragraph indent.
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em plus 0.10em minus 0.10em}
 \setlength{\emergencystretch}{3em}
 
 % Keep display mathematics in the standard centred amsmath layout.
@@ -85,9 +87,9 @@
   {\normalfont\normalsize\itshape\RaggedRight}{}{0pt}{}
 
 % Article-like vertical rhythm: generous space both before and after headings.
-\titlespacing*{\section}{0pt}{3.5ex plus 1ex minus 0.2ex}{2.3ex plus 0.2ex}
-\titlespacing*{\subsection}{0pt}{3.25ex plus 1ex minus 0.2ex}{1.5ex plus 0.2ex}
-\titlespacing*{\subsubsection}{0pt}{3.25ex plus 1ex minus 0.2ex}{1.5ex plus 0.2ex}
+\titlespacing*{\section}{0pt}{3.5ex plus 1ex minus 0.2ex}{1.2em plus 0.2em}
+\titlespacing*{\subsection}{0pt}{3.25ex plus 1ex minus 0.2ex}{1.2em plus 0.2em}
+\titlespacing*{\subsubsection}{0pt}{3.25ex plus 1ex minus 0.2ex}{1.2em plus 0.2em}
 \titlespacing*{\paragraph}{0pt}{2.5ex plus 0.8ex minus 0.2ex}{0.8em}
 \titlespacing*{\subparagraph}{0pt}{2.5ex plus 0.8ex minus 0.2ex}{0.8em}
 

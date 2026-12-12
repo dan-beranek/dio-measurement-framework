@@ -92,6 +92,7 @@ jobs:
           grep -Fq '\section{1. Introduction}' build/DIO-MF-v0.1.0-Full-Text.tex
           grep -Fq '\subsection{1.1 Contributions}' build/DIO-MF-v0.1.0-Full-Text.tex
           grep -Fq '\@fleqnfalse' build/DIO-MF-v0.1.0-Full-Text.tex
+          test "$(grep -Fc '\[' build/DIO-MF-v0.1.0-Full-Text.tex)" -ge 20
           grep -Fq '\pagestyle{plain}' build/DIO-MF-v0.1.0-Full-Text.tex
           if grep -Fq '\fancyhead' build/DIO-MF-v0.1.0-Full-Text.tex; then
             echo 'Unexpected running header in PDF preamble.' >&2

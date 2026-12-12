@@ -69,6 +69,17 @@ local function append_body_block(out, block)
   -- subtitle/abstract. Shift body headings so primary sections become \section.
   if block.t == "Header" then
     block.level = math.max(1, block.level - 1)
+  elseif block.t == "Para"
+    and #block.content == 1
+    and block.content[1].t == "Math"
+    and block.content[1].mathtype == "InlineMath" then
+    -- Several metric specifications store a complete formula as a one-item
+    -- paragraph using inline delimiters. In the PDF these are equations, not
+    -- prose fragments, so promote only these standalone formula paragraphs
+    -- to centred display mathematics. Inline maths inside prose stays inline.
+    local formula = block.content[1]
+    out:insert(pandoc.Para({pandoc.Math("DisplayMath", formula.text)}))
+    return
   end
   out:insert(block)
 end
