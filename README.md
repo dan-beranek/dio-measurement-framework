@@ -111,7 +111,7 @@ The repository is **JSON-first for methodology data**. Canonical records and the
 | `data/references.json` | Bibliographic and research references used by the framework. |
 | `data/publications.json` | Registry of publication records and their manifests. |
 | `data/publication.json` | Manifest for the current DIO-MF preprint, including the structured and full-text views, manuscript source, version, publication state, and separate archive settings. |
-| `publications/` | Versioned editorial full-text manuscripts; Revision 9 is the complete text source for publication 0.1.0. |
+| `publications/` | Versioned editorial full-text manuscripts; Revision 10 is the current complete text source for publication 0.1.0; Revision 9 is preserved as the earlier public editorial state. |
 | `data/keyword_surface_profiles.json` | Pinned, approved projection of DIO/ODI Reference Model keyword profiles used for page-level discovery metadata on the website. |
 | `schemas/` | JSON Schemas for canonical records, publication manifests, rights review, and editorial pipeline artefacts. |
 | `scripts/` | Validation, deterministic generation, publication handling, metadata generation, rights checks, and editorial pipeline tooling. |
