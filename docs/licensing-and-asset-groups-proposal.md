@@ -99,7 +99,14 @@ The following proposed path families are intended to group like objects across a
 
 The eventual manifest should give each tracked file exactly one asset profile. The historical response files in the oldest demonstration snapshots use the shorter `DIO-MF-Red-Team-Response-Revision-*.md` prefix; include that pattern explicitly. Overlapping broad globs should be avoided; where a ZIP contains several kinds of objects, its package-level record should describe the composition rather than override the component rules.
 
-For enforcement and reader clarity, publish the chosen license texts under `LICENSES/` and add a single machine-readable path-to-license map (for example, REUSE/DEP5 or an equivalent SPDX-oriented manifest). The per-file map should be generated or validated against the Rights Review groups so that the legal license inventory and publication gate cannot drift apart.
+For enforcement and reader clarity, use the current **REUSE Specification 3.3** model rather than legacy DEP5:
+
+- publish the selected SPDX license texts under `LICENSES/`;
+- use a root-level `REUSE.toml` for grouped path annotations where adding headers to every file is undesirable (especially JSON fixtures and historical snapshots);
+- use SPDX identifiers such as `CC-BY-4.0`, `MIT`, and `Apache-2.0` consistently;
+- treat each ZIP as a composite archive whose manifest lists the component-level licensing information.
+
+REUSE 3.3 supports glob-based `REUSE.toml` annotations, while DEP5 is marked deprecated in the REUSE specification. The source of truth for DIO-MF's legal review should nevertheless remain `rights-review.json`: generate `REUSE.toml` from its approved asset profiles, or add a CI test that proves both inventories agree. Do not invent a license identifier for a group that remains `no-license-asserted`; keep the code-license choice explicit and unresolved until the author decides. Full REUSE compliance should be enabled only once every covered file has a valid, intentional licensing declaration.
 
 ## 7. Required control improvement
 
