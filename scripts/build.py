@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate canonical DIO-MF JSON and generate Markdown, paper, JSON exports and frontend."""
 from __future__ import annotations
-import argparse, html, json, shutil, sys
+import argparse, hashlib, html, json, shutil, sys
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 from jsonschema import Draft202012Validator
@@ -501,7 +501,7 @@ def html_page(title, body, site_config, active_page, canonical_path, base=".", d
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{page_description}">
 <meta name="theme-color" content="#111113">
-<title>{html.escape(title)} | DIO Methodology</title><link rel="canonical" href="{canonical_url}"><link rel="stylesheet" href="{base}/assets/site.css">
+<title>{html.escape(title)} | DIO Methodology</title><link rel="canonical" href="{canonical_url}"><link rel="stylesheet" href="{base}/assets/site.css?v={CSS_VERSION}">
 {metadata_head}
 {head_extra}
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head>
@@ -513,6 +513,7 @@ def html_page(title, body, site_config, active_page, canonical_path, base=".", d
 
 
 CSS = (ROOT / "site" / "site.css").read_text(encoding="utf-8")
+CSS_VERSION = hashlib.sha256(CSS.encode("utf-8")).hexdigest()[:12]
 
 
 def render_site(framework, metrics, methods, site_config, publication_registry, publication_records, keyword_profiles=None):
