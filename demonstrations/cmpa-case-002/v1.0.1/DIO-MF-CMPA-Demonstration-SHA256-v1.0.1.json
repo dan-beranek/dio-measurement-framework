@@ -1,0 +1,69 @@
+{
+  "package": "DIO-MF-CMPA-Demonstration",
+  "version": "1.0.1",
+  "hash_algorithm": "SHA-256",
+  "repository_path": "demonstrations/cmpa-case-002/v1.0.1/",
+  "files": [
+    {
+      "path": "DIO-MF-CMPA-Case-002-negative-v1.0.1.json",
+      "sha256": "00faa51b505bf49f9ed105c94dec6465c3ca305fbfddd64d04f3fe28b6b301cd",
+      "bytes": 15835
+    },
+    {
+      "path": "DIO-MF-CMPA-Case-002-positive-v1.0.1.json",
+      "sha256": "a3493ec7c49a096d7bcf4a6e75d135fcd6f45440f39422e491dee664434fe26a",
+      "bytes": 15951
+    },
+    {
+      "path": "DIO-MF-CMPA-Case-002-unmapped-v1.0.1.json",
+      "sha256": "15c77b3bc188161fa1c6dbbccf627b69169f6a763fb853681caf22199c9c0fd1",
+      "bytes": 16174
+    },
+    {
+      "path": "DIO-MF-CMPA-Expected-Diagnostics-v1.0.1.json",
+      "sha256": "3089362957891d0d8469ba49c2ef095d2eccc51c4232ab8c3b4db936015fc0a8",
+      "bytes": 52935
+    },
+    {
+      "path": "DIO-MF-Preprint-Draft-0.1.0-Revision-7.md",
+      "sha256": "85af0e65b910c43f8cbd73057bc5841358a4af8f709b50bf56932469945af161",
+      "bytes": 78624
+    },
+    {
+      "path": "DIO-MF-Red-Team-Response-Revision-6.md",
+      "sha256": "0cffa8c75800b528777ed9d3b123fd0fc7886d8a3adc0dec9867bd751af352aa",
+      "bytes": 3069
+    },
+    {
+      "path": "README-DIO-MF-CMPA-Demonstration-v1.0.1.md",
+      "sha256": "aa138423337824831a7602f9f99f40377d93c2ec4b0417452c3143a8d68c8626",
+      "bytes": 3866
+    },
+    {
+      "path": "build_DIO-MF-CMPA-Demonstration-v1.0.1.py",
+      "sha256": "8af51ff8d43923058cd19329e623f2677b569eb04f879bf90a983c77188217e8",
+      "bytes": 2580
+    },
+    {
+      "path": "reproduce_DIO-MF-CMPA-Case-002-v1.0.1.py",
+      "sha256": "0c8fdec4201a5f0a3e907b3fe7c885ab0934ce63f8aa1ce7772a7ea5bbf0f72e",
+      "bytes": 49366
+    }
+  ],
+  "excluded_from_file_list": [
+    "DIO-MF-CMPA-Demonstration-SHA256-v1.0.1.json",
+    "DIO-MF-CMPA-Demonstration-v1.0.1.zip"
+  ],
+  "zip_contents": [
+    "DIO-MF-CMPA-Case-002-negative-v1.0.1.json",
+    "DIO-MF-CMPA-Case-002-positive-v1.0.1.json",
+    "DIO-MF-CMPA-Case-002-unmapped-v1.0.1.json",
+    "DIO-MF-CMPA-Expected-Diagnostics-v1.0.1.json",
+    "DIO-MF-Preprint-Draft-0.1.0-Revision-7.md",
+    "DIO-MF-Red-Team-Response-Revision-6.md",
+    "README-DIO-MF-CMPA-Demonstration-v1.0.1.md",
+    "build_DIO-MF-CMPA-Demonstration-v1.0.1.py",
+    "reproduce_DIO-MF-CMPA-Case-002-v1.0.1.py",
+    "DIO-MF-CMPA-Demonstration-SHA256-v1.0.1.json"
+  ]
+}
