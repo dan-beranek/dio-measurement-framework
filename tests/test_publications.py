@@ -205,7 +205,7 @@ class WebPublicationTests(unittest.TestCase):
             catalogue,
         )
         self.assertNotIn("publication-format-button-description", catalogue)
-        self.assertIn("<h2>DIO Measurement Methodology</h2>", catalogue)
+        self.assertIn("<h2>From Metric Values to Configurations: A Multi-Metric Methodology for Observing Digital Identity Representations</h2>", catalogue)
         self.assertNotIn("<h2><a href=", catalogue)
         structured = build.render_publication_page_content(
             self.framework,
