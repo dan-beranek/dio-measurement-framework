@@ -35,7 +35,7 @@ To add another publication record, create its manifest in `data/` and register i
 
 ## 2. Optional PDF export
 
-The build preserves an exact copy of the registered manuscript as `build/full-text-source.md`. It also creates `build/full-text.md`, a deterministic presentation-prepared version that converts inline TeX expressions stored as code spans into math delimiters. This prepared Markdown is the identical input used by the full-text HTML renderer, Pandoc PDF generation, and standalone LaTeX export. The manual workflow **Build DIO-MF full-text PDF and LaTeX** uses Pandoc and XeLaTeX to produce the PDF and Pandoc to export the corresponding `.tex` source.
+The build preserves an exact copy of the registered manuscript as `build/full-text-source.md`. It also creates `build/full-text.md`, a deterministic presentation-prepared version that converts inline TeX expressions stored as code spans into math delimiters. This prepared Markdown is the identical input used by the full-text HTML renderer, Pandoc PDF generation, and standalone LaTeX export. The **Build DIO-MF full-text PDF and LaTeX** workflow runs on pushes to `publication/**` branches, pull requests targeting `main`, or manual dispatch. It uses Pandoc and XeLaTeX to produce the PDF and Pandoc to export the corresponding `.tex` source.
 
 The PDF, `.tex`, exact editorial source, and prepared Markdown are collected as a GitHub Actions build artifact for review. They are not copied to the public website or deposited in Zenodo automatically. The public full-text HTML remains available independently of the downloadable PDF.
 
@@ -45,7 +45,7 @@ The PDF, `.tex`, exact editorial source, and prepared Markdown are collected as 
 
 **Publication sequence:**
 
-Before the release, maintain the root-level `codemeta.json` as the CodeMeta 4.0 JSON-LD description of the research-software source repository. It is not metadata for the scholarly preprint or PDF. Add or update `softwareVersion` only when the corresponding source tag is fixed; do not copy the preprint's version number. Keep the `license` property absent until the software reuse-license decision is complete. This file has its own pending Rights Review profile and is required by the `github-release` target only.
+Before the release, maintain the root-level `codemeta.json` as the CodeMeta 4.0 JSON-LD description of the research-software source repository. It is not metadata for the scholarly preprint or PDF. Add or update `softwareVersion` only when the corresponding source tag is fixed; do not copy the preprint's version number. Keep the `license` property absent until the software reuse-license decision is complete. The CodeMeta record has an approved CC BY 4.0 profile limited to its original protectable description and selection/arrangement; this does not license the underlying software. It is required by the `github-release` target only.
 
 1. Finalize the repository's `.zenodo.json` metadata. The title, description, creator details, and keywords must meet the established DIO/ODI metadata standard. Keywords are selected through the Reference Model registry, not added ad hoc.
 2. Complete and approve the `github-release` rights review.
@@ -83,7 +83,7 @@ Each record may cite or relate to the other once both exist. Neither DOI is a pr
 
 ## Current state
 
-The DIO-MF v0.1.0 web-first preprint was released on 2026-12-12 with two linked views: the [structured overview](https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/) and the [complete full-text manuscript](https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/). The former is generated from canonical JSON; the latter is rendered from editorial Revision 9 Markdown. The PDF and standalone LaTeX exports are generated separately from that same full-text source.
+The DIO-MF v0.1.0 web-first preprint was released on 2026-12-12 with two linked views: the [structured overview](https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/) and the [complete full-text manuscript](https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/). The former is generated from canonical JSON; the latter is rendered from editorial Revision 10 Markdown. The PDF and standalone LaTeX exports are generated separately from that same full-text source.
 
 The source repository has previously been released as software version `v0.1.0`. A GitHub Release named [DIO Measurement Framework v0.1.0](https://github.com/dan-beranek/dio-measurement-framework/releases/tag/v0.1.0) was published on 2026-12-08. Its tag points to commit `03f20fe5c7134b239a028db68aa83cc9f251b4b9`, predates the current rights-profile-v2 review gate, and has no attached GitHub release assets. The corresponding software archive was also deposited to Zenodo, but the author subsequently deleted that Zenodo record while resolving the software licensing decision. Zenodo API queries made on 2026-12-12 did not find a currently available record. This absence must not be interpreted as evidence that no earlier deposit existed; no currently active Zenodo software record or DOI has been verified for citation.
 

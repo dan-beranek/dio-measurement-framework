@@ -1,10 +1,10 @@
 # DIO Measurement Methodology (DIO-MF)
 
-**A multi-metric methodology for observing, describing, comparing, and researching digital identity configurations.**
+**A multi-metric methodology for observing, describing, comparing, and researching metric configurations derived from observations of digital identity representations.**
 
 DIO Measurement Methodology (DIO-MF) is a research and analytical framework for studying how digital identity is represented across structural, narrative, and relational layers. It treats the configuration behind a metric result—and the relationships between configurations across metrics—as the object of observation.
 
-The project maintains inspectable, element-level observations, distributions, relationships, and provenance. It supports empirical research and evidence-based optimization hypotheses without reducing digital identity to a single composite score or prescribing one universal ideal configuration.
+The project maintains inspectable, element-level observations, distributions, relationships, and provenance. It supports empirical research and evidence-based optimization hypotheses without reducing observations to a single composite score or prescribing a universal ideal metric configuration.
 
 - **Project website:** <https://method.danielberanek.cz/>
 - **Overview:** <https://method.danielberanek.cz/>
@@ -61,7 +61,7 @@ These layers provide an organizing perspective for metric definitions. They are 
 
 ## 2. Scope and interpretation limits
 
-DIO-MF is intended to support the structured observation and analysis of digital identity configurations. It is not:
+DIO-MF is intended to support the structured observation and analysis of digital identity representations and the metric configurations derived from them. It is not:
 
 - a universal identity score, ranking, maturity scale, or composite index;
 - a catalogue of universally validated metrics;
@@ -111,7 +111,7 @@ The repository is **JSON-first for methodology data**. Canonical records and the
 | `data/references.json` | Bibliographic and research references used by the framework. |
 | `data/publications.json` | Registry of publication records and their manifests. |
 | `data/publication.json` | Manifest for the current DIO-MF preprint, including the structured and full-text views, manuscript source, version, publication state, and separate archive settings. |
-| `publications/` | Versioned editorial full-text manuscripts; Revision 9 is the complete text source for publication 0.1.0. |
+| `publications/` | Versioned editorial full-text manuscripts; Revision 10 is the current complete text source for publication 0.1.0; Revision 9 is preserved as the earlier public editorial state. |
 | `data/keyword_surface_profiles.json` | Pinned, approved projection of DIO/ODI Reference Model keyword profiles used for page-level discovery metadata on the website. |
 | `schemas/` | JSON Schemas for canonical records, publication manifests, rights review, and editorial pipeline artefacts. |
 | `scripts/` | Validation, deterministic generation, publication handling, metadata generation, rights checks, and editorial pipeline tooling. |

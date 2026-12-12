@@ -5,7 +5,7 @@
   "status": "methodological_draft",
   "title": "DIO Measurement Methodology",
   "acronym": "DIO-MF",
-  "subtitle": "A Multi-Metric Methodology for Observing Digital Identity Configurations",
+  "subtitle": "A Multi-Metric Methodology for Observing Digital Identity Representations",
   "author": {
     "name": "Daniel Beránek",
     "orcid": "0009-0004-0050-0264"
@@ -14,7 +14,7 @@
     "cs": "Metrická hodnota je agregovaný popis. Metrická konfigurace je předmět pozorování. Vzájemné konfigurace napříč metrikami jsou předmětem výzkumu.",
     "en": "A metric value is an aggregate description. A metric configuration is the object of observation. Relationships between configurations across metrics are the subject of research."
   },
-  "abstract": "DIO-MF is a multi-metric measurement and analytical methodology for observing, describing, comparing, and researching digital identity configurations. It preserves the element-level observations, distributions, relations, and provenance behind aggregate metric values. Cross-Metric Pattern Analysis studies recurring structures and relationships across metric outputs. The methodology supports empirical research and evidence-based optimization hypotheses without reducing digital identity to a composite score or prescribing a universal ideal configuration.",
+  "abstract": "DIO-MF is a multi-metric measurement and analytical methodology for observing, describing, comparing, and researching metric configurations derived from observations of digital identity representations. It preserves the element-level observations, distributions, relations, and provenance behind aggregate metric values. Cross-Metric Pattern Analysis studies recurring structures and relationships across metric configurations and metric outputs. The methodology supports empirical research and evidence-based optimization hypotheses without reducing observations to a composite score or prescribing a universal ideal metric configuration.",
   "research_orientations": [
     {
       "id": "research",

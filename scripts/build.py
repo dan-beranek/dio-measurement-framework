@@ -533,7 +533,7 @@ def render_site(framework, metrics, methods, site_config, publication_registry, 
         render_page_hero(
             "Metric architecture",
             "Metric catalogue",
-            "Complementary metrics for observing different properties of digital identity configurations. Status indicates specification maturity, not relative quality.",
+            "Complementary metrics for observing different properties of digital identity representations and analysing derived metric configurations. Status indicates specification maturity, not relative quality.",
         )
         + '<div class="metric-list" aria-label="Metric specifications">' + "".join(rows) + "</div>"
     )
