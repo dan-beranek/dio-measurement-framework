@@ -8,16 +8,18 @@ The governing principle is:
 
 > Review the rights and publication scope, not every revision of material already covered by that scope.
 
+The repository does not declare one global license. Each asset category has its own rights basis and licensing decision; a decision for one category does not automatically apply to another. In particular, licensing the CodeMeta metadata record does not license the software source code.
+
 ## What the review covers
 
 The review is organized around stable categories rather than individual file revisions:
 
 - **Methodology specification:** canonical JSON, metric and method records, schemas, and generated catalogues.
 - **Documentation and research text:** README, research documentation, release notes, and publishing guidance.
-- **Software and build system:** generator, tests, CI and GitHub Pages workflows, dependencies, repository configuration, release automation, and authored frontend presentation.
+- **Software and build system:** generator, tests, CI and GitHub Pages workflows, dependencies, repository configuration, release automation, and authored frontend presentation. This category currently remains `no-license-asserted`; no project-wide license is inferred from licenses assigned to documentation or metadata.
 - **Preprint build tooling:** the separate PDF-rendering workflow and its external toolchain. This category is included in source-release and Zenodo-preprint review, but excluded from the generated GitHub Pages scope.
 - **Publication metadata:** citation metadata, repository archival metadata, and the custom-domain declaration.
-- **Software description metadata:** the root-level `codemeta.json` record describing the research-software source repository. It is included in the versioned software-release review, but excluded from the scholarly preprint/PDF metadata scope.
+- **Software description metadata:** the root-level `codemeta.json` record describing the research-software source repository. CC BY 4.0 applies to its original protectable description and selection/arrangement only, not to the underlying software. It is included in the versioned software-release review, but excluded from the scholarly preprint/PDF metadata scope. The CodeMeta `license` property is intentionally omitted because it describes the software's license, which remains a separate decision.
 - **Archived initial drafts:** historical architecture, observation-model, metric-catalogue, and CMPA drafts. These are included in a versioned source release, but not in the generated frontend or the preprint scope.
 
 Each publication target declares which categories it includes. The current targets are GitHub Pages, a versioned GitHub Release, and a separate Zenodo preprint deposit. Approval of one target does not approve another. The PDF-only rendering toolchain is scoped separately so that dependencies used exclusively by the preprint workflow do not block the Pages publication target.
