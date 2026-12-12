@@ -19,7 +19,7 @@ _INLINE_TEX_CODE = re.compile(r"`([^`\n]*\\[A-Za-z]+[^`\n]*)`")
 def normalize_full_text_markdown(markdown: str) -> str:
     """Render inline TeX expressions as math while preserving the original source."""
     return _INLINE_TEX_CODE.sub(
-        lambda match: r"\\(" + match.group(1) + r"\\)",
+        lambda match: r"\(" + match.group(1) + r"\)",
         markdown,
     )
 
