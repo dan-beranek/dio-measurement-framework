@@ -58,6 +58,7 @@ jobs:
           --pdf-engine=xelatex -V papersize=a4 -V geometry:margin=25mm
           -V fontsize=11pt -V mainfont="Libertinus Serif"
           -V monofont="Libertinus Mono" -V mathfont="Libertinus Math" -V lang=en
+          --lua-filter=scripts/pdf_frontmatter.lua
           --include-in-header=templates/pdf-preamble.tex
           -o build/DIO-MF-v0.1.0-Full-Text.pdf
       - name: Export standalone LaTeX source
@@ -67,6 +68,7 @@ jobs:
           --to=latex -V papersize=a4 -V geometry:margin=25mm
           -V fontsize=11pt -V mainfont="Libertinus Serif"
           -V monofont="Libertinus Mono" -V mathfont="Libertinus Math" -V lang=en
+          --lua-filter=scripts/pdf_frontmatter.lua
           --include-in-header=templates/pdf-preamble.tex
           -o build/DIO-MF-v0.1.0-Full-Text.tex
       - name: Verify full-text publication exports
@@ -82,7 +84,73 @@ jobs:
           grep -Fq '\RaggedRight' build/DIO-MF-v0.1.0-Full-Text.tex
           grep -Fq '\hyphenpenalty=10000' build/DIO-MF-v0.1.0-Full-Text.tex
           grep -Fq '\exhyphenpenalty=10000' build/DIO-MF-v0.1.0-Full-Text.tex
-          pdfinfo build/DIO-MF-v0.1.0-Full-Text.pdf | grep -Eq '^Pages:[[:space:]]+[1-9][0-9]*$'
+          pdfinfo build/DIO-MF-v0.1.0-Full-Text.pdf | grep -Eq '^Pages:[[:space:]]+[1-9][0-9]*
+          pdftotext -layout build/DIO-MF-v0.1.0-Full-Text.pdf "$RUNNER_TEMP/full-text.txt"
+          for term in MRR NMC CMPA SCI DE GAS IC LCD PPR ERQ CLC ABI NME LCov; do
+            grep -q "$term" "$RUNNER_TEMP/full-text.txt"
+          done
+          grep -q "Version and reproducibility note" "$RUNNER_TEMP/full-text.txt"
+          grep -qE '^[[:space:]]*3[.] Measurement architecture[[:space:]]*$' "$RUNNER_TEMP/full-text.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dio-mf-full-text-v0.1.0
+          path: |
+            build/DIO-MF-v0.1.0-Full-Text.pdf
+            build/DIO-MF-v0.1.0-Full-Text.tex
+            build/full-text-source.md
+            build/full-text.md
+            build/metrics.json
+            build/methods.json
+            build/references.json
+          if-no-files-found: error
+
+          pdfinfo build/DIO-MF-v0.1.0-Full-Text.pdf | grep -Eq '^Title:[[:space:]]+From Metric Values to Configurations
+          pdftotext -layout build/DIO-MF-v0.1.0-Full-Text.pdf "$RUNNER_TEMP/full-text.txt"
+          for term in MRR NMC CMPA SCI DE GAS IC LCD PPR ERQ CLC ABI NME LCov; do
+            grep -q "$term" "$RUNNER_TEMP/full-text.txt"
+          done
+          grep -q "Version and reproducibility note" "$RUNNER_TEMP/full-text.txt"
+          grep -qE '^[[:space:]]*3[.] Measurement architecture[[:space:]]*$' "$RUNNER_TEMP/full-text.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dio-mf-full-text-v0.1.0
+          path: |
+            build/DIO-MF-v0.1.0-Full-Text.pdf
+            build/DIO-MF-v0.1.0-Full-Text.tex
+            build/full-text-source.md
+            build/full-text.md
+            build/metrics.json
+            build/methods.json
+            build/references.json
+          if-no-files-found: error
+
+          pdfinfo build/DIO-MF-v0.1.0-Full-Text.pdf | grep -Eq '^Author:[[:space:]]+Daniel Beránek
+          pdftotext -layout build/DIO-MF-v0.1.0-Full-Text.pdf "$RUNNER_TEMP/full-text.txt"
+          for term in MRR NMC CMPA SCI DE GAS IC LCD PPR ERQ CLC ABI NME LCov; do
+            grep -q "$term" "$RUNNER_TEMP/full-text.txt"
+          done
+          grep -q "Version and reproducibility note" "$RUNNER_TEMP/full-text.txt"
+          grep -qE '^[[:space:]]*3[.] Measurement architecture[[:space:]]*$' "$RUNNER_TEMP/full-text.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dio-mf-full-text-v0.1.0
+          path: |
+            build/DIO-MF-v0.1.0-Full-Text.pdf
+            build/DIO-MF-v0.1.0-Full-Text.tex
+            build/full-text-source.md
+            build/full-text.md
+            build/metrics.json
+            build/methods.json
+            build/references.json
+          if-no-files-found: error
+
+          grep -Fq '\\begin{minipage}{0.90\\textwidth}' build/DIO-MF-v0.1.0-Full-Text.tex
+          grep -Fq '\\allowbreak' build/DIO-MF-v0.1.0-Full-Text.tex
+          grep -Fq '\\pagestyle{plain}' build/DIO-MF-v0.1.0-Full-Text.tex
+          if grep -Fq '\\fancyhead' build/DIO-MF-v0.1.0-Full-Text.tex; then
+            echo 'Unexpected running header in PDF preamble.' >&2
+            exit 1
+          fi
           pdffonts build/DIO-MF-v0.1.0-Full-Text.pdf | grep -q 'LibertinusSerif'
           pdftotext -layout build/DIO-MF-v0.1.0-Full-Text.pdf "$RUNNER_TEMP/full-text.txt"
           for term in MRR NMC CMPA SCI DE GAS IC LCD PPR ERQ CLC ABI NME LCov; do
