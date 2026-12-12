@@ -88,7 +88,9 @@ jobs:
           grep -q 'og:image' build/site/index.html
           grep -q 'https://method.danielberanek.cz/sitemap.xml' build/site/robots.txt
           test -s build/previews/publications/dio-measurement-framework/0.1.0/index.html
-          test ! -e build/site/publications/dio-measurement-framework/0.1.0/index.html
+          test -s build/site/publications/dio-measurement-framework/0.1.0/index.html
+          grep -q 'href="dio-measurement-framework/0.1.0/"' build/site/publications/index.html
+          grep -q 'DIO-MF methodological preprint' build/site/publications/dio-measurement-framework/0.1.0/index.html
       - uses: actions/upload-artifact@v4
         with:
           name: dio-mf-generated-outputs
