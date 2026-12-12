@@ -33,9 +33,11 @@
 \setlength{\parskip}{0pt}
 \setlength{\emergencystretch}{3em}
 
-% Keep all display mathematics in LaTeX's standard centred layout.
-% The document class must not use the fleqn option.
-\setlength{\mathindent}{0pt}
+% Keep display mathematics in the standard centred amsmath layout.
+% The article class is deliberately used without the fleqn option.
+\makeatletter
+\@fleqnfalse
+\makeatother
 
 % Keep technical blocks readable without overflowing the text area.
 \fvset{
