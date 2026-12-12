@@ -13,7 +13,6 @@
 \usepackage{titlesec}
 \usepackage{tocloft}
 \usepackage{fvextra}
-\usepackage{seqsplit}
 \usepackage{xurl}
 \usepackage{enumitem}
 \usepackage{array}
@@ -41,12 +40,14 @@
 }
 \urlstyle{same}
 
-% Allow inline monospace code identifiers to wrap inside long technical tokens.
+% Allow inline monospace identifiers to break at underscores.
 % This applies only to code spans; ordinary prose keeps word hyphenation disabled.
 \let\dioOriginalTexttt\texttt
+\newcommand{\dioTextUnderscore}{\textunderscore\allowbreak}
 \renewcommand{\texttt}[1]{%
   \begingroup
-  \dioOriginalTexttt{\seqsplit{#1}}%
+  \let\_\dioTextUnderscore
+  \dioOriginalTexttt{#1}%
   \endgroup
 }
 
