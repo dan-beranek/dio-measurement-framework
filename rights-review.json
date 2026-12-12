@@ -205,10 +205,10 @@
           {
             "id": "fonts-libertinus",
             "kind": "asset",
-            "source": "The fonts-libertinus package installed from Ubuntu package repositories by apt in .github/workflows/build-preprint.yml; upstream project and package documentation: https://github.com/alerque/libertinus and https://ctan.org/pkg/libertinus-fonts.",
+            "source": "The Libertinus 7.051 upstream release archive downloaded in .github/workflows/build-preprint.yml from https://github.com/alerque/libertinus/releases/download/v7.051/Libertinus-7.051.zip and verified against SHA-256 4d9be29b5cb380c35af8ba967abcc752ad1e07be1f738a9789c33e0dd7478c92; upstream project and package documentation: https://github.com/alerque/libertinus and https://ctan.org/pkg/libertinus-fonts.",
             "use": "Provides Libertinus Serif, Libertinus Mono, and Libertinus Math as the explicitly selected OpenType fonts for XeLaTeX typesetting.",
-            "license": "SIL Open Font License 1.1 (font software).",
-            "distribution": "Installed on an ephemeral GitHub-hosted runner; font files are not vendored in the repository. The generated PDF may embed font subsets under the font license."
+            "license": "SIL Open Font License 1.1 (font software; OFL-1.1).",
+            "distribution": "Downloaded and installed only on the ephemeral GitHub-hosted runner; font files are not vendored in the repository. The generated PDF may embed font subsets; documents created with the fonts are not themselves subject to the font license."
           }
         ]
       }
