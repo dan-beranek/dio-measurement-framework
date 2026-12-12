@@ -134,6 +134,29 @@
       }
     },
     {
+      "id": "software-description-metadata",
+      "title": "CodeMeta description of the DIO-MF research-software repository",
+      "paths": [
+        "codemeta.json"
+      ],
+      "review": {
+        "status": "pending",
+        "confidentiality": "cleared",
+        "third_party_rights": "not_applicable",
+        "rights_basis": "mixed",
+        "rights_notes": "The CodeMeta record combines factual identifiers and repository links with an original concise description and selection of software metadata. It does not reproduce third-party prose, code, datasets, or assets. The author/maintainer ORCID is a public identifier. This profile concerns the descriptive metadata file only and does not determine the reuse license of the software source code.",
+        "license_decision": "no-license-asserted",
+        "license_identifier": null,
+        "license_notes": "No reuse license is asserted for this metadata record. The separate software reuse-license decision remains outside the scope of this file.",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "approved_content_digest": null,
+        "approved_scope_digest": null,
+        "review_trigger": "publication_scope_change",
+        "external_materials": []
+      }
+    },
+    {
       "id": "archived-initial-drafts",
       "title": "Historical initial-draft research and specification documents",
       "paths": [
@@ -240,7 +263,8 @@
         "software-and-build-system",
         "publication-metadata",
         "archived-initial-drafts",
-        "preprint-build-tooling"
+        "preprint-build-tooling",
+        "software-description-metadata"
       ],
       "status": "pending",
       "reviewed_by": null,
