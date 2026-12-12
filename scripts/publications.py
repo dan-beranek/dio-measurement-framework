@@ -207,7 +207,8 @@ def render_publication_page_content(
         '</div></header>',
         (
             '<nav class="publication-format-links" aria-label="Publication views">'
-            '<span class="publication-format-label">Choose a reading format</span>'
+            '<span class="publication-format-label">Reading format</span>'
+            '<span class="publication-format-current" aria-current="page">Structured overview</span>'
             '<a href="full-text/">Full-text manuscript</a>'
             '</nav>'
             if publication.get("full_text") else ""
