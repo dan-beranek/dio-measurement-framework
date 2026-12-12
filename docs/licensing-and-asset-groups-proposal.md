@@ -83,17 +83,20 @@ The Zenodo preprint target should require:
 
 If the v1.0.3 CMPA demonstration ZIP is included as a supplementary file, the target should additionally require its data, documentation, software, and composite-archive profiles. If it is not deposited, the manuscript may continue to link to the commit-pinned repository artifact, but long-term reproducibility is stronger when the exact demonstration package is preserved with the preprint.
 
-The source-repository Zenodo archive remains a separate software record and must use the source-code licensing decision, not the preprint's CC BY 4.0 decision. Zenodo requires license information and defaults to CC BY 4.0 for ordinary open deposits. Its deposit UI documents support for mixed-license uploads. However, the REST API documents `metadata.license` as a single string that applies to all files in the deposition; the GitHub integration's `.zenodo.json` example likewise uses one `license` value. Do not assume that the automatic GitHub-release integration can represent the proposed per-file mixed-license model.
+The source-repository Zenodo archive remains a separate software record and must use the source-code licensing decision, not the preprint's CC BY 4.0 decision. Zenodo requires license information and defaults to CC BY 4.0 for ordinary open deposits.
+
+Zenodo's manual deposit UI explicitly permits declaring multiple licenses for one record (for example, CC BY 4.0 and MIT). The documented interface presents these as a record-level list of licenses; its public documentation does not describe a mechanism that binds a selected license to each individual file. The REST API is more restrictive: its `metadata.license` field is a single string, and the documentation states that this license applies to every file in the deposition. The GitHub/GitLab integration likewise resolves one license for a software release, in this priority order: `.zenodo.json`, `CITATION.cff`, the repository license, and finally Zenodo's default license. Both metadata-file examples use a single `license` value. Accordingly, the manual UI can declare the set of licenses in a mixed deposit, but the file-to-license mapping must remain explicit in the deposited package itself, for example through REUSE metadata and a machine-readable per-file manifest. Do not interpret the record-level list as a per-file assignment.
 
 Therefore:
 
-- never rely on Zenodo's default license selection;
-- use the manual mixed-license deposit path only after checking how the UI associates the selected licenses with the uploaded files;
-- include a per-file license manifest in the deposit so readers can see which license applies to which component;
-- before enabling the GitHub integration for this repository, test its handling of a mixed-license snapshot in Zenodo Sandbox; if it only accepts one license for the entire archive, use a manual deposit or separate records rather than silently applying one license to all files;
+- never rely on Zenodo's default license selection; an omitted license source can lead to CC BY 4.0 being applied to the open deposit;
+- for a manually deposited mixed-license archive, declare every applicable license in the UI and include a per-file mapping in the package (REUSE annotations, the corresponding license texts, and a machine-readable manifest);
+- verify the multiple-license record-level metadata in Zenodo Sandbox before any production deposit; this UI check does not replace the per-file mapping in the archive;
+- do not assume that the REST API or GitHub/GitLab integration can represent a mixed-license archive: use those routes only for deposits where one license intentionally applies to all files, or split the output into separate single-license records;
+- keep the repository's automatic Zenodo integration disabled until the licensing decision for every object in the archived snapshot is explicit and reviewed;
 - do not create the Zenodo GitHub-archive deposit until every included source-code object has an explicit, reviewed licensing treatment.
 
-See the official [Zenodo guidance on mixed-license deposits](https://help.zenodo.org/docs/deposit/describe-records/licenses/), [REST API license field](https://developers.zenodo.org/), and [GitHub software metadata](https://help.zenodo.org/docs/vcs/describe-software/zenodo-json/).
+See the official [Zenodo guidance on mixed-license deposits](https://help.zenodo.org/docs/deposit/describe-records/licenses/), [REST API license field](https://developers.zenodo.org/), [Zenodo guidance for GitHub/GitLab integration licensing](https://support.zenodo.org/help/en-gb/24-github-integration/149-how-to-specify-a-license-for-a-software-record-on-github), and [GitHub software metadata](https://help.zenodo.org/docs/vcs/describe-software/zenodo-json/).
 
 ## 6. Implementation map for the Rights Review manifest
 
