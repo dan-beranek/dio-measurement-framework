@@ -35,7 +35,7 @@ To add another publication record, create its manifest in `data/` and register i
 
 ## 2. Optional PDF export
 
-The build preserves an exact copy of the registered manuscript as `build/full-text-source.md`. It also creates `build/full-text.md`, a deterministic presentation-prepared version that converts inline TeX expressions stored as code spans into math delimiters. This prepared Markdown is the identical input used by the full-text HTML renderer, Pandoc PDF generation, and standalone LaTeX export. The manual workflow **Build DIO-MF full-text PDF and LaTeX** uses Pandoc and XeLaTeX to produce the PDF and Pandoc to export the corresponding `.tex` source.
+The build preserves an exact copy of the registered manuscript as `build/full-text-source.md`. It also creates `build/full-text.md`, a deterministic presentation-prepared version that converts inline TeX expressions stored as code spans into math delimiters. This prepared Markdown is the identical input used by the full-text HTML renderer, Pandoc PDF generation, and standalone LaTeX export. The **Build DIO-MF full-text PDF and LaTeX** workflow runs on pushes to `publication/**` branches, pull requests targeting `main`, or manual dispatch. It uses Pandoc and XeLaTeX to produce the PDF and Pandoc to export the corresponding `.tex` source.
 
 The PDF, `.tex`, exact editorial source, and prepared Markdown are collected as a GitHub Actions build artifact for review. They are not copied to the public website or deposited in Zenodo automatically. The public full-text HTML remains available independently of the downloadable PDF.
 
