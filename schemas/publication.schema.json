@@ -13,7 +13,8 @@
     "doi",
     "web_publication",
     "pdf_export",
-    "published_at"
+    "published_at",
+    "full_text"
   ],
   "properties": {
     "schema_version": {
