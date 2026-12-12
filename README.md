@@ -152,7 +152,8 @@ Canonical JSON records + JSON Schemas
 The generated files under `build/` are outputs, not independent sources of truth. In particular:
 
 - `build/paper.md` is a JSON-generated working paper projection; it is not the complete scholarly manuscript.
-- `build/full-text.md` is copied from the versioned editorial manuscript registered in the publication manifest. It is the shared source for the full-text HTML, PDF, and LaTeX outputs.
+- `build/full-text-source.md` is an exact copy of the versioned editorial manuscript registered in the publication manifest.
+- `build/full-text.md` is a deterministic presentation-prepared version of that source. It typesets inline TeX expressions and is the shared input for full-text HTML, PDF, and LaTeX generation.
 - `build/metrics.json`, `build/methods.json`, and `build/references.json` are generated catalogue exports.
 - `build/site/` contains the generated website, including the overview, metric and method catalogues, publication catalogue, and machine-readable discovery resources.
 - `build/previews/publications/` contains review previews of publication records. An unreleased preprint is not copied into the public publication route.
@@ -233,7 +234,7 @@ For the authoritative state, see [`data/publication.json`](data/publication.json
 
 ### Optional PDF export
 
-The manual GitHub Actions workflow **Build DIO-MF preprint PDF** generates `DIO-MF-v0.1.0-Full-Text.pdf` and `DIO-MF-v0.1.0-Full-Text.tex` from `build/full-text.md`, the same Markdown source used for the full-text HTML. Its output is a reviewable build artifact, not an automatically published download or Zenodo deposit.
+The manual GitHub Actions workflow **Build DIO-MF full-text PDF and LaTeX** generates `DIO-MF-v0.1.0-Full-Text.pdf` and `DIO-MF-v0.1.0-Full-Text.tex` from `build/full-text.md`, the same presentation-prepared Markdown input used for the full-text HTML. The exact editorial source and prepared Markdown are both retained in the artifact. Its output is a reviewable build artifact, not an automatically published download or Zenodo deposit.
 
 See [`docs/publishing.md`](docs/publishing.md) for the complete publication and DOI sequence.
 
