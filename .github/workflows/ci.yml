@@ -68,6 +68,7 @@ jobs:
       - name: Verify generated outputs
         run: |
           test -s build/paper.md
+          test -s build/full-text-source.md
           test -s build/full-text.md
           test -s build/metrics.json
           test -s build/methods.json
