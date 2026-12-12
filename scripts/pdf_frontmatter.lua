@@ -1,0 +1,66 @@
+-- PDF-only front-matter layout.
+-- The HTML manuscript renderer continues to consume the unchanged prepared Markdown.
+-- The first title, subtitle, metadata paragraph, and abstract are transformed only
+-- for Pandoc's LaTeX writer; the remaining manuscript keeps the normal text measure.
+
+local function raw(text)
+  return pandoc.RawBlock("latex", text)
+end
+
+local function centred(block, prefix, suffix)
+  return {
+    raw("\\begin{center}\n" .. prefix),
+    pandoc.Para(block.content),
+    raw(suffix .. "\\par\n\\end{center}")
+  }
+end
+
+local function abstract_block(block)
+  return {
+    raw("\\begin{center}\n\\begin{minipage}{0.90\\textwidth}\n\\justifying\\small"),
+    block,
+    raw("\\par\n\\end{minipage}\n\\end{center}")
+  }
+end
+
+function Pandoc(doc)
+  local out = pandoc.List()
+  local stage = "title"
+
+  for _, block in ipairs(doc.blocks) do
+    if stage == "title" and block.t == "Header" and block.level == 1 then
+      out:extend(centred(block, "{\\LARGE\\mdseries", "}"))
+      stage = "subtitle"
+
+    elseif stage == "subtitle" and block.t == "Header" and block.level == 2 then
+      out:extend(centred(block, "{\\Large\\mdseries", "}"))
+      stage = "metadata"
+
+    elseif stage == "metadata" and block.t == "Para" then
+      out:insert(raw("\\vspace{0.4em}\n\\begin{center}\n\\small"))
+      out:insert(block)
+      out:insert(raw("\\end{center}\n\\vspace{0.25em}"))
+      stage = "abstract-heading"
+
+    elseif stage == "abstract-heading" and block.t == "HorizontalRule" then
+      -- The arXiv-style front matter does not use a divider below the metadata.
+      -- Keep looking for the Abstract heading.
+      
+    elseif stage == "abstract-heading"
+      and block.t == "Header"
+      and block.level == 2
+      and pandoc.utils.stringify(block):match("^%s*Abstract%s*$") then
+      out:extend(centred(block, "{\\large\\bfseries", "}"))
+      stage = "abstract-body"
+
+    elseif stage == "abstract-body" and block.t == "Para" then
+      out:extend(abstract_block(block))
+      stage = "body"
+
+    else
+      out:insert(block)
+    end
+  end
+
+  return pandoc.Pandoc(out, doc.meta)
+end
