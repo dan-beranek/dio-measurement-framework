@@ -399,12 +399,10 @@ def render_publications_index_content(registry, publication_records):
             '<div class="publication-format-links" role="group" aria-label="Publication representations">'
             f'<a class="publication-format-button" href="{html.escape(href, quote=True)}">'
             '<span class="publication-format-button-title">Structured overview</span>'
-            '<span class="publication-format-button-description">Browse the structured framework and metric catalogue</span>'
             '</a>'
             + (
                 f'<a class="publication-format-button" href="{html.escape(href + publication["full_text"]["route"], quote=True)}">'
-                '<span class="publication-format-button-title">Full-text manuscript</span>'
-                '<span class="publication-format-button-description">Read the complete scholarly text</span>'
+                '<span class="publication-format-button-title">Full-text</span>'
                 '</a>'
                 if publication.get("full_text") else ""
             )
