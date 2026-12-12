@@ -9,9 +9,11 @@ from site_metadata import generate_discovery, render_head
 from publications import (
     export_publications_index,
     load_publication_records,
+    publication_full_text_route,
     render_publication_page_content,
     render_publications_index_content,
 )
+from markdown_to_html import render_markdown_document
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -232,6 +234,14 @@ def load_and_validate():
     publication_records = load_publication_records(
         DATA, publication_registry, schemas["publication"]
     )
+    for record in publication_records:
+        full_text = record["manifest"].get("full_text")
+        if full_text:
+            source_path = (ROOT / full_text["source"]).resolve()
+            if not source_path.is_relative_to(ROOT) or not source_path.is_file():
+                raise ValueError(
+                    f"Full-text manuscript source is missing or outside the repository: {full_text['source']}"
+                )
     publication = next(item["manifest"] for item in publication_records if item["primary"])
 
     metric_ids = [item["id"] for item in metrics]
@@ -678,6 +688,45 @@ def main():
                 public_target = BUILD / "site" / relative
                 public_target.parent.mkdir(parents=True, exist_ok=True)
                 public_target.write_text(public_html, encoding="utf-8")
+
+            full_text_config = manifest.get("full_text")
+            if full_text_config:
+                source_path = (ROOT / full_text_config["source"]).resolve()
+                full_text_markdown = source_path.read_text(encoding="utf-8")
+                if record["primary"]:
+                    (BUILD / "full-text.md").write_text(full_text_markdown, encoding="utf-8")
+                rendered_markdown, toc_html = render_markdown_document(full_text_markdown)
+                full_text_route = publication_full_text_route(manifest)
+                full_text_body = (
+                    '<nav class="publication-format-links" aria-label="Publication views">'
+                    '<a href="../">Structured overview</a>'
+                    '<span class="publication-format-current" aria-current="page">Full-text manuscript</span>'
+                    '</nav>'
+                    + toc_html
+                    + '<article class="full-text-document">' + rendered_markdown + '</article>'
+                )
+                full_text_args = {
+                    "title": manifest["title"] + " — Full-text manuscript",
+                    "body": full_text_body,
+                    "site_config": site_config,
+                    "active_page": "publications",
+                    "canonical_path": "/" + full_text_route,
+                    "description": framework["abstract"],
+                    "body_class": "page--full-text",
+                }
+                preview_full_text = html_page(**full_text_args, base="../../../../site")
+                full_text_relative = full_text_route + "index.html"
+                preview_full_text_target = BUILD / "previews" / full_text_relative
+                preview_full_text_target.parent.mkdir(parents=True, exist_ok=True)
+                preview_full_text_target.write_text(preview_full_text, encoding="utf-8")
+                if manifest["release_status"] == "released" and manifest["document_status"] == "released":
+                    public_full_text = html_page(
+                        **full_text_args,
+                        base="../../../../",
+                    )
+                    public_full_text_target = BUILD / "site" / full_text_relative
+                    public_full_text_target.parent.mkdir(parents=True, exist_ok=True)
+                    public_full_text_target.write_text(public_full_text, encoding="utf-8")
         write_json(BUILD / "site" / "data" / "metrics.json", {"framework_id": framework["id"], "version": framework["version"], "metrics": metrics})
         write_json(BUILD / "site" / "data" / "methods.json", {"framework_id": framework["id"], "version": framework["version"], "methods": methods})
         write_json(BUILD / "site" / "data" / "publications.json", export_publications_index(publication_records))
