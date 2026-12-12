@@ -193,7 +193,7 @@ def render_publication_page_content(
     body = [
         '<article class="publication-article">',
         '<header class="page-hero publication-hero">',
-        '<p class="page-hero-kicker">DIO-MF methodological preprint</p>',
+        '<p class="page-hero-kicker">Structured overview · DIO-MF preprint</p>',
         f'<h1>{html.escape(publication["title"])}</h1>',
         f'<p class="page-hero-lead">{html.escape(publication["subtitle"])}</p>',
         '<div class="page-hero-meta">',
