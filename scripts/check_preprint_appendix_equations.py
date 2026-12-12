@@ -8,11 +8,14 @@ import shutil
 import subprocess
 from pathlib import Path
 
+from markdown_to_html import normalize_full_text_markdown
+
 ROOT = Path(__file__).resolve().parents[1]
 MANUSCRIPT = ROOT / "publications" / "DIO-MF-Preprint-Draft-0.1.0-Revision-9.md"
 METRICS_DIR = ROOT / "data" / "metrics"
 PREVIEW_HTML = ROOT / "build" / "previews" / "publications" / "dio-measurement-framework" / "0.1.0" / "index.html"
 PAPER_MARKDOWN = ROOT / "build" / "paper.md"
+FULL_TEXT_SOURCE_MARKDOWN = ROOT / "build" / "full-text-source.md"
 FULL_TEXT_MARKDOWN = ROOT / "build" / "full-text.md"
 FULL_TEXT_HTML = ROOT / "build" / "site" / "publications" / "dio-measurement-framework" / "0.1.0" / "full-text" / "index.html"
 PDF_WORKFLOW = ROOT / ".github" / "workflows" / "build-preprint.yml"
@@ -66,6 +69,7 @@ def verify_export_rendering(equations: dict[str, str]) -> None:
     if (
         not PREVIEW_HTML.is_file()
         or not PAPER_MARKDOWN.is_file()
+        or not FULL_TEXT_SOURCE_MARKDOWN.is_file()
         or not FULL_TEXT_MARKDOWN.is_file()
         or not FULL_TEXT_HTML.is_file()
     ):
@@ -74,13 +78,18 @@ def verify_export_rendering(equations: dict[str, str]) -> None:
         )
     html_output = PREVIEW_HTML.read_text(encoding="utf-8")
     markdown_output = PAPER_MARKDOWN.read_text(encoding="utf-8")
+    full_text_source = FULL_TEXT_SOURCE_MARKDOWN.read_text(encoding="utf-8")
     full_text_markdown = FULL_TEXT_MARKDOWN.read_text(encoding="utf-8")
     full_text_html = FULL_TEXT_HTML.read_text(encoding="utf-8")
     manuscript_source = MANUSCRIPT.read_text(encoding="utf-8")
-    if full_text_markdown != manuscript_source:
-        raise AssertionError("build/full-text.md must be an exact copy of the registered editorial manuscript source.")
+    if full_text_source != manuscript_source:
+        raise AssertionError("build/full-text-source.md must be an exact copy of the registered editorial manuscript source.")
+    if full_text_markdown != normalize_full_text_markdown(full_text_source):
+        raise AssertionError("build/full-text.md must be the deterministic display-prepared version of the registered manuscript.")
     if "Version and reproducibility note" not in full_text_html:
         raise AssertionError("The published full-text HTML is missing its version and reproducibility note.")
+    if full_text_html.count('class="math inline"') < 10:
+        raise AssertionError("The published full-text HTML must typeset the inline formulae as MathJax.")
     if "appendix-a-canonical-metric-equation-strings" not in full_text_html:
         raise AssertionError("The published full-text HTML is missing Appendix A.")
     mathjax_script = '<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>'
