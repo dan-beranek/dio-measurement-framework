@@ -19,6 +19,17 @@ def publication_route(publication):
     return f"publications/{slug}/{version}/"
 
 
+def publication_full_text_route(publication):
+    """Return the versioned full-text route when a manuscript is configured."""
+    full_text = publication.get("full_text")
+    if not full_text:
+        return None
+    route = full_text.get("route", "")
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*/", route):
+        raise ValueError(f"Invalid full-text route: {route!r}")
+    return publication_route(publication) + route
+
+
 def load_publication_records(data_root, registry, publication_schema):
     """Load and validate every manifest referenced by data/publications.json."""
     validator = Draft202012Validator(publication_schema)
@@ -194,6 +205,13 @@ def render_publication_page_content(
         published_line,
         doi_line,
         '</div></header>',
+        (
+            '<nav class="publication-format-links" aria-label="Publication views">'
+            '<span class="publication-format-label">Choose a reading format</span>'
+            '<a href="full-text/">Full-text manuscript</a>'
+            '</nav>'
+            if publication.get("full_text") else ""
+        ),
         '<nav class="publication-toc" aria-label="Contents"><strong>On this page</strong><ol>',
         '<li><a href="#abstract">Abstract</a></li>',
         '<li><a href="#scope">Scope and research orientation</a></li>',
@@ -377,7 +395,14 @@ def render_publications_index_content(registry, publication_records):
             f'<span class="publication-status">{html.escape(status)}</span></div>'
             f'{heading}<p class="publication-subtitle">{subtitle}</p>'
             f'<p class="publication-card-meta">Author: {html.escape(publication["author"]["name"])} · Version {version}</p>'
-            f'{published_line}</article>'
+            f'{published_line}'
+            '<div class="publication-format-links">'
+            f'<a href="{html.escape(href, quote=True)}">Structured overview</a>'
+            + (
+                f'<a href="{html.escape(href + publication["full_text"]["route"], quote=True)}">Full-text manuscript</a>'
+                if publication.get("full_text") else ""
+            )
+            + '</div></article>'
         )
     return (
         '<section class="page-hero"><p class="page-hero-kicker">DIO-MF research output</p>'
@@ -400,6 +425,10 @@ def export_publications_index(publication_records):
                 "release_status": item["manifest"]["release_status"],
                 "document_status": item["manifest"]["document_status"],
                 "web_path": "/" + item["route"],
+                "full_text_path": (
+                    "/" + item["route"] + item["manifest"]["full_text"]["route"]
+                    if item["manifest"].get("full_text") else None
+                ),
             }
             for item in publication_records
         ],
