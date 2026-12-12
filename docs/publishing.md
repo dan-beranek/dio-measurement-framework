@@ -1,6 +1,6 @@
 # DIO-MF publication and DOI workflows
 
-DIO-MF uses a web-first publication model. The canonical JSON source generates versioned HTML preprints that are collected under the **Publications** section of the project website. A PDF is an optional export of the same manuscript source; it is not the primary publication format.
+DIO-MF uses a web-first publication model with two complementary HTML views for each released version. The **structured overview** is generated from canonical JSON and is designed for fast orientation and inspection of metric specifications. The **full-text manuscript** is an editorially prepared scholarly text, rendered separately from its Markdown source. PDF and LaTeX are exports of that same full-text source.
 
 Every formal publication passes through the Rights and Licensing Review. The website, source repository release, and Zenodo deposit remain separate publication targets.
 
@@ -20,25 +20,24 @@ For a separate Zenodo preprint deposit, run:
 
 ## 1. Web-first preprints
 
-**Primary artefact:** a versioned HTML publication at:
+Each released version exposes two complementary pages:
 
-    https://method.danielberanek.cz/publications/{slug}/{version}/
+- **Structured overview:** `https://method.danielberanek.cz/publications/{slug}/{version}/`
+- **Full-text manuscript:** `https://method.danielberanek.cz/publications/{slug}/{version}/full-text/`
 
-**Catalogue:** `/publications/`
+The Publications catalogue links to both views. The structured overview is generated from canonical framework, metric, method, and reference records. It provides a compact, navigable account of the methodology and its inspectable specifications. The full-text manuscript is maintained as editorial Markdown and contains the complete argument, methodological discussion, examples, references, and appendices.
 
-The publication registry is `data/publications.json`. It points to one manifest per publication record. Each manifest defines the title, version, status, web slug, optional PDF export, and any separate archive metadata. The publication body is generated from the canonical methodology, metric, method, and reference records; it is not manually maintained as a second copy.
+The publication registry is `data/publications.json`; each record points to a manifest under `data/`. The manifest identifies both views and the full-text source file. Both pages share one publication version, publication date, and scholarly identity, but their different roles and sources are explicit.
 
-The build always creates a review preview under `build/previews/publications/`. A page is copied into the public frontend only when both `document_status` and `release_status` are explicitly set to `released`. Unreleased records remain visible in the Publications catalogue with their current status, but do not expose a public article URL.
+The build creates review previews for both views under `build/previews/publications/`. Pages are copied into the public frontend only when both `document_status` and `release_status` are explicitly set to `released`. Unreleased records remain visible in the Publications catalogue with their current status, but do not expose public article URLs.
 
 To add another publication record, create its manifest in `data/` and register it in `data/publications.json`. The registry rejects duplicate IDs, duplicate manifests, duplicate publication paths, and an ambiguous primary record.
 
 ## 2. Optional PDF export
 
-The PDF is generated from the same manuscript content as the web preprint:
+The build preserves an exact copy of the registered manuscript as `build/full-text-source.md`. It also creates `build/full-text.md`, a deterministic presentation-prepared version that converts inline TeX expressions stored as code spans into math delimiters. This prepared Markdown is the identical input used by the full-text HTML renderer, Pandoc PDF generation, and standalone LaTeX export. The manual workflow **Build DIO-MF full-text PDF and LaTeX** uses Pandoc and XeLaTeX to produce the PDF and Pandoc to export the corresponding `.tex` source.
 
-    python scripts/build.py
-
-The manual workflow **Build DIO-MF preprint PDF** exports the manuscript as PDF when needed. The PDF export setting and expected artifact name are recorded in the publication manifest. No PDF is generated or published automatically by the Pages workflow.
+The PDF, `.tex`, exact editorial source, and prepared Markdown are collected as a GitHub Actions build artifact for review. They are not copied to the public website or deposited in Zenodo automatically. The public full-text HTML remains available independently of the downloadable PDF.
 
 ## 3. Versioned source repository
 
@@ -82,4 +81,4 @@ Each record may cite or relate to the other once both exist. Neither DOI is a pr
 
 ## Current state
 
-The DIO-MF v0.1.0 web-first preprint was released on 2026-12-12 at https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/. Its HTML page is generated from the canonical framework, metric, method, and reference records. The optional PDF export is a separate convenience artifact; no GitHub Release, source-repository archive, Zenodo preprint deposit, or DOI has been published. Those targets remain disabled until their separate review and publication steps are completed.
+The DIO-MF v0.1.0 web-first preprint was released on 2026-12-12 with two linked views: the [structured overview](https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/) and the [complete full-text manuscript](https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/). The former is generated from canonical JSON; the latter is rendered from editorial Revision 9 Markdown. The PDF and standalone LaTeX exports are generated separately from that same full-text source. No PDF download, GitHub Release, source-repository archive, Zenodo preprint deposit, or DOI has been publicly issued. Those targets remain disabled until their separate review and publication steps are completed.

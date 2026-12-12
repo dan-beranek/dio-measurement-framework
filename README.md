@@ -101,7 +101,7 @@ Browse the [methods catalogue](https://method.danielberanek.cz/methods/) or insp
 
 ## 4. Repository architecture
 
-The repository is **JSON-first**. Canonical records and their schemas drive the generated manuscript, catalogue exports, and website. The README is an orientation and navigation document; it does not replace the structured source records.
+The repository is **JSON-first for methodology data**. Canonical records and their schemas drive the structured overview, metric and method catalogues, and machine-readable exports. The complete scholarly text is maintained separately as versioned editorial Markdown and rendered to a second HTML view; PDF and LaTeX are generated from that same text source. The two web views belong to one publication version but serve different reading needs.
 
 | Path | Role |
 |---|---|
@@ -110,7 +110,8 @@ The repository is **JSON-first**. Canonical records and their schemas drive the 
 | `data/methods.json` | Canonical catalogue of analytical and computational methods. |
 | `data/references.json` | Bibliographic and research references used by the framework. |
 | `data/publications.json` | Registry of publication records and their manifests. |
-| `data/publication.json` | Manifest for the current DIO-MF preprint, including version, publication state, and separate archive settings. |
+| `data/publication.json` | Manifest for the current DIO-MF preprint, including the structured and full-text views, manuscript source, version, publication state, and separate archive settings. |
+| `publications/` | Versioned editorial full-text manuscripts; Revision 9 is the complete text source for publication 0.1.0. |
 | `data/keyword_surface_profiles.json` | Pinned, approved projection of DIO/ODI Reference Model keyword profiles used for page-level discovery metadata on the website. |
 | `schemas/` | JSON Schemas for canonical records, publication manifests, rights review, and editorial pipeline artefacts. |
 | `scripts/` | Validation, deterministic generation, publication handling, metadata generation, rights checks, and editorial pipeline tooling. |
@@ -150,7 +151,9 @@ Canonical JSON records + JSON Schemas
 
 The generated files under `build/` are outputs, not independent sources of truth. In particular:
 
-- `build/paper.md` is generated from the framework, metric, method, and reference records.
+- `build/paper.md` is a JSON-generated working paper projection; it is not the complete scholarly manuscript.
+- `build/full-text-source.md` is an exact copy of the versioned editorial manuscript registered in the publication manifest.
+- `build/full-text.md` is a deterministic presentation-prepared version of that source. It typesets inline TeX expressions and is the shared input for full-text HTML, PDF, and LaTeX generation.
 - `build/metrics.json`, `build/methods.json`, and `build/references.json` are generated catalogue exports.
 - `build/site/` contains the generated website, including the overview, metric and method catalogues, publication catalogue, and machine-readable discovery resources.
 - `build/previews/publications/` contains review previews of publication records. An unreleased preprint is not copied into the public publication route.
@@ -211,7 +214,7 @@ See [`docs/ai-editorial-pipeline.md`](docs/ai-editorial-pipeline.md) and the [ed
 
 ## 7. Publication model
 
-DIO-MF uses a **web-first** publication model. The primary manuscript representation is a versioned HTML preprint generated from canonical JSON. A PDF is an optional export of the same manuscript, not a separately maintained primary text.
+DIO-MF uses a **web-first, dual-view** publication model. Each released version offers a structured overview generated from canonical JSON and a complete scholarly text rendered from versioned editorial Markdown. The structured overview helps readers absorb the main components and navigate directly to metric specifications; the full text carries the complete argument, methodological detail, demonstrations, references, and appendices. PDF and LaTeX are generated from the same Markdown source as the full-text HTML.
 
 The repository distinguishes three publication targets:
 
@@ -225,13 +228,13 @@ These targets are independent. A source-repository release does not publish the 
 
 ### Current publication state
 
-The canonical publication manifest currently identifies version **0.1.0** as in development and not released. The separate Zenodo preprint deposit and the versioned source-repository archive are not enabled in the manifest. The public website can present the project and its catalogues while the preprint remains in development.
+Version **0.1.0** was released on 12 December 2026 with two linked pages: the [structured overview](https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/) and the [complete full-text manuscript](https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/). The PDF and LaTeX exports are produced separately from the same full-text Markdown source. The separate Zenodo preprint deposit and versioned source-repository archive remain disabled.
 
 For the authoritative state, see [`data/publication.json`](data/publication.json) and [`data/publications.json`](data/publications.json).
 
 ### Optional PDF export
 
-The manual GitHub Actions workflow **Build DIO-MF preprint PDF** generates a PDF from the same manuscript source using Pandoc and XeLaTeX. The PDF is an export for convenient reading or supplementary deposit; the web-first manuscript remains the primary publication format.
+The manual GitHub Actions workflow **Build DIO-MF full-text PDF and LaTeX** generates `DIO-MF-v0.1.0-Full-Text.pdf` and `DIO-MF-v0.1.0-Full-Text.tex` from `build/full-text.md`, the same presentation-prepared Markdown input used for the full-text HTML. The exact editorial source and prepared Markdown are both retained in the artifact. Its output is a reviewable build artifact, not an automatically published download or Zenodo deposit.
 
 See [`docs/publishing.md`](docs/publishing.md) for the complete publication and DOI sequence.
 

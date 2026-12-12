@@ -13,7 +13,8 @@
     "doi",
     "web_publication",
     "pdf_export",
-    "published_at"
+    "published_at",
+    "full_text"
   ],
   "properties": {
     "schema_version": {
@@ -95,6 +96,38 @@
       ],
       "format": "date-time",
       "description": "Publication date/time; required for a released publication."
+    },
+    "full_text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "route",
+        "editorial_revision",
+        "pdf_artifact",
+        "latex_artifact"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "pattern": "^publications/[A-Za-z0-9._-]+\\.md$"
+        },
+        "route": {
+          "const": "full-text/"
+        },
+        "editorial_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pdf_artifact": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+\\.pdf$"
+        },
+        "latex_artifact": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+\\.tex$"
+        }
+      }
     }
   },
   "additionalProperties": true

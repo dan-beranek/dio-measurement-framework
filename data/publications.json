@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "title": "Publications",
-  "description": "Versioned web-first preprints generated from the canonical DIO-MF source data.",
+  "description": "Versioned DIO-MF preprints with a structured overview generated from canonical JSON and a complete editorial full-text manuscript.",
   "records": [
     {
       "id": "dio-mf-preprint",
