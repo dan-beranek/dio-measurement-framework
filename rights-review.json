@@ -197,8 +197,8 @@
           {
             "id": "texlive-toolchain",
             "kind": "tooling",
-            "source": "TeX Live packages installed by apt in .github/workflows/build-preprint.yml: texlive-xetex, texlive-latex-extra, and texlive-fonts-recommended; package-level license references: https://ctan.org/license and Debian package copyright metadata.",
-            "use": "XeLaTeX PDF composition and the LaTeX packages used by the Pandoc/TeX toolchain.",
+            "source": "TeX Live and font packages installed by apt in .github/workflows/build-preprint.yml: texlive-xetex, texlive-latex-extra, texlive-fonts-recommended, and lmodern; package-level license references: https://ctan.org/license, https://github.com/debian-tex/lmodern, and Debian package copyright metadata.",
+            "use": "XeLaTeX PDF composition, required LaTeX packages, and the Latin Modern support package still loaded by Pandoc's default LaTeX template even when the publication selects Libertinus.",
             "license": "Mixed package-specific free-software licenses. Latin Modern font files use the GUST Font License; TeX support files have LPPL maintenance status. TeX Live has no single aggregate license.",
             "distribution": "Installed on an ephemeral GitHub-hosted runner; package sources are not vendored or bundled into the repository or generated PDF."
           },
