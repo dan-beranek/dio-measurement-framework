@@ -33,7 +33,7 @@ def canonical_equations() -> dict[str, str]:
 def appendix_equations(text: str) -> dict[str, str]:
     try:
         appendix = text.split("## Appendix A. Canonical metric equation strings", 1)[1]
-        appendix = appendix.split("## Revision note", 1)[0]
+        appendix = appendix.split("## Version and reproducibility note", 1)[0]
     except IndexError as exc:
         raise AssertionError("Appendix A or Revision note heading is missing.") from exc
     lines = appendix.splitlines()
