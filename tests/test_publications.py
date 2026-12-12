@@ -199,7 +199,7 @@ class WebPublicationTests(unittest.TestCase):
         self.assertIn("Version and reproducibility note", body)
         self.assertIn("A metric value is an aggregate description", body)
         self.assertIn('<h2 id="3-measurement-architecture">3. Measurement architecture</h2>', body)
-        self.assertIn("\\n\\n## 3. Measurement architecture", prepared)
+        self.assertIn("\n\n## 3. Measurement architecture", prepared)
         self.assertIn('class="full-text-table"', body)
         self.assertGreaterEqual(
             body.count('class="math display full-text-equation"'),
