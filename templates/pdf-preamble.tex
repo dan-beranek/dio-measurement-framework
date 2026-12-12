@@ -104,5 +104,5 @@
   \renewcommand{\headrulewidth}{0pt}%
 }
 
-% Quiet links in print; URL line breaks remain available through xurl.
-\hypersetup{hidelinks,unicode}
+% Quiet links in print; defer setup until Pandoc has loaded hyperref.
+\AtBeginDocument{\hypersetup{hidelinks,unicode}}
