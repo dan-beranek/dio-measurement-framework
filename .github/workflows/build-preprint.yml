@@ -1,5 +1,7 @@
 name: Build DIO-MF full-text PDF and LaTeX
 on:
+  push:
+    branches: ["publication/**"]
   pull_request:
     branches: [main]
   workflow_dispatch:
