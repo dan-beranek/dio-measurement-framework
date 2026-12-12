@@ -1,6 +1,6 @@
 % DIO-MF PDF typographic profile.
 % Included by Pandoc for both the PDF build and standalone LaTeX export.
-% Document metadata (title, author, date, keywords) remains sourced from publication data.
+% The PDF title block and metadata are kept separate from the manuscript source.
 
 \usepackage{iftex}
 \ifXeTeX
@@ -12,7 +12,6 @@
 \usepackage{ragged2e}
 \usepackage{titlesec}
 \usepackage{tocloft}
-\usepackage{fancyhdr}
 \usepackage{fvextra}
 \usepackage{xurl}
 \usepackage{enumitem}
@@ -21,7 +20,7 @@
 \usepackage{longtable}
 
 % A ragged-right text block without automatic word hyphenation.
-% URL and verbatim/code line breaks are handled separately by xurl/fvextra.
+% URL, verbatim/code, and inline technical-identifier breaks are handled separately.
 \AtBeginDocument{%
   \RaggedRight
   \hyphenpenalty=10000
@@ -40,6 +39,17 @@
   breakautoindent=true
 }
 \urlstyle{same}
+
+% Allow inline monospace identifiers to break after underscores.
+% This preserves every character and does not introduce word hyphenation.
+\let\dioOriginalTexttt\texttt
+\newcommand{\dioTextUnderscore}{\textunderscore\allowbreak}
+\renewcommand{\texttt}[1]{%
+  \begingroup
+  \let\_\dioTextUnderscore
+  \dioOriginalTexttt{#1}%
+  \endgroup
+}
 
 % Consistent list rhythm.
 \setlist{
@@ -86,21 +96,19 @@
 \setlength{\LTpost}{0.75em}
 \setlength{\LTcapwidth}{\textwidth}
 
-% Running publication title and page number.
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\footnotesize DIO Measurement Methodology}
-\fancyfoot[C]{\thepage}
-\renewcommand{\headrulewidth}{0.3pt}
-\renewcommand{\footrulewidth}{0pt}
-\setlength{\headheight}{15pt}
+% No running header; retain the plain centred page number in the footer.
+\pagestyle{plain}
 
-% The title page uses a clean page style while retaining its page number.
-\fancypagestyle{plain}{%
-  \fancyhf{}%
-  \fancyfoot[C]{\thepage}%
-  \renewcommand{\headrulewidth}{0pt}%
+% Quiet links in print and provide useful PDF document metadata.
+% Defer setup until Pandoc has loaded hyperref.
+\AtBeginDocument{%
+  \hypersetup{
+    hidelinks,
+    unicode,
+    pdflang={en},
+    pdftitle={From Metric Values to Configurations},
+    pdfauthor={Daniel Beránek},
+    pdfsubject={DIO Measurement Methodology},
+    pdfkeywords={digital identity, measurement methodology, entity representation, multi-metric analysis}
+  }%
 }
-
-% Quiet links in print; defer setup until Pandoc has loaded hyperref.
-\AtBeginDocument{\hypersetup{hidelinks,unicode}}
