@@ -4,7 +4,7 @@
 
 DIO Measurement Methodology (DIO-MF) is a research and analytical framework for studying how digital identity is represented across structural, narrative, and relational layers. It treats the configuration behind a metric result—and the relationships between configurations across metrics—as the object of observation.
 
-The project maintains inspectable, element-level observations, distributions, relationships, and provenance. It supports empirical research and evidence-based optimization hypotheses without reducing digital identity to a single composite score or prescribing one universal ideal configuration.
+The project maintains inspectable, element-level observations, distributions, relationships, and provenance. It supports empirical research and evidence-based optimization hypotheses without reducing observations to a single composite score or prescribing a universal ideal metric configuration.
 
 - **Project website:** <https://method.danielberanek.cz/>
 - **Overview:** <https://method.danielberanek.cz/>
