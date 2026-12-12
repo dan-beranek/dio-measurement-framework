@@ -193,7 +193,7 @@ class WebPublicationTests(unittest.TestCase):
         manuscript = source_path.read_text(encoding="utf-8")
         prepared = normalize_full_text_markdown(manuscript)
         body, toc = render_markdown_document(prepared)
-        self.assertEqual(prepared.count(r"\\(") - manuscript.count(r"\\("), 10)
+        self.assertEqual(prepared.count(r"\(") - manuscript.count(r"\("), 10)
         self.assertGreaterEqual(body.count('class="math inline"'), 10)
         self.assertIn("From Metric Values to Configurations", body)
         self.assertIn("Version and reproducibility note", body)
