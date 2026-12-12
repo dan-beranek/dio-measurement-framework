@@ -21,13 +21,15 @@
     "enabled": false
   },
   "contents": [
-    "web-publication",
-    "paper.md",
+    "structured-overview-html",
+    "full-text-html",
+    "full-text-markdown",
     "metrics.json",
     "methods.json",
     "references.json",
     "schemas/",
-    "optional: DIO-MF-v0.1.0.pdf"
+    "optional: DIO-MF-v0.1.0-Full-Text.pdf",
+    "optional: DIO-MF-v0.1.0-Full-Text.tex"
   ],
   "doi": {
     "version": null,
@@ -55,5 +57,12 @@
     "artifact": "DIO-MF-v0.1.0.pdf",
     "workflow": ".github/workflows/build-preprint.yml"
   },
-  "published_at": "2026-12-12T18:05:27+01:00"
+  "published_at": "2026-12-12T18:05:27+01:00",
+  "full_text": {
+    "source": "publications/DIO-MF-Preprint-Draft-0.1.0-Revision-9.md",
+    "route": "full-text/",
+    "editorial_revision": 9,
+    "pdf_artifact": "DIO-MF-v0.1.0-Full-Text.pdf",
+    "latex_artifact": "DIO-MF-v0.1.0-Full-Text.tex"
+  }
 }
