@@ -13,6 +13,15 @@ _INLINE_TOKEN_RE = re.compile(
     r"\*\*.+?\*\*|~~.+?~~|(?<!\*)\*[^*\n]+\*(?!\*))"
 )
 _FENCE = chr(96) * 3
+_INLINE_TEX_CODE = re.compile(r"`([^`\n]*\\[A-Za-z]+[^`\n]*)`")
+
+
+def normalize_full_text_markdown(markdown: str) -> str:
+    """Render inline TeX expressions as math while preserving the original source."""
+    return _INLINE_TEX_CODE.sub(
+        lambda match: r"\\(" + match.group(1) + r"\\)",
+        markdown,
+    )
 
 
 def _slugify(value: str) -> str:
@@ -116,6 +125,8 @@ def render_markdown_document(markdown: str) -> tuple[str, str]:
     output: list[str] = []
     headings: list[tuple[int, str, str]] = []
     used_ids: set[str] = set()
+    saw_title = False
+    subtitle_skipped = False
     index = 0
 
     while index < len(lines):
@@ -138,7 +149,11 @@ def render_markdown_document(markdown: str) -> tuple[str, str]:
                 suffix += 1
             used_ids.add(anchor)
             output.append(f'<h{level} id="{anchor}">{render_inline(title)}</h{level}>')
-            if level in (2, 3):
+            if level == 1:
+                saw_title = True
+            elif level == 2 and saw_title and not subtitle_skipped:
+                subtitle_skipped = True
+            elif level in (2, 3):
                 headings.append((level, title, anchor))
             index += 1
             continue
