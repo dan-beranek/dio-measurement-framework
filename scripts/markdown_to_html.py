@@ -17,12 +17,18 @@ _INLINE_TEX_CODE = re.compile(r"`([^`\n]*\\[A-Za-z]+[^`\n]*)`")
 
 
 def normalize_full_text_markdown(markdown: str) -> str:
-    """Render inline TeX expressions as math while preserving the original source."""
+    """Prepare a stable Markdown input for HTML, PDF, and LaTeX rendering.
+
+    Insert blank lines before ATX headings so Pandoc cannot absorb a heading
+    into the preceding paragraph when an editorial source omits the separator.
+    Convert inline TeX stored in code spans to math delimiters without changing
+    the registered editorial source file.
+    """
+    separated = re.sub(r"(?m)(?<!\n)\n(?=#{1,6}\s)", "\n\n", markdown)
     return _INLINE_TEX_CODE.sub(
         lambda match: r"\(" + match.group(1) + r"\)",
-        markdown,
+        separated,
     )
-
 
 def _slugify(value: str) -> str:
     value = re.sub(r"\x60([^\x60]*)\x60", r"\1", value)
