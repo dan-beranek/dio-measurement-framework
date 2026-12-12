@@ -1339,16 +1339,6 @@ iframe {
   line-height: 1.3;
 }
 
-.publication-format-button-description {
-  color: var(--muted);
-  font-size: .8rem;
-  line-height: 1.4;
-}
-
-.publication-card .publication-format-button:hover
-.publication-format-button-description {
-  color: var(--link-hover);
-}
 
 .page--full-text .full-text-document {
   width: 100%;
