@@ -23,11 +23,11 @@ The following 48 files are not currently matched by any asset profile:
 
 | File family | Count | Examples |
 |---|---:|---|
-| Versioned CMPA demonstration packages | 40 | \`demonstrations/cmpa-case-002/v1.0.0/\` through \`v1.0.3/\` |
-| Preprint manuscripts and red-team responses | 4 | \`publications/*Revision-*.md\` |
-| Editorial prompts | 2 | \`prompts/*.md\` |
-| Repository contribution template | 1 | \`.github/PULL_REQUEST_TEMPLATE.md\` |
-| Rights-governance record | 1 | \`rights-review.json\` |
+| Versioned CMPA demonstration packages | 40 | `demonstrations/cmpa-case-002/v1.0.0/` through `v1.0.3/` |
+| Preprint manuscripts and red-team responses | 4 | `publications/*Revision-*.md` |
+| Editorial prompts | 2 | `prompts/*.md` |
+| Repository contribution template | 1 | `.github/PULL_REQUEST_TEMPLATE.md` |
+| Rights-governance record | 1 | `rights-review.json` |
 | **Total** | **48** | |
 
 The 40 demonstration files recur as the same object types across versions. They should be grouped by type rather than given a separate license decision for each version.
@@ -36,24 +36,24 @@ The 40 demonstration files recur as the same object types across versions. They 
 
 | Proposed group | Path pattern / object family | Recommended treatment | Publication role |
 |---|---|---|---|
-| **Scholarly and editorial text** | \`publications/DIO-MF-Preprint-Draft-*.md\`; \`publications/DIO-MF-Preprint-Red-Team-Response-*.md\`; historical manuscript and response snapshots under \`demonstrations/**/\`; \`prompts/*.md\` | **CC BY 4.0** for original authored expression and any applicable database rights. This does not claim exclusivity over ideas, review methods, editorial procedures, or facts. | Zenodo preprint: final manuscript only. GitHub Release: all retained revisions, responses, and prompts. |
-| **Synthetic demonstration data** | \`demonstrations/**/DIO-MF-CMPA-Case-*.json\`; \`demonstrations/**/DIO-MF-CMPA-Expected-Diagnostics-*.json\`; \`demonstrations/**/DIO-MF-CMPA-Demonstration-SHA256-*.json\` | **CC BY 4.0** for authored schema/selection/arrangement and any applicable database rights. Synthetic facts, values, identifiers, and formulae are not asserted as exclusive property. | GitHub Release; optionally Zenodo as supplementary reproducibility data. |
-| **Demonstration documentation** | \`demonstrations/**/README-DIO-MF-CMPA-Demonstration-*.md\` | **CC BY 4.0**, on the same limited-expression basis as research documentation. | GitHub Release; optionally Zenodo with the demonstration package. |
+| **Scholarly and editorial text** | `publications/DIO-MF-Preprint-Draft-*.md`; `publications/DIO-MF-Preprint-Red-Team-Response-*.md`; historical manuscript and response snapshots under `demonstrations/**/`; `prompts/*.md` | **CC BY 4.0** for original authored expression and any applicable database rights. This does not claim exclusivity over ideas, review methods, editorial procedures, or facts. | Zenodo preprint: final manuscript only. GitHub Release: all retained revisions, responses, and prompts. |
+| **Synthetic demonstration data** | `demonstrations/**/DIO-MF-CMPA-Case-*.json`; `demonstrations/**/DIO-MF-CMPA-Expected-Diagnostics-*.json`; `demonstrations/**/DIO-MF-CMPA-Demonstration-SHA256-*.json` | **CC BY 4.0** for authored schema/selection/arrangement and any applicable database rights. Synthetic facts, values, identifiers, and formulae are not asserted as exclusive property. | GitHub Release; optionally Zenodo as supplementary reproducibility data. |
+| **Demonstration documentation** | `demonstrations/**/README-DIO-MF-CMPA-Demonstration-*.md` | **CC BY 4.0**, on the same limited-expression basis as research documentation. | GitHub Release; optionally Zenodo with the demonstration package. |
 | **Software and build system** | Existing `scripts/**`, `tests/**`, CI/release workflows, plus `demonstrations/**/build_*.py` and `demonstrations/**/reproduce_*.py` | One consistent source-code decision for all original code. Keep **no license asserted** until the author chooses. Recommended permissive default: **MIT**; consider **Apache-2.0** only if an explicit patent grant is desired. | GitHub Release; selected scripts may be included in Zenodo as supplementary reproducibility material. |
-| **Composite demonstration archives** | \`demonstrations/**/DIO-MF-CMPA-Demonstration-v*.zip\` | **No independent blanket license.** Treat each archive as a container of the component licenses above. Include a machine-readable per-file license manifest in future rebuilt ZIPs. | GitHub Release; optionally Zenodo as the reproducibility package. |
-| **Repository governance** | \`.github/PULL_REQUEST_TEMPLATE.md\`; \`rights-review.json\` | **CC BY 4.0** for original explanatory wording and protectable selection/arrangement; factual review states, identifiers, timestamps, and decisions are not claimed as exclusive. | GitHub Release only; not part of the scholarly preprint. |
+| **Composite demonstration archives** | `demonstrations/**/DIO-MF-CMPA-Demonstration-v*.zip` | **No independent blanket license.** Treat each archive as a container of the component licenses above. Include a machine-readable per-file license manifest in future rebuilt ZIPs. | GitHub Release; optionally Zenodo as the reproducibility package. |
+| **Repository governance** | `.github/PULL_REQUEST_TEMPLATE.md`; `rights-review.json` | **CC BY 4.0** for original explanatory wording and protectable selection/arrangement; factual review states, identifiers, timestamps, and decisions are not claimed as exclusive. | GitHub Release only; not part of the scholarly preprint. |
 
 ### Existing groups to retain
 
 | Existing profile | Current decision | Recommendation |
 |---|---|---|
-| \`framework-specification\` | Approved, CC BY 4.0 | Retain. It already covers canonical JSON and schemas. |
-| \`documentation-and-research-text\` | Approved, CC BY 4.0 | Retain. It already covers README, docs, release notes, and changelog. |
-| \`software-and-build-system\` | Approved profile, no license asserted | Retain no-license status until the source-code decision is made. Do not infer a license from documentation or CodeMeta. |
-| \`publication-metadata\` | Approved, no license asserted | Retain. It covers factual citation/archive metadata. |
-| \`software-description-metadata\` | Approved, CC BY 4.0 | Retain. This applies only to original protectable expression and selection/arrangement in \`codemeta.json\`; it does not license the underlying software. |
-| \`archived-initial-drafts\` | Approved, CC BY 4.0 | Retain. |
-| \`preprint-build-tooling\` | Pending; \`new_external_dependency\` trigger active | Complete the external-toolchain review before either formal release target can pass. |
+| `framework-specification` | Approved, CC BY 4.0 | Retain. It already covers canonical JSON and schemas. |
+| `documentation-and-research-text` | Approved, CC BY 4.0 | Retain. It already covers README, docs, release notes, and changelog. |
+| `software-and-build-system` | Approved profile, no license asserted | Retain no-license status until the source-code decision is made. Do not infer a license from documentation or CodeMeta. |
+| `publication-metadata` | Approved, no license asserted | Retain. It covers factual citation/archive metadata. |
+| `software-description-metadata` | Approved, CC BY 4.0 | Retain. This applies only to original protectable expression and selection/arrangement in `codemeta.json`; it does not license the underlying software. |
+| `archived-initial-drafts` | Approved, CC BY 4.0 | Retain. |
+| `preprint-build-tooling` | Pending; `new_external_dependency` trigger active | Complete the external-toolchain review before either formal release target can pass. |
 
 ## 4. Code license recommendation
 
@@ -66,13 +66,13 @@ My recommendation is:
 3. Choose **Apache-2.0** only if the explicit patent grant and additional contributor terms are considered worthwhile.
 4. Keep third-party tools and libraries under their own upstream licenses. Do not copy or bundle their source as part of the project license.
 
-This should remain one rights profile, not separate licenses for folders: extend the existing \`software-and-build-system\` profile to include the Python demonstration scripts. The decision should cover \`scripts/\`, \`tests/\`, build workflows, and the demonstration `build_*.py` / `reproduce_*.py` files consistently. It should not be inferred from CC BY 4.0 applied to prose, data, or CodeMeta metadata.
+This should remain one rights profile, not separate licenses for folders: extend the existing `software-and-build-system` profile to include the Python demonstration scripts. The decision should cover `scripts/`, `tests/`, build workflows, and the demonstration `build_*.py` / `reproduce_*.py` files consistently. It should not be inferred from CC BY 4.0 applied to prose, data, or CodeMeta metadata.
 
 ## 5. PDF and Zenodo preprint
 
 The proposed license for the scholarly text and its PDF/LaTeX representations is **CC BY 4.0**, subject to completion of the manuscript rights review and confirmation that no unrecorded third-party material is reproduced.
 
-The Libertinus font files are installed from the upstream release and may be embedded as subsets in the PDF under their font license. The font license does not automatically become the license of the scholarly document. The build toolchain and its dependencies remain separately inventoried in \`preprint-build-tooling\`.
+The Libertinus font files are installed from the upstream release and may be embedded as subsets in the PDF under their font license. The font license does not automatically become the license of the scholarly document. The build toolchain and its dependencies remain separately inventoried in `preprint-build-tooling`.
 
 The Zenodo preprint target should require:
 
@@ -99,13 +99,13 @@ See the official [Zenodo guidance on mixed-license deposits](https://help.zenodo
 
 The following proposed path families are intended to group like objects across all versions:
 
-- Manuscripts and editorial records: \`publications/**\` plus the historical manuscript/response snapshots under \`demonstrations/**\`.
-- Demonstration data: \`demonstrations/**/DIO-MF-CMPA-Case-*.json\`, \`demonstrations/**/DIO-MF-CMPA-Expected-Diagnostics-*.json\`, and \`demonstrations/**/DIO-MF-CMPA-Demonstration-SHA256-*.json\`.
-- Demonstration documentation: \`demonstrations/**/README-DIO-MF-CMPA-Demonstration-*.md\`.
-- Demonstration software: extend the existing \`software-and-build-system\` profile to include the versioned \`build_*.py\` and \`reproduce_*.py\` files; do not create a separate license decision for this folder.
+- Manuscripts and editorial records: `publications/**` plus the historical manuscript/response snapshots under `demonstrations/**`.
+- Demonstration data: `demonstrations/**/DIO-MF-CMPA-Case-*.json`, `demonstrations/**/DIO-MF-CMPA-Expected-Diagnostics-*.json`, and `demonstrations/**/DIO-MF-CMPA-Demonstration-SHA256-*.json`.
+- Demonstration documentation: `demonstrations/**/README-DIO-MF-CMPA-Demonstration-*.md`.
+- Demonstration software: extend the existing `software-and-build-system` profile to include the versioned `build_*.py` and `reproduce_*.py` files; do not create a separate license decision for this folder.
 - Composite archives: the versioned demonstration ZIP files, with component-level licensing manifests.
-- Editorial prompts: \`prompts/*.md\`.
-- Governance material: \`.github/PULL_REQUEST_TEMPLATE.md\` and \`rights-review.json\`.
+- Editorial prompts: `prompts/*.md`.
+- Governance material: `.github/PULL_REQUEST_TEMPLATE.md` and `rights-review.json`.
 
 The eventual manifest should give each tracked file exactly one asset profile. The historical response files in the oldest demonstration snapshots use the shorter `DIO-MF-Red-Team-Response-Revision-*.md` prefix; include that pattern explicitly. Overlapping broad globs should be avoided; where a ZIP contains several kinds of objects, its package-level record should describe the composition rather than override the component rules.
 
@@ -134,6 +134,6 @@ The current Rights Review validator checks the internal consistency of declared 
 - Decide whether original source code remains no-license-asserted or moves to MIT / Apache-2.0.
 - Confirm whether the v1.0.3 CMPA ZIP will be included in the Zenodo preprint deposit.
 - Confirm CC BY 4.0 for the PDF as the primary document license.
-- After those decisions, implement the asset groups in \`rights-review.json\`, record the external toolchain approval, and approve \`github-release\` and \`zenodo-preprint\` independently.
+- After those decisions, implement the asset groups in `rights-review.json`, record the external toolchain approval, and approve `github-release` and `zenodo-preprint` independently.
 
 Until those decisions and checks are complete, both formal release targets must remain **pending**.
