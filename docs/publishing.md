@@ -82,4 +82,4 @@ Each record may cite or relate to the other once both exist. Neither DOI is a pr
 
 ## Current state
 
-The initial DIO-MF preprint remains in development. Its HTML review preview is generated from canonical data but is not included in the public frontend until the publication manifest explicitly marks it as released. The separate GitHub Release and Zenodo deposit also remain unpublished until their respective review and publication steps are completed.
+The DIO-MF v0.1.0 web-first preprint was released on 2026-12-12 at https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/. Its HTML page is generated from the canonical framework, metric, method, and reference records. The optional PDF export is a separate convenience artifact; no GitHub Release, source-repository archive, Zenodo preprint deposit, or DOI has been published. Those targets remain disabled until their separate review and publication steps are completed.
