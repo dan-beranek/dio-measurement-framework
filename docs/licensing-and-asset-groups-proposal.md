@@ -83,14 +83,17 @@ The Zenodo preprint target should require:
 
 If the v1.0.3 CMPA demonstration ZIP is included as a supplementary file, the target should additionally require its data, documentation, software, and composite-archive profiles. If it is not deposited, the manuscript may continue to link to the commit-pinned repository artifact, but long-term reproducibility is stronger when the exact demonstration package is preserved with the preprint.
 
-The source-repository Zenodo archive remains a separate software record and must use the source-code licensing decision, not the preprint's CC BY 4.0 decision. Zenodo requires a license for each record, defaults to CC BY 4.0, and explicitly supports mixed-license uploads by declaring all applicable licenses. Therefore:
+The source-repository Zenodo archive remains a separate software record and must use the source-code licensing decision, not the preprint's CC BY 4.0 decision. Zenodo requires license information and defaults to CC BY 4.0 for ordinary open deposits. Its deposit UI documents support for mixed-license uploads. However, the REST API documents `metadata.license` as a single string that applies to all files in the deposition; the GitHub integration's `.zenodo.json` example likewise uses one `license` value. Do not assume that the automatic GitHub-release integration can represent the proposed per-file mixed-license model.
+
+Therefore:
 
 - never rely on Zenodo's default license selection;
-- declare every applicable license (for example CC-BY-4.0 for the paper/data and MIT for code, if MIT is ultimately selected);
+- use the manual mixed-license deposit path only after checking how the UI associates the selected licenses with the uploaded files;
 - include a per-file license manifest in the deposit so readers can see which license applies to which component;
+- before enabling the GitHub integration for this repository, test its handling of a mixed-license snapshot in Zenodo Sandbox; if it only accepts one license for the entire archive, use a manual deposit or separate records rather than silently applying one license to all files;
 - do not create the Zenodo GitHub-archive deposit until every included source-code object has an explicit, reviewed licensing treatment.
 
-See the official [Zenodo guidance on licenses and mixed-license uploads](https://help.zenodo.org/docs/deposit/describe-records/licenses/).
+See the official [Zenodo guidance on mixed-license deposits](https://help.zenodo.org/docs/deposit/describe-records/licenses/), [REST API license field](https://developers.zenodo.org/), and [GitHub software metadata](https://help.zenodo.org/docs/vcs/describe-software/zenodo-json/).
 
 ## 6. Implementation map for the Rights Review manifest
 
