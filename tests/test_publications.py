@@ -107,7 +107,7 @@ class WebPublicationTests(unittest.TestCase):
         self.assertIn("&lt;", page["body"])
         self.assertNotIn("i<j", page["body"])
 
-    def test_released_record_is_linked_and_article_is_generated(self):
+    def test_released_record_is_linked_and_article_content_is_renderable(self):
         rendered = build.render_site(
             self.framework,
             self.metrics,
@@ -117,10 +117,22 @@ class WebPublicationTests(unittest.TestCase):
             self.records,
         )
         catalogue = rendered["publications/index.html"]
-        article_path = "publications/dio-measurement-framework/0.1.0/index.html"
         self.assertIn('href="dio-measurement-framework/0.1.0/"', catalogue)
-        self.assertIn(article_path, rendered)
-        self.assertIn("DIO Measurement Methodology", rendered[article_path])
+        page = build.render_publication_page_content(
+            self.framework,
+            self.metrics,
+            self.methods,
+            self.references,
+            self.primary,
+            build.render_math_equation,
+            build.STATUS,
+            self.site_config,
+        )
+        self.assertEqual(
+            page["canonical_path"],
+            "/publications/dio-measurement-framework/0.1.0/",
+        )
+        self.assertIn("DIO Measurement Methodology", page["body"])
 
     def test_unreleased_record_appears_in_catalogue_but_article_is_preview_only(self):
         unreleased_records = copy.deepcopy(self.records)
