@@ -14,7 +14,7 @@ from publications import (
     load_publication_records,
     render_publication_page_content,
 )
-from markdown_to_html import render_markdown_document
+from markdown_to_html import normalize_full_text_markdown, render_markdown_document
 from site_metadata import generate_discovery
 
 
@@ -191,7 +191,10 @@ class WebPublicationTests(unittest.TestCase):
     def test_full_text_markdown_renders_long_form_structure_and_math(self):
         source_path = ROOT / self.primary["full_text"]["source"]
         manuscript = source_path.read_text(encoding="utf-8")
-        body, toc = render_markdown_document(manuscript)
+        prepared = normalize_full_text_markdown(manuscript)
+        body, toc = render_markdown_document(prepared)
+        self.assertEqual(prepared.count(r"\\(") - manuscript.count(r"\\("), 10)
+        self.assertGreaterEqual(body.count('class="math inline"'), 10)
         self.assertIn("From Metric Values to Configurations", body)
         self.assertIn("Version and reproducibility note", body)
         self.assertIn("A metric value is an aggregate description", body)
@@ -201,6 +204,7 @@ class WebPublicationTests(unittest.TestCase):
             10,
         )
         self.assertIn("appendix-a-canonical-metric-equation-strings", toc)
+        self.assertNotIn("A Multi-Metric Methodology for Observing Digital Identity Representations", toc)
         self.assertNotIn("Working manuscript draft", body)
 
     def test_publication_export_and_discovery_expose_full_text_route(self):
