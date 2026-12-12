@@ -24,10 +24,15 @@ class CanonicalDataTests(unittest.TestCase):
         self.assertEqual(len({x["id"] for x in records}), len(records))
         self.assertEqual(len({x["slug"] for x in records}), len(records))
 
-    def test_preprint_is_not_ready_or_released(self):
+    def test_web_preprint_is_released_without_archive_or_doi(self):
         data = json.loads((ROOT / "data" / "publication.json").read_text(encoding="utf-8"))
-        self.assertEqual(data["release_status"], "not_released")
+        self.assertEqual(data["document_status"], "released")
+        self.assertEqual(data["release_status"], "released")
+        self.assertIsNotNone(data["published_at"])
         self.assertFalse(data["archive"]["enabled"])
+        self.assertFalse(data["source_repository_archive"]["enabled"])
+        self.assertIsNone(data["doi"]["version"])
+        self.assertIsNone(data["doi"]["concept"])
 
 
 
