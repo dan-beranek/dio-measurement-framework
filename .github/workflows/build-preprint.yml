@@ -16,28 +16,45 @@ jobs:
           cache: pip
       - name: Install JSON build dependencies
         run: python -m pip install -r requirements.txt
-      - name: Generate paper source
+      - name: Generate publication sources
         run: python scripts/build.py
       - name: Install Pandoc and XeLaTeX
         run: sudo apt-get install -y --no-install-recommends pandoc texlive-xetex texlive-latex-extra texlive-fonts-recommended fonts-lmodern lmodern poppler-utils
-      - name: Render PDF
+      - name: Render full-text PDF
         run: >-
-          pandoc build/paper.md --standalone --from=markdown+tex_math_dollars+pipe_tables
+          pandoc build/full-text.md --standalone
+          --from=markdown+tex_math_single_backslash+tex_math_dollars+pipe_tables
           --pdf-engine=xelatex -V papersize=a4 -V geometry:margin=25mm
-          -V mainfont="Liberation Sans" -o build/DIO-MF-v0.1.0.pdf
-      - name: Verify generated PDF artifact
+          -V mainfont="Liberation Sans" -o build/DIO-MF-v0.1.0-Full-Text.pdf
+      - name: Export standalone LaTeX source
+        run: >-
+          pandoc build/full-text.md --standalone
+          --from=markdown+tex_math_single_backslash+tex_math_dollars+pipe_tables
+          --to=latex -V papersize=a4 -V geometry:margin=25mm
+          -V mainfont="Liberation Sans" -o build/DIO-MF-v0.1.0-Full-Text.tex
+      - name: Verify full-text publication exports
         run: |
-          test -s build/DIO-MF-v0.1.0.pdf
-          pdfinfo build/DIO-MF-v0.1.0.pdf | grep -Eq '^Pages:[[:space:]]+[1-9][0-9]*$'
-          pdftotext -layout build/DIO-MF-v0.1.0.pdf "$RUNNER_TEMP/preprint.txt"
-          grep -q "MRR" "$RUNNER_TEMP/preprint.txt"
-          grep -q "NMC" "$RUNNER_TEMP/preprint.txt"
+          test -s build/full-text.md
+          test -s build/DIO-MF-v0.1.0-Full-Text.pdf
+          test -s build/DIO-MF-v0.1.0-Full-Text.tex
+          grep -q '\\documentclass' build/DIO-MF-v0.1.0-Full-Text.tex
+          grep -q '\\begin{document}' build/DIO-MF-v0.1.0-Full-Text.tex
+          pdfinfo build/DIO-MF-v0.1.0-Full-Text.pdf | grep -Eq '^Pages:[[:space:]]+[1-9][0-9]*
+          pdftotext -layout build/DIO-MF-v0.1.0-Full-Text.pdf "$RUNNER_TEMP/full-text.txt"
+          grep -q "MRR" "$RUNNER_TEMP/full-text.txt"
+          grep -q "NMC" "$RUNNER_TEMP/full-text.txt"
+          grep -q "CMPA" "$RUNNER_TEMP/full-text.txt"
+          grep -q "Version and reproducibility note" "$RUNNER_TEMP/full-text.txt"
+          for metric in SCI DE GAS IC LCD PPR NMC ERQ CLC ABI NME LCov; do
+            grep -q "$metric" "$RUNNER_TEMP/full-text.txt"
+          done
       - uses: actions/upload-artifact@v4
         with:
-          name: dio-mf-preprint-v0.1.0
+          name: dio-mf-full-text-v0.1.0
           path: |
-            build/DIO-MF-v0.1.0.pdf
-            build/paper.md
+            build/DIO-MF-v0.1.0-Full-Text.pdf
+            build/DIO-MF-v0.1.0-Full-Text.tex
+            build/full-text.md
             build/metrics.json
             build/methods.json
             build/references.json
