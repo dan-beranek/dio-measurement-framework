@@ -186,14 +186,10 @@ class WebPublicationTests(unittest.TestCase):
             catalogue,
         )
         self.assertIn(
-            '<span class="publication-format-button-title">Full-text manuscript</span>',
+            '<span class="publication-format-button-title">Full-text</span>',
             catalogue,
         )
-        self.assertIn(
-            "Browse the structured framework and metric catalogue",
-            catalogue,
-        )
-        self.assertIn("Read the complete scholarly text", catalogue)
+        self.assertNotIn("publication-format-button-description", catalogue)
         self.assertNotIn("<h2><a href=", catalogue)
         structured = build.render_publication_page_content(
             self.framework,
