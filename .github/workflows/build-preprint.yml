@@ -141,6 +141,7 @@ jobs:
           grep -q "Version and reproducibility note" "$RUNNER_TEMP/full-text.txt"
           grep -qE '^[[:space:]]*3[.] Measurement architecture[[:space:]]*$' "$RUNNER_TEMP/full-text.txt"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: dio-mf-full-text-v0.1.0
           path: |
