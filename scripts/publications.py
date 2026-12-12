@@ -382,10 +382,9 @@ def render_publications_index_content(registry, publication_records):
         version = html.escape(publication["version"])
         status = publication_status_label(publication)
         href = record["route"].removeprefix("publications/")
-        if status == "Published":
-            heading = f'<h2><a href="{html.escape(href, quote=True)}">{title}</a></h2>'
-        else:
-            heading = f"<h2>{title}</h2>"
+        # Keep the publication title descriptive; the two representation links
+        # below are the explicit, separate navigation actions for this record.
+        heading = f"<h2>{title}</h2>"
         published_line = (
             f'<p class="publication-card-meta">Published: {html.escape(publication["published_at"])}</p>'
             if publication.get("published_at") else ""
@@ -397,10 +396,14 @@ def render_publications_index_content(registry, publication_records):
             f'{heading}<p class="publication-subtitle">{subtitle}</p>'
             f'<p class="publication-card-meta">Author: {html.escape(publication["author"]["name"])} · Version {version}</p>'
             f'{published_line}'
-            '<div class="publication-format-links">'
-            f'<a href="{html.escape(href, quote=True)}">Structured overview</a>'
+            '<div class="publication-format-links" role="group" aria-label="Publication representations">'
+            f'<a class="publication-format-button" href="{html.escape(href, quote=True)}">'
+            '<span class="publication-format-button-title">Structured overview</span>'
+            '</a>'
             + (
-                f'<a href="{html.escape(href + publication["full_text"]["route"], quote=True)}">Full-text manuscript</a>'
+                f'<a class="publication-format-button" href="{html.escape(href + publication["full_text"]["route"], quote=True)}">'
+                '<span class="publication-format-button-title">Full-text</span>'
+                '</a>'
                 if publication.get("full_text") else ""
             )
             + '</div></article>'

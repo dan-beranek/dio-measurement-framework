@@ -176,6 +176,22 @@ class WebPublicationTests(unittest.TestCase):
             'href="dio-measurement-framework/0.1.0/full-text/"',
             catalogue,
         )
+        self.assertIn(
+            'role="group" aria-label="Publication representations"',
+            catalogue,
+        )
+        self.assertEqual(catalogue.count('class="publication-format-button"'), 2)
+        self.assertIn(
+            '<span class="publication-format-button-title">Structured overview</span>',
+            catalogue,
+        )
+        self.assertIn(
+            '<span class="publication-format-button-title">Full-text</span>',
+            catalogue,
+        )
+        self.assertNotIn("publication-format-button-description", catalogue)
+        self.assertIn("<h2>DIO Measurement Methodology</h2>", catalogue)
+        self.assertNotIn("<h2><a href=", catalogue)
         structured = build.render_publication_page_content(
             self.framework,
             self.metrics,
