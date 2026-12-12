@@ -106,7 +106,7 @@ The following proposed path families are intended to group like objects across a
 
 The eventual manifest should give each tracked file exactly one asset profile. The historical response files in the oldest demonstration snapshots use the shorter `DIO-MF-Red-Team-Response-Revision-*.md` prefix; include that pattern explicitly. Overlapping broad globs should be avoided; where a ZIP contains several kinds of objects, its package-level record should describe the composition rather than override the component rules.
 
-For enforcement and reader clarity, use the current **REUSE Specification 3.3** model rather than legacy DEP5:
+For enforcement and reader clarity, use the current [**REUSE Specification 3.3**](https://reuse.software/spec/) model rather than legacy DEP5:
 
 - publish the selected SPDX license texts under `LICENSES/`;
 - use a root-level `REUSE.toml` for grouped path annotations where adding headers to every file is undesirable (especially JSON fixtures and historical snapshots);
