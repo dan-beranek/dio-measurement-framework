@@ -32,6 +32,20 @@ class WebPublicationTests(unittest.TestCase):
         ) = build.load_and_validate()
         cls.site_config = build.load_site_config()
 
+    def test_appendix_equation_check_uses_manifest_registered_manuscript(self):
+        manifest = json.loads(
+            (ROOT / "data" / "publication.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(
+            manifest["full_text"]["source"],
+            "publications/DIO-MF-Preprint-Draft-0.1.0-Revision-10.md",
+        )
+        import check_preprint_appendix_equations as appendix_check
+        self.assertEqual(
+            appendix_check.registered_manuscript_path(),
+            ROOT / manifest["full_text"]["source"],
+        )
+
     def test_preprint_bibliographic_title_and_configuration_scope_are_consistent(self):
         title = "From Metric Values to Configurations: A Multi-Metric Methodology for Observing Digital Identity Representations"
         self.assertEqual(self.primary["title"], title)
