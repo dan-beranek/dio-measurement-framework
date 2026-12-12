@@ -39,7 +39,26 @@ jobs:
           test -s build/DIO-MF-v0.1.0-Full-Text.tex
           grep -q '\\documentclass' build/DIO-MF-v0.1.0-Full-Text.tex
           grep -q '\\begin{document}' build/DIO-MF-v0.1.0-Full-Text.tex
-          pdfinfo build/DIO-MF-v0.1.0-Full-Text.pdf | grep -Eq '^Pages:[[:space:]]+[1-9][0-9]*
+          pdfinfo build/DIO-MF-v0.1.0-Full-Text.pdf | grep -Eq '^Pages:[[:space:]]+[1-9][0-9]*          pdftotext -layout build/DIO-MF-v0.1.0-Full-Text.pdf "$RUNNER_TEMP/full-text.txt"
+          grep -q "MRR" "$RUNNER_TEMP/full-text.txt"
+          grep -q "NMC" "$RUNNER_TEMP/full-text.txt"
+          grep -q "CMPA" "$RUNNER_TEMP/full-text.txt"
+          grep -q "Version and reproducibility note" "$RUNNER_TEMP/full-text.txt"
+          for metric in SCI DE GAS IC LCD PPR NMC ERQ CLC ABI NME LCov; do
+            grep -q "$metric" "$RUNNER_TEMP/full-text.txt"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dio-mf-full-text-v0.1.0
+          path: |
+            build/DIO-MF-v0.1.0-Full-Text.pdf
+            build/DIO-MF-v0.1.0-Full-Text.tex
+            build/full-text.md
+            build/metrics.json
+            build/methods.json
+            build/references.json
+          if-no-files-found: error
+
           pdftotext -layout build/DIO-MF-v0.1.0-Full-Text.pdf "$RUNNER_TEMP/full-text.txt"
           grep -q "MRR" "$RUNNER_TEMP/full-text.txt"
           grep -q "NMC" "$RUNNER_TEMP/full-text.txt"
