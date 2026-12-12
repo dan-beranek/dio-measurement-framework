@@ -203,7 +203,7 @@
           },
           {
             "id": "fonts-liberation",
-            "kind": "font",
+            "kind": "asset",
             "source": "The fonts-liberation package installed from Ubuntu package repositories by apt in .github/workflows/build-preprint.yml; upstream font license and Debian source package information: https://sources.debian.org/src/fonts-liberation2/2.1.5-1/LICENSE/ and https://packages.debian.org/en/stable/fonts/fonts-liberation.",
             "use": "Provides Liberation Sans as the explicitly selected main document font for XeLaTeX typesetting.",
             "license": "SIL Open Font License 1.1 (font software).",
