@@ -80,6 +80,8 @@ jobs:
           grep -q '\\documentclass' build/DIO-MF-v0.1.0-Full-Text.tex
           grep -q '\\begin{document}' build/DIO-MF-v0.1.0-Full-Text.tex
           grep -Fq '\RaggedRight' build/DIO-MF-v0.1.0-Full-Text.tex
+          grep -Fq '\hyphenpenalty=10000' build/DIO-MF-v0.1.0-Full-Text.tex
+          grep -Fq '\exhyphenpenalty=10000' build/DIO-MF-v0.1.0-Full-Text.tex
           pdfinfo build/DIO-MF-v0.1.0-Full-Text.pdf | grep -Eq '^Pages:[[:space:]]+[1-9][0-9]*$'
           pdffonts build/DIO-MF-v0.1.0-Full-Text.pdf | grep -q 'LibertinusSerif'
           pdftotext -layout build/DIO-MF-v0.1.0-Full-Text.pdf "$RUNNER_TEMP/full-text.txt"
