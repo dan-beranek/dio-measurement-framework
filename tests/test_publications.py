@@ -32,6 +32,21 @@ class WebPublicationTests(unittest.TestCase):
         ) = build.load_and_validate()
         cls.site_config = build.load_site_config()
 
+    def test_preprint_bibliographic_title_and_configuration_scope_are_consistent(self):
+        title = "From Metric Values to Configurations: A Multi-Metric Methodology for Observing Digital Identity Representations"
+        self.assertEqual(self.primary["title"], title)
+        manuscript = Path(ROOT / self.primary["full_text"]["source"]).read_text(
+            encoding="utf-8"
+        )
+        self.assertEqual(manuscript.splitlines()[0], f"# {title}")
+        self.assertNotIn("digital identity configurations", manuscript.casefold())
+        self.assertIn("metric configurations derived from observations", manuscript.casefold())
+
+        codemeta = json.loads((ROOT / "codemeta.json").read_text(encoding="utf-8"))
+        self.assertEqual(codemeta["referencePublication"]["name"], title)
+        preamble = (ROOT / "templates" / "pdf-preamble.tex").read_text(encoding="utf-8")
+        self.assertIn(f"pdftitle={{{title}}}", preamble)
+
     def test_registry_loads_a_single_explicit_primary_record(self):
         self.assertEqual(len(self.records), 1)
         self.assertTrue(self.records[0]["primary"])
