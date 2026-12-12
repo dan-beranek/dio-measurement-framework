@@ -23,7 +23,7 @@ jobs:
         run: >-
           sudo apt-get install -y --no-install-recommends pandoc texlive-xetex
           texlive-latex-extra texlive-fonts-recommended fonts-liberation
-          poppler-utils
+          lmodern poppler-utils
       - name: Render full-text PDF
         run: >-
           pandoc build/full-text.md --standalone
