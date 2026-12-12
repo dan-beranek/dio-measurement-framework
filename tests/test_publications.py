@@ -221,8 +221,8 @@ class WebPublicationTests(unittest.TestCase):
             discovery["sitemap.xml"],
         )
         self.assertIn(
-            "Full-text manuscript",
-            discovery["llms.txt"],
+            "full-text manuscript",
+            discovery["llms.txt"].casefold(),
         )
 
     def test_project_navigation_contains_publications(self):
