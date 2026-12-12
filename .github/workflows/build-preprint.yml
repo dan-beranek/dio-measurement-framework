@@ -85,7 +85,7 @@ jobs:
           grep -Fq '\hyphenpenalty=10000' build/DIO-MF-v0.1.0-Full-Text.tex
           grep -Fq '\exhyphenpenalty=10000' build/DIO-MF-v0.1.0-Full-Text.tex
           grep -Fq '\begin{minipage}{0.90\textwidth}' build/DIO-MF-v0.1.0-Full-Text.tex
-          grep -Fq '\allowbreak' build/DIO-MF-v0.1.0-Full-Text.tex
+          grep -Fq '\seqsplit' build/DIO-MF-v0.1.0-Full-Text.tex
           grep -Fq '\pagestyle{plain}' build/DIO-MF-v0.1.0-Full-Text.tex
           if grep -Fq '\fancyhead' build/DIO-MF-v0.1.0-Full-Text.tex; then
             echo 'Unexpected running header in PDF preamble.' >&2
