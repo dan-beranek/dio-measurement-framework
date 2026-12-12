@@ -11,7 +11,11 @@ from pathlib import Path
 from markdown_to_html import normalize_full_text_markdown
 
 ROOT = Path(__file__).resolve().parents[1]
-MANUSCRIPT = ROOT / "publications" / "DIO-MF-Preprint-Draft-0.1.0-Revision-9.md"
+PUBLICATION_MANIFEST = ROOT / "data" / "publication.json"
+
+def registered_manuscript_path() -> Path:
+    publication = json.loads(PUBLICATION_MANIFEST.read_text(encoding="utf-8"))
+    return ROOT / publication["full_text"]["source"]
 METRICS_DIR = ROOT / "data" / "metrics"
 PREVIEW_HTML = ROOT / "build" / "previews" / "publications" / "dio-measurement-framework" / "0.1.0" / "index.html"
 PAPER_MARKDOWN = ROOT / "build" / "paper.md"
@@ -81,7 +85,8 @@ def verify_export_rendering(equations: dict[str, str]) -> None:
     full_text_source = FULL_TEXT_SOURCE_MARKDOWN.read_text(encoding="utf-8")
     full_text_markdown = FULL_TEXT_MARKDOWN.read_text(encoding="utf-8")
     full_text_html = FULL_TEXT_HTML.read_text(encoding="utf-8")
-    manuscript_source = MANUSCRIPT.read_text(encoding="utf-8")
+    manuscript_path = registered_manuscript_path()
+    manuscript_source = manuscript_path.read_text(encoding="utf-8")
     if full_text_source != manuscript_source:
         raise AssertionError("build/full-text-source.md must be an exact copy of the registered editorial manuscript source.")
     if full_text_markdown != normalize_full_text_markdown(full_text_source):
@@ -136,7 +141,7 @@ def verify_export_rendering(equations: dict[str, str]) -> None:
     )
 
 def main() -> None:
-    manuscript = MANUSCRIPT.read_text(encoding="utf-8")
+    manuscript = registered_manuscript_path().read_text(encoding="utf-8")
     expected = canonical_equations()
     actual = appendix_equations(manuscript)
     if actual.keys() != expected.keys():
