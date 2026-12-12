@@ -13,6 +13,7 @@
 \usepackage{titlesec}
 \usepackage{tocloft}
 \usepackage{fvextra}
+\usepackage{seqsplit}
 \usepackage{xurl}
 \usepackage{enumitem}
 \usepackage{array}
@@ -42,11 +43,11 @@
 
 % Allow inline monospace code identifiers to wrap inside long technical tokens.
 % This applies only to code spans; ordinary prose keeps word hyphenation disabled.
-\\let\\dioOriginalTexttt\\texttt
-\\renewcommand{\\texttt}[1]{%
-  \\begingroup
-  \\dioOriginalTexttt{\\seqsplit{#1}}%
-  \\endgroup
+\let\dioOriginalTexttt\texttt
+\renewcommand{\texttt}[1]{%
+  \begingroup
+  \dioOriginalTexttt{\seqsplit{#1}}%
+  \endgroup
 }
 
 % Consistent list rhythm.
