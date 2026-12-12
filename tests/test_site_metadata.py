@@ -125,6 +125,18 @@ class SiteMetadataTests(unittest.TestCase):
                 with self.subTest(path=path):
                     self.assertIn(expected_asset, page)
 
+    def test_publication_representation_button_labels_are_centered(self):
+        css = build.CSS
+        self.assertIn(
+            ".publication-card .publication-format-button {\n"
+            "display: flex;\n"
+            "flex-direction: column;\n"
+            "align-items: center;\n"
+            "justify-content: center;\n"
+            "text-align: center;",
+            css,
+        )
+
     def test_sitemap_is_valid_xml(self):
         outputs = generate_discovery(
             self.framework, self.metrics, self.methods, self.config, self.records
