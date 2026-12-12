@@ -45,7 +45,7 @@ The PDF, `.tex`, exact editorial source, and prepared Markdown are collected as 
 
 **Publication sequence:**
 
-Before the release, maintain the root-level `codemeta.json` as the CodeMeta 4.0 JSON-LD description of the research-software source repository. It is not metadata for the scholarly preprint or PDF. Add or update `softwareVersion` only when the corresponding source tag is fixed; do not copy the preprint's version number. Keep the `license` property absent until the software reuse-license decision is complete. This file has its own pending Rights Review profile and is required by the `github-release` target only.
+Before the release, maintain the root-level `codemeta.json` as the CodeMeta 4.0 JSON-LD description of the research-software source repository. It is not metadata for the scholarly preprint or PDF. Add or update `softwareVersion` only when the corresponding source tag is fixed; do not copy the preprint's version number. Keep the `license` property absent until the software reuse-license decision is complete. The CodeMeta record has an approved CC BY 4.0 profile limited to its original protectable description and selection/arrangement; this does not license the underlying software. It is required by the `github-release` target only.
 
 1. Finalize the repository's `.zenodo.json` metadata. The title, description, creator details, and keywords must meet the established DIO/ODI metadata standard. Keywords are selected through the Reference Model registry, not added ad hoc.
 2. Complete and approve the `github-release` rights review.
