@@ -32,7 +32,7 @@ class CzechDocumentationTests(unittest.TestCase):
 
     def test_short_czech_overview_is_preserved(self):
         overview = (ROOT / "README.cs-overview.md").read_text(encoding="utf-8")
-        self.assertIn("Přehled české lokalizace", overview)
+        self.assertIn("český přehled repozitáře", overview)
         self.assertIn("docs/localization/cs-status.md", overview)
 
 
