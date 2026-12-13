@@ -21,7 +21,7 @@
 | CMPA a demonstrace | 4/4 průvodce | Česká dokumentace verzí demonstrace 1.0.0–1.0.3 je v `docs/localization/`; protokol CMPA je přeložen v paperu. JSON fixtures a reprodukční skripty zůstávají strojovými artefakty beze změny. |
 | README a dokumentace | hotovo pro hlavní dokumenty | `README.cs.md` je úplný překlad README; `README.cs-overview.md` zachovává stručný přehled. Přeloženy jsou publishing, Rights Review, návrh skupin assetů a AI editorial pipeline. |
 | Jazykové SEO | hotovo pro generované routy | `lang=cs`, self-canonical, obousměrné `hreflang`, `inLanguage=cs`, sitemap s jazykovými alternativami a české `llms.txt` / `llms-full.txt`. |
-| ARD, ai-catalog, CodeMeta a úplná metadata | čeká na review | Strojové identifikátory a význam se nemění; samostatná kontrola jazykových metadat ještě není dokončena. |
+| Strojová metadata | částečně zkontrolováno | JSON-LD používá jazyk stránky, sitemap obsahuje obousměrné jazykové alternativy a české `llms.txt` / `llms-full.txt` odkazují na publikaci. `codemeta.json`, `CITATION.cff` a `.zenodo.json` zůstávají kanonickými metadaty zdrojového repozitáře; jejich strojové hodnoty se nepřekládají. V repozitáři není zdroj `ard.json` ani `ai-catalog.json`, proto pro ně nebyla vytvořena fiktivní lokalizace. |
 
 ## Publikační routy
 
