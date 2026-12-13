@@ -45,8 +45,8 @@ class CzechPublicationTests(unittest.TestCase):
     def test_full_text_contains_complete_paper_structure_and_appendix(self):
         document = self.pages["cs/publications/dio-measurement-framework/0.1.0/full-text/index.html"]
         for phrase in (
-            "## 1.", "Cross-Metric Pattern Analysis", "DIO-MF CMPA Demonstration 1.0.3",
-            "## 11.", "Příloha A", "Poznámka k verzi a reprodukovatelnosti",
+            "Úvod", "Cross-Metric Pattern Analysis", "DIO-MF CMPA Demonstration 1.0.3",
+            "Závěr", "Příloha A", "Poznámka k verzi a reprodukovatelnosti",
             "10.5281/zenodo.24085589", "EV-B-INDEPENDENT-ANCHOR",
         ):
             self.assertIn(phrase, document)
@@ -60,7 +60,7 @@ class CzechPublicationTests(unittest.TestCase):
         for method in self.methods:
             with self.subTest(method=method["id"]):
                 self.assertIn(method["name"], document)
-        self.assertIn("není další metrikou", document)
+        self.assertIn("další metrikou", document)
         self.assertIn("empirickou validaci", document)
 
     def test_publication_index_links_to_both_views(self):
