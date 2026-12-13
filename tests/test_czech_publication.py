@@ -19,10 +19,11 @@ class CzechPublicationTests(unittest.TestCase):
         cls.framework = read("locales/cs/framework.json")
         cls.metrics = read("locales/cs/metric-specifications.json")["metrics"]
         cls.methods = read("locales/cs/methods.json")["methods"]
+        cls.references = read("data/references.json")
         cls.publication = read("data/publication.json")
         cls.markdown = (ROOT / "publications/DIO-MF-Preprint-Draft-0.1.0-Revision-10.cs.md").read_text(encoding="utf-8")
         cls.pages = render_czech_publication_site(
-            cls.framework, cls.metrics, cls.methods, cls.publication,
+            cls.framework, cls.metrics, cls.methods, cls.references, cls.publication,
             cls.markdown, load_site_config()
         )
 
@@ -64,6 +65,10 @@ class CzechPublicationTests(unittest.TestCase):
         self.assertIn("další metrikou", document)
         self.assertIn("validovaná", document)
         self.assertIn("není empirickou validací", document)
+        for reference in self.references:
+            with self.subTest(reference=reference["id"]):
+                self.assertIn(reference["title"], document)
+                self.assertIn(reference["url"], document)
 
 
     def test_canonical_metric_equations_and_source_dois_are_preserved(self):
