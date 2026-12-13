@@ -99,6 +99,148 @@ Je nutné rozlišovat tři časové dimenze. **Doba platnosti tvrzení** popisuj
 Pokud přiřazení zůstávají nejistá, měly by být výsledky metrik počítány pro explicitně deklarované scénáře nebo hypotézy přiřazení. Analýza by měla zachovat alternativní přiřazení a uvést, zda se interpretace mění, když je sporná reprezentace zahrnuta, vyloučena nebo přiřazena k jinému referentu. Nevyřešené přiřazení se nesmí bez upozornění změnit v potvrzenou vazbu identity.
 
 
+## 3. Architektura měření
+
+### 3.1 Hodnota metriky, konfigurace metriky a konfigurace výpočtu
+
+DIO-MF rozlišuje tři objekty, které bývají často zaměňovány:
+
+**Hodnota metriky.** Skalární nebo souhrnný výstup, který shrnuje pozorování podle definovaného postupu. Může být vhodné jej vykazovat, nepředstavuje však dostatečný popis pozorování.
+
+**Konfigurace metriky.** Podkladové důkazy a struktura relevantní pro interpretaci výstupu. Podle konkrétní metriky může zahrnovat hodnoty na úrovni jednotlivých prvků, párové matice, rozdělení pravděpodobností, seřazené seznamy výsledků, snímky grafu, příslušnost ke shlukům, štítky konfliktů, stavy chybějících údajů nebo příspěvky jednotlivých zdrojů.
+
+**Konfigurace výpočtu.** Podmínky, za nichž bylo pozorování vytvořeno: verze modelů a softwaru, prostor embeddingů, návrh dotazů, postup generování kandidátů, předzpracování, normalizace, konstrukce grafu, metoda agregace, parametry a běhové podmínky.
+
+Toto rozlišení je pro porovnávání zásadní. Změna hodnoty metriky může být důsledkem změny pozorovaných reprezentací entity, změny vzorku reprezentací nebo změny konfigurace výpočtu. Tyto příčiny by neměly být považovány za ekvivalentní.
+
+### 3.2 Metriky a výpočetní metody
+
+Metrika definuje jev nebo konstrukt, který má být pozorován, a interpretaci, kterou lze rozumně spojit s jejími výstupy. Výpočetní metoda je postup používaný k vytvoření nebo analýze těchto výstupů. Jedna metoda může podporovat několik metrik a jedna metrika může vyžadovat několik metod.
+
+Například kosinová podobnost se v kandidátních specifikacích používá pro sémantické zarovnání a kompatibilitu sousedství. Její matematická operace je znovupoužitelná, konstrukty a pozorování však nejsou zaměnitelné. Shannonova entropie se používá k popisu rozložení kandidátních entit i rozložení kategorií sousedství; tím se z těchto rozložení nestávají ekvivalentní objekty. Grafové metody mohou popisovat pozici uzlu nebo dosažitelnost, žádný z těchto výsledků však nedokládá vnitřní autoritu ani důvěryhodnost.
+
+Toto oddělení předchází známé metodologické chybě: považovat použití zavedené matematické operace za důkaz validity samotného konstruktu metriky. Vzorec může být implementován správně, zatímco konstrukt, výběr vstupů nebo interpretace zůstávají nedostatečně specifikovány.
+
+### 3.3 Vícemetrikový návrh bez kompozitního skóre
+
+Metriky v DIO-MF představují komplementární pozorování. Nejsou součástmi univerzálního váženého indexu, žebříčku identit, stupnice zralosti ani jediného optimalizačního cíle. Metrika může odhalit určitou vlastnost, zatímco jiné vlastnosti zůstávají nepozorované. Dvě metriky mohou sdílet vstupy, metody nebo předpoklady, a proto by neměly být automaticky interpretovány jako nezávislé důkazy.
+
+Vícemetrikový návrh je užitečný proto, že různé otázky vyžadují různá pozorování. Sémantické zarovnání, úspěšnost vyhledávání, rozmanitost kategorií, dosažitelnost v grafu a konflikt napříč vrstvami nelze považovat za zaměnitelné projevy jediné latentní veličiny bez samostatného teoretického a empirického zdůvodnění. DIO-MF proto uchovává profil pozorování a jejich konfigurací namísto vytváření jediného skóre.
+
+Absence kompozitního skóre neznamená, že agregace není nikdy užitečná. Agregace může být vhodná uvnitř konkrétní metriky, pokud ji odůvodňují její konstrukt a postup. Metodologické omezení se týká nepodloženého spojování heterogenních metrik do jediné univerzální hodnoty.
+
+## 4. Katalog metrik a jejich zralost
+
+Počáteční katalog DIO-MF obsahuje dvanáct specifikací metrik. Jejich stavové štítky popisují zralost specifikace, nikoli kvalitu entity nebo pořadí metrik.
+
+| ID | Metrika | Stav | Primární pozorování |
+|---|---|---|---|
+| SCI | Index sémantické koherence | `candidate` | Párové sémantické zarovnání mezi vybranými reprezentacemi |
+| DE | Entropie rozlišování entit | `candidate` | Koncentrace nebo rozptýlení pravděpodobností kandidátních entit |
+| GAS | Skóre grafové autority | `operationalization_required` | Pozice a vliv v rámci grafu |
+| IC | Koeficient invariance | `operationalization_required` | Stabilita extrahovaných identitotvorných prvků při kontrolované změně vstupu |
+| LCD | Hustota lokálního shluku | `operationalization_required` | Geometrická kompaktnost a hustota grafu, vykazované odděleně |
+| PPR | Dosažitelnost podle personalizovaného PageRanku | `candidate` | Dosažitelnost v grafu vzhledem k deklarovanému rozdělení počátečních uzlů |
+| NMC | Koherence zpráv sousedství | `candidate` | Sémantická kompatibilita mezi cílovou reprezentací a agregovaným sousedstvím grafu |
+| ERQ | Kvalita vyhledávání entit | `candidate` | Výkon vyhledávání vzhledem k posouzení relevance |
+| CLC | Konzistence napříč vrstvami | `operationalization_required` | Shoda, komplementarita, konflikt nebo nevyřešený nesoulad napříč vrstvami |
+| ABI | Indikátor vazby pozornosti | `experimental` | Vnitřní vzorce pozornosti modelu při kontrolovaném experimentu |
+| NME | Entropie zpráv sousedství | `candidate` | Rozmanitost nebo koncentrace kategorií sousedství |
+| LCov | Pokrytí vrstev | `operationalization_required` | Pokrytí deklarované referenční množiny napříč vrstvami reprezentace |
+
+Šest záznamů je klasifikováno jako kandidátní, pět vyžaduje další operacionalizaci a jeden je experimentální. Žádná metrika v tomto počátečním katalogu není klasifikována jako provozní nebo validovaná pro deklarovaný rozsah. Jde o podstatné omezení současného vydání, které musí zůstat viditelné všude, kde je katalog prezentován.
+
+### 4.1 Kandidátní specifikace
+
+**Index sémantické koherence (SCI).** SCI odhaduje sémantické zarovnání mezi deklarovanou množinou reprezentací pomocí párových kosinových podobností:
+
+`SCI=\\frac{2}{n(n-1)}\\sum_{i<j}\\operatorname{cosim}(z_i,z_j)`
+
+*Průměrná párová kosinová podobnost mezi embeddingy n reprezentací.*
+
+Párová matice je primárním výstupem pozorování; průměr je souhrnným popisem. Průměr může skrývat podskupiny, odlehlé hodnoty a podstatně odlišné párové vzorce. Vhodnost samotné kosinové podobnosti závisí na reprezentaci embeddingu a kontextu evaluace; neměla by být považována za sémantickou míru nezávislou na reprezentaci (Zhelezniak et al., 2019). Embeddingy musí náležet do deklarovaného kompatibilního vektorového prostoru. Podobnost nedokládá faktickou shodu, pravdivost, úplnost, autoritu ani legitimitu. Porovnávání napříč jazyky a modely vyžaduje explicitní důkazy kompatibility.
+
+**Entropie rozlišování entit (DE).** DE popisuje rozložení pravděpodobnostní hmoty mezi kandidátními entitami:
+
+`H(X)=-\\sum_{i=1}^{k}p(x_i)\\log_2p(x_i),\\quad DE_{\\mathrm{norm}}=\\frac{H(X)}{\\log_2 k}`
+
+*Shannonova entropie rozdělení kandidátů, případně normalizovaná pomocí log2(k), pokud k > 1.*
+
+Proces generování kandidátů a kalibrace pravděpodobností jsou součástí pozorování. Normalizovaná entropie není definována pro množinu s jediným kandidátem; tento případ musí být reprezentován explicitně. Entropie popisuje tvar rozdělení, nikoli to, zda je vedoucí kandidát správný nebo zda jsou pravděpodobnosti kalibrovány (Shannon, 1948).
+
+**Dosažitelnost podle personalizovaného PageRanku (PPR).** PPR popisuje dosažitelnost v grafu vzhledem k explicitně deklarovanému rozdělení počátečních uzlů nebo restartu:
+
+`r=\\alpha P^{\\mathsf T}r+(1-\\alpha)v`
+
+*Stacionární rozdělení personalizovaného PageRanku s rozdělením restartu v a tlumicím parametrem alpha.*
+
+Snímek grafu, pravidla přechodů, váhy hran, zdůvodnění množiny počátečních uzlů a zacházení s visícími uzly jsou součástí kontextu měření. Vysoké skóre je podmíněno těmito volbami (Brin & Page, 1998; Page et al., 1999). Nedokládá vnitřní důvěryhodnost ani autoritu.
+
+**Koherence zpráv sousedství (NMC).** NMC odhaduje sémantickou kompatibilitu mezi kanonickou reprezentací entity a agregovanou reprezentací jejího deklarovaného sousedství v grafu:
+
+`NMC=\\operatorname{cosim}\\left(z_e,\\operatorname{Agg}\\{w_jz_j:j\\in N(e)\\}\\right)`
+
+*Kosinová podobnost mezi kanonickým embeddingem entity a deklarovanou agregací vážených embeddingů sousedství.*
+
+Hranice sousedství, typy vztahů, váhy, konstrukce embeddingů a agregační funkce musí být deklarovány a verzovány. Shoda mezi sousedy není důkazem pravdivosti a nelze předpokládat, že relevance nebo kvalita sousedů je stejná.
+
+**Kvalita vyhledávání entit (ERQ).** ERQ hodnotí seřazené výsledky vyhledávání vůči explicitnímu posouzení relevance. Dvě kandidátní míry jsou:
+
+`\\operatorname{Hit@k}(q)=\\mathbb{1}[\\operatorname{rank}_q\\leq k],\\quad \\operatorname{MRR}=\\frac{1}{|Q|}\\sum_{q\\in Q}\\frac{1}{\\operatorname{rank}_q}`
+
+*Hit@k a střední reciproční pořadí (MRR) nad deklarovanou množinou dotazů.*
+
+Evaluace vyžaduje deklarovanou množinu dotazů, seřazené seznamy výsledků, referenční identifikátory nebo posouzení relevance a stanovené pravidlo pro dotazy bez relevantního výsledku. Samotné hodnoty spolehlivosti nejsou referenční pravdou. Vykazovaný výkon je omezen rozsahem dotazů a posouzení relevance.
+
+**Entropie zpráv sousedství (NME).** NME popisuje rozmanitost nebo koncentraci v deklarovaném rozdělení kategorií sousedství:
+
+`NME=-\\sum_{i=1}^{k}p(c_i)\\log_2p(c_i)`
+
+*Shannonova entropie nad deklarovaným rozdělením kategorií sousedů nebo vztahů.*
+
+Taxonomie kategorií, postup přiřazení a hranice sousedství určují výsledné rozdělení. Vyšší entropie není univerzálně lepší; nevypovídá o relevanci, přesnosti ani kvalitě reprezentovaných sousedů. Surová a normalizovaná entropie nesmějí být zaměňovány.
+
+### 4.2 Specifikace vyžadující další operacionalizaci
+
+**Skóre grafové autority (GAS).** GAS je v současnosti kandidátní rodinou měr pozice v grafu, nikoli jedinou pevně definovanou skalární metrikou. Možnými přístupy jsou vlastní vektorová centralita (eigenvector centrality) a předávání zpráv v grafových neuronových sítích. ***V této verzi není pro GAS stanovena jediná provozní formule.*** Ještě je třeba specifikovat hranice grafu, orientované a typované hrany, váhy hran, provenienci, odpojené komponenty a zamýšlenou rodinu výstupů. „Autorita“ v názvu nesmí být interpretována jako vnitřní autorita, pravdivost, důvěryhodnost nebo legitimita.
+
+**Koeficient invariance (IC).** IC zkoumá stabilitu extrahovaných identitotvorných prvků napříč sémanticky ekvivalentními variantami promptů nebo dotazů. Kandidátní transformace je:
+
+`IC=\\frac{1}{1+D_{\\mathrm{out}}}`
+
+*Možná ohraničená transformace explicitně definovaného agregátu vzdáleností výstupů; D_out není provozně definováno.*
+
+Kritéria sémantické ekvivalence, postup generování variant, reprezentace výstupu, funkce vzdálenosti, agregace a zacházení s variabilitou dekódování vyžadují kontrolovaný protokol. Vzorec je ilustrativní; nedefinuje provozně samotnou vzdálenost výstupů.
+
+**Hustota lokálního shluku (LCD).** LCD v současnosti zahrnuje dva odlišné pohledy:
+
+`D_{\\mathrm{geo}}(C)=\\frac{2}{m(m-1)}\\sum_{i<j}d(z_i,z_j),\\quad \\rho(C)=\\frac{2|E_C|}{m(m-1)}`
+
+*Průměrná párová vzdálenost uvnitř shluku a hustota neorientovaného jednoduchého grafu, vykazované odděleně.*
+
+Geometrický výraz je průměrná vzdálenost: nižší hodnoty znamenají těsnější geometrickou koncentraci při zvolené vzdálenosti, zatímco vyšší hustota grafu znamená více hran mezi členy shluku. Jde o různé vlastnosti s odlišným směrem interpretace a odlišnými předpoklady. Musí být vykazovány odděleně; současná specifikace nedefinuje sloučenou skalární hodnotu LCD. Výraz pro hustotu grafu předpokládá neorientovaný jednoduchý graf bez smyček.
+
+**Konzistence napříč vrstvami (CLC).** CLC zkoumá vztahy mezi odpovídajícími tvrzeními napříč strukturální, narativní a relační vrstvou. Její kandidátní vážená agregace je:
+
+`CLC=\\frac{\\sum_{(i,j)\\in A}w_{ij}I(c_{ij})}{\\sum_{(i,j)\\in A}w_{ij}}`
+
+*Kandidátní vážený agregát odpovídajících párů tvrzení; pravidla korespondence a konzistence je ještě nutné specifikovat.*
+
+Postup párování tvrzení, taxonomie konfliktů, částečná konzistence, chybějící důkazy, vážení a zacházení s nevyřešenými případy zůstávají otevřené. Vysoký agregát nesmí skrývat závažný rozpor. Podkladová tvrzení, párové korespondence, štítky konfliktů a neznámé stavy by měly zůstat kontrolovatelné.
+
+**Pokrytí vrstev (LCov).** LCov popisuje pozorované pokrytí deklarované referenční množiny:
+
+`LCov=\\frac{\\sum_{i=1}^{n}w_iI_i}{\\sum_{i=1}^{n}w_i}`
+
+*Vážené pokrytí deklarované referenční množiny v rozsahu konkrétního výzkumného designu.*
+
+Referenční množina musí být specifická pro typ entity, výzkumnou otázku nebo srovnávací design. Nejde o univerzální kontrolní seznam úplnosti identity. Absence, neznámý stav, nepoužitelnost a nepozorování musí zůstat odlišeny a pokrytí podle jednotlivých vrstev musí být kontrolovatelné.
+
+### 4.3 Experimentální specifikace
+
+**Indikátor vazby pozornosti (ABI).** ABI se týká rozdělení pozornosti uvnitř modelu, které souvisí s deklarovanými identitotvornými tokeny nebo úseky textu. V této verzi není pro ABI definována žádná obecně použitelná provozní rovnice. Konstrukt je experimentální a závislý na architektuře. Váhy pozornosti nesmějí být považovány za přímý důkaz kauzální důležitosti, porozumění, pravdivosti nebo významnosti identity. ABI by nemělo být používáno jako univerzální metrika identity, dokud nebude nejprve stanoven kontrolovaný úkol, metoda extrakce, argument validity konstruktu a posouzení reprodukovatelnosti.
+
+
 Pozorování metriky by mělo podle potřeby uchovávat:
 
 - identifikátory entity a reprezentace;
