@@ -2,6 +2,16 @@ name: Build DIO-MF full-text PDF and LaTeX
 on:
   push:
     branches: ["publication/**", "localization/**"]
+    paths:
+      - "data/**"
+      - "locales/cs/**"
+      - "publications/**"
+      - "schemas/**"
+      - "scripts/**"
+      - "templates/**"
+      - "rights-review.json"
+      - "requirements.txt"
+      - ".github/workflows/build-preprint.yml"
   pull_request:
     branches: [main]
   workflow_dispatch:
