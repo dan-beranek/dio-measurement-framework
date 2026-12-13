@@ -14,10 +14,10 @@
 | Metrické specifikace | 12/12 | `locales/cs/metric-specifications.json`; přeloženy textové části všech specifikací, zachovány ID, slugy, stavy, pořadí, vztahy, typy rovnic, LaTeX a symboly. |
 | Metody | 12/12 | `locales/cs/methods.json`; názvy, kategorie, popisy a upozornění přeloženy, vzorce a vazby `used_by` zachovány. |
 | Český web | 18 HTML rout | Přehled, katalog metrik, 12 detailů metrik, metody, rozcestník publikací, strukturovaný přehled a úplný text. |
-| Publikační metadata | hotovo pro českou variantu 0.1.0 | Tři české publikační routy odpovídají anglickému záznamu 0.1.0; nejde o novou verzi ani nové DOI. |
+| Publikační metadata | hotovo pro českou variantu 0.1.0 | Tři české publikační routy odpovídají anglickému záznamu 0.1.0; strukturovaný přehled zobrazuje všech devět kanonických bibliografických záznamů; nejde o novou verzi ani nové DOI. |
 | Paper Revision 10 | úplný český zdrojový překlad | `publications/DIO-MF-Preprint-Draft-0.1.0-Revision-10.cs.md`; všech 11 číslovaných kapitol, abstrakt, literatura, příloha a poznámka k verzi. |
 | Rovnice a odkazy | ověřeno | Všech 10 kanonických nenulových LaTeX výrazů porovnáno přesně s JSON specifikacemi; explicitní `null` pro GAS a ABI zachováno; 9 DOI, počet tabulek a blokových rovnic odpovídá originálu. |
-| České PDF a LaTeX | CI ověřeno | XeLaTeX vytvořil české PDF i samostatný `.tex`; kontrola ověřila české metadata, fonty, diakritiku, front matter, obsah a přítomnost metrik. Artefakt: [workflow 49114539518](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49114539518). |
+| České PDF a LaTeX | CI ověřeno | XeLaTeX vytvořil české PDF i samostatný `.tex`; kontrola ověřila české metadata, fonty, diakritiku, front matter, obsah a přítomnost metrik. Artefakt: [workflow 49116805470](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49114539518). |
 | CMPA a demonstrace | 4/4 průvodce | Česká dokumentace verzí demonstrace 1.0.0–1.0.3 je v `docs/localization/`; protokol CMPA je přeložen v paperu. JSON fixtures a reprodukční skripty zůstávají strojovými artefakty beze změny. |
 | README a dokumentace | hotovo pro hlavní dokumenty | `README.cs.md` je úplný překlad README; `README.cs-overview.md` zachovává stručný přehled. Přeloženy jsou publishing, Rights Review, návrh skupin assetů a AI editorial pipeline. |
 | Jazykové SEO | hotovo pro generované routy | `lang=cs`, self-canonical, obousměrné `hreflang`, `inLanguage=cs`, sitemap s jazykovými alternativami a české `llms.txt` / `llms-full.txt`. |
@@ -59,10 +59,10 @@ Workflow `.github/workflows/build-preprint.yml` nyní sestavuje vedle anglickéh
 
 ## CI a větev
 
-- [CI běh 49116215805](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49116215805) – úspěšný; ověřil JSON, lokalizační kontrakty, unit testy, generování českých rout, sitemap, discovery výstupy a frontend build.
+- [CI běh 49116972440](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49116215805) – úspěšný; ověřil JSON, lokalizační kontrakty, unit testy, generování českých rout, sitemap, discovery výstupy a frontend build.
 - [PDF/LaTeX běh 49114539518](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49114539518) – úspěšný; anglický i český PDF/LaTeX export prošly kontrolami a artefakt byl nahrán.
 
-Větev `localization/czech-edition` byla při posledním porovnání **118 commitů napřed a 0 pozadu při porovnání před touto dokumentační aktualizací** vůči `main`. PR není otevřen.
+Větev `localization/czech-edition` byla při posledním porovnání **128 commitů napřed a 0 pozadu při posledním porovnání před touto dokumentační aktualizací** vůči `main`. PR není otevřen.
 
 ## Co zůstává
 
