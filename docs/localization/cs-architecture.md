@@ -2,44 +2,76 @@
 
 ## Cíl
 
-DIO-MF bude mít dvě paralelní jazykové reprezentace téhož metodického projektu:
+DIO-MF má dvě paralelní jazykové reprezentace téhož metodického projektu:
 
 - angličtina: stávající kořenové URL a stávající kanonické záznamy;
 - čeština: prefix `/cs/`, vlastní jazykové texty a odpovídající metadata.
 
 Česká lokalizace nesmí měnit význam kanonických dat ani přepisovat anglické texty.
 
-## Doporučený model dat
+## Model dat
 
-Lidsky čitelné texty se mají ukládat jako locale-aware hodnoty, například `title.en` a `title.cs`, nebo v oddělených lokalizačních souborech navázaných na stabilní ID. Druhá možnost je vhodnější pro současný JSON-first model, protože dovoluje lokalizovat bez změny schémat kanonických metod a metrik.
+Lidsky čitelné texty se ukládají do oddělených lokalizačních souborů navázaných na stabilní ID. Tento model zachovává JSON-first architekturu a umožňuje lokalizovat bez změny kanonických schémat metod a metrik.
 
-Lokalizační klíče musí být stabilní identifikátory záznamů, nikoli přeložené názvy. Chybějící překlad se musí vykázat v coverage manifestu; nesmí se tiše vydávat anglický text za češtinu.
+Lokalizační klíče jsou stabilní identifikátory záznamů, nikoli přeložené názvy. Chybějící překlad se vykazuje jako chybějící; anglický text se nesmí tiše vydávat za češtinu.
+
+- `locales/cs/framework.json` – úvodní texty, princip, vrstvy a architektura;
+- `locales/cs/metric-specifications.json` – všech 12 lokalizovaných specifikací;
+- `locales/cs/methods.json` – všech 12 lokalizovaných metod;
+- `publications/DIO-MF-Preprint-Draft-0.1.0-Revision-10.cs.md` – úplný český rukopis Revision 10.
+
+Kanonické identifikátory, URI, DOI, JSON klíče, názvy schémat, strojové hodnoty a vzorce zůstávají beze změny.
 
 ## URL a metadata
 
-Každá česká stránka má URL pod `/cs/`. Při generování HTML musí platit:
+Každá česká stránka má URL pod `/cs/`. Při generování HTML platí:
 
 - `<html lang="cs">` pro české stránky a `lang="en"` pro anglické;
 - self-referencing canonical na konkrétní jazykové URL;
 - obousměrné `hreflang="cs"` a `hreflang="en"` mezi skutečně existujícími ekvivalenty;
-- `hreflang="x-default"` pouze na vhodné jazykové rozcestí nebo výchozí stránku;
+- jazyk strukturovaných dat `inLanguage` odpovídá jazyku stránky;
 - interní odkazy zůstávají v rámci zvoleného jazyka;
 - sitemap obsahuje jen skutečně vygenerované routy a jazykové alternativy.
 
-Nepřekládat identifikátory, URI, DOI, JSON klíče, názvy schémat, názvy souborů vyžadované toolingem ani strojové hodnoty.
+Nepřekládají se identifikátory, URI, DOI, JSON klíče, názvy schémat, názvy souborů vyžadované toolingem ani strojové hodnoty.
 
-## Jazykový přepínač
+## Jazykový přepínač a navigace
 
-Přepínač má vést na ekvivalentní stránku, pokud existuje. Pokud překlad ekvivalentní stránky ještě neexistuje, nabídne český nebo anglický přehled a nesmí odkazovat na neexistující URL. Odkaz musí mít přístupný text a jasně deklarovaný jazyk cíle.
+Přepínač vede na ekvivalentní stránku, pokud existuje. Pokud český ekvivalent ještě neexistuje, nabídne odpovídající přehled a nesmí odkazovat na neexistující URL. Odkaz deklaruje jazyk cíle.
+
+Česká projektová navigace obsahuje přehled, metriky, metody, publikace a GitHub. Hlavní navigace DIO/ODI používá lokalizované popisky; externí URL zůstávají kanonické.
+
+## Publikační architektura
+
+Anglický publikační registr a manifest zůstávají kanonickým zdrojem verze 0.1.0. Český rukopis je jazykovou variantou stejného odborného výstupu, nikoli novou verzí paperu ani novým DOI.
+
+`scripts/build_czech_publication.py` vytváří tři české publikační routy:
+
+- `/cs/publications/` – český rozcestník;
+- `/cs/publications/dio-measurement-framework/0.1.0/` – strukturovaný přehled;
+- `/cs/publications/dio-measurement-framework/0.1.0/full-text/` – úplný český rukopis.
+
+Strukturovaný přehled používá česká lokalizační data pro katalog metrik a metod. Úplný text se vykresluje z českého zdrojového Markdownu. Obě verze zachovávají identifikátory, DOI, bibliografické odkazy a kanonické rovnice. PDF/LaTeX české verze zatím není vytvořeno ani ověřeno.
 
 ## Strojově čitelné artefakty
 
-ARD, ai-catalog, JSON-LD, CodeMeta a další exporty zůstávají kanonicky identifikovány stejně. Lokalizované `name`/`description` lze doplnit jazykově označenými alternativami, pokud to daný formát dovoluje. `llms.txt` a `llms-full.txt` mohou mít samostatné české varianty. Žádná lokalizace nesmí měnit strojový význam nebo licenční rozsah.
+ARD, ai-catalog, JSON-LD, CodeMeta a další exporty zůstávají kanonicky identifikovány stejně. Lokalizované `name` a `description` lze doplnit jazykově označenými alternativami, pokud to formát dovoluje. `llms.txt` a `llms-full.txt` mají samostatné české varianty. Publikační routy jsou doplněny do českých LLM discovery souborů a sitemap.
 
-## Build
+## Build a CI
 
-`scripts/build.py` nyní generuje anglický web do `build/site/` a samostatný český strom do `build/site/cs/`. České routy zahrnují přehled, katalog metrik, všech 12 detailů metrik a katalog metod. Publikační stránka zatím nemá český ekvivalent a není do české navigace přidána.
+`scripts/build.py` generuje anglický web do `build/site/` a základní český strom do `build/site/cs/`: přehled, katalog metrik, 12 detailů metrik a katalog metod.
 
-České stránky se vykreslují výhradně z `locales/cs/`; chybějící překlad se nenahrazuje anglickým textem. Generátor přidává `lang=cs`, self-referencing canonical, obousměrné `hreflang` vůči existujícím anglickým ekvivalentům, české jazykové přepínače, lokalizované JSON exporty a české `llms.txt` / `llms-full.txt`. Sitemap obsahuje české routy a jazykové alternativy.
+Po hlavním buildu se spouští:
 
-CI ověřuje existenci českých rout, jazykové atributy, canonical/hreflang a přítomnost českých URL v sitemap. Zatím není nasazeno. ARD, ai-catalog a CodeMeta vyžadují samostatné metadata review; česká publikační routa čeká na překlad paperu.
+```sh
+python scripts/build.py
+python scripts/build_czech_publication.py
+```
+
+Druhý krok doplní tři české publikační routy, navigaci, jazykové alternativy v anglických publikačních stránkách, českou sitemap a odkazy v českých `llms.txt` / `llms-full.txt`.
+
+CI ověřuje lokalizační kontrakty, publikační routy, `lang`, canonical, `hreflang`, `inLanguage`, obsah úplného rukopisu, rovnice, DOI a sitemap. Workflow GitHub Pages používá stejné dva build kroky, ale nasazení zůstává pod samostatnou kontrolou práv a schválení.
+
+## Stav a hranice
+
+Český zdrojový rukopis a renderer jsou implementovány a ověřovány v CI. Česká edice zatím není nasazena. Nebyl vytvořen release, Zenodo deposit ani nové DOI. Nebyla změněna licence softwaru. ARD/ai-catalog a další strojová metadata vyžadují samostatné úplné review.
