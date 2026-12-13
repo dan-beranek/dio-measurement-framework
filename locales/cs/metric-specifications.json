@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "locale": "cs",
   "source": "data/metrics/*.json",
-  "coverage_scope": "full-specification-8-of-12",
+  "coverage_scope": "full-specification-9-of-12",
   "note": "Úplné lokalizační záznamy pro metriky uvedené níže. Kanonická ID, slugy, typy rovnic, LaTeX, symboly, názvy metod a vazby na další metriky se zachovávají. Nezařazené metriky nejsou přeloženy; tento soubor nepředstavuje úplné pokrytí katalogu.",
   "metrics": [
     {
@@ -680,6 +680,92 @@
         "Definovat protokoly posuzování relevance a rozhodování sporných případů.",
         "Specifikovat zacházení s dotazy bez zásahu a pravidla agregace.",
         "Vytvořit vyhodnocovací datové sady a referenční baseline pro zamýšlené domény."
+      ]
+    },
+    {
+      "id": "CLC",
+      "slug": "cross-layer-consistency",
+      "name": "Konzistence napříč vrstvami",
+      "status": "operationalization_required",
+      "order": 9,
+      "area": "Vztahy mezi vrstvami",
+      "summary": "Zkoumá konzistenci tvrzení o identitě napříč strukturální, narativní a vztahovou vrstvou.",
+      "phenomenon": "Shoda, komplementarita, konflikt nebo nevyřešený nesoulad mezi odpovídajícími tvrzeními o identitě napříč vrstvami.",
+      "research_questions": [
+        "Která tvrzení o identitě jsou konzistentní napříč vrstvami?",
+        "Kde se objevují rozpory nebo nevyřešené korespondence mezi vrstvami?"
+      ],
+      "equation": {
+        "type": "candidate",
+        "latex": "CLC=\\frac{\\sum_{(i,j)\\in A}w_{ij}I(c_{ij})}{\\sum_{(i,j)\\in A}w_{ij}}",
+        "plain": "Kandidátní vážená agregace odpovídajících dvojic tvrzení; pravidla korespondence a konzistence je nutné ještě specifikovat.",
+        "legend": [
+          {
+            "symbol": "A",
+            "description": "Množina dvojic tvrzení, u nichž byla posouzena korespondence napříč vrstvami."
+          },
+          {
+            "symbol": "w_ij",
+            "description": "Zdokumentovaná váha přiřazená dvojici tvrzení (i,j)."
+          },
+          {
+            "symbol": "I(c_ij)",
+            "description": "Indikátor nebo skóre přiřazené deklarovanou klasifikací konzistence."
+          }
+        ],
+        "notes": [
+          "Kandidátní tvar agregace, nikoli operativní definice.",
+          "Je nutné specifikovat párování tvrzení, taxonomii konfliktů, částečnou konzistenci a chybějící důkazy.",
+          "Zásadní rozpory nesmějí být skryty vysokou agregovanou hodnotou."
+        ]
+      },
+      "inputs": [
+        "Tvrzení/prvky identity přiřazené vrstvám reprezentace.",
+        "Postup korespondence propojující související tvrzení napříč vrstvami.",
+        "Schéma klasifikace konzistence a konfliktů.",
+        "Volitelné váhy se zdokumentovaným zdůvodněním."
+      ],
+      "calculation": [
+        "Extrahovat tvrzení a opatřit je anotacemi analytických vrstev.",
+        "Identifikovat kandidátní korespondence napříč strukturální, narativní a vztahovou vrstvou.",
+        "Klasifikovat dvojice jako konzistentní, komplementární, konfliktní nebo nevyřešené.",
+        "Zachovat důkazy na úrovni dvojic a případně vypočítat transparentní agregaci.",
+        "Zásadní konflikty vykázat samostatně."
+      ],
+      "outputs": [
+        "Kandidátní agregovaná hodnota konzistence až po stanovení operativních pravidel.",
+        "Původní tvrzení a umístění zdrojů; přiřazení k vrstvám.",
+        "Párové korespondence; štítky konfliktů a důkazy.",
+        "Váhy, nevyřešené a nejednoznačné případy; rozložení konfliktů."
+      ],
+      "interpretation": {
+        "may_indicate": "Vzorce shody nebo konfliktu mezi odpovídajícími tvrzeními o identitě napříč vrstvami.",
+        "must_not_establish": "Faktickou pravdivost; že každý rozdíl mezi vrstvami je rozporem; že nevyřešený důkaz znamená nekonzistenci."
+      },
+      "context": "Digitální identita se vyjadřuje prostřednictvím různých reprezentačních vrstev. Analýza napříč vrstvami může odhalit, zda se atributy, narativní popisy a vztahový kontext shodují, doplňují nebo dostávají do konfliktu. Skalární hodnota nemůže nahradit mapu jednotlivých konfliktů.",
+      "layers": [
+        "structural",
+        "narrative",
+        "relational"
+      ],
+      "methods": [
+        "cosine-similarity",
+        "statistical-association"
+      ],
+      "related_metrics": [
+        "SCI",
+        "IC",
+        "ERQ",
+        "LCov"
+      ],
+      "cross_metric_questions": [
+        "Obsahují dvojice s nízkým sémantickým sladěním také rozpory napříč vrstvami?",
+        "Souvisí chybějící vrstvy s nevyřešenou korespondencí tvrzení?"
+      ],
+      "open_questions": [
+        "Definovat ontologii na úrovni tvrzení a postup korespondence napříč vrstvami.",
+        "Vytvořit taxonomii pro konzistenci, konflikt, komplementaritu a neznámý stav.",
+        "Specifikovat vážení tak, aby nezakrývalo zásadní rozpory."
       ]
     }
   ]
