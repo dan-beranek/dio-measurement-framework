@@ -129,7 +129,7 @@ def load_keyword_surface_profiles(site_config):
             raise ValueError(f"{profile_id}: C0 must be exported in full and first.")
         if not isinstance(selectors.get("C1_reconstruction_environments"), list):
             raise ValueError(f"{profile_id}: C1 must be an explicit ordered selection.")
-        if selectors.get("C4_k6") not in ("all", "none"):
+        if selectors.get("C4_semantic_connectome") not in ("all", "none"):
             raise ValueError(f"{profile_id}: Semantic Connectome must be complete or absent.")
 
         resolved, resolved_chunks, seen = [], {}, set()
