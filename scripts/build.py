@@ -67,7 +67,7 @@ KEYWORD_CHUNK_ORDER = [
     "C1_reconstruction_environments",
     "C2_work_positioning",
     "C3_reconstruction_mechanics",
-    "C4_k6",
+    "C4_semantic_connectome",
     "C5_failures_robustness",
     "C6_machine_readable_representation",
 ]
@@ -81,7 +81,7 @@ def load_keyword_surface_profiles(site_config):
         raise ValueError("Unsupported keyword surface snapshot schema.")
     if source.get("registry_status") != "canonical-approved":
         raise ValueError("The pinned DIO/ODI keyword registry is not canonical-approved.")
-    if source.get("registry_version") != "2.12.0":
+    if source.get("registry_version") != "2.13.3":
         raise ValueError("Unexpected canonical keyword registry version.")
     if len(source.get("source_sha256", "")) != 64 or any(
         ch not in "0123456789abcdef" for ch in source.get("source_sha256", "")
@@ -91,8 +91,8 @@ def load_keyword_surface_profiles(site_config):
         raise ValueError("The pinned canonical keyword registry commit is invalid.")
 
     profiles = snapshot.get("surface_profiles", {})
-    if len(profiles) != 16:
-        raise ValueError(f"Expected 16 methodology page keyword profiles; found {len(profiles)}.")
+    if len(profiles) != 18:
+        raise ValueError(f"Expected 18 methodology page keyword profiles; found {len(profiles)}.")
     chunks = snapshot.get("chunks", {})
     base_url = site_config["site_url"].rstrip("/")
     by_path, artifacts = {}, []
@@ -130,7 +130,7 @@ def load_keyword_surface_profiles(site_config):
         if not isinstance(selectors.get("C1_reconstruction_environments"), list):
             raise ValueError(f"{profile_id}: C1 must be an explicit ordered selection.")
         if selectors.get("C4_k6") not in ("all", "none"):
-            raise ValueError(f"{profile_id}: K6 must be complete or absent.")
+            raise ValueError(f"{profile_id}: Semantic Connectome must be complete or absent.")
 
         resolved, resolved_chunks, seen = [], {}, set()
         for chunk_name in KEYWORD_CHUNK_ORDER:
@@ -669,6 +669,7 @@ def main():
                 STATUS,
                 site_config,
             )
+            relative = record["route"] + "index.html"
             page_args = {
                 "title": page["title"],
                 "body": page["body"],
@@ -678,9 +679,9 @@ def main():
                 "description": page["description"],
                 "head_extra": page["head_extra"],
                 "body_class": page["body_class"],
+                "keyword_metadata": keyword_profiles["by_path"][relative],
             }
             preview_html = html_page(**page_args, base="../../../../site")
-            relative = record["route"] + "index.html"
             preview_target = BUILD / "previews" / relative
             preview_target.parent.mkdir(parents=True, exist_ok=True)
             preview_target.write_text(preview_html, encoding="utf-8")
@@ -716,6 +717,7 @@ def main():
                     + toc_html
                     + '<article class="full-text-document">' + rendered_markdown + '</article>'
                 )
+                full_text_relative = full_text_route + "index.html"
                 full_text_args = {
                     "title": manuscript_title + " — Full-text manuscript",
                     "body": full_text_body,
@@ -724,9 +726,9 @@ def main():
                     "canonical_path": "/" + full_text_route,
                     "description": framework["abstract"],
                     "body_class": "page--full-text",
+                    "keyword_metadata": keyword_profiles["by_path"][full_text_relative],
                 }
                 preview_full_text = html_page(**full_text_args, base="../../../../../site")
-                full_text_relative = full_text_route + "index.html"
                 preview_full_text_target = BUILD / "previews" / full_text_relative
                 preview_full_text_target.parent.mkdir(parents=True, exist_ok=True)
                 preview_full_text_target.write_text(preview_full_text, encoding="utf-8")
