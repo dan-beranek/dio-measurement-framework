@@ -70,6 +70,33 @@ class WebPublicationTests(unittest.TestCase):
             "publications/dio-measurement-framework/0.1.0/",
         )
 
+    def test_published_preprint_manifest_tracks_pdf_only_zenodo_record(self):
+        self.assertEqual(self.primary["doi"]["version"], "10.5281/zenodo.25141904")
+        self.assertEqual(
+            self.primary["doi"]["version_url"],
+            "https://doi.org/10.5281/zenodo.25141904",
+        )
+        self.assertTrue(self.primary["archive"]["enabled"])
+        self.assertEqual(self.primary["archive"]["status"], "published")
+        self.assertEqual(
+            self.primary["archive"]["scope"],
+            "pdf_only_full_text_preprint",
+        )
+        self.assertEqual(
+            self.primary["archive"]["record_url"],
+            "https://zenodo.org/records/25141904",
+        )
+        self.assertEqual(
+            self.primary["archive"]["publication_date"],
+            "2026-12-13",
+        )
+        self.assertFalse(self.primary["source_repository_archive"]["enabled"])
+        codemeta = json.loads((ROOT / "codemeta.json").read_text(encoding="utf-8"))
+        self.assertEqual(
+            codemeta["referencePublication"]["identifier"],
+            "https://doi.org/10.5281/zenodo.25141904",
+        )
+
     def test_web_release_does_not_require_a_zenodo_doi(self):
         manifest = copy.deepcopy(self.primary)
         manifest["document_status"] = "released"
