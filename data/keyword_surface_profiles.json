@@ -3,12 +3,12 @@
   "source": {
     "repository": "dan-beranek/dio-odi-reference-model",
     "file": "metadata/keywords.json",
-    "registry_version": "2.12.0",
+    "registry_version": "2.13.3",
     "registry_status": "canonical-approved",
-    "source_commit": "54f91ee38efe281497cda87e9aa0cc29e9d143d0",
-    "source_blob_sha": "4fefc20643ca3a6b88d938add3348c17a327eb67",
-    "source_sha256": "ba85c2626d376b4dccd7b4b86f0a0a928a5ed815bc960f52a90f5dc5c0a16f23",
-    "source_url": "https://github.com/dan-beranek/dio-odi-reference-model/blob/54f91ee38efe281497cda87e9aa0cc29e9d143d0/metadata/keywords.json"
+    "source_commit": "a12064f64f8e037f125d3413292e3c9dd9078541",
+    "source_blob_sha": "bfc7d5ec5cb1b53db8d814c3b1c12d1be02d55d0",
+    "source_sha256": "8f2579405462281f9a1f1dc24e2d703720e7b65a1e046af9f94fc5d4ec28bf2e",
+    "source_url": "https://github.com/dan-beranek/dio-odi-reference-model/blob/a12064f64f8e037f125d3413292e3c9dd9078541/metadata/keywords.json"
   },
   "chunks": {
     "C0_identity_invariant": {
@@ -57,12 +57,12 @@
         "semantic coherence"
       ]
     },
-    "C4_k6": {
+    "C4_semantic_connectome": {
       "order": 4,
-      "label": "K6 Semantic Connectome",
+      "label": "Semantic Connectome",
       "scope": "all-or-nothing",
       "terms": [
-        "K6 Semantic Connectome",
+        "Semantic Connectome",
         "Entity",
         "Representation",
         "Interpretation",
@@ -142,7 +142,7 @@
         "C3_reconstruction_mechanics": [
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "provenance"
@@ -185,7 +185,7 @@
         "C3_reconstruction_mechanics": [
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [
           "entity resolution"
         ],
@@ -226,7 +226,7 @@
           "model-internal attention signals"
         ],
         "C3_reconstruction_mechanics": [],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "provenance"
@@ -263,7 +263,7 @@
         "C3_reconstruction_mechanics": [
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "provenance"
@@ -299,7 +299,7 @@
           "candidate-entity probability distributions"
         ],
         "C3_reconstruction_mechanics": [],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [
           "entity resolution"
         ],
@@ -337,7 +337,7 @@
           "entity retrieval evaluation"
         ],
         "C3_reconstruction_mechanics": [],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [
           "entity resolution"
         ],
@@ -375,7 +375,7 @@
           "graph-relative entity position"
         ],
         "C3_reconstruction_mechanics": [],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "provenance"
@@ -412,7 +412,7 @@
         "C3_reconstruction_mechanics": [
           "identity-preserving variation"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "provenance"
@@ -448,7 +448,7 @@
           "identity-element coverage"
         ],
         "C3_reconstruction_mechanics": [],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "provenance"
@@ -484,7 +484,7 @@
           "graph density"
         ],
         "C3_reconstruction_mechanics": [],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "provenance"
@@ -522,7 +522,7 @@
         "C3_reconstruction_mechanics": [
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "provenance"
@@ -558,7 +558,7 @@
           "relational category diversity"
         ],
         "C3_reconstruction_mechanics": [],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "provenance"
@@ -593,7 +593,7 @@
           "graph reachability"
         ],
         "C3_reconstruction_mechanics": [],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "provenance"
@@ -631,7 +631,7 @@
         "C3_reconstruction_mechanics": [
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "provenance"
@@ -669,7 +669,7 @@
           "measurement operationalization"
         ],
         "C3_reconstruction_mechanics": [],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "provenance"
@@ -705,7 +705,7 @@
           "DIO Measurement Methodology publications"
         ],
         "C3_reconstruction_mechanics": [],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "provenance"
@@ -715,6 +715,173 @@
         "methodological publications": "The page indexes publication records associated with the methodology.",
         "DIO Measurement Methodology publications": "The page is the publication registry for the DIO Measurement Methodology site.",
         "provenance": "Publication versions and release states are recorded explicitly."
+      }
+    },
+    "measurement-methodology-preprint-0-1-0-overview": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Versioned structured overview of DIO Measurement Methodology 0.1.0, generated from canonical JSON and presenting the metric catalogue, analytical methods, metric configurations, and cross-metric analysis.",
+      "surface": {
+        "repository": "dan-beranek/dio-measurement-framework",
+        "page_key": "publication-0-1-0-overview",
+        "paths": [
+          "publications/dio-measurement-framework/0.1.0/index.html"
+        ],
+        "urls": [
+          "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/"
+        ],
+        "locale_policy": "single canonical English versioned publication page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [
+          "knowledge graphs"
+        ],
+        "C2_work_positioning": [
+          "DIO Measurement Methodology",
+          "multi-metric methodology",
+          "metric configurations",
+          "Cross-Metric Pattern Analysis",
+          "metric catalogue",
+          "analytical methods"
+        ],
+        "C3_reconstruction_mechanics": [
+          "observation domain",
+          "semantic coherence"
+        ],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [
+          "entity resolution",
+          "Merge Failure",
+          "Semantic Fragmentation",
+          "Temporal Discontinuity"
+        ],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "resolved_keywords": [
+        "Digital Identity Optimization",
+        "DIO",
+        "Ontology of Digital Identity",
+        "ODI",
+        "digital identity",
+        "identity reconstruction",
+        "knowledge graphs",
+        "DIO Measurement Methodology",
+        "multi-metric methodology",
+        "metric configurations",
+        "Cross-Metric Pattern Analysis",
+        "metric catalogue",
+        "analytical methods",
+        "observation domain",
+        "semantic coherence",
+        "entity resolution",
+        "Merge Failure",
+        "Semantic Fragmentation",
+        "Temporal Discontinuity",
+        "provenance"
+      ],
+      "term_rationales": {
+        "knowledge graphs": "The publication explicitly studies digital entity representations across knowledge graphs; the term refers to identity representations, not arbitrary graph-shaped structures.",
+        "DIO Measurement Methodology": "Identifies the specific measurement methodology documented by this versioned page.",
+        "multi-metric methodology": "The work specifies complementary metrics and treats their configurations without collapsing them into a composite score.",
+        "metric configurations": "Metric configurations, including their elements, distributions, relations, and provenance, are the central object of observation.",
+        "Cross-Metric Pattern Analysis": "The publication defines a separate analytical layer for examining recurring and interacting configurations across metric outputs.",
+        "metric catalogue": "The structured overview exposes the provisional metric catalogue and its individual specification states.",
+        "analytical methods": "The structured overview presents a separate catalogue of mathematical and computational methods used by the metric definitions.",
+        "observation domain": "The methodology specifies declared observation domains and their boundaries.",
+        "semantic coherence": "Semantic coherence is an explicit dimension of the measurement methodology and its metric specifications.",
+        "entity resolution": "The paper addresses uncertain referent assignments and evidence-sensitive entity-resolution outcomes.",
+        "Merge Failure": "The full text uses Merge Failure as a DIO/ODI reconstruction outcome in its synthetic positive and negative case.",
+        "Semantic Fragmentation": "The work situates metric interpretation within DIO/ODI reconstruction-failure concerns, including semantic fragmentation.",
+        "Temporal Discontinuity": "The paper treats time-bounded claims and temporal continuity as relevant to identity reconstruction.",
+        "provenance": "Source, context, method version, parameters, and observation time are retained as part of an inspectable metric configuration."
+      }
+    },
+    "measurement-methodology-preprint-0-1-0-full-text": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Complete scholarly full-text manuscript for DIO Measurement Methodology 0.1.0, covering metric configurations, Cross-Metric Pattern Analysis, temporal validity, methodological limits, and provenance.",
+      "surface": {
+        "repository": "dan-beranek/dio-measurement-framework",
+        "page_key": "publication-0-1-0-full-text",
+        "paths": [
+          "publications/dio-measurement-framework/0.1.0/full-text/index.html"
+        ],
+        "urls": [
+          "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/"
+        ],
+        "locale_policy": "single canonical English versioned publication page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [
+          "knowledge graphs"
+        ],
+        "C2_work_positioning": [
+          "DIO Measurement Methodology",
+          "multi-metric methodology",
+          "metric configurations",
+          "Cross-Metric Pattern Analysis",
+          "measurement validity",
+          "temporal validity",
+          "methodological validation"
+        ],
+        "C3_reconstruction_mechanics": [
+          "observation domain",
+          "semantic coherence"
+        ],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [
+          "entity resolution",
+          "Merge Failure",
+          "Semantic Fragmentation",
+          "Temporal Discontinuity"
+        ],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "resolved_keywords": [
+        "Digital Identity Optimization",
+        "DIO",
+        "Ontology of Digital Identity",
+        "ODI",
+        "digital identity",
+        "identity reconstruction",
+        "knowledge graphs",
+        "DIO Measurement Methodology",
+        "multi-metric methodology",
+        "metric configurations",
+        "Cross-Metric Pattern Analysis",
+        "measurement validity",
+        "temporal validity",
+        "methodological validation",
+        "observation domain",
+        "semantic coherence",
+        "entity resolution",
+        "Merge Failure",
+        "Semantic Fragmentation",
+        "Temporal Discontinuity",
+        "provenance"
+      ],
+      "term_rationales": {
+        "knowledge graphs": "The publication explicitly studies digital entity representations across knowledge graphs; the term refers to identity representations, not arbitrary graph-shaped structures.",
+        "DIO Measurement Methodology": "Identifies the specific measurement methodology documented by this versioned page.",
+        "multi-metric methodology": "The work specifies complementary metrics and treats their configurations without collapsing them into a composite score.",
+        "metric configurations": "Metric configurations, including their elements, distributions, relations, and provenance, are the central object of observation.",
+        "Cross-Metric Pattern Analysis": "The publication defines a separate analytical layer for examining recurring and interacting configurations across metric outputs.",
+        "measurement validity": "The paper explicitly distinguishes metric values from what an observation can validly establish and outlines metric-specific validation work.",
+        "temporal validity": "The paper addresses claims with different periods of validity and the temporal conditions for comparing representations.",
+        "methodological validation": "The full text outlines a metric-specific validation agenda and distinguishes deterministic demonstrations from empirical validation.",
+        "observation domain": "The methodology specifies declared observation domains and their boundaries.",
+        "semantic coherence": "Semantic coherence is an explicit dimension of the measurement methodology and its metric specifications.",
+        "entity resolution": "The paper addresses uncertain referent assignments and evidence-sensitive entity-resolution outcomes.",
+        "Merge Failure": "The full text uses Merge Failure as a DIO/ODI reconstruction outcome in its synthetic positive and negative case.",
+        "Semantic Fragmentation": "The work situates metric interpretation within DIO/ODI reconstruction-failure concerns, including semantic fragmentation.",
+        "Temporal Discontinuity": "The paper treats time-bounded claims and temporal continuity as relevant to identity reconstruction.",
+        "provenance": "Source, context, method version, parameters, and observation time are retained as part of an inspectable metric configuration."
       }
     }
   }

@@ -16,9 +16,105 @@
     "mode": "separate_deposit",
     "scope": "pdf_only_full_text_preprint",
     "doi_scope": "preprint_publication",
-    "publication_trigger": "publishing the separate PDF-only Zenodo preprint deposit after draft review",
+    "publication_trigger": "published after draft review and explicit author approval",
     "independent_of_source_repository_release": true,
-    "enabled": false
+    "enabled": true,
+    "status": "published",
+    "publication_date": "2026-12-13",
+    "record_url": "https://zenodo.org/records/25141904",
+    "related_identifiers": [
+      {
+        "identifier": "10.1016/S0169-7552(98)00110-X",
+        "identifier_type": "DOI",
+        "relation": "cites",
+        "resource_type_general": "Text",
+        "role": "Bibliographic source listed in the published Zenodo preprint record."
+      },
+      {
+        "identifier": "10.1111/j.1745-3984.2001.tb01130.x",
+        "identifier_type": "DOI",
+        "relation": "cites",
+        "resource_type_general": "Text",
+        "role": "Bibliographic source listed in the published Zenodo preprint record."
+      },
+      {
+        "identifier": "10.14778/1920841.1920904",
+        "identifier_type": "DOI",
+        "relation": "cites",
+        "resource_type_general": "Text",
+        "role": "Bibliographic source listed in the published Zenodo preprint record."
+      },
+      {
+        "identifier": "10.1037/0003-066X.50.9.741",
+        "identifier_type": "DOI",
+        "relation": "cites",
+        "resource_type_general": "Text",
+        "role": "Bibliographic source listed in the published Zenodo preprint record."
+      },
+      {
+        "identifier": "https://ilpubs.stanford.edu:8090/422/",
+        "identifier_type": "URL",
+        "relation": "cites",
+        "resource_type_general": "Text",
+        "role": "Bibliographic source listed in the published Zenodo preprint record."
+      },
+      {
+        "identifier": "10.1002/j.1538-7305.1948.tb01338.x",
+        "identifier_type": "DOI",
+        "relation": "cites",
+        "resource_type_general": "Text",
+        "role": "Bibliographic source listed in the published Zenodo preprint record."
+      },
+      {
+        "identifier": "10.1038/sdata.2016.18",
+        "identifier_type": "DOI",
+        "relation": "cites",
+        "resource_type_general": "Text",
+        "role": "Bibliographic source listed in the published Zenodo preprint record."
+      },
+      {
+        "identifier": "10.18653/v1/N19-1100",
+        "identifier_type": "DOI",
+        "relation": "cites",
+        "resource_type_general": "Text",
+        "role": "Bibliographic source listed in the published Zenodo preprint record."
+      },
+      {
+        "identifier": "10.5281/zenodo.24085589",
+        "identifier_type": "DOI",
+        "relation": "isDerivedFrom",
+        "resource_type_general": "Software",
+        "role": "Conceptual and semantic foundation cited by the DIO-MF paper; relation already present in the published Zenodo record."
+      },
+      {
+        "identifier": "https://method.danielberanek.cz/",
+        "identifier_type": "URL",
+        "relation": "isDocumentedBy",
+        "resource_type_general": "Text",
+        "role": "Project homepage already present in the published Zenodo record."
+      },
+      {
+        "identifier": "https://github.com/dan-beranek/dio-measurement-framework",
+        "identifier_type": "URL",
+        "relation": "isSupplementedBy",
+        "resource_type_general": "Software",
+        "role": "Research-software source repository already present in the published Zenodo record; distinct from the PDF-only preprint."
+      },
+      {
+        "identifier": "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/",
+        "identifier_type": "URL",
+        "relation": "isIdenticalTo",
+        "resource_type_general": "Text",
+        "role": "First-party HTML representation of the same full-text manuscript used to render the PDF; same publication identity and version."
+      },
+      {
+        "identifier": "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/",
+        "identifier_type": "URL",
+        "relation": "isSupplementedBy",
+        "resource_type_general": "Text",
+        "role": "First-party structured overview generated from canonical JSON; complementary navigable view of the same publication version."
+      }
+    ]
   },
   "contents": [
     "structured-overview-html",
@@ -32,8 +128,9 @@
     "optional: DIO-MF-v0.1.0-Full-Text.tex"
   ],
   "doi": {
-    "version": null,
-    "concept": null
+    "version": "10.5281/zenodo.25141904",
+    "concept": null,
+    "version_url": "https://doi.org/10.5281/zenodo.25141904"
   },
   "source_repository_archive": {
     "provider": "Zenodo GitHub integration",
