@@ -64,5 +64,16 @@
     "editorial_revision": 10,
     "pdf_artifact": "DIO-MF-v0.1.0-Full-Text.pdf",
     "latex_artifact": "DIO-MF-v0.1.0-Full-Text.tex"
+  },
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "identifier": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "applies_to": "scholarly_preprint_and_full_text_representations",
+    "excludes": [
+      "software_source_code",
+      "build_tooling",
+      "repository_as_a_whole"
+    ]
   }
 }
