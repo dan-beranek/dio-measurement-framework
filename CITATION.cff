@@ -5,6 +5,6 @@ authors:
   - family-names: "Beránek"
     given-names: "Daniel"
     orcid: "https://orcid.org/0009-0004-0050-0264"
-version: 0.1.0
+version: 0.2.0
 repository-code: "https://github.com/dan-beranek/dio-measurement-framework"
 url: "https://github.com/dan-beranek/dio-measurement-framework"
