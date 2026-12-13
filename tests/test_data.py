@@ -16,6 +16,13 @@ class CanonicalDataTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_czech_localization_covers_all_metrics_and_preserves_canonical_contracts(self):
+        framework, metrics, methods, references, publication, publication_records, publication_registry = build_script.load_and_validate()
+        locale_specs = json.loads((ROOT / "locales" / "cs" / "metric-specifications.json").read_text(encoding="utf-8"))
+        self.assertEqual({item["id"] for item in locale_specs["metrics"]}, {item["id"] for item in metrics})
+        self.assertEqual(len(locale_specs["metrics"]), len(metrics))
+        self.assertEqual(locale_specs["coverage_scope"], "full-specification-12-of-12")
+
     def test_twelve_individual_metric_records(self):
         self.assertEqual(len(list((ROOT / "data" / "metrics").glob("*.json"))), 12)
 
