@@ -214,7 +214,7 @@ Validátory mohou kontrolovat shodu se schématem, vazbu na balíček důkazů, 
 
 **CI pipeline repozitáře nevolá žádného poskytovatele AI.** Pipeline autonomně nepublikuje obsah, neschvaluje práva, nevytváří GitHub Release, neukládá materiály do Zenodo ani nepřiděluje DOI.
 
-Viz [`docs/ai-editorial-pipeline.md`](docs/ai-editorial-pipeline.md) a [redakční schémata](schemas/).
+Viz [český překlad dokumentace AI redakční pipeline](docs/localization/ai-editorial-pipeline.cs.md) a [redakční schémata](schemas/). Původní anglický dokument: [`docs/ai-editorial-pipeline.md`](docs/ai-editorial-pipeline.md).
 
 ## 7. Publikační model
 
