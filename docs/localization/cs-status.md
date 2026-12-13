@@ -3,7 +3,7 @@
 **Pracovní větev:** `localization/czech-edition`  
 **Výchozí větev:** `main`  
 **Kontrola:** 13. 12. 2026, 13:17 CET  
-**Stav:** rozpracováno; český web není implementován ani ověřen.
+**Stav:** rozpracováno; český web není implementován ani ověřen. Katalog metod je nyní kompletně lokalizován.
 
 ## Aktuální pokrytí
 
@@ -12,7 +12,7 @@
 | Lokalizační architektura | návrh hotov, implementace čeká | `docs/localization/cs-architecture.md`; napojit generátor `scripts/build.py` a vytvořit skutečné routy `/cs/`. |
 | Glosář | pracovní verze hotova | `docs/localization/cs-glossary.md`; doplňovat při překladu katalogů a paperu. |
 | Framework / úvodní texty | překladová data připravena | `locales/cs/framework.json`; zatím nejsou vykreslována na webu. |
-| Metody (12) | základní překladová data připravena | `locales/cs/methods.json`; ověřit úplnost vůči kanonickému `data/methods.json` a napojit renderer. |
+| Metody (12) | katalogový překlad hotov | `locales/cs/methods.json` obsahuje všech 12 kanonických ID, české názvy, kategorie, popisy a interpretační upozornění; vzorce a vazby na metriky jsou převzaty beze změny z kanonického zdroje. Renderer stále není napojen. |
 | Metriky (12) | částečně přeloženy | `locales/cs/metrics.json` obsahuje české názvy, oblasti, souhrny, popisy jevů a výzkumné otázky všech 12 ID. Nejde o úplný překlad specifikací: chybí zejména legendy, vstupy, výpočty, výstupy, interpretační omezení, kontext a otevřené otázky. |
 | CMPA a demonstrace | nepřeloženo | Přeložit dokumentaci, popisky a interpretační texty; syntetické příklady jasně označit. |
 | README a dokumentace | částečně | `README.cs.md` je český přehled, nikoli úplný překlad README a dokumentace. |
@@ -46,5 +46,12 @@ Porovnání `main...localization/czech-edition` při kontrole ukázalo větev 9 
 4. Doplnit jazykové metadata, sitemap a testy skutečně vygenerovaného HTML.
 5. Přeložit celý paper Revision 10; teprve poté sestavit a zkontrolovat pracovní české PDF/LaTeX.
 6. Provést finální QA a otevřít PR pouze tehdy, pokud všechny deklarované výstupy a testy odpovídají skutečnému pokrytí.
+
+## Aktualizace po kontrole 13. 12. 2026, 13:xx CET
+
+- Dokončen český katalog všech 12 metod v `locales/cs/methods.json` (commit `0eea959`).
+- Stabilní ID, vzorce a vazby `used_by` byly převzaty z kanonického `data/methods.json`; nebyly překládány ani upravovány.
+- Ověřena shoda počtu a množiny ID: 12/12.
+- Tato kontrola je kontrolou obsahové shody a JSON parsování při práci; automatické CI pro tento commit zatím není doloženo.
 
 **Výslovně nedokončeno:** úplný překlad metrických specifikací, CMPA a demonstrací, český web a navigace, jazykové SEO, úplný paper a PDF/LaTeX. Česká edice proto není připravena k publikaci ani k nasazení.
