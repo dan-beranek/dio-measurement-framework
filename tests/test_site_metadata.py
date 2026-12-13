@@ -106,7 +106,7 @@ class SiteMetadataTests(unittest.TestCase):
                 self.assertIn('data-dio-odi-keyword-surface="true"', page, path)
         keyword_metadata = build.load_keyword_surface_profiles(self.config)["manifest"]
         self.assertEqual(len(keyword_metadata["artifacts"]), 18)
-        self.assertEqual(keyword_metadata["keyword_registry"]["registry_version"], "2.12.0")
+        self.assertEqual(keyword_metadata["keyword_registry"]["registry_version"], "2.13.3")
         self.assertEqual(keyword_metadata["keyword_registry"]["source_sha256"], "8f2579405462281f9a1f1dc24e2d703720e7b65a1e046af9f94fc5d4ec28bf2e")
         self.assertEqual(keyword_metadata["artifacts"][0]["keywords"][:6], [
             "Digital Identity Optimization", "DIO", "Ontology of Digital Identity",
