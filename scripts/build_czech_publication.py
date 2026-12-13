@@ -313,6 +313,12 @@ def main() -> int:
     methods = read_json(ROOT / "locales/cs/methods.json")["methods"]
     publication = read_json(ROOT / "data/publication.json")
     markdown = (ROOT / "publications/DIO-MF-Preprint-Draft-0.1.0-Revision-10.cs.md").read_text(encoding="utf-8")
+    build_dir = ROOT / "build"
+    build_dir.mkdir(parents=True, exist_ok=True)
+    (build_dir / "cs-full-text-source.md").write_text(markdown, encoding="utf-8")
+    (build_dir / "cs-full-text.md").write_text(
+        normalize_full_text_markdown(markdown), encoding="utf-8"
+    )
     site_config = load_site_config()
     pages = render_czech_publication_site(
         framework, metrics, methods, publication, markdown, site_config
