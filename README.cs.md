@@ -180,6 +180,9 @@ python -m unittest discover -s tests -v
 
 # Generování rukopisu, exportů katalogů, náhledů a webu.
 python scripts/build.py
+
+# Vygenerování českých publikačních rout po hlavním buildu.
+python scripts/build_czech_publication.py
 ```
 
 Hlavní build zapisuje generované artefakty do adresáře `build/`. Jde o dočasný adresář, který lze znovu vytvořit z kanonických zdrojů.
@@ -235,7 +238,7 @@ Autoritativní stav je uveden v souborech [`data/publication.json`](data/publica
 
 ### Volitelný export PDF
 
-Manuální workflow GitHub Actions **Build DIO-MF full-text PDF and LaTeX** generuje soubory `DIO-MF-v0.1.0-Full-Text.pdf` a `DIO-MF-v0.1.0-Full-Text.tex` ze souboru `build/full-text.md`, tedy ze stejného prezentačně připraveného vstupu Markdown, který se používá pro HTML úplného textu. Přesný redakční zdroj i připravený Markdown jsou součástí artefaktu. Výstup je kontrolovatelný build artefakt, nikoli automaticky publikovaný soubor ke stažení nebo deposit v Zenodo.
+Manuální workflow GitHub Actions **Build DIO-MF full-text PDF and LaTeX** generuje soubory `DIO-MF-v0.1.0-Full-Text.pdf` a `DIO-MF-v0.1.0-Full-Text.tex` ze souboru `build/full-text.md`, tedy ze stejného prezentačně připraveného vstupu Markdown, který se používá pro HTML úplného textu. Přesný redakční zdroj i připravený Markdown jsou součástí artefaktu. Stejné workflow vytváří také český export `DIO-MF-v0.1.0-Czech-Full-Text.pdf` a `DIO-MF-v0.1.0-Czech-Full-Text.tex` z českého rukopisu Revision 10. Obě jazykové varianty jsou kontrolovatelné build artefakty, nikoli automaticky publikované soubory ke stažení nebo deposit v Zenodo.
 
 Úplný publikační a DOI postup popisuje [`docs/publishing.md`](docs/publishing.md).
 
