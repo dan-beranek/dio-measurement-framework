@@ -51,7 +51,7 @@ DIO-MF není univerzální skóre identity, žebříček, škála vyspělosti an
 
 Pozorování mají zachovávat rozsah, zdroje, kontext, čas, verze metod, parametry a omezení. Srovnání vyžaduje kompatibilní podmínky; rozdíly ve zdrojích, vzorkování, jazyce, modelu nebo čase musí zůstat viditelné.
 
-## Stav české lokalizace
+Český úplný text lze sestavit do HTML druhým krokem buildu. Samostatný PDF a LaTeX export vytváří workflow `.github/workflows/build-preprint.yml` jako GitHub Actions artefakt; soubory se automaticky necommitují ani nenasazují.\n\n## Stav české lokalizace
 
 Tento soubor je pracovní český přehled repozitáře, nikoli náhrada úplného překladu README ani důkaz, že je lokalizován celý web. Stav jednotlivých částí a jejich pokrytí eviduje [lokalizační stav](docs/localization/cs-status.md). Preferovanou terminologii stanovuje [český glosář](docs/localization/cs-glossary.md).
 
