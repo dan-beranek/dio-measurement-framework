@@ -2,7 +2,7 @@
 
 **Pracovní větev:** `localization/czech-edition`  
 **Výchozí větev:** `main`  
-**Kontrola:** 13. 12. 2026, 13:17 CET  
+**Kontrola:** 13. 12. 2026  
 **Stav:** rozpracováno; český web není implementován ani ověřen. Katalog metod je nyní kompletně lokalizován.
 
 ## Aktuální pokrytí
@@ -36,7 +36,7 @@
 
 ## Kontrola větve
 
-Porovnání `main...localization/czech-edition` při kontrole ukázalo větev 9 commitů napřed a 0 commitů pozadu. Základní CI záznam `49079956021` skončil úspěšně; jeho job `validate-build` dokončil všechny kroky včetně validace JSON, Rights Review, unit testů, CMPA demonstrací, publikačních výstupů a kontroly rovnic. Tyto výsledky nejsou důkazem české lokalizační úplnosti.
+Aktuální porovnání `main...localization/czech-edition` ukazuje větev 18 commitů napřed a 0 commitů pozadu. Základní CI záznam `49079956021` skončil úspěšně; jeho job `validate-build` dokončil všechny kroky včetně validace JSON, Rights Review, unit testů, CMPA demonstrací, publikačních výstupů a kontroly rovnic. Tyto výsledky nejsou důkazem české lokalizační úplnosti.
 
 ## Další nutné kroky
 
@@ -71,3 +71,10 @@ Porovnání `main...localization/czech-edition` při kontrole ukázalo větev 9 
 - Strojové hodnoty `id`, `slug`, `status`, `order`, `layers`, `methods` a `related_metrics` zůstaly zachovány; LaTeX rovnic je totožný s kanonickým zdrojem.
 - Automatická kontrola JSON parsování a shody klíčů, LaTeX, vrstev a metod proběhla pro obě položky. Nejde o běh CI ani o empirickou validaci metrik.
 - Pokrytí úplnými specifikacemi: 2 z 12. Souhrnný katalog zůstává 12 z 12.
+
+
+## Stav po poslední iteraci
+
+- Větev `localization/czech-edition` je 18 commitů napřed a 0 pozadu vůči `main`.
+- Pro poslední commit `b3c2a07774b48e24e99320f6e9b035f156a47894` nebyl přes GitHub Actions dohledán žádný push workflow run. Úspěšný historický CI běh se proto nepovažuje za ověření aktuálních změn.
+- PR nebyl otevřen; nic nebylo sloučeno ani nasazeno.
