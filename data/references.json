@@ -1,13 +1,103 @@
 [
   {
+    "id": "brin-page-1998",
+    "title": "The anatomy of a large-scale hypertextual Web search engine",
+    "authors": [
+      "Brin, Sergey",
+      "Page, Lawrence"
+    ],
+    "year": 1998,
+    "doi": "10.1016/S0169-7552(98)00110-X",
+    "url": "https://doi.org/10.1016/S0169-7552(98)00110-X"
+  },
+  {
+    "id": "kane-2001",
+    "title": "Current concerns in validity theory",
+    "authors": [
+      "Kane, Michael T."
+    ],
+    "year": 2001,
+    "doi": "10.1111/j.1745-3984.2001.tb01130.x",
+    "url": "https://doi.org/10.1111/j.1745-3984.2001.tb01130.x"
+  },
+  {
+    "id": "kopcke-thor-rahm-2010",
+    "title": "Evaluation of entity resolution approaches on real-world match problems",
+    "authors": [
+      "Köpcke, Hanna",
+      "Thor, Andreas",
+      "Rahm, Erhard"
+    ],
+    "year": 2010,
+    "doi": "10.14778/1920841.1920904",
+    "url": "https://doi.org/10.14778/1920841.1920904"
+  },
+  {
+    "id": "messick-1995",
+    "title": "Validity of psychological assessment: Validation of inferences from persons' responses and performances as scientific inquiry into score meaning",
+    "authors": [
+      "Messick, Samuel"
+    ],
+    "year": 1995,
+    "doi": "10.1037/0003-066X.50.9.741",
+    "url": "https://doi.org/10.1037/0003-066X.50.9.741"
+  },
+  {
+    "id": "page-et-al-1999",
+    "title": "The PageRank citation ranking: Bringing order to the Web",
+    "authors": [
+      "Page, Lawrence",
+      "Brin, Sergey",
+      "Motwani, Rajeev",
+      "Winograd, Terry"
+    ],
+    "year": 1999,
+    "url": "https://ilpubs.stanford.edu:8090/422/"
+  },
+  {
+    "id": "shannon-1948",
+    "title": "A mathematical theory of communication",
+    "authors": [
+      "Shannon, Claude E."
+    ],
+    "year": 1948,
+    "doi": "10.1002/j.1538-7305.1948.tb01338.x",
+    "url": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x"
+  },
+  {
+    "id": "wilkinson-et-al-2016",
+    "title": "The FAIR Guiding Principles for scientific data management and stewardship",
+    "authors": [
+      "Wilkinson, Mark D.",
+      "Dumontier, Michel",
+      "Aalbersberg, IJsbrand Jan"
+    ],
+    "year": 2016,
+    "doi": "10.1038/sdata.2016.18",
+    "url": "https://doi.org/10.1038/sdata.2016.18"
+  },
+  {
+    "id": "zhelezniak-et-al-2019",
+    "title": "Correlation coefficients and semantic textual similarity",
+    "authors": [
+      "Zhelezniak, Vitaly",
+      "Savkov, Aleksandar",
+      "Shen, Andrew",
+      "Hammerla, Nils"
+    ],
+    "year": 2019,
+    "doi": "10.18653/v1/N19-1100",
+    "url": "https://doi.org/10.18653/v1/N19-1100"
+  },
+  {
     "id": "dio-odi-reference-model",
     "title": "DIO/ODI Reference Model",
     "authors": [
-      "Daniel Beránek"
+      "Beránek, Daniel"
     ],
     "year": 2026,
     "doi": "10.5281/zenodo.24085589",
-    "url": "https://github.com/dan-beranek/dio-odi-reference-model",
+    "url": "https://doi.org/10.5281/zenodo.24085589",
     "note": "Conceptual and semantic foundation within the DIO/ODI research corpus."
   }
 ]
