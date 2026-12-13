@@ -92,6 +92,17 @@ jobs:
           grep -q 'Version and reproducibility note' build/site/publications/dio-measurement-framework/0.1.0/full-text/index.html
           grep -q '/publications/dio-measurement-framework/0.1.0/full-text/' build/site/sitemap.xml
           grep -qi 'full-text manuscript' build/site/llms.txt
+          test -s build/site/cs/index.html
+          test -s build/site/cs/metrics/index.html
+          test -s build/site/cs/methods/index.html
+          test -s build/site/cs/metrics/semantic-coherence-index/index.html
+          test -s build/site/cs/data/metric-specifications.json
+          test -s build/site/cs/llms.txt
+          grep -q '<html lang="cs">' build/site/cs/index.html
+          grep -q 'hreflang="en"' build/site/cs/metrics/index.html
+          grep -q 'hreflang="cs"' build/site/metrics/index.html
+          grep -q 'Metrická hodnota je agregovaný popis.' build/site/cs/index.html
+          grep -q '/cs/metrics/semantic-coherence-index/' build/site/sitemap.xml
       - uses: actions/upload-artifact@v4
         with:
           name: dio-mf-generated-outputs
