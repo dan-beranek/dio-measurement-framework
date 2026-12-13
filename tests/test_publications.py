@@ -90,6 +90,35 @@ class WebPublicationTests(unittest.TestCase):
             self.primary["archive"]["publication_date"],
             "2026-12-13",
         )
+        related = {
+            (item["identifier"], item["relation"], item["resource_type_general"])
+            for item in self.primary["archive"]["related_identifiers"]
+        }
+        self.assertEqual(
+            related,
+            {
+                (
+                    "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/",
+                    "IsIdenticalTo",
+                    "Text",
+                ),
+                (
+                    "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/",
+                    "IsSupplementedBy",
+                    "Text",
+                ),
+                (
+                    "https://github.com/dan-beranek/dio-measurement-framework",
+                    "IsSupplementedBy",
+                    "Software",
+                ),
+                (
+                    "10.5281/zenodo.24085589",
+                    "References",
+                    "Software",
+                ),
+            },
+        )
         self.assertFalse(self.primary["source_repository_archive"]["enabled"])
         codemeta = json.loads((ROOT / "codemeta.json").read_text(encoding="utf-8"))
         self.assertEqual(
