@@ -3,7 +3,7 @@
 **Pracovní větev:** `localization/czech-edition`  
 **Výchozí větev:** `main`  
 **Kontrola:** 13. 12. 2026  
-**Stav:** český zdrojový web a publikační routy jsou implementovány a ověřovány v CI; nasazení záměrně neproběhlo.
+**Stav:** český zdrojový web, úplný publikační text a PDF/LaTeX export jsou implementovány a ověřeny v CI; nasazení záměrně neproběhlo.
 
 ## Pokrytí
 
@@ -16,12 +16,12 @@
 | Český web | 18 HTML rout | Přehled, katalog metrik, 12 detailů metrik, metody, rozcestník publikací, strukturovaný přehled a úplný text. |
 | Publikační metadata | hotovo pro českou variantu 0.1.0 | Tři české publikační routy odpovídají anglickému záznamu 0.1.0; nejde o novou verzi ani nové DOI. |
 | Paper Revision 10 | úplný český zdrojový překlad | `publications/DIO-MF-Preprint-Draft-0.1.0-Revision-10.cs.md`; všech 11 číslovaných kapitol, abstrakt, literatura, příloha a poznámka k verzi. |
-| Rovnice a odkazy | strukturálně ověřeno | 12 kanonických rovnic porovnáno s JSON specifikacemi; 9 DOI zachováno; počet tabulek a blokových rovnic odpovídá originálu. |
+| Rovnice a odkazy | ověřeno | Všech 12 kanonických rovnic porovnáno s JSON specifikacemi; 9 DOI zachováno; počet tabulek a blokových rovnic odpovídá originálu. |
+| České PDF a LaTeX | <badge color="success">CI ověřeno</badge> | XeLaTeX vytvořil české PDF i samostatný `.tex`; kontrola ověřila české metadata, fonty, diakritiku, front matter, obsah a přítomnost metrik. Artefakt: [workflow 49114293113](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49114293113). |
 | CMPA a demonstrace | částečně | Český překlad README demonstrace CMPA 1.0.3 existuje v `docs/localization/cmpa-case-002-v1.0.3.cs.md`; celý protokol CMPA je přeložen v paperu. Obecná dokumentace CMPA a další demonstrace čekají na překlad. |
 | README a dokumentace | částečně | `README.cs.md` je český přehled, nikoli úplný překlad README. Přeloženy jsou publikační workflow a kontrola práv. Další dokumentace čeká na překlad. |
 | Jazykové SEO | hotovo pro generované routy | `lang=cs`, self-canonical, obousměrné `hreflang`, `inLanguage=cs`, sitemap s jazykovými alternativami a české `llms.txt` / `llms-full.txt`. |
 | ARD, ai-catalog, CodeMeta a úplná metadata | čeká na review | Strojové identifikátory a význam se nemění; samostatná kontrola jazykových metadat ještě není dokončena. |
-| České PDF/LaTeX | nedokončeno | Zatím nebyl vytvořen ani ověřen český PDF export. Vyžaduje samostatnou kontrolu fontů, diakritiky, sazby a rovnic. |
 
 ## Publikační routy
 
@@ -29,14 +29,24 @@
 - `/cs/publications/dio-measurement-framework/0.1.0/` – strukturovaný přehled;
 - `/cs/publications/dio-measurement-framework/0.1.0/full-text/` – úplný český text rukopisu.
 
-Renderer je v `scripts/build_czech_publication.py`. Standardní build je dvoukrokový:
+Renderer je v `scripts/build_czech_publication.py`. Standardní webový build je dvoukrokový:
 
 ```sh
 python scripts/build.py
 python scripts/build_czech_publication.py
 ```
 
-Oba kroky jsou zapojeny do CI a do workflow GitHub Pages. Publikační jazyková varianta zachovává verzi 0.1.0, původní DOI, identifikátory a kanonický anglický záznam.
+Druhý krok doplní tři české publikační routy, navigaci, jazykové alternativy v anglických publikačních stránkách, českou sitemap a odkazy v českých `llms.txt` / `llms-full.txt`. Zároveň připraví `build/cs-full-text.md` a jeho zdroj pro PDF/LaTeX export.
+
+## PDF a LaTeX
+
+Workflow `.github/workflows/build-preprint.yml` nyní sestavuje vedle anglického exportu také:
+
+- `DIO-MF-v0.1.0-Czech-Full-Text.pdf`;
+- `DIO-MF-v0.1.0-Czech-Full-Text.tex`;
+- připravený český zdroj `cs-full-text-source.md` a normalizovaný `cs-full-text.md`.
+
+Český export používá `lang=cs`, `pdflang={cs}`, Libertinus fonty, český front-matter filtr a české PDF metadata. Kontrola ověřuje jazyk úvodní strany, obsah, začátek textu, font, metadata, identifikátory metrik a poznámku o reprodukovatelnosti. Artefakt je uložen v [GitHub Actions běhu 49114293113](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49114293113). PDF ani LaTeX nejsou commitnuté do repozitáře ani nasazené na web.
 
 ## Metodologická a překladová omezení
 
@@ -49,17 +59,17 @@ Oba kroky jsou zapojeny do CI a do workflow GitHub Pages. Publikační jazyková
 
 ## CI a větev
 
-Poslední plně úspěšný CI běh pro obsah českého paperu a publikační renderer: [49113568841](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49113568841). Ověřil unit testy, generování českých publikačních rout, zachování kanonických rovnic a DOI, CMPA demonstraci, exportní kontroly a frontend build.
+- [CI běh 49114293203](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49114293203) – úspěšný; ověřil JSON, lokalizační kontrakty, unit testy, generování českých rout, sitemap, discovery výstupy a frontend build.
+- [PDF/LaTeX běh 49114293113](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49114293113) – úspěšný; anglický i český PDF/LaTeX export prošly kontrolami a artefakt byl nahrán.
 
-Větev `localization/czech-edition` je při posledním porovnání **75 commitů napřed a 0 pozadu** vůči `main`. PR není otevřen.
+Větev `localization/czech-edition` byla při posledním porovnání **88 commitů napřed a 0 pozadu** vůči `main`. PR není otevřen.
 
 ## Co zůstává
 
 1. Dokončit překlad dalších dokumentů, plného README a AI editorial pipeline.
 2. Přeložit obecnou dokumentaci CMPA a další verze demonstrací.
 3. Provést úplné review ARD, ai-catalog, JSON-LD, CodeMeta a dalších strojových metadat.
-4. Rozhodnout, zda je pro českou verzi potřeba PDF/LaTeX; pokud ano, vytvořit pracovní export a provést typografické QA.
-5. Provést závěrečné jazykové a odborné review celého českého webu a paperu před případným PR.
+4. Provést závěrečné jazykové a odborné review celého českého webu a paperu před případným PR.
 
 ## Publikační a provozní stav
 
