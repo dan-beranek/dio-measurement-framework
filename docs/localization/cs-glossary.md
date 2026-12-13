@@ -33,6 +33,19 @@ Tento glosář je závazným pracovním slovníkem české lokalizace. Anglické
 | longitudinal analysis | longitudinální analýza |  |
 | sensitivity analysis | analýza citlivosti | Název metody lze ponechat i v anglickém katalogu. |
 | nearest-neighbor search | vyhledávání nejbližších sousedů | HNSW zůstává beze změny. |
+| referent | referent | Entita reálného světa, na niž se reprezentace vztahuje; neztotožňovat s reprezentací. |
+| assignment hypothesis | hypotéza přiřazení | Tvrzení, že konkrétní reprezentace odkazuje na konkrétní referent; může zůstat kandidátní nebo sporné. |
+| assignment validity | platnost přiřazení | Časová platnost mapování reprezentace na referent; není totožná s platností tvrzení. |
+| claim / assertion | tvrzení | Konkrétní tvrzení obsažené v reprezentaci, včetně vlastního intervalu platnosti. |
+| claim validity interval | interval platnosti tvrzení | Období, v němž má podle tvrzení daná skutečnost platit. |
+| source lineage | linie původu zdroje | Vztahy odvození mezi kopiemi, zrcadly, syndikovanými nebo jinak závislými zdroji. |
+| evidence reference | reference na důkaz | Strojově identifikovatelný odkaz na zdrojový nebo posuzovací důkaz. |
+| fixture | testovací případ (fixture) | Pevně definovaná vstupní data pro reprodukovatelný test nebo demonstraci. |
+| adjudication | odborné posouzení / adjudikace | Explicitní rozhodnutí o relevanci, přiřazení nebo stavu tvrzení; zachovat původ a důvody. |
+| asset group | skupina assetů | Soubory seskupené podle původu, právního základu a zamýšleného použití. |
+| rights profile | profil práv | Záznam právního základu, omezení, důkazů a publikačních oprávnění skupiny assetů. |
+| publication scope | publikační rozsah | Konkrétní cíl a způsob distribuce, pro který je oprávnění posuzováno. |
+| no license asserted | bez deklarované licence | Absence licence není volným oprávněním k užití nebo redistribuci. |
 
 ## Závazné interpretační formulace
 
