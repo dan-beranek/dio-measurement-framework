@@ -30,6 +30,71 @@ def read_json(path: Path):
     with path.open("r", encoding="utf-8") as handle:
         return json.load(handle)
 
+def validate_czech_locales(framework, metrics, methods):
+    """Validate Czech translation coverage without mutating canonical records."""
+    locale_framework = read_json(ROOT / "locales" / "cs" / "framework.json")
+    locale_metrics = read_json(ROOT / "locales" / "cs" / "metrics.json")
+    locale_methods = read_json(ROOT / "locales" / "cs" / "methods.json")
+    locale_specs = read_json(ROOT / "locales" / "cs" / "metric-specifications.json")
+
+    for label, payload in (
+        ("framework", locale_framework),
+        ("metrics", locale_metrics),
+        ("methods", locale_methods),
+        ("metric specifications", locale_specs),
+    ):
+        if payload.get("schema_version") != "1.0.0" or payload.get("locale") != "cs":
+            raise ValueError(f"Invalid Czech localization metadata in {label}.")
+
+    expected_metric_ids = {item["id"] for item in metrics}
+    expected_method_ids = {item["id"] for item in methods}
+    catalog_ids = {item["id"] for item in locale_metrics.get("metrics", [])}
+    spec_records = locale_specs.get("metrics", [])
+    spec_ids = {item.get("id") for item in spec_records}
+    method_records = locale_methods.get("methods", [])
+    method_ids = {item.get("id") for item in method_records}
+
+    if catalog_ids != expected_metric_ids:
+        raise ValueError("Czech metric catalogue does not cover the canonical metric IDs exactly.")
+    if spec_ids != expected_metric_ids or len(spec_records) != len(expected_metric_ids):
+        raise ValueError("Czech metric specifications do not cover the canonical metric IDs exactly.")
+    if method_ids != expected_method_ids or len(method_records) != len(expected_method_ids):
+        raise ValueError("Czech methods catalogue does not cover the canonical method IDs exactly.")
+
+    if locale_framework.get("title") != "Metodika měření DIO":
+        raise ValueError("Czech framework title is missing.")
+    if not locale_framework.get("abstract") or not locale_framework.get("principle"):
+        raise ValueError("Czech framework abstract or methodological principle is missing.")
+
+    for canonical in metrics:
+        localized = next(item for item in spec_records if item["id"] == canonical["id"])
+        if set(localized) != set(canonical):
+            raise ValueError(f"Czech metric {canonical['id']} has a different field contract.")
+        for key in ("id", "slug", "status", "order", "layers", "methods", "related_metrics"):
+            if localized[key] != canonical[key]:
+                raise ValueError(f"Czech metric {canonical['id']} changes canonical field {key}.")
+        if set(localized["equation"]) != set(canonical["equation"]):
+            raise ValueError(f"Czech metric {canonical['id']} changes the equation field contract.")
+        for key in ("type", "latex"):
+            if localized["equation"][key] != canonical["equation"][key]:
+                raise ValueError(f"Czech metric {canonical['id']} changes equation {key}.")
+        canonical_symbols = [item["symbol"] for item in canonical["equation"]["legend"]]
+        localized_symbols = [item["symbol"] for item in localized["equation"]["legend"]]
+        if localized_symbols != canonical_symbols:
+            raise ValueError(f"Czech metric {canonical['id']} changes equation legend symbols.")
+        for key in ("name", "area", "summary", "phenomenon", "context"):
+            if not str(localized.get(key, "")).strip():
+                raise ValueError(f"Czech metric {canonical['id']} has an empty {key} translation.")
+
+    for canonical in methods:
+        localized = next(item for item in method_records if item["id"] == canonical["id"])
+        for key in ("id", "formula", "used_by"):
+            if localized.get(key) != canonical.get(key):
+                raise ValueError(f"Czech method {canonical['id']} changes canonical field {key}.")
+        for key in ("name", "description", "category"):
+            if not str(localized.get(key, "")).strip():
+                raise ValueError(f"Czech method {canonical['id']} has an empty {key} translation.")
+
 def load_site_config():
     config = read_json(ROOT / "site" / "site.json")
     if config.get("site_id") != "measurement-framework":
@@ -216,6 +281,7 @@ def load_and_validate():
     framework = read_json(DATA / "framework.json")
     metrics = [read_json(path) for path in sorted((DATA / "metrics").glob("*.json"))]
     methods = read_json(DATA / "methods.json")["methods"]
+    validate_czech_locales(framework, metrics, methods)
     references = read_json(DATA / "references.json")
     publication_registry = read_json(DATA / "publications.json")
     names = ("framework", "metric", "method", "references", "publication", "publications")
