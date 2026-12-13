@@ -14,9 +14,9 @@
   "archive": {
     "provider": "Zenodo",
     "mode": "separate_deposit",
-    "scope": "web_preprint_and_optional_pdf_supplementary_materials",
+    "scope": "pdf_only_full_text_preprint",
     "doi_scope": "preprint_publication",
-    "publication_trigger": "publishing the separate Zenodo deposit",
+    "publication_trigger": "publishing the separate PDF-only Zenodo preprint deposit after draft review",
     "independent_of_source_repository_release": true,
     "enabled": false
   },

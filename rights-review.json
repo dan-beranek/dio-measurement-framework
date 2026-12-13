@@ -298,19 +298,16 @@
     },
     {
       "id": "zenodo-preprint",
-      "description": "Preprint PDF and its supplementary deposit files",
+      "description": "PDF-only Zenodo preprint deposit containing exactly the DIO-MF 0.1.0 full-text PDF. The deposit excludes the software source repository, build tooling, website views, source files, and supplementary files.",
       "required_assets": [
-        "framework-specification",
-        "documentation-and-research-text",
-        "publication-metadata",
         "scholarly-publication-text"
       ],
-      "status": "pending",
-      "reviewed_by": null,
-      "reviewed_at": null,
-      "decision_note": "Pending separate approval of the Zenodo deposit package and its exact file-level scope. The scholarly publication text is licensed CC BY 4.0; this does not approve or publish a deposit.",
+      "status": "approved",
+      "reviewed_by": "Daniel Beránek",
+      "reviewed_at": "2026-12-13T04:15:26+01:00",
+      "decision_note": "Approved for exactly one deposited file: DIO-MF-v0.1.0-Full-Text.pdf, generated from publications/DIO-MF-Preprint-Draft-0.1.0-Revision-10.md. The deposit is an open-access preprint under CC BY 4.0. No LaTeX source, Markdown source, JSON specifications, schemas, website bundle, software source, build tooling, repository snapshot, or other supplementary files are included. The software-and-build-system and preprint-build-tooling profiles remain no-license-asserted; this approval does not grant any software reuse license. The author authorized the PDF-only scope and publication using CC BY 4.0 on 2026-12-13.",
       "approved_content_digest": null,
-      "approved_scope_digest": null
+      "approved_scope_digest": "e448cc6a21a099cb5769a5c2f63dcbc30a228d0ce786694bc72608e85bb770ae"
     }
   ],
   "review_model": "rights-profile-v2"

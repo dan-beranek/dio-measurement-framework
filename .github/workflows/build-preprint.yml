@@ -5,22 +5,38 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      source_ref:
+        description: "DIO-MF source commit, branch, or tag to build"
+        required: false
+        type: string
 permissions:
   contents: read
 jobs:
   build-full-text:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: dio-mf
     steps:
       - uses: actions/checkout@v4
+        with:
+          repository: dan-beranek/dio-measurement-framework
+          ref: ${{ inputs.source_ref || github.sha }}
+          path: dio-mf
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
+          cache-dependency-path: dio-mf/requirements.txt
       - name: Install JSON build dependencies
         run: python -m pip install -r requirements.txt
       - name: Generate publication sources
         run: python scripts/build.py
+      - name: Require approved Zenodo preprint rights scope
+        run: python scripts/check_rights_review.py --target zenodo-preprint --require-approved
       - name: Install Pandoc and XeLaTeX
         run: >-
           sudo apt-get install -y --no-install-recommends pandoc texlive-xetex
@@ -145,11 +161,11 @@ jobs:
         with:
           name: dio-mf-full-text-v0.1.0
           path: |
-            build/DIO-MF-v0.1.0-Full-Text.pdf
-            build/DIO-MF-v0.1.0-Full-Text.tex
-            build/full-text-source.md
-            build/full-text.md
-            build/metrics.json
-            build/methods.json
-            build/references.json
+            dio-mf/build/DIO-MF-v0.1.0-Full-Text.pdf
+            dio-mf/build/DIO-MF-v0.1.0-Full-Text.tex
+            dio-mf/build/full-text-source.md
+            dio-mf/build/full-text.md
+            dio-mf/build/metrics.json
+            dio-mf/build/methods.json
+            dio-mf/build/references.json
           if-no-files-found: error
