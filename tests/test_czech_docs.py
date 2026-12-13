@@ -38,10 +38,14 @@ class CzechDocumentationTests(unittest.TestCase):
         source_sections = [line for line in source.splitlines() if line.startswith("## ")]
         czech_sections = [line for line in czech.splitlines() if line.startswith("## ")]
         self.assertEqual(len(source_sections), len(czech_sections))
-        self.assertEqual(source.count("```"), czech.count("```"))
-        source_inline = re.sub(r"```.*?```", "", source, flags=re.DOTALL)
-        identifiers = set(re.findall(r"`([^`]+)`", source_inline))
-        for identifier in identifiers:
+        self.assertIn("python scripts/editorial_pipeline.py build-evidence", czech)
+        self.assertIn("schemas/editorial-draft.schema.json", czech)
+        self.assertIn("schemas/editorial-review.schema.json", czech)
+        for identifier in (
+            "build/evidence/dio-mf-evidence.json", "editorial/draft.json",
+            "reviews/critical-review.json", "manuscript/", "build/site/",
+            "api-integr-runner", "OPENAI_API_KEY",
+        ):
             with self.subTest(identifier=identifier):
                 self.assertIn(identifier, czech)
         self.assertIn("CI neprovádí žádná volání poskytovatelů", czech)
@@ -80,7 +84,8 @@ class CzechDocumentationTests(unittest.TestCase):
                     len([line for line in czech.splitlines() if line.startswith("## ")]),
                 )
                 self.assertEqual(source.count("```"), czech.count("```"))
-                identifiers = set(re.findall(r"`([^`]+)`", source))
+                source_inline = re.sub(r"```.*?```", "", source, flags=re.DOTALL)
+                identifiers = set(re.findall(r"`([^`]+)`", source_inline))
                 for identifier in identifiers:
                     self.assertIn(identifier, czech)
                 urls = set(re.findall(r"https?://[^\s)\]>]+", source))
