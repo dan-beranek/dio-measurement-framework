@@ -91,31 +91,31 @@ class WebPublicationTests(unittest.TestCase):
             "2026-12-13",
         )
         related = {
-            (item["identifier"], item["relation"], item["resource_type_general"])
+            (item["identifier"], item["relation"])
             for item in self.primary["archive"]["related_identifiers"]
         }
+        self.assertEqual(len(related), 13)
         self.assertEqual(
             related,
             {
+                ("10.1016/S0169-7552(98)00110-X", "cites"),
+                ("10.1111/j.1745-3984.2001.tb01130.x", "cites"),
+                ("10.14778/1920841.1920904", "cites"),
+                ("10.1037/0003-066X.50.9.741", "cites"),
+                ("https://ilpubs.stanford.edu:8090/422/", "cites"),
+                ("10.1002/j.1538-7305.1948.tb01338.x", "cites"),
+                ("10.1038/sdata.2016.18", "cites"),
+                ("10.18653/v1/N19-1100", "cites"),
+                ("10.5281/zenodo.24085589", "isDerivedFrom"),
+                ("https://method.danielberanek.cz/", "isDocumentedBy"),
+                ("https://github.com/dan-beranek/dio-measurement-framework", "isSupplementedBy"),
                 (
                     "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/",
-                    "IsIdenticalTo",
-                    "Text",
+                    "isIdenticalTo",
                 ),
                 (
                     "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/",
-                    "IsSupplementedBy",
-                    "Text",
-                ),
-                (
-                    "https://github.com/dan-beranek/dio-measurement-framework",
-                    "IsSupplementedBy",
-                    "Software",
-                ),
-                (
-                    "10.5281/zenodo.24085589",
-                    "References",
-                    "Software",
+                    "isSupplementedBy",
                 ),
             },
         )
