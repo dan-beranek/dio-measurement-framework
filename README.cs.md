@@ -77,7 +77,7 @@ Definice metrik uvádějí, co může pozorování indikovat a co z něj nelze v
 
 ### Metriky
 
-Aktuální katalog obsahuje **12 záznamů metrik**. Každý záznam je spravován samostatně v adresáři \u0060data/metrics/\u0060 a podle potřeby obsahuje:
+Aktuální katalog obsahuje **12 záznamů metrik**. Každý záznam je spravován samostatně v adresáři `data/metrics/` a podle potřeby obsahuje:
 
 - identifikátor, název, stav a analytickou oblast;
 - souhrn, pozorovaný jev a výzkumné otázky;
@@ -89,15 +89,15 @@ Aktuální katalog obsahuje **12 záznamů metrik**. Každý záznam je spravov�
 
 Stav metriky je explicitní a strojově validovaný. Schéma rozlišuje stavy kandidátní, vyžadující operacionalizaci, experimentální, provozní a validovaný pro deklarovaný rozsah. Tyto štítky popisují stav specifikace metriky; nejde o žebříček entit ani o souhrnné skóre zralosti.
 
-Prohlédněte si [katalog metrik](https://method.danielberanek.cz/metrics/) nebo kanonické záznamy v adresáři [\u0060data/metrics/\u0060](https://github.com/dan-beranek/dio-measurement-framework/tree/main/data/metrics).
+Prohlédněte si [katalog metrik](https://method.danielberanek.cz/metrics/) nebo kanonické záznamy v adresáři [`data/metrics/`](https://github.com/dan-beranek/dio-measurement-framework/tree/main/data/metrics).
 
 ### Analytické a výpočetní metody
 
-Repozitář spravuje samostatný katalog **12 metod** v souboru \u0060data/methods.json\u0060. Pokrývá přístupy používané ve specifikacích metrik, například porovnávání vektorů, informační teorii, analýzu a učení na grafech, vyhledávání informací, shlukování, statistické asociace, analýzu vnitřních procesů modelů a analýzu robustnosti.
+Repozitář spravuje samostatný katalog **12 metod** v souboru `data/methods.json`. Pokrývá přístupy používané ve specifikacích metrik, například porovnávání vektorů, informační teorii, analýzu a učení na grafech, vyhledávání informací, shlukování, statistické asociace, analýzu vnitřních procesů modelů a analýzu robustnosti.
 
 Záznamy metod popisují jejich účel, případný matematický zápis, související metriky a metodologické aspekty. Metoda sama o sobě není metrikou: jde o výpočetní nebo analytický postup, který může podporovat jednu či více definic metrik.
 
-Prohlédněte si [katalog metod](https://method.danielberanek.cz/methods/) nebo soubor [\u0060data/methods.json\u0060](data/methods.json).
+Prohlédněte si [katalog metod](https://method.danielberanek.cz/methods/) nebo soubor [`data/methods.json`](data/methods.json).
 
 ## 4. Architektura repozitáře
 
@@ -105,33 +105,33 @@ Repozitář používá pro metodologická data architekturu **JSON-first**. Kano
 
 | Cesta | Role |
 |---|---|
-| \u0060data/framework.json\u0060 | Kanonická identita rámce, abstrakt, metodologický princip, výzkumné orientace, vrstvy digitální identity, závazky a oddíly rukopisu. |
-| \u0060data/metrics/\u0060 | Jednotlivé kanonické specifikace metrik. Jde o zdroj katalogu metrik. |
-| \u0060data/methods.json\u0060 | Kanonický katalog analytických a výpočetních metod. |
-| \u0060data/references.json\u0060 | Bibliografické a výzkumné reference používané rámcem. |
-| \u0060data/publications.json\u0060 | Registr publikačních záznamů a jejich manifestů. |
-| \u0060data/publication.json\u0060 | Manifest aktuálního preprintu DIO-MF včetně strukturovaného a úplného textového pohledu, zdroje rukopisu, verze, publikačního stavu a oddělených nastavení archivace. |
-| \u0060publications/\u0060 | Verzované redakční rukopisy úplného textu; Revision 10 je aktuálním úplným textovým zdrojem publikace 0.1.0, Revision 9 je zachována jako předchozí veřejný redakční stav. |
-| \u0060data/keyword_surface_profiles.json\u0060 | Připnutá a schválená projekce profilů klíčových slov z Referenčního modelu DIO/ODI, používaná pro metadata vyhledatelnosti jednotlivých stránek webu. |
-| \u0060schemas/\u0060 | JSON Schema pro kanonické záznamy, publikační manifesty, kontrolu práv a artefakty redakční pipeline. |
-| \u0060scripts/\u0060 | Validace, deterministické generování, zpracování publikací, generování metadat, kontroly práv a nástroje redakční pipeline. |
-| \u0060site/\u0060 | Konfigurace webu a vendované prezentační assety. \u0060site/site.json\u0060 definuje identitu webu a navigaci; \u0060site/site.css\u0060 obsahuje frontendovou šablonu stylů. |
-| \u0060docs/\u0060 | Provozní dokumentace k publikování, právům a licencování a AI-asistované redakční pipeline. |
-| \u0060prompts/\u0060 | Strukturované instrukce pro redakční práci a kritickou kontrolu. |
-| \u0060tests/\u0060 | Automatizované testy validace dat, výstupů buildu, zpracování publikací, kontroly práv a chování redakční pipeline. |
-| \u0060.github/workflows/\u0060 | CI validace, nasazení GitHub Pages, export preprintu do PDF a LaTeX a workflow verzovaných zdrojových releasů. |
-| \u0060rights-review.json\u0060 | Strojově čitelné profily práv a schválení pro jednotlivé publikační cíle. |
-| \u0060CITATION.cff\u0060 | Citační metadata zdrojového repozitáře. |
-| \u0060.zenodo.json\u0060 | Metadata používaná pro archivaci verzovaného zdrojového repozitáře. |
-| \u0060codemeta.json\u0060 | Popis zdrojového repozitáře výzkumného softwaru ve formátu CodeMeta 4.0 JSON-LD; nepopisuje preprint ani publikaci PDF. |
-| \u0060CHANGELOG.md\u0060 a \u0060RELEASE_NOTES/\u0060 | Historie změn projektu a poznámky ke konkrétním verzím zdrojového kódu. |
-| \u0060archive/initial-draft/\u0060 | Historické vývojové návrhy uchovávané pro kontext; kanonické aktuální definice jsou v adresáři \u0060data/\u0060. |
+| `data/framework.json` | Kanonická identita rámce, abstrakt, metodologický princip, výzkumné orientace, vrstvy digitální identity, závazky a oddíly rukopisu. |
+| `data/metrics/` | Jednotlivé kanonické specifikace metrik. Jde o zdroj katalogu metrik. |
+| `data/methods.json` | Kanonický katalog analytických a výpočetních metod. |
+| `data/references.json` | Bibliografické a výzkumné reference používané rámcem. |
+| `data/publications.json` | Registr publikačních záznamů a jejich manifestů. |
+| `data/publication.json` | Manifest aktuálního preprintu DIO-MF včetně strukturovaného a úplného textového pohledu, zdroje rukopisu, verze, publikačního stavu a oddělených nastavení archivace. |
+| `publications/` | Verzované redakční rukopisy úplného textu; Revision 10 je aktuálním úplným textovým zdrojem publikace 0.1.0, Revision 9 je zachována jako předchozí veřejný redakční stav. |
+| `data/keyword_surface_profiles.json` | Připnutá a schválená projekce profilů klíčových slov z Referenčního modelu DIO/ODI, používaná pro metadata vyhledatelnosti jednotlivých stránek webu. |
+| `schemas/` | JSON Schema pro kanonické záznamy, publikační manifesty, kontrolu práv a artefakty redakční pipeline. |
+| `scripts/` | Validace, deterministické generování, zpracování publikací, generování metadat, kontroly práv a nástroje redakční pipeline. |
+| `site/` | Konfigurace webu a vendované prezentační assety. `site/site.json` definuje identitu webu a navigaci; `site/site.css` obsahuje frontendovou šablonu stylů. |
+| `docs/` | Provozní dokumentace k publikování, právům a licencování a AI-asistované redakční pipeline. |
+| `prompts/` | Strukturované instrukce pro redakční práci a kritickou kontrolu. |
+| `tests/` | Automatizované testy validace dat, výstupů buildu, zpracování publikací, kontroly práv a chování redakční pipeline. |
+| `.github/workflows/` | CI validace, nasazení GitHub Pages, export preprintu do PDF a LaTeX a workflow verzovaných zdrojových releasů. |
+| `rights-review.json` | Strojově čitelné profily práv a schválení pro jednotlivé publikační cíle. |
+| `CITATION.cff` | Citační metadata zdrojového repozitáře. |
+| `.zenodo.json` | Metadata používaná pro archivaci verzovaného zdrojového repozitáře. |
+| `codemeta.json` | Popis zdrojového repozitáře výzkumného softwaru ve formátu CodeMeta 4.0 JSON-LD; nepopisuje preprint ani publikaci PDF. |
+| `CHANGELOG.md` a `RELEASE_NOTES/` | Historie změn projektu a poznámky ke konkrétním verzím zdrojového kódu. |
+| `archive/initial-draft/` | Historické vývojové návrhy uchovávané pro kontext; kanonické aktuální definice jsou v adresáři `data/`. |
 
 ### Kanonická data a generované výstupy
 
 Zamýšlený tok dat:
 
-\u0060\u0060\u0060text
+```text
 Kanonické záznamy JSON + JSON Schema
                 |
                 v
@@ -148,17 +148,17 @@ Kanonické záznamy JSON + JSON Schema
                 v
        Kontrola a publikace
        prostřednictvím explicitních bran
-\u0060\u0060\u0060
+```
 
-Generované soubory v adresáři \u0060build/\u0060 jsou výstupy, nikoli nezávislé zdroje pravdy. Zejména:
+Generované soubory v adresáři `build/` jsou výstupy, nikoli nezávislé zdroje pravdy. Zejména:
 
-- \u0060build/paper.md\u0060 je projekce pracovního paperu generovaná z JSON; nejde o úplný odborný rukopis.
-- \u0060build/full-text-source.md\u0060 je přesná kopie verzovaného redakčního rukopisu registrovaného v publikačním manifestu.
-- \u0060build/full-text.md\u0060 je deterministicky připravená prezentační verze tohoto zdroje. Zpracovává vložené TeX výrazy a slouží jako společný vstup pro úplný text v HTML, PDF a LaTeXu.
-- \u0060build/metrics.json\u0060, \u0060build/methods.json\u0060 a \u0060build/references.json\u0060 jsou generované exporty katalogů.
-- \u0060build/site/\u0060 obsahuje vygenerovaný web včetně přehledu, katalogů metrik a metod, katalogu publikací a strojově čitelných zdrojů pro vyhledávání.
-- \u0060build/previews/publications/\u0060 obsahuje kontrolní náhledy publikačních záznamů. Nevydaný preprint se nekopíruje do veřejné publikační routy.
-- \u0060build/evidence/\u0060 obsahuje deterministické balíčky důkazů vytvářené redakční pipeline.
+- `build/paper.md` je projekce pracovního paperu generovaná z JSON; nejde o úplný odborný rukopis.
+- `build/full-text-source.md` je přesná kopie verzovaného redakčního rukopisu registrovaného v publikačním manifestu.
+- `build/full-text.md` je deterministicky připravená prezentační verze tohoto zdroje. Zpracovává vložené TeX výrazy a slouží jako společný vstup pro úplný text v HTML, PDF a LaTeXu.
+- `build/metrics.json`, `build/methods.json` a `build/references.json` jsou generované exporty katalogů.
+- `build/site/` obsahuje vygenerovaný web včetně přehledu, katalogů metrik a metod, katalogu publikací a strojově čitelných zdrojů pro vyhledávání.
+- `build/previews/publications/` obsahuje kontrolní náhledy publikačních záznamů. Nevydaný preprint se nekopíruje do veřejné publikační routy.
+- `build/evidence/` obsahuje deterministické balíčky důkazů vytvářené redakční pipeline.
 
 Neupravujte generované výstupy jako náhradu změny jejich kanonického zdroje.
 
@@ -166,7 +166,7 @@ Neupravujte generované výstupy jako náhradu změny jejich kanonického zdroje
 
 Projekt používá v CI Python 3.12. V kořenovém adresáři repozitáře nainstalujte závislosti a spusťte validační a build příkazy:
 
-\u0060\u0060\u0060sh
+```sh
 python -m pip install -r requirements.txt
 
 # Validace kanonických záznamů a schémat bez generování výstupů.
@@ -180,19 +180,19 @@ python -m unittest discover -s tests -v
 
 # Generování rukopisu, exportů katalogů, náhledů a webu.
 python scripts/build.py
-\u0060\u0060\u0060
+```
 
-Hlavní build zapisuje generované artefakty do adresáře \u0060build/\u0060. Jde o dočasný adresář, který lze znovu vytvořit z kanonických zdrojů.
+Hlavní build zapisuje generované artefakty do adresáře `build/`. Jde o dočasný adresář, který lze znovu vytvořit z kanonických zdrojů.
 
 ### Deterministické redakční důkazy
 
 Repozitář umí připravit strukturovaný balíček důkazů pro následnou redakční práci:
 
-\u0060\u0060\u0060sh
+```sh
 python scripts/editorial_pipeline.py build-evidence
-\u0060\u0060\u0060
+```
 
-Balíček v \u0060build/evidence/\u0060 propojuje kanonické záznamy a schémata s SHA-256 digesty, zaznamenává chráněné metodologické invarianty a deklaruje povolené a zakázané třídy tvrzení. Neobsahuje text generovaný modelem.
+Balíček v `build/evidence/` propojuje kanonické záznamy a schémata s SHA-256 digesty, zaznamenává chráněné metodologické invarianty a deklaruje povolené a zakázané třídy tvrzení. Neobsahuje text generovaný modelem.
 
 ## 6. AI-asistovaný redakční workflow
 
@@ -211,7 +211,7 @@ Validátory mohou kontrolovat shodu se schématem, vazbu na balíček důkazů, 
 
 **CI pipeline repozitáře nevolá žádného poskytovatele AI.** Pipeline autonomně nepublikuje obsah, neschvaluje práva, nevytváří GitHub Release, neukládá materiály do Zenodo ani nepřiděluje DOI.
 
-Viz [\u0060docs/ai-editorial-pipeline.md\u0060](docs/ai-editorial-pipeline.md) a [redakční schémata](schemas/).
+Viz [`docs/ai-editorial-pipeline.md`](docs/ai-editorial-pipeline.md) a [redakční schémata](schemas/).
 
 ## 7. Publikační model
 
@@ -231,13 +231,13 @@ Tyto cíle jsou nezávislé. Release zdrojového repozitáře nepublikuje prepri
 
 Verze **0.1.0** byla vydána 12. prosince 2026 se dvěma propojenými stránkami: [strukturovaným přehledem](https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/) a [úplným textem rukopisu](https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/). Exporty PDF a LaTeX se vytvářejí samostatně ze stejného zdroje Markdownu úplného textu. Samostatný preprint deposit v Zenodo a archiv verzovaného zdrojového repozitáře zůstávají vypnuté.
 
-Autoritativní stav je uveden v souborech [\u0060data/publication.json\u0060](data/publication.json) a [\u0060data/publications.json\u0060](data/publications.json).
+Autoritativní stav je uveden v souborech [`data/publication.json`](data/publication.json) a [`data/publications.json`](data/publications.json).
 
 ### Volitelný export PDF
 
-Manuální workflow GitHub Actions **Build DIO-MF full-text PDF and LaTeX** generuje soubory \u0060DIO-MF-v0.1.0-Full-Text.pdf\u0060 a \u0060DIO-MF-v0.1.0-Full-Text.tex\u0060 ze souboru \u0060build/full-text.md\u0060, tedy ze stejného prezentačně připraveného vstupu Markdown, který se používá pro HTML úplného textu. Přesný redakční zdroj i připravený Markdown jsou součástí artefaktu. Výstup je kontrolovatelný build artefakt, nikoli automaticky publikovaný soubor ke stažení nebo deposit v Zenodo.
+Manuální workflow GitHub Actions **Build DIO-MF full-text PDF and LaTeX** generuje soubory `DIO-MF-v0.1.0-Full-Text.pdf` a `DIO-MF-v0.1.0-Full-Text.tex` ze souboru `build/full-text.md`, tedy ze stejného prezentačně připraveného vstupu Markdown, který se používá pro HTML úplného textu. Přesný redakční zdroj i připravený Markdown jsou součástí artefaktu. Výstup je kontrolovatelný build artefakt, nikoli automaticky publikovaný soubor ke stažení nebo deposit v Zenodo.
 
-Úplný publikační a DOI postup popisuje [\u0060docs/publishing.md\u0060](docs/publishing.md).
+Úplný publikační a DOI postup popisuje [`docs/publishing.md`](docs/publishing.md).
 
 ## 8. Práva a licencování
 
@@ -247,7 +247,7 @@ Kontrola je publikační kontrolní bod, **nikoli schvalovací fronta pro každo
 
 CI build a publikační brány jsou oddělené: vývojová validace může probíhat i v době, kdy je publikační cíl ve stavu čekání, nasazení nebo release však zůstávají blokovány, dokud nejsou splněny jejich vlastní požadavky na schválení.
 
-Před změnou právního základu, přidáním materiálu třetích stran nebo zahájením formální publikace si přečtěte [\u0060docs/rights-and-licensing.md\u0060](docs/rights-and-licensing.md). Strojově čitelný záznam je v [\u0060rights-review.json\u0060](rights-review.json).
+Před změnou právního základu, přidáním materiálu třetích stran nebo zahájením formální publikace si přečtěte [`docs/rights-and-licensing.md`](docs/rights-and-licensing.md). Strojově čitelný záznam je v [`rights-review.json`](rights-review.json).
 
 ## 9. Validace a průběžná integrace
 
@@ -257,7 +257,7 @@ Workflow Pages sestavuje frontend a nasazuje jej pouze tehdy, když je publikač
 
 ## 10. Citace a výzkumný kontext
 
-Při používání dat, definic nebo build nástrojů DIO-MF citujte konkrétní verzi repozitáře, kterou jste použili. Repozitář obsahuje citační metadata v souboru [\u0060CITATION.cff\u0060](CITATION.cff).
+Při používání dat, definic nebo build nástrojů DIO-MF citujte konkrétní verzi repozitáře, kterou jste použili. Repozitář obsahuje citační metadata v souboru [`CITATION.cff`](CITATION.cff).
 
 Metodologie je součástí širšího výzkumného korpusu DIO/ODI a navazuje na [Referenční model DIO/ODI](https://github.com/dan-beranek/dio-odi-reference-model) ([záznam v Zenodo](https://doi.org/10.5281/zenodo.24085589)). Širší výzkumný kontext a manifest jsou dostupné v [centru výzkumu DIO/ODI](https://danielberanek.cz/manifest-dio/).
 
@@ -273,7 +273,7 @@ Při navrhování změny:
 4. zkontrolujte generovaný rukopis nebo frontendový výstup, kterého se změna týká;
 5. ověřte, zda změna nevyvolává explicitní spouštěč Rights Review nebo nemění rozsah některého publikačního cíle.
 
-Šablona pull requestu a CI repozitáře poskytují další kontroly. U změn souvisejících s publikováním postupujte podle dokumentace v \u0060docs/publishing.md\u0060.
+Šablona pull requestu a CI repozitáře poskytují další kontroly. U změn souvisejících s publikováním postupujte podle dokumentace v `docs/publishing.md`.
 
 ---
 
