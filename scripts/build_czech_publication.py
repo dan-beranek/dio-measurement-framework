@@ -281,12 +281,13 @@ def apply_czech_publication_outputs(pages: dict[str, str], build_site: Path, sit
         target = build_site / "cs" / name
         if target.is_file():
             current = target.read_text(encoding="utf-8")
-            current += (
-                "\n## Publikace\n\n"
-                f"- Přehled publikací: {site_url}/cs/publications/\n"
-                f"- Strukturovaný přehled DIO-MF 0.1.0: {site_url}/cs/publications/dio-measurement-framework/0.1.0/\n"
-                f"- Úplný český text rukopisu: {site_url}/cs/publications/dio-measurement-framework/0.1.0/full-text/\n"
-            )
+            if "## Publikace" not in current:
+                current += (
+                    "\n## Publikace\n\n"
+                    f"- Přehled publikací: {site_url}/cs/publications/\n"
+                    f"- Strukturovaný přehled DIO-MF 0.1.0: {site_url}/cs/publications/dio-measurement-framework/0.1.0/\n"
+                    f"- Úplný český text rukopisu: {site_url}/cs/publications/dio-measurement-framework/0.1.0/full-text/\n"
+                )
             target.write_text(current, encoding="utf-8")
 
 
