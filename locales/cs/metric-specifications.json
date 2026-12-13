@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "locale": "cs",
   "source": "data/metrics/*.json",
-  "coverage_scope": "full-specification-partial",
+  "coverage_scope": "full-specification-3-of-12",
   "note": "Úplné lokalizační záznamy pro metriky uvedené níže. Kanonická ID, slugy, typy rovnic, LaTeX, symboly, názvy metod a vazby na další metriky se zachovávají. Nezařazené metriky nejsou přeloženy; tento soubor nepředstavuje úplné pokrytí katalogu.",
   "metrics": [
     {
@@ -171,6 +171,73 @@
         "Specifikovat požadavky na kalibraci pravděpodobností.",
         "Definovat zacházení s jediným kandidátem a s prázdnou množinou kandidátů.",
         "Ověřit srovnatelnost mezi systémy generování kandidátů."
+      ]
+    },
+    {
+      "id": "GAS",
+      "slug": "graph-authority-score",
+      "name": "Skóre grafové pozice",
+      "status": "operationalization_required",
+      "order": 3,
+      "area": "Pozice a vliv v grafu",
+      "summary": "Kandidátní rodina měr popisujících strukturální pozici entity v grafu prostřednictvím významu a relevance propojených uzlů a vztahů.",
+      "phenomenon": "Strukturální pozice a vliv uzlu identity relativně vůči vymezenému grafu.",
+      "research_questions": [
+        "Jak uzel identity souvisí s významnými nebo dobře propojenými uzly?",
+        "Jak se jeho pozice v grafu mění při různých typech vztahů, vahách nebo rozsahu grafu?"
+      ],
+      "equation": {
+        "plain": "V této verzi není pro GAS stanovena jediná operativní rovnice.",
+        "notes": [
+          "Eigenvector centrality a agregace zpráv pomocí grafové neuronové sítě jsou kandidátní přístupy, nikoli jediný dohodnutý vzorec GAS.",
+          "GAS může být výsledně rodinou měr pozice v grafu, nikoli jedinou skalární hodnotou."
+        ]
+      },
+      "inputs": [
+        "Snímek grafu s typovanými uzly a hranami.",
+        "Výslovně určený cílový uzel identity.",
+        "Směr hran, typ vztahu, váhy a provenience zdrojů."
+      ],
+      "calculation": [
+        "Vymezit hranice grafu a cílový uzel.",
+        "Zdokumentovat zahrnuté typy vztahů a váhy hran.",
+        "Vybrat a zdůvodnit algoritmus pro měření pozice v grafu.",
+        "Vypočítat výstupy na úrovni uzlů a uchovat parametry algoritmu.",
+        "Vyhodnotit, zda má relevance zdrojů a jejich provenience ovlivňovat váhy hran."
+      ],
+      "outputs": [
+        "V této verzi není stanovena jediná agregovaná hodnota.",
+        "Snímek grafu na úrovni uzlů a hran.",
+        "Sémantika hran, jejich váhy a provenience.",
+        "Výstupy algoritmu, parametry a hranice sousedství."
+      ],
+      "interpretation": {
+        "may_indicate": "Relativní pozici v grafu při deklarované konstrukci grafu a algoritmu; vazby na strukturálně vlivné uzly v pozorovaném grafu.",
+        "must_not_establish": "Vnitřní autoritu, důvěryhodnost, pravdivost ani společenskou legitimitu; stabilní vlastnost nezávislou na rozsahu grafu a sémantice hran."
+      },
+      "context": "Centralita v grafu a agregace informací ze sousedství mohou odhalit vztahovou strukturu, která není patrná z textových porovnání. Význam výsledku závisí na tom, které vztahy a zdroje jsou zastoupeny. GAS vyžaduje operativní specifikaci, než bude možné obhájit číselné porovnávání.",
+      "layers": [
+        "relational",
+        "structural"
+      ],
+      "methods": [
+        "eigenvector-centrality",
+        "gnn-message-passing"
+      ],
+      "related_metrics": [
+        "PPR",
+        "NMC",
+        "LCD",
+        "NME"
+      ],
+      "cross_metric_questions": [
+        "Mají vysoce centrální uzly také sémanticky soudržná sousedství?",
+        "Jak citlivá je pozice v grafu na vážení kvality zdrojů a typů vztahů?"
+      ],
+      "open_questions": [
+        "Rozhodnout, zda je GAS jedinou metrikou, nebo rodinou výstupů popisujících pozici v grafu.",
+        "Definovat hranice grafu, sémantiku hran a vážení provenience.",
+        "Stanovit operativní vzorec a testovat stabilitu napříč snímky grafu."
       ]
     }
   ]
