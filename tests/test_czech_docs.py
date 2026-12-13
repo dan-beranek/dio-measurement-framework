@@ -26,7 +26,7 @@ class CzechDocumentationTests(unittest.TestCase):
     def test_readme_cs_preserves_external_urls(self):
         source = (ROOT / "README.md").read_text(encoding="utf-8")
         czech = (ROOT / "README.cs.md").read_text(encoding="utf-8")
-        urls = set(re.findall(r"https?://[^\s)>]+", source))
+        urls = set(re.findall(r"https?://[^\s)\]>]+", source))
         for url in urls:
             with self.subTest(url=url):
                 self.assertIn(url, czech)
@@ -59,7 +59,7 @@ class CzechDocumentationTests(unittest.TestCase):
         for identifier in identifiers:
             with self.subTest(identifier=identifier):
                 self.assertIn(identifier, czech)
-        urls = set(re.findall(r"https?://[^\s)>]+", source))
+        urls = set(re.findall(r"https?://[^\s)\]>]+", source))
         for url in urls:
             with self.subTest(url=url):
                 self.assertIn(url, czech)
@@ -83,7 +83,7 @@ class CzechDocumentationTests(unittest.TestCase):
                 identifiers = set(re.findall(r"`([^`]+)`", source))
                 for identifier in identifiers:
                     self.assertIn(identifier, czech)
-                urls = set(re.findall(r"https?://[^\\s)\\]>]+", source))
+                urls = set(re.findall(r"https?://[^\s)\]>]+", source))
                 for url in urls:
                     self.assertIn(url, czech)
 
