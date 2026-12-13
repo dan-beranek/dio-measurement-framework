@@ -117,7 +117,7 @@ jobs:
             exit 1
           fi
           pdfinfo build/DIO-MF-v0.1.0-Full-Text.pdf | grep -Eq '^Pages:[[:space:]]+[1-9][0-9]*$'
-          pdfinfo build/DIO-MF-v0.1.0-Full-Text.pdf | grep -Eq '^Title:[[:space:]]+From Metric Values to Configurations: A Multi-Metric Methodology for Observing Digital Identity Representations within Digital Identity Optimization (DIO)$'
+          pdfinfo build/DIO-MF-v0.1.0-Full-Text.pdf | grep -Fqx 'Title: From Metric Values to Configurations: A Multi-Metric Methodology for Observing Digital Identity Representations within Digital Identity Optimization (DIO)'
           pdfinfo build/DIO-MF-v0.1.0-Full-Text.pdf | grep -Eq '^Author:[[:space:]]+Daniel Beránek$'
           pdffonts build/DIO-MF-v0.1.0-Full-Text.pdf | grep -q 'LibertinusSerif'
           pdftotext -layout build/DIO-MF-v0.1.0-Full-Text.pdf "$RUNNER_TEMP/full-text.txt"
