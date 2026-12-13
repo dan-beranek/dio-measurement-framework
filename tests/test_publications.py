@@ -47,7 +47,7 @@ class WebPublicationTests(unittest.TestCase):
         )
 
     def test_preprint_bibliographic_title_and_configuration_scope_are_consistent(self):
-        title = "From Metric Values to Configurations: A Multi-Metric Methodology for Observing Digital Identity Representations"
+        title = "From Metric Values to Configurations: A Multi-Metric Methodology for Observing Digital Identity Representations within Digital Identity Optimization (DIO)"
         self.assertEqual(self.primary["title"], title)
         manuscript = Path(ROOT / self.primary["full_text"]["source"]).read_text(
             encoding="utf-8"
@@ -219,7 +219,7 @@ class WebPublicationTests(unittest.TestCase):
             catalogue,
         )
         self.assertNotIn("publication-format-button-description", catalogue)
-        self.assertIn("<h2>From Metric Values to Configurations: A Multi-Metric Methodology for Observing Digital Identity Representations</h2>", catalogue)
+        self.assertIn("<h2>From Metric Values to Configurations: A Multi-Metric Methodology for Observing Digital Identity Representations within Digital Identity Optimization (DIO)</h2>", catalogue)
         self.assertNotIn("<h2><a href=", catalogue)
         structured = build.render_publication_page_content(
             self.framework,
