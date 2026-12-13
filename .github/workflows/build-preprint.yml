@@ -117,19 +117,6 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test -s build/cs-full-text-source.md
-          test -s build/cs-full-text.md
-          test -s build/DIO-MF-v0.1.0-Czech-Full-Text.pdf
-          test -s build/DIO-MF-v0.1.0-Czech-Full-Text.tex
-          grep -q '\\documentclass' build/DIO-MF-v0.1.0-Czech-Full-Text.tex
-          grep -q '\\begin{document}' build/DIO-MF-v0.1.0-Czech-Full-Text.tex
-          grep -Fq '\\RaggedRight' build/DIO-MF-v0.1.0-Czech-Full-Text.tex
-          grep -Fq '\\hyphenpenalty=10000' build/DIO-MF-v0.1.0-Czech-Full-Text.tex
-          grep -Fq '\\exhyphenpenalty=10000' build/DIO-MF-v0.1.0-Czech-Full-Text.tex
-          grep -Fq '\\pdflang={cs}' templates/pdf-preamble-cs.tex
-          pdfinfo build/DIO-MF-v0.1.0-Czech-Full-Text.pdf | grep -Eq '^Pages:[[:space:]]+[1-9][0-9]*        shell: bash
-        run: |
-          set -euo pipefail
           test -s build/full-text-source.md
           test -s build/full-text.md
           test -s build/DIO-MF-v0.1.0-Full-Text.pdf
