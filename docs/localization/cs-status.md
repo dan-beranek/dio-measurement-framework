@@ -62,7 +62,7 @@ Workflow `.github/workflows/build-preprint.yml` nyní sestavuje vedle anglickéh
 - [CI běh 49114661367](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49114293203) – úspěšný; ověřil JSON, lokalizační kontrakty, unit testy, generování českých rout, sitemap, discovery výstupy a frontend build.
 - [PDF/LaTeX běh 49114293113](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49114293113) – úspěšný; anglický i český PDF/LaTeX export prošly kontrolami a artefakt byl nahrán.
 
-Větev `localization/czech-edition` byla při posledním porovnání **91 commitů napřed a 0 pozadu** vůči `main`. PR není otevřen.
+Větev `localization/czech-edition` byla při posledním porovnání **92 commitů napřed a 0 pozadu; tento status následně přidává jeden dokumentační commit** vůči `main`. PR není otevřen.
 
 ## Co zůstává
 
