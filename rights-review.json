@@ -254,7 +254,7 @@
         "reviewed_by": "Daniel Beránek",
         "reviewed_at": "2026-12-13T03:00:00+01:00",
         "approved_content_digest": null,
-        "approved_scope_digest": null,
+        "approved_scope_digest": "b0684c2ec2bbdf887700b9f4bd9eb76af9ca2c2d2eb99a9ff1cf5cef85b54119",
         "review_trigger": "none",
         "external_materials": []
       }
