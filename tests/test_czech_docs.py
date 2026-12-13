@@ -13,7 +13,7 @@ class CzechDocumentationTests(unittest.TestCase):
         czech_sections = [line for line in czech.splitlines() if line.startswith("## ")]
         self.assertEqual(len(source_sections), len(czech_sections))
         for number in range(1, 12):
-            self.assertRegex(czech, rf"(?m)^## {number}\\.")
+            self.assertRegex(czech, rf"(?m)^## {number}\.")
         self.assertEqual(source.count("```"), czech.count("```"))
         self.assertFalse("\\u0060" in czech)
 
@@ -25,7 +25,7 @@ class CzechDocumentationTests(unittest.TestCase):
     def test_readme_cs_preserves_external_urls(self):
         source = (ROOT / "README.md").read_text(encoding="utf-8")
         czech = (ROOT / "README.cs.md").read_text(encoding="utf-8")
-        urls = set(re.findall(r"https?://[^\\s)>]+", source))
+        urls = set(re.findall(r"https?://[^\s)>]+", source))
         for url in urls:
             with self.subTest(url=url):
                 self.assertIn(url, czech)
