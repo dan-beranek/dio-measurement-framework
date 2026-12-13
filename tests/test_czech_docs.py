@@ -30,6 +30,21 @@ class CzechDocumentationTests(unittest.TestCase):
             with self.subTest(url=url):
                 self.assertIn(url, czech)
 
+
+    def test_ai_editorial_pipeline_translation_preserves_commands_and_schema_ids(self):
+        source = (ROOT / "docs/ai-editorial-pipeline.md").read_text(encoding="utf-8")
+        czech = (ROOT / "docs/localization/ai-editorial-pipeline.cs.md").read_text(encoding="utf-8")
+        source_sections = [line for line in source.splitlines() if line.startswith("## ")]
+        czech_sections = [line for line in czech.splitlines() if line.startswith("## ")]
+        self.assertEqual(len(source_sections), len(czech_sections))
+        self.assertEqual(source.count("```"), czech.count("```"))
+        identifiers = set(re.findall(r"`([^`]+)`", source))
+        for identifier in identifiers:
+            with self.subTest(identifier=identifier):
+                self.assertIn(identifier, czech)
+        self.assertIn("CI neprovádí žádná volání poskytovatelů", czech)
+        self.assertIn("Autorské schválení", czech)
+
     def test_short_czech_overview_is_preserved(self):
         overview = (ROOT / "README.cs-overview.md").read_text(encoding="utf-8")
         self.assertIn("český přehled repozitáře", overview)
