@@ -38,4 +38,8 @@ ARD, ai-catalog, JSON-LD, CodeMeta a další exporty zůstávají kanonicky iden
 
 ## Build
 
-Stávající `scripts/build.py` generuje jediný anglický web do `build/site/`. Implementace musí doplnit deterministický druhý render do `build/site/cs/`, bez kopírování anglických stránek do českého stromu jako falešných překladů. Testy musí ověřit lang, canonical, hreflang, jazykové interní odkazy, sitemap a absenci neexistujících českých rout.
+`scripts/build.py` nyní generuje anglický web do `build/site/` a samostatný český strom do `build/site/cs/`. České routy zahrnují přehled, katalog metrik, všech 12 detailů metrik a katalog metod. Publikační stránka zatím nemá český ekvivalent a není do české navigace přidána.
+
+České stránky se vykreslují výhradně z `locales/cs/`; chybějící překlad se nenahrazuje anglickým textem. Generátor přidává `lang=cs`, self-referencing canonical, obousměrné `hreflang` vůči existujícím anglickým ekvivalentům, české jazykové přepínače, lokalizované JSON exporty a české `llms.txt` / `llms-full.txt`. Sitemap obsahuje české routy a jazykové alternativy.
+
+CI ověřuje existenci českých rout, jazykové atributy, canonical/hreflang a přítomnost českých URL v sitemap. Zatím není nasazeno. ARD, ai-catalog a CodeMeta vyžadují samostatné metadata review; česká publikační routa čeká na překlad paperu.
