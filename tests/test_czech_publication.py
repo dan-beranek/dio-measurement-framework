@@ -65,6 +65,23 @@ class CzechPublicationTests(unittest.TestCase):
         self.assertIn("validovaná", document)
         self.assertIn("není empirickou validací", document)
 
+
+    def test_canonical_metric_equations_and_source_dois_are_preserved(self):
+        for metric_file in (ROOT / "data" / "metrics").glob("*.json"):
+            metric = json.loads(metric_file.read_text(encoding="utf-8"))
+            latex = metric["equation"].get("latex")
+            if latex:
+                with self.subTest(metric=metric["id"]):
+                    self.assertIn(latex, self.markdown)
+        source = (ROOT / "publications/DIO-MF-Preprint-Draft-0.1.0-Revision-10.md").read_text(encoding="utf-8")
+        import re
+        dois = set(re.findall(r"https://doi\\.org/[^\\s)]+", source))
+        for doi in dois:
+            with self.subTest(doi=doi):
+                self.assertIn(doi, self.markdown)
+        self.assertIn("## 7. Provenience, reprodukovatelnost a časová analýza", self.markdown)
+        self.assertIn("## 11. Závěr", self.markdown)
+
     def test_publication_index_links_to_both_views(self):
         document = self.pages["cs/publications/index.html"]
         self.assertIn('href="dio-measurement-framework/0.1.0/"', document)
