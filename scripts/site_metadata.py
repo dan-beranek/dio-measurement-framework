@@ -21,7 +21,7 @@ def render_head(site_config, title, description, canonical_path, page_type="WebP
     graph = [
         {"@type":"WebSite","@id":SITE+"/#website","url":SITE+"/","name":name,"inLanguage":lang,"publisher":{"@id":AUTHOR}},
         {"@type":"Person","@id":AUTHOR,"name":"Daniel Beránek","url":"https://danielberanek.cz/","sameAs":["https://orcid.org/0009-0004-0050-0264","https://danielberanek.cz/manifest-dio/"]},
-        {"@type":"CreativeWork","@id":SITE+"/#framework","name":"DIO Measurement Methodology","alternateName":"DIO-MF","url":SITE+"/","description":"A multi-metric methodology for observing digital identity configurations.","author":{"@id":AUTHOR},"isPartOf":{"@id":"https://danielberanek.cz/manifest-dio/"},"about":[{"@type":"Thing","name":"Digital Identity Optimization"},{"@type":"Thing","name":"Ontology of Digital Identity"},{"@type":"Thing","name":"Digital identity measurement"}],"identifier":[{"@type":"PropertyValue","propertyID":"GitHub repository","value":"https://github.com/dan-beranek/dio-measurement-framework"}]},
+        {"@type":"CreativeWork","@id":SITE+"/#framework","name":name,"alternateName":"DIO-MF","url":SITE+"/","description":desc,"author":{"@id":AUTHOR},"isPartOf":{"@id":"https://danielberanek.cz/manifest-dio/"},"about":[{"@type":"Thing","name":"Digital Identity Optimization"},{"@type":"Thing","name":"Ontology of Digital Identity"},{"@type":"Thing","name":"Digital identity measurement"}],"identifier":[{"@type":"PropertyValue","propertyID":"GitHub repository","value":"https://github.com/dan-beranek/dio-measurement-framework"}]},
         {"@type":page_type,"@id":canonical+"#webpage","url":canonical,"name":title,"description":desc,"inLanguage":"en","isPartOf":{"@id":SITE+"/#website"},"about":{"@id":SITE+"/#framework"},"author":{"@id":AUTHOR},"publisher":{"@id":AUTHOR},"primaryImageOfPage":{"@type":"ImageObject","url":OG_IMAGE}}
     ]
     payload = json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False,separators=(",",":")).replace("</","<\\/")
@@ -42,6 +42,8 @@ def render_head(site_config, title, description, canonical_path, page_type="WebP
             '<link rel="describedby" type="application/json" href="/data/keyword-metadata.json" title="Resolved page metadata and keyword profiles">\n'
             '<script type="application/ld+json" data-dio-odi-keyword-surface="true">' + keyword_payload + '</script>\n'
         )
+    llms_path = "/cs/llms.txt" if lang == "cs" else "/llms.txt"
+    llms_full_path = "/cs/llms-full.txt" if lang == "cs" else "/llms-full.txt"
     return (
         f'<meta name="author" content="Daniel Beránek">\n'
         f'<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">\n'
@@ -56,7 +58,7 @@ def render_head(site_config, title, description, canonical_path, page_type="WebP
         f'<link rel="manifest" href="/site.webmanifest"><link rel="sitemap" type="application/xml" href="/sitemap.xml">\n'
         f'<link rel="ard" href="/.well-known/ard.json" type="application/json">\n'
         f'<link rel="ai-catalog" href="/.well-known/ai-catalog.json" type="application/ai-catalog+json">\n'
-        f'<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM site summary"><link rel="alternate" type="text/plain" href="/llms-full.txt" title="Full LLM site description">\n'
+        f'<link rel="alternate" type="text/plain" href="{llms_path}" title="LLM site summary"><link rel="alternate" type="text/plain" href="{llms_full_path}" title="Full LLM site description">\n'
         f'<script type="application/ld+json">{payload}</script>'
     )
 
