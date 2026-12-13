@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0.0",
+  "locale": "cs",
+  "source": "data/metrics/*.json",
+  "coverage_scope": "full-specification-partial",
+  "note": "Úplné lokalizační záznamy pro metriky uvedené níže. Kanonická ID, slugy, typy rovnic, LaTeX, symboly, názvy metod a vazby na další metriky se zachovávají. Nezařazené metriky nejsou přeloženy; tento soubor nepředstavuje úplné pokrytí katalogu.",
+  "metrics": [
+    {
+      "id": "SCI",
+      "slug": "semantic-coherence-index",
+      "name": "Index sémantické soudržnosti",
+      "status": "candidate",
+      "order": 1,
+      "area": "Sémantické sladění",
+      "summary": "Odhaduje sémantické sladění více reprezentací téže identity pomocí jejich vektorových embeddingů.",
+      "phenomenon": "Párová sémantická podobnost mezi vymezenou množinou reprezentací identity.",
+      "research_questions": [
+        "Nakolik jsou vybrané reprezentace téže entity sémanticky sladěné?",
+        "Které dvojice reprezentací přispívají k nízkému nebo vysokému celkovému sladění?"
+      ],
+      "equation": {
+        "type": "candidate",
+        "latex": "SCI=\\frac{2}{n(n-1)}\\sum_{i<j}\\operatorname{cosim}(z_i,z_j)",
+        "plain": "Průměrná párová kosinová podobnost mezi embeddingy n reprezentací.",
+        "legend": [
+          {
+            "symbol": "n",
+            "description": "Počet zahrnutých reprezentací identity."
+          },
+          {
+            "symbol": "z_i, z_j",
+            "description": "Vektorové embeddingy reprezentací i a j ve vymezeném kompatibilním vektorovém prostoru."
+          },
+          {
+            "symbol": "cosim(z_i,z_j)",
+            "description": "Kosinová podobnost mezi dvěma vektorovými embeddingy."
+          }
+        ],
+        "notes": [
+          "Kandidátní operacionalizační definice, nikoli empiricky validovaný standard.",
+          "Úplná matice párových podobností je primárním výstupem pozorování; průměr představuje agregovaný popis."
+        ]
+      },
+      "inputs": [
+        "Vymezená množina reprezentací přiřazených téže entitě.",
+        "Embedding každé zahrnuté reprezentace.",
+        "Metadata modelu a verze embeddingu, jazyka, předzpracování a normalizace."
+      ],
+      "calculation": [
+        "Vybrat reprezentace spadající do rozsahu pozorování a jednoznačně je identifikovat.",
+        "Použít zdokumentovaný postup přípravy textu.",
+        "Vytvořit embeddingy pomocí deklarovaného modelu a jeho verze.",
+        "Vypočítat kosinovou podobnost pro každou zahrnutou dvojici.",
+        "Zachovat úplnou matici párových podobností a vypočítat její průměr."
+      ],
+      "outputs": [
+        "Agregovaný průměr párových podobností.",
+        "Úplná matice párových kosinových podobností.",
+        "Identifikátory reprezentací a odkazy na zdroje.",
+        "Model a verze embeddingu a podrobnosti předzpracování.",
+        "Seznam zahrnutých a vyloučených dvojic."
+      ],
+      "interpretation": {
+        "may_indicate": "Relativní sémantické sladění vybraných reprezentací při deklarovaném postupu tvorby embeddingů; odlehlé dvojice a podskupiny na úrovni jednotlivých párů.",
+        "must_not_establish": "Pravdivost, faktickou správnost, úplnost, autoritu ani legitimitu reprezentace; univerzální soudržnost identity nezávislou na modelu, jazyku nebo výběru zdrojů."
+      },
+      "context": "Matice párových podobností obsahuje více informací než samotný průměr: může odhalit podskupiny, odlehlé hodnoty a asymetrické vzorce skryté agregací. Porovnání napříč jazyky a modely vyžaduje výslovný doklad kompatibility.",
+      "layers": [
+        "narrative",
+        "structural"
+      ],
+      "methods": [
+        "cosine-similarity"
+      ],
+      "related_metrics": [
+        "CLC",
+        "NMC",
+        "IC"
+      ],
+      "cross_metric_questions": [
+        "Vykazují dvojice s nízkým SCI také rozpory napříč vrstvami?",
+        "Vyskytují se sémanticky vzdálené reprezentace v odlišných grafových sousedstvích?"
+      ],
+      "open_questions": [
+        "Vymezit kompatibilní embeddingové prostory pro porovnání napříč jazyky a modely.",
+        "Specifikovat výběr reprezentací a zacházení s duplicitami.",
+        "Vyhodnotit citlivost na délku dokumentu, dělení textu na úseky a opakovaný obsah zdrojů."
+      ]
+    },
+    {
+      "id": "DE",
+      "slug": "disambiguation-entropy",
+      "name": "Entropie rozlišování entit",
+      "status": "candidate",
+      "order": 2,
+      "area": "Rozlišování entit",
+      "summary": "Popisuje neurčitost pravděpodobnostního rozložení kandidátních entit vytvořeného procesem rozlišování.",
+      "phenomenon": "Neurčitost nebo koncentrace pravděpodobnostního rozložení kandidátních entit.",
+      "research_questions": [
+        "Jak koncentrované nebo rozptýlené je rozložení kandidátních entit?",
+        "Jak se nejednoznačnost mění při alternativních podmínkách dotazu nebo kontextu?"
+      ],
+      "equation": {
+        "type": "candidate",
+        "latex": "H(X)=-\\sum_{i=1}^{k}p(x_i)\\log_2p(x_i),\\quad DE_{\\mathrm{norm}}=\\frac{H(X)}{\\log_2 k}",
+        "plain": "Shannonova entropie rozložení kandidátů, případně normalizovaná hodnotou log2(k), pokud k > 1.",
+        "legend": [
+          {
+            "symbol": "p(x_i)",
+            "description": "Pravděpodobnost přiřazená kandidátní entitě i."
+          },
+          {
+            "symbol": "k",
+            "description": "Počet kandidátů s definovanými pravděpodobnostmi."
+          },
+          {
+            "symbol": "H(X)",
+            "description": "Nenormalizovaná entropie v bitech."
+          },
+          {
+            "symbol": "DE_norm",
+            "description": "Entropie normalizovaná do intervalu [0,1], pokud k > 1."
+          }
+        ],
+        "notes": [
+          "Kandidáti s nulovou pravděpodobností přispívají do součtu entropie nulou.",
+          "Normalizovaná entropie není definována pro množinu s jediným kandidátem; tento případ je nutné explicitně zaznamenat.",
+          "Entropie popisuje tvar rozložení, nikoli správnost kandidátů."
+        ]
+      },
+      "inputs": [
+        "Dotaz nebo vstup nesoucí informaci o identitě.",
+        "Množina kandidátních entit vytvořená deklarovaným procesem.",
+        "Normalizované pravděpodobnostní rozložení nad kandidáty."
+      ],
+      "calculation": [
+        "Vytvořit množinu kandidátů deklarovaným postupem.",
+        "Získat nebo kalibrovat pravděpodobnosti kandidátů.",
+        "Ověřit normalizaci a zachovat původní rozložení.",
+        "Vypočítat nenormalizovanou Shannonovu entropii.",
+        "Volitelně vypočítat normalizovanou entropii, pokud počet kandidátů přesahuje jedna."
+      ],
+      "outputs": [
+        "Nenormalizovaná entropie a případně definovaná normalizovaná entropie.",
+        "Identifikátory kandidátů, jejich pořadí a úplné pravděpodobnostní rozložení.",
+        "Podrobnosti generování kandidátů a kalibrace pravděpodobností.",
+        "Informace o dotazu, kontextu a zdrojích."
+      ],
+      "interpretation": {
+        "may_indicate": "Míru koncentrace nebo rozptýlení pravděpodobnostní hmoty kandidátů v rámci deklarovaného procesu jejich generování.",
+        "must_not_establish": "Správnost nejvýše postaveného kandidáta bez referenční pravdy; kvalitu kalibrace pravděpodobností pouze na základě entropie; nejednoznačnost nezávislou na návrhu procesu generování kandidátů."
+      },
+      "context": "Koncentrované rozložení může být chybné, zatímco rozptýlené rozložení může odrážet nedostatek kontextu nebo skutečnou nejednoznačnost. DE popisuje tvar rozložení kandidátů; ERQ vyhodnocuje kvalitu vyhledávání vůči úsudkům o relevanci.",
+      "layers": [
+        "structural",
+        "narrative"
+      ],
+      "methods": [
+        "shannon-entropy"
+      ],
+      "related_metrics": [
+        "ERQ",
+        "SCI",
+        "NME"
+      ],
+      "cross_metric_questions": [
+        "Souvisí vysoká entropie kandidátů s nízkou kvalitou vyhledávání?",
+        "Které konfigurace reprezentací snižují nebo zvyšují neurčitost kandidátů?"
+      ],
+      "open_questions": [
+        "Specifikovat požadavky na kalibraci pravděpodobností.",
+        "Definovat zacházení s jediným kandidátem a s prázdnou množinou kandidátů.",
+        "Ověřit srovnatelnost mezi systémy generování kandidátů."
+      ]
+    }
+  ]
+}
