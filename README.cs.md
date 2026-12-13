@@ -40,6 +40,8 @@ Optimalizace je založena na hypotézách. Hodnota metriky automaticky nepředep
 
 CMPA je analytická vrstva, nikoli další metrika, žebříček nebo kompozitní skóre. Jejím účelem je zpřístupnit vztahy mezi konfiguracemi metrik pro výzkum, aniž by byly sloučeny do jediného čísla.
 
+České průvodce verzovanými syntetickými demonstracemi CMPA: [1.0.0](docs/localization/cmpa-case-002-v1.0.0.cs.md), [1.0.1](docs/localization/cmpa-case-002-v1.0.1.cs.md), [1.0.2](docs/localization/cmpa-case-002-v1.0.2.cs.md) a [1.0.3](docs/localization/cmpa-case-002-v1.0.3.cs.md).
+
 ### Tři vrstvy reprezentace digitální identity
 
 DIO-MF rozlišuje tři komplementární vrstvy:
