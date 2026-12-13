@@ -8,16 +8,16 @@
 
 | Oblast | Stav | Poznámka |
 |---|---|---|
-| Glosář | zahájeno | `docs/localization/cs-glossary.md` |
-| Rozhodovací log | zahájeno | níže |
+| Glosář | hotovo – pracovní verze | `docs/localization/cs-glossary.md` |
+| Rozhodovací log | hotovo – počáteční rozhodnutí | níže |
 | Překlad README | čeká | Nutný úplný překlad se zachováním všech technických odkazů. |
 | Bilingvní generátor webu | nepřeloženo | Aktuální generátor vytváří pouze anglické výstupy; je nutná implementace locale-aware renderingu. |
 | Navigace a jazykový přepínač | nepřeloženo | Zatím bez /cs/ rout. |
 | Lang, canonical, hreflang | nepřeloženo | Nutná kontrola výstupního HTML, ne pouze zdrojových šablon. |
 | Sitemap | nepřeloženo | Musí obsahovat obě jazykové varianty s odpovídajícími vazbami. |
-| Úvodní a metodické stránky | nepřeloženo |  |
+| Úvodní metodický obsah | částečně přeloženo | Základní framework, abstrakt, princip, orientace, vrstvy, závazky a sedm koncepčních částí jsou v `locales/cs/framework.json`; zatím nejsou napojeny na renderer. |  |
 | 12 metrických specifikací | nepřeloženo | Překládat lidsky čitelné hodnoty, nikoli ID a JSON klíče. |
-| 12 analytických/výpočetních metod | nepřeloženo | Vzorce a identifikátory zachovat. |
+| 12 analytických/výpočetních metod | překladová data připravena | Všech 12 záznamů je přeloženo v `locales/cs/methods.json`; vzorce a strojová ID zůstávají v kanonickém souboru. Zatím nejsou napojeny na renderer. | Vzorce a identifikátory zachovat. |
 | CMPA a demonstrace | nepřeloženo | Zachovat syntetický charakter ukázek a jejich limity. |
 | Paper 0.1.0 – úplný text | nepřeloženo | Zdroj: `publications/DIO-MF-Preprint-Draft-0.1.0-Revision-10.md`. |
 | Český PDF/LaTeX | nepřipraveno | Až po překladu a ověření sazby. |
