@@ -11,6 +11,13 @@
       "considerations": [
         "Závisí na prostoru embeddingů a postupu reprezentace.",
         "Vysoká podobnost neprokazuje faktickou shodu."
+      ],
+      "formula": "\\operatorname{cosim}(x,y)=\\frac{x\\cdot y}{\\|x\\|\\|y\\|}",
+      "used_by": [
+        "SCI",
+        "NMC",
+        "IC",
+        "CLC"
       ]
     },
     {
@@ -21,6 +28,11 @@
       "considerations": [
         "Závisí na měřítku a geometrii prostoru reprezentace.",
         "Není přímo srovnatelná mezi nekompatibilními embeddingy."
+      ],
+      "formula": "d(x,y)=\\sqrt{\\sum_{i=1}^{d}(x_i-y_i)^2}",
+      "used_by": [
+        "IC",
+        "LCD"
       ]
     },
     {
@@ -31,6 +43,11 @@
       "considerations": [
         "Popisuje tvar rozložení, nikoli správnost nebo relevanci.",
         "Pozorované rozložení určuje konstrukce kandidátů či kategorií."
+      ],
+      "formula": "H(X)=-\\sum_i p(x_i)\\log_2p(x_i)",
+      "used_by": [
+        "DE",
+        "NME"
       ]
     },
     {
@@ -41,6 +58,10 @@
       "considerations": [
         "Je relativní vůči grafu a závisí na jeho konstrukci.",
         "Směrované hrany a nesouvislé komponenty vyžadují explicitní zacházení."
+      ],
+      "formula": "Ax=\\lambda x",
+      "used_by": [
+        "GAS"
       ]
     },
     {
@@ -51,6 +72,10 @@
       "considerations": [
         "Rozložení počátečních uzlů je součástí kontextu měření.",
         "Neprokazuje vnitřní důvěryhodnost."
+      ],
+      "formula": "r=\\alpha P^{\\mathsf T}r+(1-\\alpha)v",
+      "used_by": [
+        "PPR"
       ]
     },
     {
@@ -61,6 +86,11 @@
       "considerations": [
         "Závisí na architektuře, trénovacích datech a cíli.",
         "Bez samostatného modelování může směšovat heterogenní typy vztahů."
+      ],
+      "formula": "h_v^{(t+1)}=\\operatorname{UPDATE}(h_v^{(t)},\\operatorname{AGG}\\{h_u^{(t)}:u\\in N(v)\\})",
+      "used_by": [
+        "GAS",
+        "NMC"
       ]
     },
     {
@@ -71,6 +101,10 @@
       "considerations": [
         "Uvedený vzorec předpokládá neorientovaný jednoduchý graf bez smyček.",
         "Výsledek ovlivňuje velikost grafu a vymezení jeho hranic."
+      ],
+      "formula": "\\rho=\\frac{2|E|}{n(n-1)}",
+      "used_by": [
+        "LCD"
       ]
     },
     {
@@ -81,6 +115,10 @@
       "considerations": [
         "Přibližné vyhledávání přináší kompromisy mezi indexem a hledáním.",
         "Vyhodnocení vyžaduje explicitní posouzení relevance."
+      ],
+      "formula": null,
+      "used_by": [
+        "ERQ"
       ]
     },
     {
@@ -91,6 +129,11 @@
       "considerations": [
         "Přiřazení ke shlukům závisí na metodě a parametrech.",
         "Shluky jsou popisná seskupení, nikoli automaticky přirozené kategorie identity."
+      ],
+      "formula": null,
+      "used_by": [
+        "SCI",
+        "LCD"
       ]
     },
     {
@@ -101,6 +144,12 @@
       "considerations": [
         "Asociace neznamená kauzalitu.",
         "Je třeba zohlednit matoucí proměnné a vícenásobná porovnání."
+      ],
+      "formula": null,
+      "used_by": [
+        "ERQ",
+        "CLC",
+        "LCov"
       ]
     },
     {
@@ -111,6 +160,10 @@
       "considerations": [
         "Závisí na konkrétní architektuře.",
         "Váhy pozornosti nejsou synonymem kauzální důležitosti ani porozumění modelu."
+      ],
+      "formula": null,
+      "used_by": [
+        "ABI"
       ]
     },
     {
@@ -121,6 +174,11 @@
       "considerations": [
         "Perturbace mají zachovávat nebo explicitně měnit zkoumanou vlastnost.",
         "Zjištění platí podmíněně vzhledem k použité rodině perturbací."
+      ],
+      "formula": null,
+      "used_by": [
+        "IC",
+        "ABI"
       ]
     }
   ]
