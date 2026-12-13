@@ -3,25 +3,25 @@
 **Pracovní větev:** `localization/czech-edition`  
 **Výchozí větev:** `main`  
 **Kontrola:** 13. 12. 2026  
-**Stav:** rozpracováno; český web není implementován ani ověřen. Katalog metod i všech 12 metrických specifikací mají české lokalizační záznamy; český web zatím není implementován.
+**Stav:** rozpracováno; české statické stránky jsou implementovány a ověřeny v CI, zatím nejsou nasazeny. Katalog metod i všech 12 metrických specifikací mají české lokalizační záznamy.
 
 ## Aktuální pokrytí
 
 | Oblast | Stav | Důkaz / zbývající práce |
 |---|---|---|
-| Lokalizační architektura | návrh hotov, implementace čeká | `docs/localization/cs-architecture.md`; napojit generátor `scripts/build.py` a vytvořit skutečné routy `/cs/`. |
+| Lokalizační architektura | základní implementace hotova | `scripts/build.py` načítá česká data a generuje samostatný strom `build/site/cs/`; anglické kanonické záznamy zůstávají beze změny. |
 | Glosář | pracovní verze hotova | `docs/localization/cs-glossary.md`; doplňovat při překladu katalogů a paperu. |
 | Framework / úvodní texty | překladová data připravena | `locales/cs/framework.json`; zatím nejsou vykreslována na webu. |
 | Metody (12) | katalogový překlad hotov | `locales/cs/methods.json` obsahuje všech 12 kanonických ID, české názvy, kategorie, popisy a interpretační upozornění; vzorce a vazby na metriky jsou převzaty beze změny z kanonického zdroje. Renderer stále není napojen. |
 | Metriky (12) | 12/12 lokalizačních specifikací | `locales/cs/metric-specifications.json` obsahuje všech 12 kanonických ID a úplná česká textová pole včetně legend, vstupů, výpočtů, výstupů, interpretace, kontextu a otevřených otázek. Ověřena shoda klíčů, strojových identifikátorů, stavů, pořadí, typů rovnic, LaTeX, vrstev, metod a vazeb s kanonickými soubory. Nejde o empirickou validaci. |
 | CMPA a demonstrace | částečně | Přidán český překlad README demonstrace CMPA 1.0.3 (`docs/localization/cmpa-case-002-v1.0.3.cs.md`). Strojová data, reprodukční skripty a očekávané diagnostiky zůstávají beze změny; další verze a obecná dokumentace CMPA čekají na překlad. |
 | README a dokumentace | částečně | `README.cs.md` je český přehled, nikoli úplný překlad README a dokumentace. |
-| Web, navigace a přepínač | neimplementováno | Locale-aware rendering, paralelní routy, ekvivalentní přepínání jazyků. |
-| Jazykové SEO | neimplementováno | Ověřit `lang`, self-canonical, obousměrné `hreflang`, sitemap a interní odkazy ve vygenerovaném HTML. |
+| Web, navigace a přepínač | částečně implementováno | Vygenerovány `/cs/`, `/cs/metrics/`, všech 12 detailů metrik a `/cs/methods/`; česká navigace a odkazy na anglické ekvivalenty. Publikace zatím nemají českou routu. |
+| Jazykové SEO | základní implementace hotova | České stránky mají `lang=cs`, self-canonical, obousměrné `hreflang`; sitemap obsahuje české routy a jazykové alternativy. Připraveny jsou také `/cs/llms.txt` a `/cs/llms-full.txt`. ARD/ai-catalog a úplné metadata review čekají. |
 | Paper 0.1.0 – celý text | nepřeloženo | Zdroj: `publications/DIO-MF-Preprint-Draft-0.1.0-Revision-10.md`; přeložit celý dokument včetně příloh a referencí, kde je překlad vhodný. |
 | Český PDF/LaTeX | nepřipraveno | Až po překladu paperu; ověřit české fonty, diakritiku, odkazy a sazbu. |
 | ARD, ai-catalog, JSON-LD, CodeMeta, llms | nepřezkoumáno | Lokalizovat pouze prezentační texty, zachovat kanonické identifikátory a význam. |
-| QA a CI | validace lokalizačních dat přidána; renderer QA čeká | CI `49110285316` proběhlo úspěšně. Nový test ověřuje přesné pokrytí všech 12 metrik a zachování kanonických polí. Vykreslené české routy a jazykové SEO zatím testovány nejsou. |
+| QA a CI | český renderer a SEO smoke testy v CI | CI `49110908286` proběhlo úspěšně. Ověřuje existenci českých rout, `lang`, `hreflang`, sitemap a český metodický princip; unit testy ověřují renderer a lokalizační kontrakty. |
 
 ## Rozhodovací log
 
@@ -36,15 +36,15 @@
 
 ## Kontrola větve
 
-Aktuální porovnání `main...localization/czech-edition` ukazuje větev 33 commitů napřed a 0 commitů pozadu. CI běh `49110285316` na lokalizační větvi skončil úspěšně. Job `validate-build` dokončil všechny kroky včetně nově přidané kontroly českého pokrytí metrik a testu zachování kanonických kontraktů. Jde o validaci lokalizačních dat, nikoli o důkaz, že český web je vykreslen nebo nasazen.
+Aktuální porovnání `main...localization/czech-edition` ukazuje větev 45 commitů napřed a 0 commitů pozadu. CI běh `49110285316` na lokalizační větvi skončil úspěšně. Job `validate-build` dokončil všechny kroky včetně nově přidané kontroly českého pokrytí metrik a testu zachování kanonických kontraktů. Jde o validaci lokalizačních dat, nikoli o důkaz, že český web je vykreslen nebo nasazen.
 
 ## Další nutné kroky
 
 1. Implementovat český renderer pro katalog, jednotlivé metriky a metody; vytvořit routy `/cs/`.
 2. Dokončit překlad CMPA, dalších verzí demonstrací a související dokumentace.
-3. Implementovat český renderer a paralelní routy bez změny anglického výstupu.
-4. Doplnit jazykové metadata, sitemap a testy skutečně vygenerovaného HTML.
-5. Přeložit celý paper Revision 10; teprve poté sestavit a zkontrolovat pracovní české PDF/LaTeX.
+3. Dokončit překlad CMPA, dalších verzí demonstrací a související dokumentace.
+4. Přeložit celý paper Revision 10 a doplnit českou publikační routu; teprve poté sestavit a zkontrolovat pracovní české PDF/LaTeX.
+5. Provést úplné review ARD, ai-catalog, JSON-LD, CodeMeta, sitemap a `llms` výstupů.
 6. Provést finální QA a otevřít PR pouze tehdy, pokud všechny deklarované výstupy a testy odpovídají skutečnému pokrytí.
 
 ## Aktualizace po kontrole 13. 12. 2026, 13:xx CET
@@ -94,3 +94,12 @@ Aktuální porovnání `main...localization/czech-edition` ukazuje větev 33 com
 - CI běh `49110285316` skončil úspěšně; deterministická kontrola CMPA 1.0.3 i nové lokalizační validační testy prošly.
 - Lokalizační validace kontroluje přesné pokrytí kanonických ID metrik a metod, zachování klíčů, stavů, pořadí, vztahů, typů rovnic, LaTeX a symbolů legend.
 - Český renderer, `/cs/` routy, `lang`, canonical, `hreflang`, český paper a úplná dokumentace zůstávají nedokončené.
+
+
+## Aktualizace: český statický web a jazykové SEO
+
+- Generátor nyní vytváří `/cs/`, `/cs/metrics/`, 12 detailů metrik a `/cs/methods/` výhradně z českých lokalizačních dat; chybějící česká publikace se nevydává za přeloženou.
+- České stránky používají `lang=cs`, self-referencing canonical a obousměrné `hreflang` vůči existujícím anglickým ekvivalentům. Anglické stránky dostávají odpovídající zpětné `hreflang` odkazy.
+- Sitemap obsahuje české routy a jazykové alternativy; přidány jsou také české strojově čitelné soubory `cs/llms.txt`, `cs/llms-full.txt` a lokalizované JSON exporty pod `cs/data/`.
+- CI běh `49110908286` skončil úspěšně; kromě unit testů prošly kontroly skutečně generovaných českých rout, `lang`, `hreflang`, sitemap a metodického principu.
+- Web není nasazen. Český paper, publikační stránka, úplná lokalizace CMPA a dalších dokumentů a review ARD/ai-catalog zůstávají otevřené.
