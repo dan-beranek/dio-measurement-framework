@@ -61,7 +61,8 @@ class CzechPublicationTests(unittest.TestCase):
             with self.subTest(method=method["id"]):
                 self.assertIn(method["name"], document)
         self.assertIn("další metrikou", document)
-        self.assertIn("empirickou validaci", document)
+        self.assertIn("validovaná", document)
+        self.assertIn("není empirickou validací", document)
 
     def test_publication_index_links_to_both_views(self):
         document = self.pages["cs/publications/index.html"]
