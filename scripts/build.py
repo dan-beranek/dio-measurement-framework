@@ -564,6 +564,12 @@ def html_page(title, body, site_config, active_page, canonical_path, base=".", d
         "WebPage"
     )
     metadata_head = render_head(site_config, title, description, canonical_path, page_type, keyword_metadata=keyword_metadata, lang=lang)
+    primary_navigation = render_primary_navigation(site_config)
+    project_navigation = render_project_navigation(site_config, base, active_page)
+    if lang == "cs":
+        primary_navigation = primary_navigation.replace('aria-label="Primary navigation"', 'aria-label="Hlavní navigace"')
+        project_navigation = project_navigation.replace('aria-label="DIO methodology navigation"', 'aria-label="Navigace metodiky DIO"')
+    footer_label = "Výzkumný korpus DIO/ODI" if lang == "cs" else "DIO/ODI research corpus"
     return f"""<!doctype html>
 <html lang="{html.escape(lang, quote=True)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{page_description}">
@@ -573,9 +579,9 @@ def html_page(title, body, site_config, active_page, canonical_path, base=".", d
 {head_extra}
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head>
 <body class="page {html.escape(body_class, quote=True)}">
-<header class="mf-header">{render_primary_navigation(site_config)}{render_project_navigation(site_config, base, active_page)}</header>
+<header class="mf-header">{primary_navigation}{project_navigation}</header>
 <main class="portal-main mf-main">{body}</main>
-<footer class="portal-footer mf-footer"><span>{html.escape(site_config["site_name"])}</span><a href="https://danielberanek.cz/manifest-dio/">DIO/ODI research corpus</a></footer>
+<footer class="portal-footer mf-footer"><span>{html.escape(site_config["site_name"])}</span><a href="https://danielberanek.cz/manifest-dio/">{footer_label}</a></footer>
 </body></html>"""
 
 
@@ -707,7 +713,7 @@ def render_czech_site(framework, metrics, methods, site_config):
     cards = []
     for metric in metrics:
         cards.append(
-            f'<a class="metric-card" href="{metric["slug"]}/">'
+            f'<a class="metric-card" href="metrics/{metric["slug"]}/">'
             f'<span class="metric-id">{html.escape(metric["id"])}</span>'
             f'<span class="status">{html.escape(STATUS_CS[metric["status"]])}</span>'
             f'<h3>{html.escape(metric["name"])}</h3><p>{html.escape(metric["summary"])}</p>'
