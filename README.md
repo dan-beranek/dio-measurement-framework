@@ -11,6 +11,7 @@ The project maintains inspectable, element-level observations, distributions, re
 - **Metric catalogue:** <https://method.danielberanek.cz/metrics/>
 - **Analytical methods:** <https://method.danielberanek.cz/methods/>
 - **Publications:** <https://method.danielberanek.cz/publications/>
+- **Zenodo preprint (v0.1.0):** <https://doi.org/10.5281/zenodo.25141904>
 - **Source repository:** <https://github.com/dan-beranek/dio-measurement-framework>
 
 > A metric value is an aggregate description. A metric configuration is the object of observation. Relationships between configurations across metrics are the subject of research.
@@ -229,7 +230,7 @@ These targets are independent. A source-repository release does not publish the 
 
 ### Current publication state
 
-Version **0.1.0** was released on 12 December 2026 with two linked pages: the [structured overview](https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/) and the [complete full-text manuscript](https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/). The PDF and LaTeX exports are produced separately from the same full-text Markdown source. The separate Zenodo preprint deposit and versioned source-repository archive remain disabled.
+Version **0.1.0** was released on 12 December 2026 with two linked pages: the [structured overview](https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/) and the [complete full-text manuscript](https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/). Its separate PDF-only Zenodo preprint deposit was published on 13 December 2026 as [DIO-MF 0.1.0](https://doi.org/10.5281/zenodo.25141904), under CC BY 4.0. The versioned source-repository archive remains an independent publication target and is not yet enabled.
 
 For the authoritative state, see [`data/publication.json`](data/publication.json) and [`data/publications.json`](data/publications.json).
 
