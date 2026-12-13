@@ -240,7 +240,7 @@ Autoritativní stav je uveden v souborech [`data/publication.json`](data/publica
 
 Manuální workflow GitHub Actions **Build DIO-MF full-text PDF and LaTeX** generuje soubory `DIO-MF-v0.1.0-Full-Text.pdf` a `DIO-MF-v0.1.0-Full-Text.tex` ze souboru `build/full-text.md`, tedy ze stejného prezentačně připraveného vstupu Markdown, který se používá pro HTML úplného textu. Přesný redakční zdroj i připravený Markdown jsou součástí artefaktu. Stejné workflow vytváří také český export `DIO-MF-v0.1.0-Czech-Full-Text.pdf` a `DIO-MF-v0.1.0-Czech-Full-Text.tex` z českého rukopisu Revision 10. Obě jazykové varianty jsou kontrolovatelné build artefakty, nikoli automaticky publikované soubory ke stažení nebo deposit v Zenodo.
 
-Úplný publikační a DOI postup popisuje [`docs/publishing.md`](docs/publishing.md).
+Úplný publikační a DOI postup popisuje [český překlad](docs/localization/publishing.cs.md) a [původní anglická dokumentace](docs/publishing.md).
 
 ## 8. Práva a licencování
 
@@ -250,7 +250,7 @@ Kontrola je publikační kontrolní bod, **nikoli schvalovací fronta pro každo
 
 CI build a publikační brány jsou oddělené: vývojová validace může probíhat i v době, kdy je publikační cíl ve stavu čekání, nasazení nebo release však zůstávají blokovány, dokud nejsou splněny jejich vlastní požadavky na schválení.
 
-Před změnou právního základu, přidáním materiálu třetích stran nebo zahájením formální publikace si přečtěte [`docs/rights-and-licensing.md`](docs/rights-and-licensing.md). Strojově čitelný záznam je v [`rights-review.json`](rights-review.json).
+Před změnou právního základu, přidáním materiálu třetích stran nebo zahájením formální publikace si přečtěte [český překlad Rights Review](docs/localization/rights-and-licensing.cs.md) nebo [původní anglickou dokumentaci](docs/rights-and-licensing.md). Návrh skupin assetů a licenčních profilů má také [českou verzi](docs/localization/licensing-and-asset-groups-proposal.cs.md) a [anglický originál](docs/licensing-and-asset-groups-proposal.md). Strojově čitelný záznam je v [`rights-review.json`](rights-review.json).
 
 ## 9. Validace a průběžná integrace
 
