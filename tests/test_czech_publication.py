@@ -1,3 +1,4 @@
+import html
 import json
 import sys
 import unittest
@@ -67,7 +68,7 @@ class CzechPublicationTests(unittest.TestCase):
         self.assertIn("není empirickou validací", document)
         for reference in self.references:
             with self.subTest(reference=reference["id"]):
-                self.assertIn(reference["title"], document)
+                self.assertIn(html.escape(reference["title"]), document)
                 self.assertIn(reference["url"], document)
 
 
