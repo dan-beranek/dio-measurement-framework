@@ -37,7 +37,7 @@ def _language_alternates(site_url: str, english_path: str) -> str:
     )
 
 
-def render_czech_publication_site(framework, metrics, methods, publication, markdown, site_config):
+def render_czech_publication_site(framework, metrics, methods, references, publication, markdown, site_config):
     """Return all Czech publication routes without English-content fallback."""
     site_url = site_config["site_url"].rstrip("/")
     route = publication_route(publication)
@@ -122,6 +122,21 @@ def render_czech_publication_site(framework, metrics, methods, publication, mark
         f'<li><strong>{html.escape(item["name"])}</strong> — {html.escape(item["description"])}</li>'
         for item in methods
     )
+    reference_rows = "".join(
+        (
+            f'<li><span>{html.escape("; ".join(item["authors"]))}</span> '
+            f'({html.escape(str(item["year"]))}). '
+            f'<em>{html.escape(item["title"])}</em>. '
+            f'<a href="{html.escape(item["url"], quote=True)}">'
+            f'{html.escape("DOI: " + item["doi"] if item.get("doi") else "Otevřít zdroj")}</a>.'
+            + (
+                f'<p>{html.escape("Koncepční a sémantický základ v rámci výzkumného korpusu DIO/ODI.")}</p>'
+                if item["id"] == "dio-odi-reference-model" else ""
+            )
+            + '</li>'
+        )
+        for item in references
+    )
     overview_body = (
         '<article class="publication-article"><header class="page-hero publication-hero">'
         '<p class="page-hero-kicker">Strukturovaný přehled · metodologický preprint DIO-MF</p>'
@@ -158,6 +173,8 @@ def render_czech_publication_site(framework, metrics, methods, publication, mark
         f'<tbody>{status_rows}</tbody></table></div></section>'
         '<section id="methods"><h2>Matematické a výpočetní metody</h2><ul>'
         f'{method_rows}</ul></section>'
+        '<section id="references"><h2>Literatura a související zdroje</h2><ol>'
+        f'{reference_rows}</ol></section>'
         '<section id="cmpa"><h2>Analýza vzorců napříč metrikami (CMPA)</h2>'
         '<p>CMPA je samostatná analytická vrstva pro zkoumání vztahů mezi konfiguracemi metrik. Není další metrikou, kompozitním skóre ani žebříčkem. Její výstupy zůstávají popisné nebo hypotézotvorné, dokud nejsou podpořeny samostatným konfirmačním designem.</p></section>'
         '<section id="validation"><h2>Validace a omezení</h2>'
@@ -311,6 +328,7 @@ def main() -> int:
     framework = read_json(ROOT / "locales/cs/framework.json")
     metrics = read_json(ROOT / "locales/cs/metric-specifications.json")["metrics"]
     methods = read_json(ROOT / "locales/cs/methods.json")["methods"]
+    references = read_json(ROOT / "data/references.json")
     publication = read_json(ROOT / "data/publication.json")
     markdown = (ROOT / "publications/DIO-MF-Preprint-Draft-0.1.0-Revision-10.cs.md").read_text(encoding="utf-8")
     build_dir = ROOT / "build"
@@ -321,7 +339,7 @@ def main() -> int:
     )
     site_config = load_site_config()
     pages = render_czech_publication_site(
-        framework, metrics, methods, publication, markdown, site_config
+        framework, metrics, methods, references, publication, markdown, site_config
     )
     build_site = ROOT / "build/site"
     if not build_site.is_dir():
