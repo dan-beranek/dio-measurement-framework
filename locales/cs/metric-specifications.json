@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "locale": "cs",
   "source": "data/metrics/*.json",
-  "coverage_scope": "full-specification-3-of-12",
+  "coverage_scope": "full-specification-4-of-12",
   "note": "Úplné lokalizační záznamy pro metriky uvedené níže. Kanonická ID, slugy, typy rovnic, LaTeX, symboly, názvy metod a vazby na další metriky se zachovávají. Nezařazené metriky nejsou přeloženy; tento soubor nepředstavuje úplné pokrytí katalogu.",
   "metrics": [
     {
@@ -238,6 +238,86 @@
         "Rozhodnout, zda je GAS jedinou metrikou, nebo rodinou výstupů popisujících pozici v grafu.",
         "Definovat hranice grafu, sémantiku hran a vážení provenience.",
         "Stanovit operativní vzorec a testovat stabilitu napříč snímky grafu."
+      ]
+    },
+    {
+      "id": "IC",
+      "slug": "invariance-coefficient",
+      "name": "Koeficient invariance",
+      "status": "operationalization_required",
+      "order": 4,
+      "area": "Sémantická invariance",
+      "summary": "Zkoumá stabilitu interpretace identity napříč sémanticky ekvivalentními variantami promptů nebo dotazů.",
+      "phenomenon": "Stabilita extrahovaných faktů či prvků identity při kontrolovaných změnách vstupu, které zachovávají význam.",
+      "research_questions": [
+        "Které prvky identity zůstávají stabilní napříč ekvivalentními formulacemi dotazu?",
+        "Které změny formulace nebo kontextu vstupu mění extrahovanou reprezentaci identity?"
+      ],
+      "equation": {
+        "type": "candidate",
+        "latex": "IC=\\frac{1}{1+D_{\\mathrm{out}}}",
+        "plain": "Možná omezená transformace agregované vzdálenosti výstupů, která musí být výslovně definována; D_out zatím není operativně specifikována.",
+        "legend": [
+          {
+            "symbol": "D_out",
+            "description": "Agregovaná vzdálenost mezi výstupy z ekvivalentních variant; musí být stanovena její metrika i agregace."
+          },
+          {
+            "symbol": "IC",
+            "description": "Kandidátní transformace, jejíž hodnota klesá s rostoucí hodnotou D_out."
+          }
+        ],
+        "notes": [
+          "Pouze ilustrativní kandidátní transformace.",
+          "Primární důkazy mají tvořit extrahované výstupy a párová porovnání; skalární hodnota je až druhotná.",
+          "Lipschitzova spojitost je teoretickým rámcem pro citlivost, nikoli náhradou operativního protokolu."
+        ]
+      },
+      "inputs": [
+        "Sada sémanticky ekvivalentních variant promptu nebo dotazu.",
+        "Kontrolovaný model/systém a jeho verze.",
+        "Extrahovaná fakta identity nebo kanonické prvky identity pro každou variantu."
+      ],
+      "calculation": [
+        "Definovat základní dotaz a varianty zachovávající jeho význam.",
+        "Zdokumentovat důvody, proč jsou varianty považovány za sémanticky ekvivalentní.",
+        "Spustit každou variantu za kontrolovaných podmínek systému.",
+        "Extrahovat a normalizovat výstupy nesoucí informaci o identitě.",
+        "Vypočítat párové rozdíly mezi výstupy a vykázat jejich rozložení ještě před případnou agregovanou transformací."
+      ],
+      "outputs": [
+        "Kandidátní koeficient invariance až po specifikaci protokolu.",
+        "Všechny varianty promptů/dotazů a surové či normalizované výstupy.",
+        "Extrahované prvky identity a matice párových vzdáleností.",
+        "Metadata modelu a běhu."
+      ],
+      "interpretation": {
+        "may_indicate": "Citlivost extrahované reprezentace identity na kontrolované změny vstupu; prvky identity, které zůstávají stabilní nebo se mění napříč testovanými variantami.",
+        "must_not_establish": "Univerzální robustnost modelu na základě jediné sady promptů; pravdivost či správnost stabilních výstupů; srovnatelnost napříč verzemi modelu bez kontrolovaného protokolu."
+      },
+      "context": "Výzkum invariance se ptá, které vlastnosti přetrvávají při transformacích, jež by měly zachovat význam. Měření definují transformace vstupu, zdůvodnění ekvivalence, postup extrakce a funkce vzdálenosti.",
+      "layers": [
+        "narrative",
+        "structural"
+      ],
+      "methods": [
+        "sensitivity-analysis",
+        "euclidean-distance",
+        "cosine-similarity"
+      ],
+      "related_metrics": [
+        "SCI",
+        "CLC",
+        "ERQ"
+      ],
+      "cross_metric_questions": [
+        "Souvisí nestabilní výstupy s nízkou sémantickou soudržností napříč zdroji?",
+        "Které strukturální prvky zůstávají stabilní při změně narativní formulace?"
+      ],
+      "open_questions": [
+        "Definovat kritéria sémantické ekvivalence a kontrolované generování variant.",
+        "Zvolit reprezentaci výstupu a funkce vzdálenosti.",
+        "Posoudit opakovatelnost a citlivost na náhodnost dekódování."
       ]
     }
   ]
