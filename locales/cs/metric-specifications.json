@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "locale": "cs",
   "source": "data/metrics/*.json",
-  "coverage_scope": "full-specification-10-of-12",
+  "coverage_scope": "full-specification-11-of-12",
   "note": "Úplné lokalizační záznamy pro metriky uvedené níže. Kanonická ID, slugy, typy rovnic, LaTeX, symboly, názvy metod a vazby na další metriky se zachovávají. Nezařazené metriky nejsou přeloženy; tento soubor nepředstavuje úplné pokrytí katalogu.",
   "metrics": [
     {
@@ -833,6 +833,88 @@
         "Definovat kontrolovanou úlohu a rozhraní pro extrakci.",
         "Posoudit reprodukovatelnost a relevanci konstruktu.",
         "Před návrhem skalárního indikátoru vyhodnotit důkazy o interpretovatelnosti."
+      ]
+    },
+    {
+      "id": "NME",
+      "slug": "neighborhood-message-entropy",
+      "name": "Entropie zpráv v sousedství",
+      "status": "candidate",
+      "order": 11,
+      "area": "Vztahová rozmanitost",
+      "summary": "Popisuje entropii sémantických kategorií nebo kategorií vztahů zastoupených ve vymezeném sousedství uzlu identity.",
+      "phenomenon": "Rozmanitost nebo koncentrace kategoriálních přiřazení mezi sousedními uzly či zprávami.",
+      "research_questions": [
+        "Jak rozmanité jsou kategorie zastoupené v sousedství cílové identity?",
+        "Které kategorie nejvíce přispívají k rozmanitosti nebo koncentraci sousedství?"
+      ],
+      "equation": {
+        "type": "candidate",
+        "latex": "NME=-\\sum_{i=1}^{k}p(c_i)\\log_2p(c_i)",
+        "plain": "Shannonova entropie nad deklarovaným rozdělením kategorií sousedních uzlů nebo zpráv.",
+        "legend": [
+          {
+            "symbol": "c_i",
+            "description": "Kategorie v deklarované taxonomii sousedních uzlů/zpráv."
+          },
+          {
+            "symbol": "p(c_i)",
+            "description": "Relativní četnost nebo pravděpodobnost kategorie i."
+          },
+          {
+            "symbol": "k",
+            "description": "Počet kategorií s nenulovou pravděpodobností."
+          }
+        ],
+        "notes": [
+          "Taxonomie kategorií, postup přiřazování a hranice sousedství jsou součástí definice metriky.",
+          "Surová a normalizovaná entropie odpovídají na odlišné otázky a musí být výslovně rozlišeny."
+        ]
+      },
+      "inputs": [
+        "Cílový uzel identity a deklarované sousedství.",
+        "Taxonomie kategorií pro sousední uzly, zprávy nebo typy vztahů.",
+        "Postup přiřazování kategorií a jejich počítání."
+      ],
+      "calculation": [
+        "Definovat cílový uzel a hranice sousedství.",
+        "Přiřadit sousední uzly nebo zprávy ke kategoriím podle deklarované taxonomie.",
+        "Vypočítat rozdělení četností či pravděpodobností kategorií.",
+        "Vypočítat Shannonovu entropii a případně normalizovanou hodnotu.",
+        "Zachovat úplné rozdělení i uzly, které k němu přispívají."
+      ],
+      "outputs": [
+        "Shannonova entropie nad rozdělením kategorií; případně vhodná normalizovaná entropie.",
+        "Taxonomie kategorií a přiřazení; identifikátory uzlů/zpráv v sousedství.",
+        "Rozdělení četností/pravděpodobností a snímek grafu.",
+        "Četnosti kategorií a příspěvky jednotlivých kategorií k entropii."
+      ],
+      "interpretation": {
+        "may_indicate": "Rozmanitost nebo koncentraci kategorií zastoupených ve vymezeném sousedství.",
+        "must_not_establish": "Že vyšší rozmanitost je vždy lepší; že entropie zachycuje relevanci nebo kvalitu sousedů; srovnatelnost různých taxonomií bez mapování."
+      },
+      "context": "Rozmanitost sousedství doplňuje pozici v grafu a soudržnost sousedství: rozmanitost, centralita a sémantická kompatibilita jsou odlišné vztahové vlastnosti.",
+      "layers": [
+        "relational"
+      ],
+      "methods": [
+        "shannon-entropy"
+      ],
+      "related_metrics": [
+        "GAS",
+        "PPR",
+        "NMC",
+        "LCD",
+        "DE"
+      ],
+      "cross_metric_questions": [
+        "Vykazují sousedství s vysokou rozmanitostí také vysokou sémantickou soudržnost?",
+        "Které typy vztahů propojují jinak oddělené shluky?"
+      ],
+      "open_questions": [
+        "Definovat taxonomie kategorií a zacházení s více štítky.",
+        "Specifikovat hranice sousedství a normalizaci.",
+        "Zkoumat entropii kategorií v závislosti na hustotě a velikosti grafu."
       ]
     }
   ]
