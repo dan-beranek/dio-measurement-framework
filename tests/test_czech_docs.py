@@ -39,7 +39,8 @@ class CzechDocumentationTests(unittest.TestCase):
         czech_sections = [line for line in czech.splitlines() if line.startswith("## ")]
         self.assertEqual(len(source_sections), len(czech_sections))
         self.assertEqual(source.count("```"), czech.count("```"))
-        identifiers = set(re.findall(r"`([^`]+)`", source))
+        source_inline = re.sub(r"```.*?```", "", source, flags=re.DOTALL)
+        identifiers = set(re.findall(r"`([^`]+)`", source_inline))
         for identifier in identifiers:
             with self.subTest(identifier=identifier):
                 self.assertIn(identifier, czech)
