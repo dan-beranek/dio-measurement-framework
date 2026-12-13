@@ -13,7 +13,7 @@
 | Glosář | pracovní verze hotova | `docs/localization/cs-glossary.md`; doplňovat při překladu katalogů a paperu. |
 | Framework / úvodní texty | překladová data připravena | `locales/cs/framework.json`; zatím nejsou vykreslována na webu. |
 | Metody (12) | katalogový překlad hotov | `locales/cs/methods.json` obsahuje všech 12 kanonických ID, české názvy, kategorie, popisy a interpretační upozornění; vzorce a vazby na metriky jsou převzaty beze změny z kanonického zdroje. Renderer stále není napojen. |
-| Metriky (12) | částečně přeloženy | `locales/cs/metrics.json` obsahuje české názvy, oblasti, souhrny, popisy jevů a výzkumné otázky všech 12 ID. Nejde o úplný překlad specifikací: chybí zejména legendy, vstupy, výpočty, výstupy, interpretační omezení, kontext a otevřené otázky. |
+| Metriky (12) | 2/12 úplných specifikací, katalog 12/12 | `locales/cs/metric-specifications.json` obsahuje úplné české lokalizační záznamy pro SCI a DE; ověřena shoda klíčů, LaTeX, vrstev a metod s kanonickými soubory. Zbývajících 10 metrik má zatím pouze souhrnný překlad v `locales/cs/metrics.json`. |
 | CMPA a demonstrace | částečně | Přidán český překlad README demonstrace CMPA 1.0.3 (`demonstrations/cmpa-case-002/v1.0.3/README-DIO-MF-CMPA-Demonstration-v1.0.3.cs.md`). Strojová data, reprodukční skripty a očekávané diagnostiky zůstávají beze změny; další verze a obecná dokumentace CMPA čekají na překlad. |
 | README a dokumentace | částečně | `README.cs.md` je český přehled, nikoli úplný překlad README a dokumentace. |
 | Web, navigace a přepínač | neimplementováno | Locale-aware rendering, paralelní routy, ekvivalentní přepínání jazyků. |
@@ -40,7 +40,7 @@ Porovnání `main...localization/czech-edition` při kontrole ukázalo větev 9 
 
 ## Další nutné kroky
 
-1. Přeložit zbývající lidsky čitelné položky všech 12 metrických specifikací a doplnit jejich úplné pokrytí.
+1. Přeložit zbývajících 10 metrických specifikací; SCI a DE mají úplné lokalizační záznamy.
 2. Dokončit překlad CMPA, dalších verzí demonstrací a související dokumentace.
 3. Implementovat český renderer a paralelní routy bez změny anglického výstupu.
 4. Doplnit jazykové metadata, sitemap a testy skutečně vygenerovaného HTML.
@@ -63,3 +63,11 @@ Porovnání `main...localization/czech-edition` při kontrole ukázalo větev 9 
 - Překlad zachovává identifikátory, názvy scénářů, názvy souborů, příkazy, časové údaje a strukturu protokolu; nepřekládá ani neupravuje strojová data.
 - Dokument výslovně zachovává omezení demonstrace: syntetická reprodukovatelnost není empirickou validací metrik ani důkazem převahy CMPA.
 - Zbývající části CMPA a další demonstrace nejsou tímto souborem pokryty.
+
+
+## Aktualizace: úplné lokalizační specifikace SCI a DE
+
+- Vytvořen `locales/cs/metric-specifications.json` se všemi textovými poli kanonických specifikací SCI a DE: rovnice/legendy, vstupy, výpočet, výstupy, interpretace, kontext, vazby a otevřené otázky.
+- Strojové hodnoty `id`, `slug`, `status`, `order`, `layers`, `methods` a `related_metrics` zůstaly zachovány; LaTeX rovnic je totožný s kanonickým zdrojem.
+- Automatická kontrola JSON parsování a shody klíčů, LaTeX, vrstev a metod proběhla pro obě položky. Nejde o běh CI ani o empirickou validaci metrik.
+- Pokrytí úplnými specifikacemi: 2 z 12. Souhrnný katalog zůstává 12 z 12.
