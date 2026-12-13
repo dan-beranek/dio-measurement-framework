@@ -1,0 +1,128 @@
+% DIO-MF PDF typographic profile.
+% Included by Pandoc for both the PDF build and standalone LaTeX export.
+% The PDF title block and metadata are kept separate from the manuscript source.
+
+\usepackage{iftex}
+\ifXeTeX
+\else
+  \PackageError{dio-mf-pdf}{This profile requires XeLaTeX}
+    {Build the PDF with --pdf-engine=xelatex.}
+\fi
+
+\usepackage{ragged2e}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{needspace}
+
+% A ragged-right text block without automatic word hyphenation.
+% URL, verbatim/code, and inline technical-identifier breaks are handled separately.
+\AtBeginDocument{%
+  \RaggedRight
+  \setlength{\parindent}{0pt}
+  \setlength{\parskip}{0.45em plus 0.10em minus 0.10em}
+  \hyphenpenalty=10000
+  \exhyphenpenalty=10000
+  \relax
+}
+% Keep paragraphs visibly distinct without first-line indentation.
+% Apply these after ragged-right setup, which resets the paragraph indent.
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em plus 0.10em minus 0.10em}
+\setlength{\emergencystretch}{3em}
+
+% Keep display mathematics in the standard centred amsmath layout.
+% The article class is deliberately used without the fleqn option.
+\makeatletter
+\@fleqnfalse
+\makeatother
+
+% Keep technical blocks readable without overflowing the text area.
+\fvset{
+  fontsize=\footnotesize,
+  breaklines=true,
+  breakanywhere=true,
+  breakautoindent=true
+}
+\urlstyle{same}
+
+% Allow inline monospace identifiers to break at underscores.
+% This applies only to code spans; ordinary prose keeps word hyphenation disabled.
+\let\dioOriginalTexttt\texttt
+\newcommand{\dioTextUnderscore}{\textunderscore\allowbreak}
+\renewcommand{\texttt}[1]{%
+  \begingroup
+  \let\_\dioTextUnderscore
+  \dioOriginalTexttt{#1}%
+  \endgroup
+}
+
+% Consistent list rhythm.
+\setlist{
+  topsep=0.35em,
+  itemsep=0.15em,
+  parsep=0pt,
+  partopsep=0pt
+}
+
+% Match the article-class hierarchy used by the Constraining reference.
+% The manuscript carries its own section labels, so LaTeX numbering stays disabled.
+\setcounter{secnumdepth}{-1}
+\setcounter{tocdepth}{2}
+
+% Size, rather than bold weight, distinguishes the section hierarchy.
+\titleformat{\section}
+  {\normalfont\Large\RaggedRight}{}{0pt}{}
+\titleformat{\subsection}
+  {\normalfont\large\RaggedRight}{}{0pt}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\RaggedRight}{}{0pt}{}
+\titleformat{\paragraph}
+  {\normalfont\normalsize\itshape\RaggedRight}{}{0pt}{}
+\titleformat{\subparagraph}
+  {\normalfont\normalsize\itshape\RaggedRight}{}{0pt}{}
+
+% Article-like vertical rhythm: generous space both before and after headings.
+\titlespacing*{\section}{0pt}{3.5ex plus 1ex minus 0.2ex}{1.2em plus 0.2em}
+\titlespacing*{\subsection}{0pt}{3.25ex plus 1ex minus 0.2ex}{1.2em plus 0.2em}
+\titlespacing*{\subsubsection}{0pt}{3.25ex plus 1ex minus 0.2ex}{1.2em plus 0.2em}
+\titlespacing*{\paragraph}{0pt}{2.5ex plus 0.8ex minus 0.2ex}{0.8em}
+\titlespacing*{\subparagraph}{0pt}{2.5ex plus 0.8ex minus 0.2ex}{0.8em}
+
+% Contents page: clear hierarchy and modest separation between main sections.
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\renewcommand{\cftsubsecfont}{\normalfont}
+\renewcommand{\cftsubsecpagefont}{\normalfont}
+\setlength{\cftbeforesecskip}{0.35em}
+\setlength{\cftbeforesubsecskip}{0.05em}
+
+% Give tables enough breathing room while retaining automatic wrapping
+% and longtable's multipage support.
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{6pt}
+\setlength{\LTpre}{0.5em}
+\setlength{\LTpost}{0.75em}
+\setlength{\LTcapwidth}{\textwidth}
+
+% No running header; retain the plain centred page number in the footer.
+\pagestyle{plain}
+
+% Quiet links in print and provide useful PDF document metadata.
+% Defer setup until Pandoc has loaded hyperref.
+\AtBeginDocument{%
+  \hypersetup{
+    hidelinks,
+    unicode,
+    pdflang={cs},
+    pdftitle={Od hodnot metrik ke konfiguracím: vícemetriková metodologie pro pozorování reprezentací digitální identity},
+    pdfauthor={Daniel Beránek},
+    pdfsubject={Metodologie měření DIO},
+    pdfkeywords={digitální identita, reprezentace entity, rozpoznávání entit, metodologie měření, vícemetriková analýza, sémantické sladění, znalostní grafy, provenience, časová platnost, validita měření}
+  }%
+}
