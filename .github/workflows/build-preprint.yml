@@ -112,6 +112,8 @@ jobs:
           --include-in-header=templates/pdf-preamble-cs.tex
           -o build/DIO-MF-v0.1.0-Czech-Full-Text.tex
       - name: Verify Czech PDF and LaTeX exports
+        run: python scripts/check_czech_pdf.py
+      - name: Verify full-text publication exports
         shell: bash
         run: |
           set -euo pipefail
