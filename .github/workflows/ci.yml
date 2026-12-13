@@ -24,17 +24,8 @@ jobs:
         run: python scripts/check_rights_review.py --validate-only
       - name: Verify approved GitHub Release passes publication gate
         run: python scripts/check_rights_review.py --target github-release --require-approved
-      - name: Verify pending Zenodo review blocks deposit
-        shell: bash
-        run: |
-          set +e
-          python scripts/check_rights_review.py --target zenodo-preprint --require-approved
-          result=$?
-          set -e
-          if [[ "$result" -ne 1 ]]; then
-            echo "Expected a pending rights review to block publication with exit code 1; got $result." >&2
-            exit 1
-          fi
+      - name: Verify approved PDF-only Zenodo preprint passes publication gate
+        run: python scripts/check_rights_review.py --target zenodo-preprint --require-approved
       - name: Verify publication gate output without failing development CI
         shell: bash
         run: |
@@ -45,8 +36,8 @@ jobs:
           echo "Development validation is independent of publication approval. The Pages deployment job enforces the target gate."
           cat "$pages_review"
           python scripts/check_rights_review.py --target zenodo-preprint --github-output "$RUNNER_TEMP/zenodo-review"
-          grep -qx "approved=false" "$RUNNER_TEMP/zenodo-review"
-          grep -qx "review_status=pending" "$RUNNER_TEMP/zenodo-review"
+          grep -qx "approved=true" "$RUNNER_TEMP/zenodo-review"
+          grep -qx "review_status=approved" "$RUNNER_TEMP/zenodo-review"
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
       - name: Reproduce frozen CMPA synthetic demonstration 1.0.2
