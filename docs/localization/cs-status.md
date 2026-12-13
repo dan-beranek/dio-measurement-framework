@@ -2,7 +2,7 @@
 
 **Pracovní větev:** `localization/czech-edition`  
 **Výchozí větev:** `main`  
-**Kontrola:** 13. 12. 2026, 08:xx CET  
+**Kontrola:** 13. 12. 2026, 13:17 CET  
 **Stav:** rozpracováno; český web není implementován ani ověřen.
 
 ## Aktuální pokrytí
@@ -12,32 +12,39 @@
 | Lokalizační architektura | návrh hotov, implementace čeká | `docs/localization/cs-architecture.md`; napojit generátor `scripts/build.py` a vytvořit skutečné routy `/cs/`. |
 | Glosář | pracovní verze hotova | `docs/localization/cs-glossary.md`; doplňovat při překladu katalogů a paperu. |
 | Framework / úvodní texty | překladová data připravena | `locales/cs/framework.json`; zatím nejsou vykreslována na webu. |
-| Metody (12) | překladová data připravena | `locales/cs/methods.json`; ověřit úplnost vůči kanonickému `data/methods.json` a napojit renderer. |
-| Metriky (12) | nepřeloženo | Přeložit lidsky čitelné texty všech 12 záznamů v `data/metrics/`; zachovat ID, klíče, rovnice a stavy. |
+| Metody (12) | základní překladová data připravena | `locales/cs/methods.json`; ověřit úplnost vůči kanonickému `data/methods.json` a napojit renderer. |
+| Metriky (12) | částečně přeloženy | `locales/cs/metrics.json` obsahuje české názvy, oblasti, souhrny, popisy jevů a výzkumné otázky všech 12 ID. Nejde o úplný překlad specifikací: chybí zejména legendy, vstupy, výpočty, výstupy, interpretační omezení, kontext a otevřené otázky. |
 | CMPA a demonstrace | nepřeloženo | Přeložit dokumentaci, popisky a interpretační texty; syntetické příklady jasně označit. |
-| README a dokumentace | nepřeloženo | Překlad README, vývojářské a uživatelské dokumentace. |
+| README a dokumentace | částečně | `README.cs.md` je český přehled, nikoli úplný překlad README a dokumentace. |
 | Web, navigace a přepínač | neimplementováno | Locale-aware rendering, paralelní routy, ekvivalentní přepínání jazyků. |
 | Jazykové SEO | neimplementováno | Ověřit `lang`, self-canonical, obousměrné `hreflang`, sitemap a interní odkazy ve vygenerovaném HTML. |
 | Paper 0.1.0 – celý text | nepřeloženo | Zdroj: `publications/DIO-MF-Preprint-Draft-0.1.0-Revision-10.md`; přeložit celý dokument včetně příloh a referencí, kde je překlad vhodný. |
 | Český PDF/LaTeX | nepřipraveno | Až po překladu paperu; ověřit české fonty, diakritiku, odkazy a sazbu. |
 | ARD, ai-catalog, JSON-LD, CodeMeta, llms | nepřezkoumáno | Lokalizovat pouze prezentační texty, zachovat kanonické identifikátory a význam. |
-| QA a CI | neprovedeno pro češtinu | Spustit validaci JSON, unit testy, celý build a testy výstupních českých stránek. |
+| QA a CI | základní CI existuje, česká QA ne | Běh CI `49079956021` prošel všemi kroky, ale neobsahuje český renderer ani české výstupy. Nutné doplnit validační a integrační testy lokalizace. |
 
 ## Rozhodovací log
 
 1. Čeština bude paralelně pod `/cs/`; stávající anglické URL zůstanou beze změny.
 2. Stabilní ID, URI, DOI, JSON klíče, názvy schémat, symboly, vzorce a strojové hodnoty se nepřekládají.
 3. Každá jazyková stránka musí mít vlastní canonical a obousměrné `hreflang` pouze vůči skutečně existujícím ekvivalentům.
-4. Chybějící překlad se vykáže jako chybějící; anglický text se nesmí vydávat za český.
+4. Chybějící překlad se vykáže jako chybějící; anglický text se nesmí vydávat za češtinu.
 5. Zahrnutí metriky do katalogu neznamená její empirickou validaci.
-6. CMPA je analytická vrstva, nikoli metrika, žebříček ani kompozitní index.
+6. CMPA je samostatná analytická vrstva, nikoli metrika, žebříček ani kompozitní index.
 7. Reprodukovatelnost syntetické demonstrace neprokazuje empirickou validitu.
 8. Žádný deploy, GitHub Release, Zenodo deposit ani DOI. Licence softwaru se nemění.
 
 ## Kontrola větve
 
-Větev je 7 commitů před `main` a není pozadu. Změny dosud tvoří architektonický návrh, glosář, stavový dokument a dvě lokalizační datové sady; nejde o hotovou českou verzi webu.
+Porovnání `main...localization/czech-edition` při kontrole ukázalo větev 9 commitů napřed a 0 commitů pozadu. Základní CI záznam `49079956021` skončil úspěšně; jeho job `validate-build` dokončil všechny kroky včetně validace JSON, Rights Review, unit testů, CMPA demonstrací, publikačních výstupů a kontroly rovnic. Tyto výsledky nejsou důkazem české lokalizační úplnosti.
 
-## Build a QA
+## Další nutné kroky
 
-V této aktualizaci nebylo možné doložit běh lokálního buildu ani CI pro český renderer, protože český renderer a routy zatím nejsou implementovány. Žádný úspěšný QA výsledek se proto neprohlašuje.
+1. Přeložit zbývající lidsky čitelné položky všech 12 metrických specifikací a doplnit jejich úplné pokrytí.
+2. Přeložit CMPA, obě demonstrace a související dokumentaci.
+3. Implementovat český renderer a paralelní routy bez změny anglického výstupu.
+4. Doplnit jazykové metadata, sitemap a testy skutečně vygenerovaného HTML.
+5. Přeložit celý paper Revision 10; teprve poté sestavit a zkontrolovat pracovní české PDF/LaTeX.
+6. Provést finální QA a otevřít PR pouze tehdy, pokud všechny deklarované výstupy a testy odpovídají skutečnému pokrytí.
+
+**Výslovně nedokončeno:** úplný překlad metrických specifikací, CMPA a demonstrací, český web a navigace, jazykové SEO, úplný paper a PDF/LaTeX. Česká edice proto není připravena k publikaci ani k nasazení.
