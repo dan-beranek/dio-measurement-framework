@@ -187,7 +187,7 @@
         "templates/pdf-preamble.tex"
       ],
       "review": {
-        "status": "pending",
+        "status": "approved",
         "confidentiality": "cleared",
         "third_party_rights": "cleared",
         "rights_basis": "copyrightable_expression",
@@ -195,11 +195,11 @@
         "license_decision": "no-license-asserted",
         "license_identifier": null,
         "license_notes": "No software reuse license is asserted for the authored workflow configuration. External rendering tools retain their own upstream licenses, recorded in the external materials inventory.",
-        "reviewed_by": null,
-        "reviewed_at": null,
+        "reviewed_by": "Daniel Beránek",
+        "reviewed_at": "2026-12-13T03:19:00+01:00",
         "approved_content_digest": null,
-        "approved_scope_digest": null,
-        "review_trigger": "new_external_dependency",
+        "approved_scope_digest": "7e4cb5abfbfc1d4703699e1514728c6dcbd640080716dc2709a485c4da55baf9",
+        "review_trigger": "none",
         "external_materials": [
           {
             "id": "github-actions-preprint",
@@ -289,12 +289,12 @@
         "preprint-build-tooling",
         "software-description-metadata"
       ],
-      "status": "pending",
-      "reviewed_by": null,
-      "reviewed_at": null,
-      "decision_note": null,
+      "status": "approved",
+      "reviewed_by": "Daniel Beránek",
+      "reviewed_at": "2026-12-13T03:19:00+01:00",
+      "decision_note": "Approved for the versioned source repository snapshot and GitHub Release. The included software-and-build-system profile remains no-license-asserted; this approval does not grant a software reuse license. The separate preprint build tooling profile is approved with its external tools and dependencies inventoried; those tools are installed or fetched by the build workflow and are not vendored in the repository. This approval covers the GitHub Release target only and does not approve or publish a Zenodo deposit.",
       "approved_content_digest": null,
-      "approved_scope_digest": null
+      "approved_scope_digest": "48fd65a7a1e78c85164a8b048537e45b7dbb4e1db7bae8aa609187d88d69fb40"
     },
     {
       "id": "zenodo-preprint",
