@@ -191,7 +191,10 @@
         "notes": [
           "Eigenvector centrality a agregace zpráv pomocí grafové neuronové sítě jsou kandidátní přístupy, nikoli jediný dohodnutý vzorec GAS.",
           "GAS může být výsledně rodinou měr pozice v grafu, nikoli jedinou skalární hodnotou."
-        ]
+        ],
+        "type": "conceptual",
+        "latex": null,
+        "legend": []
       },
       "inputs": [
         "Snímek grafu s typovanými uzly a hranami.",
