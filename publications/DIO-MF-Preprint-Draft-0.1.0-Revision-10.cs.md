@@ -241,6 +241,91 @@ Referenční množina musí být specifická pro typ entity, výzkumnou otázku 
 **Indikátor vazby pozornosti (ABI).** ABI se týká rozdělení pozornosti uvnitř modelu, které souvisí s deklarovanými identitotvornými tokeny nebo úseky textu. V této verzi není pro ABI definována žádná obecně použitelná provozní rovnice. Konstrukt je experimentální a závislý na architektuře. Váhy pozornosti nesmějí být považovány za přímý důkaz kauzální důležitosti, porozumění, pravdivosti nebo významnosti identity. ABI by nemělo být používáno jako univerzální metrika identity, dokud nebude nejprve stanoven kontrolovaný úkol, metoda extrakce, argument validity konstruktu a posouzení reprodukovatelnosti.
 
 
+## 5. Analýza vzorců napříč metrikami
+
+Analýza vzorců napříč metrikami (Cross-Metric Pattern Analysis, CMPA) je navrhovaný analytický postup pro zkoumání opakujících se nebo vzájemně působících konfigurací napříč výstupy metrik. Není třináctou metrikou, mechanismem řazení ani kompozitním skóre. Samotný název ještě nedefinuje reprodukovatelnou metodu; tato část proto specifikuje první, záměrně skromný protokol.
+
+CMPA netvrdí, že doménově specifický postup propojování nelze provést pomocí běžných tabulek, databáze nebo grafu provenience. Zkušený analytik může prohlédnout úplné dílčí výstupy a ručně rekonstruovat mnohé stejné vztahy. Navrhovaným přínosem je definovat opakovatelnou jednotku analýzy, explicitní propojovací klíče, časová a liniová pravidla a dohledatelný výstup tak, aby jiný analytik mohl diagnózu rekonstruovat a zpochybnit.
+
+### 5.1 Co CMPA propojuje
+
+CMPA propojuje pozorování metrik prostřednictvím důkazních objektů, které skutečně sdílejí. Může jít o identifikátory reprezentací, tvrzení, párů, dotazů, hypotéz přiřazení, linií původu zdrojů nebo deklarovaný časový interval. Samotný sdílený štítek entity nestačí: jeden referent může mít mnoho reprezentací, tvrzení, verzí a dotazů, zatímco jedna reprezentace může obsahovat mnoho tvrzení.
+
+Potenciální vztahy zahrnují:
+
+- společný výskyt prvků nebo vztahů napříč konfiguracemi metrik;
+- opakující se kombinace pozorování;
+- asociace mezi výstupy metrik nebo jejich podkladovými proměnnými;
+- shluky entit či reprezentací s podobnými vzorci konfigurací;
+- odchylky a odlehlé hodnoty skryté souhrnnými hodnotami;
+- závislost na linii původu zdrojů, kvůli níž zdánlivě vícenásobné položky nejsou nezávislé;
+- časové posloupnosti, které odlišují legitimní změnu od rozporu;
+- alternativní scénáře přiřazení, které mění konfiguraci metriky nebo její interpretaci.
+
+Zjištění CMPA zůstávají popisná nebo slouží k tvorbě hypotéz, dokud nejsou podpořena samostatným konfirmačním designem. Korelace, společný výskyt ani sdílená provenience nedokládají kauzalitu.
+
+### 5.2 Předběžný protokol CMPA
+
+Následující protokol je navržen pro ohraničenou studii. Měl by být považován za kandidátní specifikaci, nikoli za již validovaný nebo standardizovaný postup.
+
+**Krok 1 — Deklarovat případ analýzy a jednotku.**  
+Vytvořit `case_id` a deklarovat otázku, cílový referent nebo hypotézy referentů, časové okno pozorování, rozsah zdrojů a zamýšlenou inferenci. Základní jednotkou je **instance tvrzení nesoucího důkaz v rámci reprezentace a hypotézy přiřazení**. Párové výstupy metrik zůstávají samostatnými typy pozorování; nerozšiřují se na všechny možné kombinace.
+
+**Krok 2 — Zachovat nejistotu referentů a přiřazení.**  
+Reprezentovat referenty nezávisle na reprezentacích. Každé přiřazení reprezentace k referentu uchovávat jako samostatný záznam s jeho stavem, důkazy, časem zaznamenání a základem posouzení. Interval platnosti na úrovni přiřazení přidat pouze tehdy, pokud důkazy nezávisle ohraničují samotné mapování; nepřebírat interval z tvrzení obsaženého v reprezentaci. Shluky nebo pořadí vytvořené systémem uchovávat v samostatném záznamu výstupu pozorovacího systému. Nikdy nepoužívat vlastní výstup systému rozpoznávání jako jediný referenční štítek při hodnocení tohoto systému.
+
+**Krok 3 — Normalizovat identifikátory pozorování, nikoli samotná tvrzení.**  
+Každý výsledek metriky získá `metric_observation_id` a `metric_configuration_id`. Podle relevance se zachovávají následující typované klíče:
+
+| Typ pozorování | Povinná propojovací pole |
+|---|---|
+| Reprezentace | `case_id`, `representation_id`, `source_id`, `source_lineage_id`, `observed_at` |
+| Hypotéza přiřazení | `assignment_hypothesis_id`, `representation_id`, `referent_hypothesis_id`, `assignment_state`, `evidence_refs`; nepovinné `valid_from` a `valid_to` na úrovni přiřazení pouze při nezávislém doložení |
+| Tvrzení | `assertion_id`, `representation_id`, `assignment_hypothesis_id`, `referent_hypothesis_id` (odvozený ze záznamu přiřazení), `predicate_id`, `value`, `layer`, `valid_from` a `valid_to` na úrovni tvrzení, `source_lineage_id`, `evidence_refs` |
+| Pár SCI | `pair_id`, `left_representation_id`, `right_representation_id`, `metric_observation_id` |
+| Rozdělení kandidátů DE | `query_id`, `candidate_set_id`, `candidate_assignment_hypothesis_ids` (nebo explicitně rozlišení kandidátní referenti), `probabilities`, `candidate_generation_id` |
+| Výsledek ERQ | `query_id`, `ranked_representation_ids`, `judgement_set_id`, `relevance_judgements` |
+| Pár tvrzení CLC | `correspondence_id`, `left_assertion_id`, `right_assertion_id`, `annotation_state`, `evidence_refs`; každé tvrzení musí nést `layer` a pro pár na úrovni identity stejné `assignment_hypothesis_id` |
+| Provenience výpočtu | `model_version`, `method_version`, `parameters`, `normalization`, `run_id`, `observed_at` |
+
+Přesné názvy polí jsou ilustrativní konvencí tohoto protokolu; jejich sémantika a kardinalita musí být definovány implementačním schématem. Pokud se stejné názvy vlastností `valid_from` a `valid_to` používají u různých typů záznamů, jejich rozsah určuje typ záznamu: data na úrovni přiřazení se vztahují pouze na mapování, zatímco data na úrovni tvrzení pouze na dané tvrzení. Žádný z intervalů se nepřebírá z druhého. Klíčovým pravidlem je, že vztahy na úrovni páru, tvrzení, dotazu a linie původu zdroje musí zůstat explicitní.
+
+**Krok 4 — Propojovat pouze na základě deklarovaných vztahů.**  
+Použít `representation_id` k připojení pozorování ke zdrojovému objektu; jeho přiřazení rozřešit pouze prostřednictvím odkazovaného `assignment_hypothesis_id`; pro propojení na úrovni tvrzení použít `assertion_id` a pro rozdělení kandidátů, seřazené výsledky reprezentací a posouzení relevance použít `query_id`. Linie původu zdroje se propojuje pouze prostřednictvím explicitních záznamů linií a doložených hran odvození. Hypotéza referentu může seskupovat pozorování pouze prostřednictvím svého záznamu přiřazení a při zachování stavu přiřazení. Řádky tvrzení se nesmějí propojovat přímo na základě volného textu nebo odvozeného štítku referentu a nesmí se generovat kartézský součin všech párů sdílejících identifikátor referentu. Každé pravidlo propojení musí uvádět kardinalitu, časovou podmínku, podmínku nejistoty, požadavek na důkazy a očekávané nespárované případy.
+
+**Krok 5 — Uplatnit časová pravidla.**  
+Odděleně zachovávat dobu platnosti tvrzení, případnou nezávisle doloženou dobu platnosti přiřazení a čas pozorování. Každé tvrzení musí odkazovat na konkrétní hypotézu přiřazení; hypotéza referentu se odvozuje prostřednictvím tohoto přiřazení a nepřebírá se jako nekvalifikovaný štítek identity. Interval přiřazení se vyhodnocuje pouze jako vlastnost mapování reprezentace na referent a pouze tehdy, pokud jej podporují důkazy specifické pro toto mapování. Nelze vyvozovat, že přiřazení zaniká s koncem platnosti jednoho tvrzení v reprezentaci. Stejně tak potvrzené pokračující přiřazení neprodlužuje platnost žádného tvrzení, které obsahuje. U dvou tvrzení o stejném predikátu a nezávisle potvrzené hypotéze referentu v relevantním časovém rozsahu je nejprve nutné sloučit posouzené korespondence napříč vrstvami do jedné kanonické propozice a teprve poté klasifikovat vztahy mezi propozicemi podle intervalů platnosti tvrzení a deklarovaného kontextu. Tím se zabrání tomu, aby se jeden strukturální/narativní pár násobil do několika zdánlivě nezávislých časových porovnání. Nepřekrývající se intervaly platnosti tvrzení mohou znamenat následnost, nikoli konflikt. Překrývající se, ale neslučitelná tvrzení mohou být kandidátními konflikty; stále však vyžadují posouzení rozsahu, spolehlivosti zdrojů a korespondence tvrzení. Pokud je přiřazení referentu kandidátní nebo sporné, zůstává vztah na úrovni identity nevyřešený, i když lze porovnat tvrzení na úrovni zdroje.
+
+**Krok 6 — Prověřit linii původu a závislost zdrojů.**  
+Kopírované, syndikované, zrcadlené nebo jinak odvozené zdroje seskupovat podle deklarovaného `source_lineage_id`, pokud je závislost doložena. Pokud by duplicita mohla podstatně ovlivnit výsledek, vykázat původní množinu pozorování i analýzu citlivosti po sloučení podle linií původu. Nepředpokládat, že různé URL, citace, agenti nebo dokumenty představují nezávislé důkazy. Sdílená provenience naopak není automaticky vadou; její relevance závisí na prováděné inferenci.
+
+**Krok 7 — Zachovat nevyřešené a chybějící stavy.**  
+Nespárovaná tvrzení, neznámá platnost, sporná přiřazení, chybějící posouzení a nedostupné zdroje zůstávají explicitní. Nesmějí být tiše vypuštěny ze jmenovatele agregátu. Pokud specifikace metriky nedefinuje zacházení s takovými případy, CMPA vykáže nevyřešený stav namísto vymyšlení hodnoty metriky.
+
+**Krok 8 — Vytvořit dohledatelnou diagnózu konfigurace.**  
+Výstupem je množina propojených záznamů nebo důkazní graf, který zahrnuje: pozorovaný vzorec; zapojené konfigurace metrik; hypotézy přiřazení a jejich stavy; linii původu zdrojů a časové intervaly; alternativní scénáře; interpretační hypotézu; dodatečné potřebné důkazy; a explicitní vyjádření toho, co z pozorování nevyplývá. Čtenář musí být schopen vysledovat každou diagnózu zpět k příslušným pozorováním a zdrojovým záznamům.
+
+### 5.3 Srovnatelnost a závislosti
+
+Výstupy metrik by se neměly porovnávat pouze proto, že sdílejí číselnou škálu. Platné porovnání vyžaduje zohlednit rozsah entity a reprezentací, pokrytí zdrojů, časové okno, jazyk, verze modelů a metod, normalizaci, parametry a postupy pro referenční pravdu nebo posouzení relevance.
+
+Metriky mohou sdílet vstupy, embeddingy, struktury grafů, množiny kandidátů, zdroje nebo kroky předzpracování. Zdánlivý vztah mezi dvěma výstupy proto může vznikat ze sdílených důkazů nebo metodologických předpokladů, nikoli z nezávislého vztahu mezi pozorovanými vlastnostmi. CMPA by měla tyto závislosti odhalovat, nikoli počítat každý odvozený záznam jako samostatné potvrzení.
+
+Explorativní objevování vzorců musí být odlišeno od konfirmační analýzy. Pokud se zkoumá mnoho metrik, entit nebo konfigurací, analýza by měla deklarovat rodinu porovnání, podle relevance zohlednit vícenásobné testování a zachovat rozhodnutí učiněná před interpretací výsledků. Normalizace není automatickým řešením nekompatibilních konstruktů nebo kontextů pozorování.
+
+### 5.4 Co CMPA přidává nad rámec skóre a běžných rozčleněných výstupů
+
+Tři vykazované podmínky v demonstraci používají **identický balík důkazů**: stejný shluk vytvořený systémem rozpoznávání, hypotézy přiřazení a jejich důkazy, záznamy linií původu zdrojů, anotace vrstev tvrzení, intervaly platnosti, posouzení relevance a výstupy metrik. Režimy se neliší dostupnými fakty. Liší se pouze tím, které části jsou zobrazeny a zda je provedena společná, deklarovaná množina propojení.
+
+| Podmínka vykazování | Dodané skutečnosti | Postup a výstup | Hranice interpretace |
+|---|---|---|---|
+| **Pouze agregované hodnoty** | Stejný úplný balík důkazů jako u ostatních režimů | Zobrazuje agregované hodnoty SCI, DE a ERQ; typovaná propojení důkazů se nevykreslují | Skalární souhrny nekódují, které záznamy, přiřazení, linie původu zdrojů, tvrzení nebo časové intervaly je vytvořily. |
+| **Běžné rozčleněné vykazování** | Stejný úplný balík důkazů včetně všech ID, referencí na důkazy, stavů přiřazení, hran provenience, anotací vrstev a posouzení dotazů | Předkládá úplné dílčí výstupy odděleně; nespouštějí se společná pravidla propojení CMPA | Expert může zkontrolovat stejná fakta a ručně odvodit stejnou diagnózu. Diagnóza však není vytvořena prostřednictvím předem deklarovaného, mechanicky opakovatelného postupu propojování. |
+| **Konfigurace propojená pomocí CMPA** | Přesně tentýž úplný balík důkazů; nejsou dodávány žádné další důkazy | Uplatňuje deklarovaná propojení pomocí identifikátorů přiřazení, reprezentací, tvrzení, dotazů, korespondencí a linií původu; vytváří diagnostické záznamy a stopu pravidel a důkazů | Navrhovaným přínosem je opakovatelný, auditovatelný diagnostický záznam a explicitní citlivost na odebrání důkazů, nikoli privilegovaný přístup k jinak nedostupným faktům. |
+
+Hodnota `input_facts_sha256` uváděná reprodukčním skriptem je pro daný scénář ve všech třech režimech totožná. Jde o explicitní kontrolu férovosti. CMPA nedokazuje, že strukturované propojování je přesnější než pečlivá expertní kontrola úplných rozčleněných záznamů. Zda zlepšuje shodu mezi analytiky, časovou náročnost nebo diagnostickou přesnost, zůstává empirickou otázkou. Současné tvrzení je užší: CMPA operacionalizuje znovupoužitelný protokol propojování a rozhodování, jehož vazby a závěry, které z něj nevyplývají, lze kontrolovat a reprodukovat.
+
+
 Pozorování metriky by mělo podle potřeby uchovávat:
 
 - identifikátory entity a reprezentace;
