@@ -183,7 +183,7 @@ def render_czech_publication_site(framework, metrics, methods, publication, mark
     )
     overview_page = html_page(
         manuscript_title + " — Strukturovaný přehled", overview_body, cs_config,
-        "publications", cs_overview_path, "../../../../",
+        "publications", cs_overview_path, "../../../..",
         description=abstract, head_extra=structured_head,
         body_class="page--publication", lang="cs"
     )
@@ -204,7 +204,7 @@ def render_czech_publication_site(framework, metrics, methods, publication, mark
     )
     full_page = html_page(
         manuscript_title + " — Úplný text rukopisu", full_body, cs_config,
-        "publications", cs_full_path, "../../../../../",
+        "publications", cs_full_path, "../../../../..",
         description=abstract, head_extra=full_head,
         body_class="page--full-text", lang="cs"
     )
