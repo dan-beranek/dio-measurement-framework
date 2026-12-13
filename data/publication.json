@@ -16,9 +16,12 @@
     "mode": "separate_deposit",
     "scope": "pdf_only_full_text_preprint",
     "doi_scope": "preprint_publication",
-    "publication_trigger": "publishing the separate PDF-only Zenodo preprint deposit after draft review",
+    "publication_trigger": "published after draft review and explicit author approval",
     "independent_of_source_repository_release": true,
-    "enabled": false
+    "enabled": true,
+    "status": "published",
+    "publication_date": "2026-12-13",
+    "record_url": "https://zenodo.org/records/25141904"
   },
   "contents": [
     "structured-overview-html",
@@ -32,8 +35,9 @@
     "optional: DIO-MF-v0.1.0-Full-Text.tex"
   ],
   "doi": {
-    "version": null,
-    "concept": null
+    "version": "10.5281/zenodo.25141904",
+    "concept": null,
+    "version_url": "https://doi.org/10.5281/zenodo.25141904"
   },
   "source_repository_archive": {
     "provider": "Zenodo GitHub integration",
