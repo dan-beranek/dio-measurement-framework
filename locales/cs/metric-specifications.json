@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "locale": "cs",
   "source": "data/metrics/*.json",
-  "coverage_scope": "full-specification-4-of-12",
+  "coverage_scope": "full-specification-5-of-12",
   "note": "Úplné lokalizační záznamy pro metriky uvedené níže. Kanonická ID, slugy, typy rovnic, LaTeX, symboly, názvy metod a vazby na další metriky se zachovávají. Nezařazené metriky nejsou přeloženy; tento soubor nepředstavuje úplné pokrytí katalogu.",
   "metrics": [
     {
@@ -318,6 +318,98 @@
         "Definovat kritéria sémantické ekvivalence a kontrolované generování variant.",
         "Zvolit reprezentaci výstupu a funkce vzdálenosti.",
         "Posoudit opakovatelnost a citlivost na náhodnost dekódování."
+      ]
+    },
+    {
+      "id": "LCD",
+      "slug": "local-cluster-density",
+      "name": "Hustota lokálního shluku",
+      "status": "operationalization_required",
+      "order": 5,
+      "area": "Lokální struktura",
+      "summary": "Zkoumá lokální kompaktnost ze dvou odlišných hledisek: geometrické kompaktnosti v prostoru embeddingů a topologické hustoty v grafu.",
+      "phenomenon": "Koncentrace pozorování v lokálním shluku popsaná geometricky i topologicky.",
+      "research_questions": [
+        "Nakolik jsou reprezentace přiřazené lokálnímu shluku kompaktní?",
+        "Jak hustě jsou propojeny odpovídající uzly grafu?"
+      ],
+      "equation": {
+        "type": "multiple_candidate_formulas",
+        "latex": "D_{\\mathrm{geo}}(C)=\\frac{2}{m(m-1)}\\sum_{i<j}d(z_i,z_j),\\quad \\rho(C)=\\frac{2|E_C|}{m(m-1)}",
+        "plain": "Průměrná párová vzdálenost uvnitř shluku a hustota neorientovaného jednoduchého grafu; vykazují se odděleně.",
+        "legend": [
+          {
+            "symbol": "C",
+            "description": "Vymezený lokální shluk."
+          },
+          {
+            "symbol": "m",
+            "description": "Počet členů shluku."
+          },
+          {
+            "symbol": "d(z_i,z_j)",
+            "description": "Deklarovaná vzdálenost mezi členy ve vektorovém prostoru."
+          },
+          {
+            "symbol": "E_C",
+            "description": "Hrany mezi členy v indukovaném neorientovaném jednoduchém grafu."
+          },
+          {
+            "symbol": "rho(C)",
+            "description": "Podíl přítomných hran ze všech možných hran uvnitř shluku."
+          }
+        ],
+        "notes": [
+          "Geometrická kompaktnost a hustota grafu jsou odlišné vlastnosti a nesmějí být bez vysvětlení slučovány.",
+          "Vzorec hustoty grafu předpokládá neorientovaný jednoduchý graf bez smyček."
+        ]
+      },
+      "inputs": [
+        "Definovaný shluk a přiřazení jeho členství.",
+        "Embeddingy členů shluku, pokud se počítá geometrická kompaktnost.",
+        "Snímek grafu a indukovaný podgraf, pokud se počítá topologická hustota."
+      ],
+      "calculation": [
+        "Definovat členství ve shluku a jeho lokální hranice.",
+        "Podle potřeby vypočítat geometrické párové vzdálenosti.",
+        "Sestrojit indukovaný graf nad členy shluku.",
+        "Vypočítat hustotu grafu podle deklarované konvence.",
+        "Vykázat geometrické a topologické výsledky odděleně."
+      ],
+      "outputs": [
+        "Samostatné hodnoty geometrické kompaktnosti a topologické hustoty; jednotná kombinovaná hodnota LCD není stanovena.",
+        "Členství ve shluku a matice párových vzdáleností nebo jejich souhrn.",
+        "Indukovaný podgraf, množina hran, metoda shlukování a její parametry.",
+        "Rozložení vzdáleností uvnitř shluku a stupňů uzlů."
+      ],
+      "interpretation": {
+        "may_indicate": "Geometrickou koncentraci reprezentací a vztahovou propojenost členů shluku, vykazované jako dvě samostatné vlastnosti.",
+        "must_not_establish": "Že geometrická podobnost implikuje propojenost v grafu nebo naopak; vnitřní kvalitu či úplnost shluku."
+      },
+      "context": "Lokální shluk může být geometricky kompaktní, ale řídce propojený, nebo hustý v grafu, ale sémanticky různorodý. Oddělení těchto dimenzí zachovává smysluplné strukturální rozdíly a brání vzniku arbitrárního kompozitního měřítka.",
+      "layers": [
+        "narrative",
+        "relational"
+      ],
+      "methods": [
+        "euclidean-distance",
+        "graph-density",
+        "clustering"
+      ],
+      "related_metrics": [
+        "GAS",
+        "PPR",
+        "NMC",
+        "SCI"
+      ],
+      "cross_metric_questions": [
+        "Které shluky jsou zároveň sémanticky kompaktní a vztahově husté?",
+        "Zaujímají geometrické odlehlé body také neobvyklé pozice v grafu?"
+      ],
+      "open_questions": [
+        "Specifikovat metody shlukování a definice sousedství.",
+        "Zvolit kompatibilní geometrické a topologické výstupy.",
+        "Vyhodnotit chování lokální hustoty u různých typů grafů a množin reprezentací."
       ]
     }
   ]
