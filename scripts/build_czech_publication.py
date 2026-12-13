@@ -85,9 +85,9 @@ def render_czech_publication_site(framework, metrics, methods, publication, mark
         f'<p class="publication-card-meta">Autor: {author} · Verze {version}</p>'
         f'<p class="publication-card-meta">Původní publikace: {date}</p>'
         '<div class="publication-format-links" role="group" aria-label="Publikační reprezentace">'
-        f'<a class="publication-format-button" href="{html.escape(cs_overview_path.removeprefix("/cs/"), quote=True)}">'
+        f'<a class="publication-format-button" href="{html.escape(cs_overview_path.removeprefix("/cs/publications/"), quote=True)}">'
         '<span class="publication-format-button-title">Strukturovaný přehled</span></a>'
-        f'<a class="publication-format-button" href="{html.escape(cs_overview_path.removeprefix("/cs/") + publication["full_text"]["route"], quote=True)}">'
+        f'<a class="publication-format-button" href="{html.escape(cs_overview_path.removeprefix("/cs/publications/") + publication["full_text"]["route"], quote=True)}">'
         '<span class="publication-format-button-title">Úplný text</span></a></div></article>'
     )
     index_head = _language_alternates(site_url, "/publications/")
