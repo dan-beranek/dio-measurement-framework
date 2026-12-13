@@ -539,7 +539,7 @@ def render_project_navigation(site_config, base, active_page):
     links = []
     for item in site_config["project_navigation"]["items"]:
         href = item["href"]
-        if not item.get("external"):
+        if not item.get("external") and not urlparse(href).scheme:
             href = f'{base.rstrip("/")}/{href}'
         attrs = [f'href="{html.escape(href, quote=True)}"']
         if item["id"] == active_page:
@@ -550,7 +550,7 @@ def render_project_navigation(site_config, base, active_page):
     return '<nav class="project-nav" aria-label="DIO methodology navigation">' + "".join(links) + "</nav>"
 
 
-def html_page(title, body, site_config, active_page, canonical_path, base=".", description=None, head_extra="", body_class="page--home", keyword_metadata=None):
+def html_page(title, body, site_config, active_page, canonical_path, base=".", description=None, head_extra="", body_class="page--home", keyword_metadata=None, lang="en"):
     canonical_url = html.escape(site_config["site_url"].rstrip("/") + canonical_path, quote=True)
     page_description = html.escape(
         description or "DIO Measurement Methodology: digital identity metrics, measurement constructs, computational methods, and cross-metric pattern analysis.",
@@ -562,19 +562,19 @@ def html_page(title, body, site_config, active_page, canonical_path, base=".", d
         "CollectionPage" if canonical_path in ("/metrics/", "/methods/", "/publications/") else
         "WebPage"
     )
-    metadata_head = render_head(site_config, title, description, canonical_path, page_type, keyword_metadata=keyword_metadata)
+    metadata_head = render_head(site_config, title, description, canonical_path, page_type, keyword_metadata=keyword_metadata, lang=lang)
     return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="{html.escape(lang, quote=True)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{page_description}">
 <meta name="theme-color" content="#111113">
-<title>{html.escape(title)} | DIO Methodology</title><link rel="canonical" href="{canonical_url}"><link rel="stylesheet" href="{base}/assets/site.css?v={CSS_VERSION}">
+<title>{html.escape(title)} | {html.escape(site_config["site_name"])}</title><link rel="canonical" href="{canonical_url}"><link rel="stylesheet" href="{base}/assets/site.css?v={CSS_VERSION}">
 {metadata_head}
 {head_extra}
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head>
 <body class="page {html.escape(body_class, quote=True)}">
 <header class="mf-header">{render_primary_navigation(site_config)}{render_project_navigation(site_config, base, active_page)}</header>
 <main class="portal-main mf-main">{body}</main>
-<footer class="portal-footer mf-footer"><span>{html.escape(site_config["site_name"])} · Measurement methodology</span><a href="https://danielberanek.cz/manifest-dio/">DIO/ODI research corpus</a></footer>
+<footer class="portal-footer mf-footer"><span>{html.escape(site_config["site_name"])}</span><a href="https://danielberanek.cz/manifest-dio/">DIO/ODI research corpus</a></footer>
 </body></html>"""
 
 
