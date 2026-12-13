@@ -556,10 +556,11 @@ def html_page(title, body, site_config, active_page, canonical_path, base=".", d
         description or "DIO Measurement Methodology: digital identity metrics, measurement constructs, computational methods, and cross-metric pattern analysis.",
         quote=True,
     )
+    route_path = canonical_path[3:] if canonical_path.startswith("/cs/") else canonical_path
     page_type = (
-        "ScholarlyArticle" if canonical_path.startswith("/publications/") else
-        "TechArticle" if canonical_path.startswith("/metrics/") and canonical_path != "/metrics/" else
-        "CollectionPage" if canonical_path in ("/metrics/", "/methods/", "/publications/") else
+        "ScholarlyArticle" if route_path.startswith("/publications/") else
+        "TechArticle" if route_path.startswith("/metrics/") and route_path != "/metrics/" else
+        "CollectionPage" if route_path in ("/metrics/", "/methods/", "/publications/") else
         "WebPage"
     )
     metadata_head = render_head(site_config, title, description, canonical_path, page_type, keyword_metadata=keyword_metadata, lang=lang)
@@ -861,16 +862,82 @@ def main():
         write_json(BUILD / "references.json", references)
         write_json(BUILD / "publication.json", publication)
         write_json(BUILD / "publications.json", export_publications_index(publication_records))
-        for relative, content in render_site(
+
+        english_pages = render_site(
             framework, metrics, methods, site_config, publication_registry, publication_records, keyword_profiles
-        ).items():
+        )
+        locale_framework = read_json(ROOT / "locales" / "cs" / "framework.json")
+        locale_metrics = read_json(ROOT / "locales" / "cs" / "metric-specifications.json")["metrics"]
+        locale_methods = read_json(ROOT / "locales" / "cs" / "methods.json")["methods"]
+        czech_pages = render_czech_site(locale_framework, locale_metrics, locale_methods, site_config)
+
+        # Add reciprocal hreflang declarations only where both language routes exist.
+        site_url = site_config["site_url"].rstrip("/")
+        for english_path in list(english_pages):
+            if not english_path.endswith(".html"):
+                continue
+            czech_path = "cs/" + english_path
+            if czech_path not in czech_pages:
+                continue
+            route = "/" if english_path == "index.html" else "/" + english_path[:-len("index.html")]
+            en_url = site_url + route
+            cs_url = site_url + "/cs" + route
+            alternate = (
+                f'<link rel="alternate" hreflang="en" href="{html.escape(en_url, quote=True)}">'
+                f'<link rel="alternate" hreflang="cs" href="{html.escape(cs_url, quote=True)}">'
+            )
+            english_pages[english_path] = english_pages[english_path].replace("</head>", alternate + "</head>")
+
+        for relative, content in {**english_pages, **czech_pages}.items():
             target = BUILD / "site" / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(content, encoding="utf-8")
 
-        for relative, content in generate_discovery(
-            framework, metrics, methods, site_config, publication_records
-        ).items():
+        write_json(BUILD / "site" / "cs" / "data" / "framework.json", locale_framework)
+        write_json(BUILD / "site" / "cs" / "data" / "metrics.json", {"framework_id": framework["id"], "version": framework["version"], "metrics": locale_metrics})
+        write_json(BUILD / "site" / "cs" / "data" / "methods.json", {"framework_id": framework["id"], "version": framework["version"], "methods": locale_methods})
+        write_json(BUILD / "site" / "cs" / "data" / "metric-specifications.json", {"framework_id": framework["id"], "version": framework["version"], "metrics": locale_metrics})
+
+        discovery = generate_discovery(framework, metrics, methods, site_config, publication_records)
+        sitemap = discovery["sitemap.xml"]
+        sitemap = sitemap.replace(
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
+        )
+        localized_routes = ["/", "/metrics/", "/methods/"] + ["/metrics/" + item["slug"] + "/" for item in metrics]
+        for route in localized_routes:
+            en_url = site_url + route
+            cs_url = site_url + "/cs" + route
+            alternates = (
+                f'<xhtml:link rel="alternate" hreflang="en" href="{html.escape(en_url, quote=True)}" />'
+                f'<xhtml:link rel="alternate" hreflang="cs" href="{html.escape(cs_url, quote=True)}" />'
+            )
+            sitemap = sitemap.replace(f"<loc>{en_url}</loc>", f"<loc>{en_url}</loc>{alternates}")
+            sitemap = sitemap.replace("</urlset>", f"<url><loc>{cs_url}</loc>{alternates}</url></urlset>")
+        discovery["sitemap.xml"] = sitemap
+
+        cs_llms = [
+            "# Metodika měření DIO (DIO-MF)", "",
+            "> Multimetrická metodika pozorování, popisu, porovnávání a výzkumu konfigurací digitální identity.", "",
+            "## Česká verze", "",
+            "- Přehled: " + site_url + "/cs/",
+            "- Katalog metrik: " + site_url + "/cs/metrics/",
+            "- Katalog metod: " + site_url + "/cs/methods/",
+            "- Strojová data metrik: " + site_url + "/cs/data/metric-specifications.json",
+            "- Strojová data metod: " + site_url + "/cs/data/methods.json",
+            "- Anglický zdrojový repozitář: https://github.com/dan-beranek/dio-measurement-framework", "",
+            "## Metodický princip", "", locale_framework["principle"], "",
+            "## Metriky", ""
+        ]
+        for item in locale_metrics:
+            cs_llms.append(f'- {item["id"]} — {item["name"]}: {item["summary"]}')
+        cs_llms += ["", "## Metody", ""]
+        for item in locale_methods:
+            cs_llms.append(f'- {item["name"]} ({item["id"]}): {item["description"]}')
+        discovery["cs/llms.txt"] = "\n".join(cs_llms) + "\n"
+        discovery["cs/llms-full.txt"] = "\n".join(cs_llms + ["", "## Omezení", "", "Zařazení do katalogu samo o sobě neznamená empirickou validaci. CMPA je analytická vrstva, nikoli metrika nebo kompozitní index."]) + "\n"
+
+        for relative, content in discovery.items():
             target = BUILD / "site" / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(content, encoding="utf-8")
