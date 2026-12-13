@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "locale": "cs",
   "source": "data/metrics/*.json",
-  "coverage_scope": "full-specification-7-of-12",
+  "coverage_scope": "full-specification-8-of-12",
   "note": "Úplné lokalizační záznamy pro metriky uvedené níže. Kanonická ID, slugy, typy rovnic, LaTeX, symboly, názvy metod a vazby na další metriky se zachovávají. Nezařazené metriky nejsou přeloženy; tento soubor nepředstavuje úplné pokrytí katalogu.",
   "metrics": [
     {
@@ -591,6 +591,95 @@
         "Specifikovat konstrukci kanonického embeddingu identity.",
         "Definovat alternativy sousedství a agregace.",
         "Zkoumat citlivost na zašuměné nebo duplicitní důkazy od sousedů."
+      ]
+    },
+    {
+      "id": "ERQ",
+      "slug": "entity-retrieval-quality",
+      "name": "Kvalita vyhledávání entit",
+      "status": "candidate",
+      "order": 8,
+      "area": "Vyhledávání a rozlišení",
+      "summary": "Vyhodnocuje, zda proces vyhledávání vrací správnou nebo relevantní entitu v seřazeném seznamu výsledků na základě explicitního posouzení relevance.",
+      "phenomenon": "Výkon vyhledávání vzhledem k deklarované sadě referenčních identit nebo úsudků o relevanci.",
+      "research_questions": [
+        "Vrací systém vyhledávání relevantní entitu mezi prvních k výsledků?",
+        "Jak vysoko je první relevantní entita umístěna napříč sadou dotazů?"
+      ],
+      "equation": {
+        "type": "multiple_candidate_formulas",
+        "latex": "\\operatorname{Hit@k}(q)=\\mathbb{1}[\\operatorname{rank}_q\\leq k],\\quad \\operatorname{MRR}=\\frac{1}{|Q|}\\sum_{q\\in Q}\\frac{1}{\\operatorname{rank}_q}",
+        "plain": "Hit@k a Mean Reciprocal Rank (MRR) nad deklarovanou sadou dotazů.",
+        "legend": [
+          {
+            "symbol": "q",
+            "description": "Dotaz nebo úloha vyhledávání."
+          },
+          {
+            "symbol": "k",
+            "description": "Hraniční pořadí pro Hit@k."
+          },
+          {
+            "symbol": "rank_q",
+            "description": "Pořadí prvního relevantního výsledku; zacházení s dotazy bez relevantního výsledku musí být stanoveno."
+          },
+          {
+            "symbol": "Q",
+            "description": "Deklarovaná sada vyhodnocovacích dotazů."
+          }
+        ],
+        "notes": [
+          "Je nutné posouzení relevance nebo referenční pravda; samotná skóre jistoty správnost neprokazují.",
+          "Zacházení s dotazy bez relevantního výsledku musí být výslovně stanoveno pro MRR i agregované vykazování."
+        ]
+      },
+      "inputs": [
+        "Deklarovaná sada dotazů pro vyhodnocení.",
+        "Seřazené seznamy výsledků vyhledávání.",
+        "Posouzení relevance nebo štítky referenčních entit.",
+        "Metadata systému vyhledávání a jeho konfigurace."
+      ],
+      "calculation": [
+        "Definovat sadu vyhodnocovacích dotazů a posouzení relevance.",
+        "Spustit systém vyhledávání a uchovat úplné seřazené seznamy.",
+        "Určit první relevantní výsledek pro každý dotaz.",
+        "Vypočítat Hit@k pro deklarované hraniční hodnoty a reciproké pořadí pro MRR.",
+        "Vykázat výsledky jednotlivých dotazů i agregované hodnoty."
+      ],
+      "outputs": [
+        "Hit@k a MRR pro deklarovanou sadu dotazů a hraniční hodnoty.",
+        "Seřazené seznamy výsledků a posouzení relevance pro jednotlivé dotazy.",
+        "Identifikátory/verze referenční pravdy a konfigurace vyhledávání či indexu.",
+        "Rozložení reciprokého pořadí a zásahů/minutí pro jednotlivé dotazy."
+      ],
+      "interpretation": {
+        "may_indicate": "Jak účinně deklarovaný systém vyhledávání zpřístupňuje relevantní entity v rámci vymezeného hodnocení.",
+        "must_not_establish": "Kvalitu mimo deklarovaný rozsah dotazů a relevance; správnost při neúplné nebo sporné referenční pravdě; jistotu rozlišení entity pouze na základě pořadí."
+      },
+      "context": "Vyhledávání entit je úloha na úrovni systému, která se vyhodnocuje vůči výslovným posouzením relevance. ERQ odděluje účinnost vyhledávání od neurčitosti kandidátů a sémantické podobnosti. Důkazy pro jednotlivé dotazy musí zůstat dostupné pro opětovné posouzení.",
+      "layers": [
+        "structural",
+        "narrative",
+        "relational"
+      ],
+      "methods": [
+        "hnsw-nearest-neighbor-search",
+        "statistical-association"
+      ],
+      "related_metrics": [
+        "DE",
+        "SCI",
+        "IC",
+        "CLC"
+      ],
+      "cross_metric_questions": [
+        "Koreluje sémantická soudržnost s úspěšností vyhledávání pro tutéž množinu identit?",
+        "Které konfigurace dotazů nebo identit vedou k selhání vyhledávání?"
+      ],
+      "open_questions": [
+        "Definovat protokoly posuzování relevance a rozhodování sporných případů.",
+        "Specifikovat zacházení s dotazy bez zásahu a pravidla agregace.",
+        "Vytvořit vyhodnocovací datové sady a referenční baseline pro zamýšlené domény."
       ]
     }
   ]
