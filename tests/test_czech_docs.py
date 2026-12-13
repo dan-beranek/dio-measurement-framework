@@ -47,6 +47,26 @@ class CzechDocumentationTests(unittest.TestCase):
         self.assertIn("CI neprovádí žádná volání poskytovatelů", czech)
         self.assertIn("Autorské schválení", czech)
 
+
+    def test_asset_group_proposal_preserves_all_sections_identifiers_and_references(self):
+        source = (ROOT / "docs/licensing-and-asset-groups-proposal.md").read_text(encoding="utf-8")
+        czech = (ROOT / "docs/localization/licensing-and-asset-groups-proposal.cs.md").read_text(encoding="utf-8")
+        self.assertEqual(
+            len([line for line in source.splitlines() if line.startswith("## ")]),
+            len([line for line in czech.splitlines() if line.startswith("## ")]),
+        )
+        identifiers = set(re.findall(r"`([^`]+)`", source))
+        for identifier in identifiers:
+            with self.subTest(identifier=identifier):
+                self.assertIn(identifier, czech)
+        urls = set(re.findall(r"https?://[^\s)>]+", source))
+        for url in urls:
+            with self.subTest(url=url):
+                self.assertIn(url, czech)
+        self.assertIn("bez licence pro celý projekt", czech)
+        self.assertIn("no-license-asserted", czech)
+        self.assertIn("REUSE Specification 3.3", czech)
+
     def test_short_czech_overview_is_preserved(self):
         overview = (ROOT / "README.cs-overview.md").read_text(encoding="utf-8")
         self.assertIn("český přehled repozitáře", overview)
