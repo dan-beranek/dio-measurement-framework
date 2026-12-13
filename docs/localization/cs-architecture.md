@@ -51,7 +51,7 @@ Anglický publikační registr a manifest zůstávají kanonickým zdrojem verze
 - `/cs/publications/dio-measurement-framework/0.1.0/` – strukturovaný přehled;
 - `/cs/publications/dio-measurement-framework/0.1.0/full-text/` – úplný český rukopis.
 
-Strukturovaný přehled používá česká lokalizační data pro katalog metrik a metod. Úplný text se vykresluje z českého zdrojového Markdownu. Obě verze zachovávají identifikátory, DOI, bibliografické odkazy a kanonické rovnice. PDF/LaTeX české verze zatím není vytvořeno ani ověřeno.
+Strukturovaný přehled používá česká lokalizační data pro katalog metrik a metod. Úplný text se vykresluje z českého zdrojového Markdownu. Obě verze zachovávají identifikátory, DOI, bibliografické odkazy a kanonické rovnice. České PDF a samostatný LaTeX zdroj se generují ve workflow `.github/workflows/build-preprint.yml`; XeLaTeX výstup používá `lang=cs`, český front-matter filtr a česká PDF metadata.
 
 ## Strojově čitelné artefakty
 
@@ -74,4 +74,4 @@ CI ověřuje lokalizační kontrakty, publikační routy, `lang`, canonical, `hr
 
 ## Stav a hranice
 
-Český zdrojový rukopis a renderer jsou implementovány a ověřovány v CI. Česká edice zatím není nasazena. Nebyl vytvořen release, Zenodo deposit ani nové DOI. Nebyla změněna licence softwaru. ARD/ai-catalog a další strojová metadata vyžadují samostatné úplné review.
+Český zdrojový rukopis, HTML renderer a PDF/LaTeX export jsou implementovány a ověřeny v CI. PDF a LaTeX jsou dostupné jako artefakt workflow, nikoli jako nasazené soubory webu. Česká edice zatím není nasazena. Nebyl vytvořen release, Zenodo deposit ani nové DOI. Nebyla změněna licence softwaru. ARD/ai-catalog a další strojová metadata vyžadují samostatné úplné review.
