@@ -62,6 +62,20 @@ def render_czech_publication_site(framework, metrics, methods, publication, mark
 
     cs_config = json.loads(json.dumps(site_config))
     cs_config["site_name"] = "Metodika měření DIO"
+    primary_labels = {
+        "reference-model": "Referenční model DIO/ODI",
+        "reference-vocabulary": "Referenční slovník",
+        "application-mappings": "Aplikační mapování",
+        "corpus-metadata": "Metadata korpusu",
+        "research-genealogy": "Genealogie výzkumu",
+        "external-reception": "Externí ohlasy",
+        "semantic-change-feed": "Přehled sémantických změn",
+        "methodology": "Metodika měření",
+        "mcp": "MCP",
+        "dio-odi-hub": "Centrum DIO/ODI",
+    }
+    for item in cs_config["primary_navigation"]["items"]:
+        item["label"] = primary_labels.get(item["id"], item["label"])
     cs_config["project_navigation"]["items"] = [
         {"id": "overview", "label": "Přehled", "href": site_url + "/cs/"},
         {"id": "metrics", "label": "Metriky", "href": site_url + "/cs/metrics/"},
