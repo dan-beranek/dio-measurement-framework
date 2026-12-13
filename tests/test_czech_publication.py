@@ -41,6 +41,7 @@ class CzechPublicationTests(unittest.TestCase):
                 self.assertIn('rel="canonical"', document)
                 self.assertIn('hreflang="en"', document)
                 self.assertIn('hreflang="cs"', document)
+                self.assertIn('"inLanguage":"cs"', document)
 
     def test_full_text_contains_complete_paper_structure_and_appendix(self):
         document = self.pages["cs/publications/dio-measurement-framework/0.1.0/full-text/index.html"]
