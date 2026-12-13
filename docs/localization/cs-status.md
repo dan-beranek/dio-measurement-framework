@@ -18,8 +18,8 @@
 | Paper Revision 10 | úplný český zdrojový překlad | `publications/DIO-MF-Preprint-Draft-0.1.0-Revision-10.cs.md`; všech 11 číslovaných kapitol, abstrakt, literatura, příloha a poznámka k verzi. |
 | Rovnice a odkazy | ověřeno | Všech 12 kanonických rovnic porovnáno s JSON specifikacemi; 9 DOI zachováno; počet tabulek a blokových rovnic odpovídá originálu. |
 | České PDF a LaTeX | CI ověřeno | XeLaTeX vytvořil české PDF i samostatný `.tex`; kontrola ověřila české metadata, fonty, diakritiku, front matter, obsah a přítomnost metrik. Artefakt: [workflow 49114539518](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49114293113). |
-| CMPA a demonstrace | částečně | Český překlad README demonstrace CMPA 1.0.3 existuje v `docs/localization/cmpa-case-002-v1.0.3.cs.md`; celý protokol CMPA je přeložen v paperu. Obecná dokumentace CMPA a další demonstrace čekají na překlad. |
-| README a dokumentace | částečně | `README.cs.md` je český přehled, nikoli úplný překlad README. Přeloženy jsou publikační workflow a kontrola práv. Další dokumentace čeká na překlad. |
+| CMPA a demonstrace | 4/4 průvodce | Česká dokumentace verzí demonstrace 1.0.0–1.0.3 je v `docs/localization/`; protokol CMPA je přeložen v paperu. JSON fixtures a reprodukční skripty zůstávají strojovými artefakty beze změny. |
+| README a dokumentace | hotovo pro hlavní dokumenty | `README.cs.md` je úplný překlad README; `README.cs-overview.md` zachovává stručný přehled. Přeloženy jsou publishing, Rights Review, návrh skupin assetů a AI editorial pipeline. |
 | Jazykové SEO | hotovo pro generované routy | `lang=cs`, self-canonical, obousměrné `hreflang`, `inLanguage=cs`, sitemap s jazykovými alternativami a české `llms.txt` / `llms-full.txt`. |
 | ARD, ai-catalog, CodeMeta a úplná metadata | čeká na review | Strojové identifikátory a význam se nemění; samostatná kontrola jazykových metadat ještě není dokončena. |
 
