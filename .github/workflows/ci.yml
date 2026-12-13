@@ -22,6 +22,8 @@ jobs:
         run: python scripts/build.py --validate-only
       - name: Validate rights review manifest and scopes
         run: python scripts/check_rights_review.py --validate-only
+      - name: Verify approved GitHub Release passes publication gate
+        run: python scripts/check_rights_review.py --target github-release --require-approved
       - name: Verify pending Zenodo review blocks deposit
         shell: bash
         run: |
