@@ -14,13 +14,13 @@
 
 Digitální entity jsou reprezentovány napříč různými platformami, datovými soubory, znalostními grafy, dokumenty a informačními systémy. Tyto reprezentace se mohou překrývat, rozcházet, postrádat relevantní prvky nebo se propojovat s odlišnými okolními entitami. Souhrnné metriky mohou shrnovat vybrané vlastnosti, zatímco rozčleněné výstupy mohou zpřístupnit dílčí hodnoty a jejich provenienci. Zbývajícím metodologickým problémem je, jak tato pozorování reprodukovatelně propojit, pokud se týkají nejistých přiřazení referentů, sdílených linií původu zdrojů a tvrzení s různými obdobími platnosti. Tento článek představuje Metodologii měření DIO (DIO-MF), rozvíjenou vícemetrikovou metodologii pro pozorování, popis, porovnávání a výzkum konfigurací metrik odvozených z pozorování reprezentací digitální identity. Rozlišuje hodnoty metrik, konfigurace metrik, konfigurace jejich výpočtu a hypotézy, které přiřazují reprezentace k referentům. Pozorování organizuje do strukturální, narativní a relační vrstvy a specifikuje předběžný protokol analýzy vzorců napříč metrikami (Cross-Metric Pattern Analysis, CMPA), založený na explicitních identifikátorech reprezentací, tvrzení, dotazů, času, přiřazení a linií původu zdrojů. Pozitivní a negativní syntetický případ zahrnující dvě osoby se stejným jménem, legitimní změnu afiliace a duplicitní kopie jednoho profilu demonstruje diagnostická propojení citlivá na důkazy: sloučení je podloženo tehdy, jsou-li odlišné referenty nezávisle doloženy, a zůstává nevyřešené, pokud jsou tyto důkazy odstraněny. Příklad je deterministický, nejde však o empirickou validační studii. Počáteční katalog obsahuje dvanáct specifikací metrik s různou úrovní zralosti; žádná není klasifikována jako provozní ani validovaná pro vymezený rozsah. Článek vymezuje rozsah a architekturu metodologie, výslovně stanovuje hranice interpretace a nastiňuje validační agendu pro jednotlivé metriky.
 
-**Klíčová slova:** digitální identita; reprezentace entity; rozpoznávání entit; metodologie měření; vícemetriková analýza; sémantické zarovnání; znalostní grafy; provenience; časová platnost; validita měření
+**Klíčová slova:** digitální identita; reprezentace entity; rozpoznávání entit; metodologie měření; vícemetriková analýza; sémantické sladění; znalostní grafy; provenience; časová platnost; validita měření
 
 ## 1. Úvod
 
 Digitální entita se jen zřídka vyskytuje pouze na jednom místě nebo v jediné podobě reprezentace. Osoba, organizace, produkt, výzkumný projekt nebo jiná entita mohou být popsány prostřednictvím webových stránek, strukturovaných záznamů, profilů na sociálních sítích, identifikátorů, znalostních grafů, publikací, adresářů a strojově generovaných souhrnů. Každý zdroj zpřístupňuje pouze dílčí reprezentaci. Jednotlivé reprezentace se mohou shodovat, doplňovat, odporovat si nebo zůstávat nepropojené.
 
-Výsledný analytický problém nespočívá pouze v tom, zda je určitá stránka dobře napsaná nebo zda se entita objevuje ve výsledcích vyhledávání. Jde o to, jak spolu vymezená množina reprezentací souvisí a jak souvisí se zdroji, prvky a vazbami, z nichž jsou tyto reprezentace sestaveny. Rozpoznávání entit (entity resolution) se zabývá identifikací a párováním záznamů, které odkazují na tutéž entitu reálného světa (Köpcke et al., 2010). Širší analýza však může potřebovat zkoumat také sémantické zarovnání, pozici v grafu, pokrytí, chování při vyhledávání a vztahy napříč vrstvami u reprezentací, které jsou předmětem rozpoznávání. Jde o související, nikoli však totožné otázky.
+Výsledný analytický problém nespočívá pouze v tom, zda je určitá stránka dobře napsaná nebo zda se entita objevuje ve výsledcích vyhledávání. Jde o to, jak spolu vymezená množina reprezentací souvisí a jak souvisí se zdroji, prvky a vazbami, z nichž jsou tyto reprezentace sestaveny. Rozpoznávání entit (entity resolution) se zabývá identifikací a párováním záznamů, které odkazují na tutéž entitu reálného světa (Köpcke et al., 2010). Širší analýza však může potřebovat zkoumat také sémantické sladění, pozici v grafu, pokrytí, chování při vyhledávání a vztahy napříč vrstvami u reprezentací, které jsou předmětem rozpoznávání. Jde o související, nikoli však totožné otázky.
 
 Přístup zaměřený na skóre může tuto složitost zastřít. Souhrnná hodnota může být užitečná pro shrnutí nebo porovnání, zároveň však může skrývat párová pozorování, rozložení kandidátů, struktury grafu, konflikty, vyloučení a podmínky zdrojů, z nichž vznikla. Dvě entity mohou získat stejnou souhrnnou hodnotu z podstatně odlišných důvodů. Naopak změna hodnoty může odrážet změnu reprezentace, jiný vzorek zdrojů, aktualizovaný model embeddingů nebo upravený výpočetní postup. Bez konfigurace metriky a provenience, které za hodnotou stojí, je obtížné tyto možnosti rozlišit.
 
@@ -117,7 +117,7 @@ Toto rozlišení je pro porovnávání zásadní. Změna hodnoty metriky může 
 
 Metrika definuje jev nebo konstrukt, který má být pozorován, a interpretaci, kterou lze rozumně spojit s jejími výstupy. Výpočetní metoda je postup používaný k vytvoření nebo analýze těchto výstupů. Jedna metoda může podporovat několik metrik a jedna metrika může vyžadovat několik metod.
 
-Například kosinová podobnost se v kandidátních specifikacích používá pro sémantické zarovnání a kompatibilitu sousedství. Její matematická operace je znovupoužitelná, konstrukty a pozorování však nejsou zaměnitelné. Shannonova entropie se používá k popisu rozložení kandidátních entit i rozložení kategorií sousedství; tím se z těchto rozložení nestávají ekvivalentní objekty. Grafové metody mohou popisovat pozici uzlu nebo dosažitelnost, žádný z těchto výsledků však nedokládá vnitřní autoritu ani důvěryhodnost.
+Například kosinová podobnost se v kandidátních specifikacích používá pro sémantické sladění a kompatibilitu sousedství. Její matematická operace je znovupoužitelná, konstrukty a pozorování však nejsou zaměnitelné. Shannonova entropie se používá k popisu rozložení kandidátních entit i rozložení kategorií sousedství; tím se z těchto rozložení nestávají ekvivalentní objekty. Grafové metody mohou popisovat pozici uzlu nebo dosažitelnost, žádný z těchto výsledků však nedokládá vnitřní autoritu ani důvěryhodnost.
 
 Toto oddělení předchází známé metodologické chybě: považovat použití zavedené matematické operace za důkaz validity samotného konstruktu metriky. Vzorec může být implementován správně, zatímco konstrukt, výběr vstupů nebo interpretace zůstávají nedostatečně specifikovány.
 
@@ -135,7 +135,7 @@ Počáteční katalog DIO-MF obsahuje dvanáct specifikací metrik. Jejich stavo
 
 | ID | Metrika | Stav | Primární pozorování |
 |---|---|---|---|
-| SCI | Index sémantické koherence | `candidate` | Párové sémantické zarovnání mezi vybranými reprezentacemi |
+| SCI | Index sémantické soudržnosti | `candidate` | Párové sémantické sladění mezi vybranými reprezentacemi |
 | DE | Entropie rozlišování entit | `candidate` | Koncentrace nebo rozptýlení pravděpodobností kandidátních entit |
 | GAS | Skóre grafové autority | `operationalization_required` | Pozice a vliv v rámci grafu |
 | IC | Koeficient invariance | `operationalization_required` | Stabilita extrahovaných identitotvorných prvků při kontrolované změně vstupu |
@@ -152,7 +152,7 @@ Počáteční katalog DIO-MF obsahuje dvanáct specifikací metrik. Jejich stavo
 
 ### 4.1 Kandidátní specifikace
 
-**Index sémantické koherence (SCI).** SCI odhaduje sémantické zarovnání mezi deklarovanou množinou reprezentací pomocí párových kosinových podobností:
+**Index sémantické soudržnosti (SCI).** SCI odhaduje sémantické sladění mezi deklarovanou množinou reprezentací pomocí párových kosinových podobností:
 
 `SCI=\frac{2}{n(n-1)}\sum_{i<j}\operatorname{cosim}(z_i,z_j)`
 
@@ -529,7 +529,7 @@ Tabulka reprodukuje dvanáct kanonických identifikátorů a názvů metrik a je
 
 | ID | Kanonický název metriky | Český název | Kanonický textový popis – české znění |
 |---|---|---|---|
-| SCI | Semantic Coherence Index | Index sémantické koherence | Průměrná párová kosinová podobnost mezi embeddingy n reprezentací. |
+| SCI | Semantic Coherence Index | Index sémantické soudržnosti | Průměrná párová kosinová podobnost mezi embeddingy n reprezentací. |
 | DE | Disambiguation Entropy | Entropie rozlišování entit | Shannonova entropie rozdělení kandidátů, případně normalizovaná pomocí log2(k), pokud k > 1. |
 | GAS | Graph Authority Score | Skóre grafové autority | V této verzi není pro GAS stanovena jediná provozní formule. |
 | IC | Invariance Coefficient | Koeficient invariance | Možná ohraničená transformace explicitně definovaného agregátu vzdáleností výstupů; D_out není provozně definováno. |
