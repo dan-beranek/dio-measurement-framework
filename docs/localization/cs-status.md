@@ -14,7 +14,7 @@
 | Framework / úvodní texty | překladová data připravena | `locales/cs/framework.json`; zatím nejsou vykreslována na webu. |
 | Metody (12) | katalogový překlad hotov | `locales/cs/methods.json` obsahuje všech 12 kanonických ID, české názvy, kategorie, popisy a interpretační upozornění; vzorce a vazby na metriky jsou převzaty beze změny z kanonického zdroje. Renderer stále není napojen. |
 | Metriky (12) | částečně přeloženy | `locales/cs/metrics.json` obsahuje české názvy, oblasti, souhrny, popisy jevů a výzkumné otázky všech 12 ID. Nejde o úplný překlad specifikací: chybí zejména legendy, vstupy, výpočty, výstupy, interpretační omezení, kontext a otevřené otázky. |
-| CMPA a demonstrace | nepřeloženo | Přeložit dokumentaci, popisky a interpretační texty; syntetické příklady jasně označit. |
+| CMPA a demonstrace | částečně | Přidán český překlad README demonstrace CMPA 1.0.3 (`demonstrations/cmpa-case-002/v1.0.3/README-DIO-MF-CMPA-Demonstration-v1.0.3.cs.md`). Strojová data, reprodukční skripty a očekávané diagnostiky zůstávají beze změny; další verze a obecná dokumentace CMPA čekají na překlad. |
 | README a dokumentace | částečně | `README.cs.md` je český přehled, nikoli úplný překlad README a dokumentace. |
 | Web, navigace a přepínač | neimplementováno | Locale-aware rendering, paralelní routy, ekvivalentní přepínání jazyků. |
 | Jazykové SEO | neimplementováno | Ověřit `lang`, self-canonical, obousměrné `hreflang`, sitemap a interní odkazy ve vygenerovaném HTML. |
@@ -41,7 +41,7 @@ Porovnání `main...localization/czech-edition` při kontrole ukázalo větev 9 
 ## Další nutné kroky
 
 1. Přeložit zbývající lidsky čitelné položky všech 12 metrických specifikací a doplnit jejich úplné pokrytí.
-2. Přeložit CMPA, obě demonstrace a související dokumentaci.
+2. Dokončit překlad CMPA, dalších verzí demonstrací a související dokumentace.
 3. Implementovat český renderer a paralelní routy bez změny anglického výstupu.
 4. Doplnit jazykové metadata, sitemap a testy skutečně vygenerovaného HTML.
 5. Přeložit celý paper Revision 10; teprve poté sestavit a zkontrolovat pracovní české PDF/LaTeX.
@@ -55,3 +55,11 @@ Porovnání `main...localization/czech-edition` při kontrole ukázalo větev 9 
 - Tato kontrola je kontrolou obsahové shody a JSON parsování při práci; automatické CI pro tento commit zatím není doloženo.
 
 **Výslovně nedokončeno:** úplný překlad metrických specifikací, CMPA a demonstrací, český web a navigace, jazykové SEO, úplný paper a PDF/LaTeX. Česká edice proto není připravena k publikaci ani k nasazení.
+
+
+## Aktualizace po doplnění CMPA 1.0.3
+
+- Přidán český překlad README syntetické demonstrace CMPA 1.0.3.
+- Překlad zachovává identifikátory, názvy scénářů, názvy souborů, příkazy, časové údaje a strukturu protokolu; nepřekládá ani neupravuje strojová data.
+- Dokument výslovně zachovává omezení demonstrace: syntetická reprodukovatelnost není empirickou validací metrik ani důkazem převahy CMPA.
+- Zbývající části CMPA a další demonstrace nejsou tímto souborem pokryty.
