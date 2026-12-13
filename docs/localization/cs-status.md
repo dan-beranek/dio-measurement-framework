@@ -36,7 +36,7 @@
 
 ## Kontrola větve
 
-Aktuální porovnání `main...localization/czech-edition` ukazuje větev 45 commitů napřed a 0 commitů pozadu. CI běh `49110285316` na lokalizační větvi skončil úspěšně. Job `validate-build` dokončil všechny kroky včetně nově přidané kontroly českého pokrytí metrik a testu zachování kanonických kontraktů. Jde o validaci lokalizačních dat, nikoli o důkaz, že český web je vykreslen nebo nasazen.
+Aktuální porovnání `main...localization/czech-edition` ukazuje větev 50 commitů napřed a 0 commitů pozadu. CI běh `49110285316` na lokalizační větvi skončil úspěšně. Job `validate-build` dokončil všechny kroky včetně nově přidané kontroly českého pokrytí metrik a testu zachování kanonických kontraktů. Jde o validaci lokalizačních dat, nikoli o důkaz, že český web je vykreslen nebo nasazen.
 
 ## Další nutné kroky
 
@@ -111,3 +111,11 @@ Aktuální porovnání `main...localization/czech-edition` ukazuje větev 45 com
 - Přidán český překlad `docs/rights-and-licensing.md` do `docs/localization/rights-and-licensing.cs.md`.
 - Překlady zachovávají příkazy, cesty, ID, názvy workflow, DOI a právní rozlišení mezi licencováním metadat CodeMeta a licencí samotného softwaru.
 - Jde o dokumentační lokalizaci; nepřináší změnu právního profilu, licencování ani publikačního stavu repozitáře.
+
+
+## Stav po překladu publikační dokumentace
+
+- České překlady publikačního workflow a kontroly práv jsou doplněny a CI pro oba soubory prošlo.
+- `docs/localization/cs-architecture.md` nyní popisuje skutečný stav generátoru a českých rout, nikoli pouze plánovanou implementaci.
+- Poslední plně úspěšný CI běh před aktualizací architektonického popisu: `49111195664`.
+- Český paper, česká publikační routa, AI editorial pipeline a úplné překlady CMPA/dalších demonstrací zůstávají nedokončené.
