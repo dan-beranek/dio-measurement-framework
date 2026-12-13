@@ -14,12 +14,12 @@ FAVICON = "/favicon.svg"
 def _url(path):
     return SITE + (path if path.startswith("/") else "/" + path)
 
-def render_head(site_config, title, description, canonical_path, page_type="WebPage", keyword_metadata=None):
+def render_head(site_config, title, description, canonical_path, page_type="WebPage", keyword_metadata=None, lang="en"):
     name = site_config["site_name"]
     canonical = _url(canonical_path)
     desc = description or "DIO Measurement Methodology: digital identity metrics, measurement constructs, computational methods, and cross-metric pattern analysis."
     graph = [
-        {"@type":"WebSite","@id":SITE+"/#website","url":SITE+"/","name":name,"inLanguage":"en","publisher":{"@id":AUTHOR}},
+        {"@type":"WebSite","@id":SITE+"/#website","url":SITE+"/","name":name,"inLanguage":lang,"publisher":{"@id":AUTHOR}},
         {"@type":"Person","@id":AUTHOR,"name":"Daniel Beránek","url":"https://danielberanek.cz/","sameAs":["https://orcid.org/0009-0004-0050-0264","https://danielberanek.cz/manifest-dio/"]},
         {"@type":"CreativeWork","@id":SITE+"/#framework","name":"DIO Measurement Methodology","alternateName":"DIO-MF","url":SITE+"/","description":"A multi-metric methodology for observing digital identity configurations.","author":{"@id":AUTHOR},"isPartOf":{"@id":"https://danielberanek.cz/manifest-dio/"},"about":[{"@type":"Thing","name":"Digital Identity Optimization"},{"@type":"Thing","name":"Ontology of Digital Identity"},{"@type":"Thing","name":"Digital identity measurement"}],"identifier":[{"@type":"PropertyValue","propertyID":"GitHub repository","value":"https://github.com/dan-beranek/dio-measurement-framework"}]},
         {"@type":page_type,"@id":canonical+"#webpage","url":canonical,"name":title,"description":desc,"inLanguage":"en","isPartOf":{"@id":SITE+"/#website"},"about":{"@id":SITE+"/#framework"},"author":{"@id":AUTHOR},"publisher":{"@id":AUTHOR},"primaryImageOfPage":{"@type":"ImageObject","url":OG_IMAGE}}
