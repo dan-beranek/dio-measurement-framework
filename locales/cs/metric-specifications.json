@@ -138,7 +138,7 @@
         "Získat nebo kalibrovat pravděpodobnosti kandidátů.",
         "Ověřit normalizaci a zachovat původní rozložení.",
         "Vypočítat nenormalizovanou Shannonovu entropii.",
-        "Volitelně vypočítat normalizovanou entropii, pokud počet kandidátů přesahuje jedna."
+        "Volitelně vypočítat normalizovanou entropii, pokud počet kandidátů je větší než jedna."
       ],
       "outputs": [
         "Nenormalizovaná entropie a případně definovaná normalizovaná entropie.",
