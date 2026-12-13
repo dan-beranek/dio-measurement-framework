@@ -3,7 +3,7 @@
 **Pracovní větev:** `localization/czech-edition`  
 **Výchozí větev:** `main`  
 **Kontrola:** 13. 12. 2026  
-**Stav:** rozpracováno; český web není implementován ani ověřen. Katalog metod je nyní kompletně lokalizován.
+**Stav:** rozpracováno; český web není implementován ani ověřen. Katalog metod i všech 12 metrických specifikací mají české lokalizační záznamy; český web zatím není implementován.
 
 ## Aktuální pokrytí
 
@@ -13,7 +13,7 @@
 | Glosář | pracovní verze hotova | `docs/localization/cs-glossary.md`; doplňovat při překladu katalogů a paperu. |
 | Framework / úvodní texty | překladová data připravena | `locales/cs/framework.json`; zatím nejsou vykreslována na webu. |
 | Metody (12) | katalogový překlad hotov | `locales/cs/methods.json` obsahuje všech 12 kanonických ID, české názvy, kategorie, popisy a interpretační upozornění; vzorce a vazby na metriky jsou převzaty beze změny z kanonického zdroje. Renderer stále není napojen. |
-| Metriky (12) | 2/12 úplných specifikací, katalog 12/12 | `locales/cs/metric-specifications.json` obsahuje úplné české lokalizační záznamy pro SCI a DE; ověřena shoda klíčů, LaTeX, vrstev a metod s kanonickými soubory. Zbývajících 10 metrik má zatím pouze souhrnný překlad v `locales/cs/metrics.json`. |
+| Metriky (12) | 12/12 lokalizačních specifikací | `locales/cs/metric-specifications.json` obsahuje všech 12 kanonických ID a úplná česká textová pole včetně legend, vstupů, výpočtů, výstupů, interpretace, kontextu a otevřených otázek. Ověřena shoda klíčů, strojových identifikátorů, stavů, pořadí, typů rovnic, LaTeX, vrstev, metod a vazeb s kanonickými soubory. Nejde o empirickou validaci. |
 | CMPA a demonstrace | částečně | Přidán český překlad README demonstrace CMPA 1.0.3 (`demonstrations/cmpa-case-002/v1.0.3/README-DIO-MF-CMPA-Demonstration-v1.0.3.cs.md`). Strojová data, reprodukční skripty a očekávané diagnostiky zůstávají beze změny; další verze a obecná dokumentace CMPA čekají na překlad. |
 | README a dokumentace | částečně | `README.cs.md` je český přehled, nikoli úplný překlad README a dokumentace. |
 | Web, navigace a přepínač | neimplementováno | Locale-aware rendering, paralelní routy, ekvivalentní přepínání jazyků. |
@@ -40,7 +40,7 @@ Aktuální porovnání `main...localization/czech-edition` ukazuje větev 18 com
 
 ## Další nutné kroky
 
-1. Přeložit zbývajících 10 metrických specifikací; SCI a DE mají úplné lokalizační záznamy.
+1. Napojit úplné lokalizační specifikace všech 12 metrik na český renderer a ověřit vykreslení.
 2. Dokončit překlad CMPA, dalších verzí demonstrací a související dokumentace.
 3. Implementovat český renderer a paralelní routy bez změny anglického výstupu.
 4. Doplnit jazykové metadata, sitemap a testy skutečně vygenerovaného HTML.
@@ -78,3 +78,11 @@ Aktuální porovnání `main...localization/czech-edition` ukazuje větev 18 com
 - Větev `localization/czech-edition` je 18 commitů napřed a 0 pozadu vůči `main`.
 - Pro poslední commit `b3c2a07774b48e24e99320f6e9b035f156a47894` nebyl přes GitHub Actions dohledán žádný push workflow run. Úspěšný historický CI běh se proto nepovažuje za ověření aktuálních změn.
 - PR nebyl otevřen; nic nebylo sloučeno ani nasazeno.
+
+
+## Aktualizace: úplná lokalizace 12 metrických specifikací
+
+- `locales/cs/metric-specifications.json` nyní obsahuje všech 12 kanonických metrik.
+- Zachovány byly kanonické `id`, `slug`, `status`, `order`, `layers`, `methods`, `related_metrics`, typy rovnic a LaTeX. Česká lokalizace se týká textových polí; symboly ve vzorcích a strojové hodnoty zůstávají beze změny.
+- Pro všech 12 položek byla ověřena přítomnost, shoda množiny klíčů, identifikátorů, stavů, pořadí, vrstev, metod a vazeb. U rovnic byla ověřena shoda typu a LaTeX; opravena byla i metadata konceptuální rovnice GAS.
+- Toto je kontrola konzistence lokalizačních dat proti kanonickým JSON zdrojům, nikoli automatický CI běh ani empirická validace metrik.
