@@ -67,6 +67,26 @@ class CzechDocumentationTests(unittest.TestCase):
         self.assertIn("no-license-asserted", czech)
         self.assertIn("REUSE Specification 3.3", czech)
 
+
+    def test_all_versioned_cmpa_readmes_preserve_structure_and_machine_identifiers(self):
+        for version in ("v1.0.0", "v1.0.1", "v1.0.2", "v1.0.3"):
+            source_path = ROOT / "demonstrations" / "cmpa-case-002" / version / f"README-DIO-MF-CMPA-Demonstration-{version}.md"
+            translated_path = ROOT / "docs" / "localization" / f"cmpa-case-002-{version}.cs.md"
+            source = source_path.read_text(encoding="utf-8")
+            czech = translated_path.read_text(encoding="utf-8")
+            with self.subTest(version=version):
+                self.assertEqual(
+                    len([line for line in source.splitlines() if line.startswith("## ")]),
+                    len([line for line in czech.splitlines() if line.startswith("## ")]),
+                )
+                self.assertEqual(source.count("```"), czech.count("```"))
+                identifiers = set(re.findall(r"`([^`]+)`", source))
+                for identifier in identifiers:
+                    self.assertIn(identifier, czech)
+                urls = set(re.findall(r"https?://[^\\s)\\]>]+", source))
+                for url in urls:
+                    self.assertIn(url, czech)
+
     def test_short_czech_overview_is_preserved(self):
         overview = (ROOT / "README.cs-overview.md").read_text(encoding="utf-8")
         self.assertIn("český přehled repozitáře", overview)
