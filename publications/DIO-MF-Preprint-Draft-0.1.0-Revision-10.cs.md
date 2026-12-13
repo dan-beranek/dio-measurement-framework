@@ -154,7 +154,7 @@ Počáteční katalog DIO-MF obsahuje dvanáct specifikací metrik. Jejich stavo
 
 **Index sémantické koherence (SCI).** SCI odhaduje sémantické zarovnání mezi deklarovanou množinou reprezentací pomocí párových kosinových podobností:
 
-`SCI=\\frac{2}{n(n-1)}\\sum_{i<j}\\operatorname{cosim}(z_i,z_j)`
+`SCI=\frac{2}{n(n-1)}\sum_{i<j}\operatorname{cosim}(z_i,z_j)`
 
 *Průměrná párová kosinová podobnost mezi embeddingy n reprezentací.*
 
@@ -162,7 +162,7 @@ Párová matice je primárním výstupem pozorování; průměr je souhrnným po
 
 **Entropie rozlišování entit (DE).** DE popisuje rozložení pravděpodobnostní hmoty mezi kandidátními entitami:
 
-`H(X)=-\\sum_{i=1}^{k}p(x_i)\\log_2p(x_i),\\quad DE_{\\mathrm{norm}}=\\frac{H(X)}{\\log_2 k}`
+`H(X)=-\sum_{i=1}^{k}p(x_i)\log_2p(x_i),\quad DE_{\mathrm{norm}}=\frac{H(X)}{\log_2 k}`
 
 *Shannonova entropie rozdělení kandidátů, případně normalizovaná pomocí log2(k), pokud k > 1.*
 
@@ -170,7 +170,7 @@ Proces generování kandidátů a kalibrace pravděpodobností jsou součástí 
 
 **Dosažitelnost podle personalizovaného PageRanku (PPR).** PPR popisuje dosažitelnost v grafu vzhledem k explicitně deklarovanému rozdělení počátečních uzlů nebo restartu:
 
-`r=\\alpha P^{\\mathsf T}r+(1-\\alpha)v`
+`r=\alpha P^{\mathsf T}r+(1-\alpha)v`
 
 *Stacionární rozdělení personalizovaného PageRanku s rozdělením restartu v a tlumicím parametrem alpha.*
 
@@ -178,7 +178,7 @@ Snímek grafu, pravidla přechodů, váhy hran, zdůvodnění množiny počáte�
 
 **Koherence zpráv sousedství (NMC).** NMC odhaduje sémantickou kompatibilitu mezi kanonickou reprezentací entity a agregovanou reprezentací jejího deklarovaného sousedství v grafu:
 
-`NMC=\\operatorname{cosim}\\left(z_e,\\operatorname{Agg}\\{w_jz_j:j\\in N(e)\\}\\right)`
+`NMC=\operatorname{cosim}\left(z_e,\operatorname{Agg}\{w_jz_j:j\in N(e)\}\right)`
 
 *Kosinová podobnost mezi kanonickým embeddingem entity a deklarovanou agregací vážených embeddingů sousedství.*
 
@@ -186,7 +186,7 @@ Hranice sousedství, typy vztahů, váhy, konstrukce embeddingů a agregační f
 
 **Kvalita vyhledávání entit (ERQ).** ERQ hodnotí seřazené výsledky vyhledávání vůči explicitnímu posouzení relevance. Dvě kandidátní míry jsou:
 
-`\\operatorname{Hit@k}(q)=\\mathbb{1}[\\operatorname{rank}_q\\leq k],\\quad \\operatorname{MRR}=\\frac{1}{|Q|}\\sum_{q\\in Q}\\frac{1}{\\operatorname{rank}_q}`
+`\operatorname{Hit@k}(q)=\mathbb{1}[\operatorname{rank}_q\leq k],\quad \operatorname{MRR}=\frac{1}{|Q|}\sum_{q\in Q}\frac{1}{\operatorname{rank}_q}`
 
 *Hit@k a střední reciproční pořadí (MRR) nad deklarovanou množinou dotazů.*
 
@@ -194,7 +194,7 @@ Evaluace vyžaduje deklarovanou množinu dotazů, seřazené seznamy výsledků,
 
 **Entropie zpráv sousedství (NME).** NME popisuje rozmanitost nebo koncentraci v deklarovaném rozdělení kategorií sousedství:
 
-`NME=-\\sum_{i=1}^{k}p(c_i)\\log_2p(c_i)`
+`NME=-\sum_{i=1}^{k}p(c_i)\log_2p(c_i)`
 
 *Shannonova entropie nad deklarovaným rozdělením kategorií sousedů nebo vztahů.*
 
@@ -206,7 +206,7 @@ Taxonomie kategorií, postup přiřazení a hranice sousedství určují výsled
 
 **Koeficient invariance (IC).** IC zkoumá stabilitu extrahovaných identitotvorných prvků napříč sémanticky ekvivalentními variantami promptů nebo dotazů. Kandidátní transformace je:
 
-`IC=\\frac{1}{1+D_{\\mathrm{out}}}`
+`IC=\frac{1}{1+D_{\mathrm{out}}}`
 
 *Možná ohraničená transformace explicitně definovaného agregátu vzdáleností výstupů; D_out není provozně definováno.*
 
@@ -214,7 +214,7 @@ Kritéria sémantické ekvivalence, postup generování variant, reprezentace v�
 
 **Hustota lokálního shluku (LCD).** LCD v současnosti zahrnuje dva odlišné pohledy:
 
-`D_{\\mathrm{geo}}(C)=\\frac{2}{m(m-1)}\\sum_{i<j}d(z_i,z_j),\\quad \\rho(C)=\\frac{2|E_C|}{m(m-1)}`
+`D_{\mathrm{geo}}(C)=\frac{2}{m(m-1)}\sum_{i<j}d(z_i,z_j),\quad \rho(C)=\frac{2|E_C|}{m(m-1)}`
 
 *Průměrná párová vzdálenost uvnitř shluku a hustota neorientovaného jednoduchého grafu, vykazované odděleně.*
 
@@ -222,7 +222,7 @@ Geometrický výraz je průměrná vzdálenost: nižší hodnoty znamenají těs
 
 **Konzistence napříč vrstvami (CLC).** CLC zkoumá vztahy mezi odpovídajícími tvrzeními napříč strukturální, narativní a relační vrstvou. Její kandidátní vážená agregace je:
 
-`CLC=\\frac{\\sum_{(i,j)\\in A}w_{ij}I(c_{ij})}{\\sum_{(i,j)\\in A}w_{ij}}`
+`CLC=\frac{\sum_{(i,j)\in A}w_{ij}I(c_{ij})}{\sum_{(i,j)\in A}w_{ij}}`
 
 *Kandidátní vážený agregát odpovídajících párů tvrzení; pravidla korespondence a konzistence je ještě nutné specifikovat.*
 
@@ -230,7 +230,7 @@ Postup párování tvrzení, taxonomie konfliktů, částečná konzistence, chy
 
 **Pokrytí vrstev (LCov).** LCov popisuje pozorované pokrytí deklarované referenční množiny:
 
-`LCov=\\frac{\\sum_{i=1}^{n}w_iI_i}{\\sum_{i=1}^{n}w_i}`
+`LCov=\frac{\sum_{i=1}^{n}w_iI_i}{\sum_{i=1}^{n}w_i}`
 
 *Vážené pokrytí deklarované referenční množiny v rozsahu konkrétního výzkumného designu.*
 
@@ -398,6 +398,10 @@ Obhajitelný optimalizační cyklus proto vypadá takto:
 
 Tento cyklus nedokládá kauzalitu pouze proto, že se hodnota po intervenci změnila. Bez vhodného srovnávacího designu zůstává výsledkem pozorovaný rozdíl před intervencí a po ní. Diagnostické pozorování samo o sobě rovněž neopravňuje k trvalému sloučení entit, změně přiřazení identifikátoru, přepsání záznamu ani jiné nevratné změně. Takové kroky vyžadují samostatně definovaný důkazní práh, oprávnění a proces kontroly.
 
+
+## 7. Provenience, reprodukovatelnost a časová analýza
+
+Pozorování je interpretovatelné pouze tehdy, pokud lze rekonstruovat jeho kontext. DIO-MF proto považuje provenienci za součást konfigurace metriky, nikoli za volitelná administrativní metadata.
 
 Pozorování metriky by mělo podle potřeby uchovávat:
 
