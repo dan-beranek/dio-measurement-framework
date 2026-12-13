@@ -22,11 +22,13 @@ jobs:
         run: python scripts/build.py --validate-only
       - name: Validate rights review manifest and scopes
         run: python scripts/check_rights_review.py --validate-only
-      - name: Verify pending review does not authorize publication
+      - name: Verify approved GitHub Release passes publication gate
+        run: python scripts/check_rights_review.py --target github-release --require-approved
+      - name: Verify pending Zenodo review blocks deposit
         shell: bash
         run: |
           set +e
-          python scripts/check_rights_review.py --target github-release --require-approved
+          python scripts/check_rights_review.py --target zenodo-preprint --require-approved
           result=$?
           set -e
           if [[ "$result" -ne 1 ]]; then
