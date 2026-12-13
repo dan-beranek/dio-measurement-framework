@@ -17,7 +17,8 @@ class CzechDocumentationTests(unittest.TestCase):
         self.assertEqual(source.count("```"), czech.count("```"))
         self.assertFalse("\\u0060" in czech)
 
-        identifiers = set(re.findall(r"`([^`]+)`", source))
+        source_inline = re.sub(r"```.*?```", "", source, flags=re.DOTALL)
+        identifiers = set(re.findall(r"`([^`]+)`", source_inline))
         for identifier in identifiers:
             with self.subTest(identifier=identifier):
                 self.assertIn(identifier, czech)
