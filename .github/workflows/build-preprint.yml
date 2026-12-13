@@ -124,7 +124,7 @@ jobs:
           from pathlib import Path
 
           report = Path(sys.argv[1]).read_text(encoding="utf-8")
-          match = re.search(r"(?ms)^Title:\\s*(.*?)(?=^[A-Za-z][A-Za-z ]*:\\s*|\\Z)", report)
+          match = re.search(r"(?ms)^Title:\s*(.*?)(?=^[A-Za-z][A-Za-z ]*:\s*|\Z)", report)
           expected = "From Metric Values to Configurations: A Multi-Metric Methodology for Observing Digital Identity Representations within Digital Identity Optimization (DIO)"
           if match is None:
               raise SystemExit("PDF title metadata is missing.")
