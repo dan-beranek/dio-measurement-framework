@@ -17,7 +17,7 @@
 | Publikační metadata | hotovo pro českou variantu 0.1.0 | Tři české publikační routy odpovídají anglickému záznamu 0.1.0; nejde o novou verzi ani nové DOI. |
 | Paper Revision 10 | úplný český zdrojový překlad | `publications/DIO-MF-Preprint-Draft-0.1.0-Revision-10.cs.md`; všech 11 číslovaných kapitol, abstrakt, literatura, příloha a poznámka k verzi. |
 | Rovnice a odkazy | ověřeno | Všech 12 kanonických rovnic porovnáno s JSON specifikacemi; 9 DOI zachováno; počet tabulek a blokových rovnic odpovídá originálu. |
-| České PDF a LaTeX | <badge color="success">CI ověřeno</badge> | XeLaTeX vytvořil české PDF i samostatný `.tex`; kontrola ověřila české metadata, fonty, diakritiku, front matter, obsah a přítomnost metrik. Artefakt: [workflow 49114293113](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49114293113). |
+| České PDF a LaTeX | CI ověřeno | XeLaTeX vytvořil české PDF i samostatný `.tex`; kontrola ověřila české metadata, fonty, diakritiku, front matter, obsah a přítomnost metrik. Artefakt: [workflow 49114293113](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49114293113). |
 | CMPA a demonstrace | částečně | Český překlad README demonstrace CMPA 1.0.3 existuje v `docs/localization/cmpa-case-002-v1.0.3.cs.md`; celý protokol CMPA je přeložen v paperu. Obecná dokumentace CMPA a další demonstrace čekají na překlad. |
 | README a dokumentace | částečně | `README.cs.md` je český přehled, nikoli úplný překlad README. Přeloženy jsou publikační workflow a kontrola práv. Další dokumentace čeká na překlad. |
 | Jazykové SEO | hotovo pro generované routy | `lang=cs`, self-canonical, obousměrné `hreflang`, `inLanguage=cs`, sitemap s jazykovými alternativami a české `llms.txt` / `llms-full.txt`. |
