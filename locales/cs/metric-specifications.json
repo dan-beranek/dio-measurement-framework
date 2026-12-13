@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "locale": "cs",
   "source": "data/metrics/*.json",
-  "coverage_scope": "full-specification-9-of-12",
+  "coverage_scope": "full-specification-10-of-12",
   "note": "Úplné lokalizační záznamy pro metriky uvedené níže. Kanonická ID, slugy, typy rovnic, LaTeX, symboly, názvy metod a vazby na další metriky se zachovávají. Nezařazené metriky nejsou přeloženy; tento soubor nepředstavuje úplné pokrytí katalogu.",
   "metrics": [
     {
@@ -766,6 +766,73 @@
         "Definovat ontologii na úrovni tvrzení a postup korespondence napříč vrstvami.",
         "Vytvořit taxonomii pro konzistenci, konflikt, komplementaritu a neznámý stav.",
         "Specifikovat vážení tak, aby nezakrývalo zásadní rozpory."
+      ]
+    },
+    {
+      "id": "ABI",
+      "slug": "attention-binding-indicator",
+      "name": "Indikátor vazby pozornosti",
+      "status": "experimental",
+      "order": 10,
+      "area": "Experimentální signály uvnitř modelu",
+      "summary": "Teoretický kandidát zaměřený na vzorce vah pozornosti související s prvky identity nebo kontextem nesoucím identitu uvnitř modelu.",
+      "phenomenon": "Rozložení interních signálů pozornosti modelu přiřazených deklarovaným tokenům nebo úsekům textu nesoucím identitu.",
+      "research_questions": [
+        "Mohou rozložení pozornosti poskytnout reprodukovatelný signál související s kontextem nesoucím identitu?",
+        "Nakolik jsou extrahované signály stabilní napříč vrstvami modelu, hlavami pozornosti a podmínkami vstupu?"
+      ],
+      "equation": {
+        "type": "conceptual",
+        "latex": null,
+        "plain": "Pro ABI není v této verzi definována obecně použitelná operativní rovnice.",
+        "legend": [],
+        "notes": [
+          "Váhy pozornosti jsou interní signály modelu a jejich interpretace závisí na architektuře a implementaci.",
+          "ABI je experimentální a nesmí být považováno za obecnou míru důležitosti identity, pravdivosti ani porozumění modelu."
+        ]
+      },
+      "inputs": [
+        "Model s dokumentovaným přístupem k výstupům pozornosti.",
+        "Kontrolovaný vstup obsahující deklarované tokeny nebo úseky nesoucí identitu.",
+        "Metadata architektury modelu, indexování vrstev/hlav, tokenizéru a běhu."
+      ],
+      "calculation": [
+        "Definovat experimentální úlohu a úseky nesoucí identitu.",
+        "Extrahovat tenzory pozornosti pomocí zdokumentovaného rozhraní specifického pro model.",
+        "Mapovat tokeny a rozložení pozornosti na deklarované úseky.",
+        "Analyzovat rozložení za kontrolovaných perturbací a vůči referenčním podmínkám.",
+        "Vykázat surové signály bez tvrzení o sémantické kauzalitě."
+      ],
+      "outputs": [
+        "Není definována žádná standardizovaná agregovaná hodnota.",
+        "Tenzory pozornosti, mapování tokenů/úseků, metadata modelu, prompty a kontrolní podmínky.",
+        "Kód a parametry extrakce; rozložení na úrovni vrstev, hlav a tokenů."
+      ],
+      "interpretation": {
+        "may_indicate": "Vzorce v interních rozloženích pozornosti modelu za podmínek deklarovaného experimentu.",
+        "must_not_establish": "Váhy pozornosti jako kauzální důležitost, porozumění, pravdivost nebo významnost identity; srovnatelnost napříč modely bez validace."
+      },
+      "context": "Mechanismy pozornosti zpřístupňují interní výpočetní váhy, které lze experimentálně zkoumat. Jejich vysvětlující význam závisí na architektuře a úloze. ABI zůstává výzkumným směrem, nikoli operativní metrikou.",
+      "layers": [
+        "narrative",
+        "structural"
+      ],
+      "methods": [
+        "attention-weight-extraction",
+        "sensitivity-analysis"
+      ],
+      "related_metrics": [
+        "IC",
+        "SCI"
+      ],
+      "cross_metric_questions": [
+        "Mění se vzorce pozornosti při sémanticky ekvivalentních variantách?",
+        "Odpovídají signály pozornosti nezávisle extrahovaným prvkům identity?"
+      ],
+      "open_questions": [
+        "Definovat kontrolovanou úlohu a rozhraní pro extrakci.",
+        "Posoudit reprodukovatelnost a relevanci konstruktu.",
+        "Před návrhem skalárního indikátoru vyhodnotit důkazy o interpretovatelnosti."
       ]
     }
   ]
