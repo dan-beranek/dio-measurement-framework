@@ -137,15 +137,15 @@ Počáteční katalog DIO-MF obsahuje dvanáct specifikací metrik. Jejich stavo
 |---|---|---|---|
 | SCI | Index sémantické soudržnosti | `candidate` | Párové sémantické sladění mezi vybranými reprezentacemi |
 | DE | Entropie rozlišování entit | `candidate` | Koncentrace nebo rozptýlení pravděpodobností kandidátních entit |
-| GAS | Skóre grafové autority | `operationalization_required` | Pozice a vliv v rámci grafu |
+| GAS | Skóre grafové pozice | `operationalization_required` | Pozice a vliv v rámci grafu |
 | IC | Koeficient invariance | `operationalization_required` | Stabilita extrahovaných identitotvorných prvků při kontrolované změně vstupu |
 | LCD | Hustota lokálního shluku | `operationalization_required` | Geometrická kompaktnost a hustota grafu, vykazované odděleně |
-| PPR | Dosažitelnost podle personalizovaného PageRanku | `candidate` | Dosažitelnost v grafu vzhledem k deklarovanému rozdělení počátečních uzlů |
-| NMC | Koherence zpráv sousedství | `candidate` | Sémantická kompatibilita mezi cílovou reprezentací a agregovaným sousedstvím grafu |
+| PPR | Dosažitelnost pomocí personalizovaného PageRanku | `candidate` | Dosažitelnost v grafu vzhledem k deklarovanému rozdělení počátečních uzlů |
+| NMC | Soudržnost zpráv v sousedství | `candidate` | Sémantická kompatibilita mezi cílovou reprezentací a agregovaným sousedstvím grafu |
 | ERQ | Kvalita vyhledávání entit | `candidate` | Výkon vyhledávání vzhledem k posouzení relevance |
 | CLC | Konzistence napříč vrstvami | `operationalization_required` | Shoda, komplementarita, konflikt nebo nevyřešený nesoulad napříč vrstvami |
 | ABI | Indikátor vazby pozornosti | `experimental` | Vnitřní vzorce pozornosti modelu při kontrolovaném experimentu |
-| NME | Entropie zpráv sousedství | `candidate` | Rozmanitost nebo koncentrace kategorií sousedství |
+| NME | Entropie zpráv v sousedství | `candidate` | Rozmanitost nebo koncentrace kategorií sousedství |
 | LCov | Pokrytí vrstev | `operationalization_required` | Pokrytí deklarované referenční množiny napříč vrstvami reprezentace |
 
 Šest záznamů je klasifikováno jako kandidátní, pět vyžaduje další operacionalizaci a jeden je experimentální. Žádná metrika v tomto počátečním katalogu není klasifikována jako provozní nebo validovaná pro deklarovaný rozsah. Jde o podstatné omezení současného vydání, které musí zůstat viditelné všude, kde je katalog prezentován.
@@ -168,7 +168,7 @@ Párová matice je primárním výstupem pozorování; průměr je souhrnným po
 
 Proces generování kandidátů a kalibrace pravděpodobností jsou součástí pozorování. Normalizovaná entropie není definována pro množinu s jediným kandidátem; tento případ musí být reprezentován explicitně. Entropie popisuje tvar rozdělení, nikoli to, zda je vedoucí kandidát správný nebo zda jsou pravděpodobnosti kalibrovány (Shannon, 1948).
 
-**Dosažitelnost podle personalizovaného PageRanku (PPR).** PPR popisuje dosažitelnost v grafu vzhledem k explicitně deklarovanému rozdělení počátečních uzlů nebo restartu:
+**Dosažitelnost pomocí personalizovaného PageRanku (PPR).** PPR popisuje dosažitelnost v grafu vzhledem k explicitně deklarovanému rozdělení počátečních uzlů nebo restartu:
 
 `r=\alpha P^{\mathsf T}r+(1-\alpha)v`
 
@@ -176,7 +176,7 @@ Proces generování kandidátů a kalibrace pravděpodobností jsou součástí 
 
 Snímek grafu, pravidla přechodů, váhy hran, zdůvodnění množiny počátečních uzlů a zacházení s visícími uzly jsou součástí kontextu měření. Vysoké skóre je podmíněno těmito volbami (Brin & Page, 1998; Page et al., 1999). Nedokládá vnitřní důvěryhodnost ani autoritu.
 
-**Koherence zpráv sousedství (NMC).** NMC odhaduje sémantickou kompatibilitu mezi kanonickou reprezentací entity a agregovanou reprezentací jejího deklarovaného sousedství v grafu:
+**Soudržnost zpráv v sousedství (NMC).** NMC odhaduje sémantickou kompatibilitu mezi kanonickou reprezentací entity a agregovanou reprezentací jejího deklarovaného sousedství v grafu:
 
 `NMC=\operatorname{cosim}\left(z_e,\operatorname{Agg}\{w_jz_j:j\in N(e)\}\right)`
 
@@ -192,7 +192,7 @@ Hranice sousedství, typy vztahů, váhy, konstrukce embeddingů a agregační f
 
 Evaluace vyžaduje deklarovanou množinu dotazů, seřazené seznamy výsledků, referenční identifikátory nebo posouzení relevance a stanovené pravidlo pro dotazy bez relevantního výsledku. Samotné hodnoty spolehlivosti nejsou referenční pravdou. Vykazovaný výkon je omezen rozsahem dotazů a posouzení relevance.
 
-**Entropie zpráv sousedství (NME).** NME popisuje rozmanitost nebo koncentraci v deklarovaném rozdělení kategorií sousedství:
+**Entropie zpráv v sousedství (NME).** NME popisuje rozmanitost nebo koncentraci v deklarovaném rozdělení kategorií sousedství:
 
 `NME=-\sum_{i=1}^{k}p(c_i)\log_2p(c_i)`
 
@@ -202,7 +202,7 @@ Taxonomie kategorií, postup přiřazení a hranice sousedství určují výsled
 
 ### 4.2 Specifikace vyžadující další operacionalizaci
 
-**Skóre grafové autority (GAS).** GAS je v současnosti kandidátní rodinou měr pozice v grafu, nikoli jedinou pevně definovanou skalární metrikou. Možnými přístupy jsou vlastní vektorová centralita (eigenvector centrality) a předávání zpráv v grafových neuronových sítích. ***V této verzi není pro GAS stanovena jediná provozní formule.*** Ještě je třeba specifikovat hranice grafu, orientované a typované hrany, váhy hran, provenienci, odpojené komponenty a zamýšlenou rodinu výstupů. „Autorita“ v názvu nesmí být interpretována jako vnitřní autorita, pravdivost, důvěryhodnost nebo legitimita.
+**Skóre grafové pozice (GAS).** GAS je v současnosti kandidátní rodinou měr pozice v grafu, nikoli jedinou pevně definovanou skalární metrikou. Možnými přístupy jsou vlastní vektorová centralita (eigenvector centrality) a předávání zpráv v grafových neuronových sítích. ***V této verzi není pro GAS stanovena jediná provozní formule.*** Ještě je třeba specifikovat hranice grafu, orientované a typované hrany, váhy hran, provenienci, odpojené komponenty a zamýšlenou rodinu výstupů. „Autorita“ v názvu nesmí být interpretována jako vnitřní autorita, pravdivost, důvěryhodnost nebo legitimita.
 
 **Koeficient invariance (IC).** IC zkoumá stabilitu extrahovaných identitotvorných prvků napříč sémanticky ekvivalentními variantami promptů nebo dotazů. Kandidátní transformace je:
 
@@ -531,15 +531,15 @@ Tabulka reprodukuje dvanáct kanonických identifikátorů a názvů metrik a je
 |---|---|---|---|
 | SCI | Semantic Coherence Index | Index sémantické soudržnosti | Průměrná párová kosinová podobnost mezi embeddingy n reprezentací. |
 | DE | Disambiguation Entropy | Entropie rozlišování entit | Shannonova entropie rozdělení kandidátů, případně normalizovaná pomocí log2(k), pokud k > 1. |
-| GAS | Graph Authority Score | Skóre grafové autority | V této verzi není pro GAS stanovena jediná provozní formule. |
+| GAS | Graph Authority Score | Skóre grafové pozice | V této verzi není pro GAS stanovena jediná provozní formule. |
 | IC | Invariance Coefficient | Koeficient invariance | Možná ohraničená transformace explicitně definovaného agregátu vzdáleností výstupů; D_out není provozně definováno. |
 | LCD | Local Cluster Density | Hustota lokálního shluku | Průměrná párová vzdálenost uvnitř shluku a hustota neorientovaného jednoduchého grafu, vykazované odděleně. |
-| PPR | Personalized PageRank Reachability | Dosažitelnost podle personalizovaného PageRanku | Stacionární rozdělení personalizovaného PageRanku s rozdělením restartu v a tlumicím parametrem alpha. |
-| NMC | Neighborhood Message Coherence | Koherence zpráv sousedství | Kosinová podobnost mezi kanonickým embeddingem entity a deklarovanou agregací vážených embeddingů sousedství. |
+| PPR | Personalized PageRank Reachability | Dosažitelnost pomocí personalizovaného PageRanku | Stacionární rozdělení personalizovaného PageRanku s rozdělením restartu v a tlumicím parametrem alpha. |
+| NMC | Neighborhood Message Coherence | Soudržnost zpráv v sousedství | Kosinová podobnost mezi kanonickým embeddingem entity a deklarovanou agregací vážených embeddingů sousedství. |
 | ERQ | Entity Retrieval Quality | Kvalita vyhledávání entit | Hit@k a střední reciproční pořadí (MRR) nad deklarovanou množinou dotazů. |
 | CLC | Cross-Layer Consistency | Konzistence napříč vrstvami | Kandidátní vážený agregát odpovídajících párů tvrzení; pravidla korespondence a konzistence je ještě nutné specifikovat. |
 | ABI | Attention Binding Indicator | Indikátor vazby pozornosti | V této verzi není definována obecně použitelná provozní rovnice pro ABI. |
-| NME | Neighborhood Message Entropy | Entropie zpráv sousedství | Shannonova entropie nad deklarovaným rozdělením kategorií sousedů nebo vztahů. |
+| NME | Neighborhood Message Entropy | Entropie zpráv v sousedství | Shannonova entropie nad deklarovaným rozdělením kategorií sousedů nebo vztahů. |
 | LCov | Layer Coverage | Pokrytí vrstev | Vážené pokrytí deklarované referenční množiny v rozsahu konkrétního výzkumného designu. |
 
 ### Kanonické rovnice
