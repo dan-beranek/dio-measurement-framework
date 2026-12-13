@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "locale": "cs",
   "source": "data/metrics/*.json",
-  "coverage_scope": "full-specification-5-of-12",
+  "coverage_scope": "full-specification-6-of-12",
   "note": "Úplné lokalizační záznamy pro metriky uvedené níže. Kanonická ID, slugy, typy rovnic, LaTeX, symboly, názvy metod a vazby na další metriky se zachovávají. Nezařazené metriky nejsou přeloženy; tento soubor nepředstavuje úplné pokrytí katalogu.",
   "metrics": [
     {
@@ -410,6 +410,90 @@
         "Specifikovat metody shlukování a definice sousedství.",
         "Zvolit kompatibilní geometrické a topologické výstupy.",
         "Vyhodnotit chování lokální hustoty u různých typů grafů a množin reprezentací."
+      ]
+    },
+    {
+      "id": "PPR",
+      "slug": "personalized-pagerank-reachability",
+      "name": "Dosažitelnost pomocí personalizovaného PageRanku",
+      "status": "candidate",
+      "order": 6,
+      "area": "Dosažitelnost v grafu",
+      "summary": "Popisuje dosažitelnost v grafu od výslovně vymezené množiny důvěryhodných nebo relevantních počátečních uzlů pomocí personalizovaného PageRanku.",
+      "phenomenon": "Rozložení pravděpodobnostní hmoty PageRanku v grafu vzhledem k deklarovanému rozložení počátečních uzlů.",
+      "research_questions": [
+        "Nakolik je uzel identity dosažitelný z určené množiny počátečních uzlů?",
+        "Jak se profil dosažitelnosti mění při změně počátečních uzlů nebo vztahů v grafu?"
+      ],
+      "equation": {
+        "type": "candidate",
+        "latex": "r=\\alpha P^{\\mathsf T}r+(1-\\alpha)v",
+        "plain": "Stacionární rozdělení personalizovaného PageRanku s restartovacím rozdělením v a parametrem tlumení alpha.",
+        "legend": [
+          {
+            "symbol": "r",
+            "description": "Vektor stacionárních skóre PageRanku."
+          },
+          {
+            "symbol": "P",
+            "description": "Přechodová matice odvozená z deklarovaného grafu a konvence vážení hran."
+          },
+          {
+            "symbol": "alpha",
+            "description": "Parametr tlumení řídící pokračování průchodu po hranách grafu."
+          },
+          {
+            "symbol": "v",
+            "description": "Personalizované restartovací/počáteční rozdělení nad uzly grafu."
+          }
+        ],
+        "notes": [
+          "Skóre závisí na snímku grafu, pravidlech přechodu a rozdělení počátečních uzlů.",
+          "Dosažitelnost je pravděpodobnostní hmota vztažená ke konkrétnímu grafu, nikoli důkaz faktické pravdivosti nebo důvěryhodnosti."
+        ]
+      },
+      "inputs": [
+        "Snímek grafu s deklarovanými pravidly přechodu.",
+        "Množina počátečních uzlů nebo restartovací rozdělení se zdokumentovaným zdůvodněním.",
+        "Cílový uzel identity nebo množina cílových uzlů."
+      ],
+      "calculation": [
+        "Sestavit snímek grafu a přechodovou matici.",
+        "Definovat a normalizovat personalizované počáteční rozdělení.",
+        "Spustit personalizovaný PageRank se zdokumentovanými parametry a kritérii konvergence.",
+        "Získat skóre cílových uzlů a zachovat kontext grafu."
+      ],
+      "outputs": [
+        "Skóre PageRanku cílového uzlu identity v deklarovaném grafu a vzhledem k danému počátečnímu rozdělení.",
+        "Množina počátečních uzlů a zdůvodnění; snímek grafu a váhy hran.",
+        "Konvence přechodové matice, vektor skóre a parametry algoritmu.",
+        "Rozložení skóre na úrovni uzlů."
+      ],
+      "interpretation": {
+        "may_indicate": "Relativní dosažitelnost v grafu od vybraného počátečního rozdělení a pozici cílového uzlu vzhledem k deklarované výchozí množině.",
+        "must_not_establish": "Vnitřní důvěryhodnost nebo autoritu cílové entity; dosažitelnost nezávislou na výběru počátečních uzlů nebo pokrytí grafu."
+      },
+      "context": "Personalizovaný PageRank poskytuje pohled na dosažitelnost v grafu vzhledem k vybranému počátečnímu rozdělení. Změna počátečních uzlů může změnit výsledek, i když graf zůstane stejný; definice počátečních uzlů a jejich provenience proto patří do každého záznamu výsledku.",
+      "layers": [
+        "relational"
+      ],
+      "methods": [
+        "personalized-pagerank"
+      ],
+      "related_metrics": [
+        "GAS",
+        "NMC",
+        "NME",
+        "LCD"
+      ],
+      "cross_metric_questions": [
+        "Vykazují uzly dosažitelné z relevantních počátečních uzlů také sémanticky soudržná sousedství?",
+        "Které kategorie vztahů přenášejí největší část dosažitelnostní pravděpodobnostní hmoty?"
+      ],
+      "open_questions": [
+        "Definovat výběr počátečních uzlů a kritéria relevance.",
+        "Specifikovat zacházení se slepými uzly a odpojenými komponentami.",
+        "Testovat citlivost na pokrytí grafu a vážení hran."
       ]
     }
   ]
