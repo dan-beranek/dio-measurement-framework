@@ -235,6 +235,29 @@
           }
         ]
       }
+    },
+    {
+      "id": "scholarly-publication-text",
+      "title": "DIO-MF scholarly preprint 0.1.0 and its full-text representations",
+      "paths": [
+        "publications/DIO-MF-Preprint-Draft-0.1.0-Revision-10.md"
+      ],
+      "review": {
+        "status": "approved",
+        "confidentiality": "cleared",
+        "third_party_rights": "not_applicable",
+        "rights_basis": "mixed",
+        "rights_notes": "The scholarly manuscript contains original authored expression and presentation together with methods, concepts, procedures, mathematical expressions, and facts. CC BY 4.0 applies to the manuscript's protectable expression and any applicable database rights; it does not assert exclusivity over unprotected ideas, methods, procedures, formulas, or facts. The generated full-text HTML and PDF are publication representations of this manuscript and follow the same license. External sources are cited or linked rather than reproduced.",
+        "license_decision": "cc-by-4.0",
+        "license_identifier": "CC-BY-4.0",
+        "license_notes": "The author explicitly approves CC BY 4.0 for the DIO-MF 0.1.0 scholarly paper, including its editorial Markdown source and generated full-text HTML and PDF representations. This decision does not license the software source code, build tooling, or the repository as a whole.",
+        "reviewed_by": "Daniel Beránek",
+        "reviewed_at": "2026-12-13T03:00:00+01:00",
+        "approved_content_digest": null,
+        "approved_scope_digest": "b0684c2ec2bbdf887700b9f4bd9eb76af9ca2c2d2eb99a9ff1cf5cef85b54119",
+        "review_trigger": "none",
+        "external_materials": []
+      }
     }
   ],
   "targets": [
@@ -280,12 +303,12 @@
         "framework-specification",
         "documentation-and-research-text",
         "publication-metadata",
-        "preprint-build-tooling"
+        "scholarly-publication-text"
       ],
       "status": "pending",
       "reviewed_by": null,
       "reviewed_at": null,
-      "decision_note": null,
+      "decision_note": "Pending separate approval of the Zenodo deposit package and its exact file-level scope. The scholarly publication text is licensed CC BY 4.0; this does not approve or publish a deposit.",
       "approved_content_digest": null,
       "approved_scope_digest": null
     }
