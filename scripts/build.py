@@ -653,6 +653,168 @@ def render_site(framework, metrics, methods, site_config, publication_registry, 
     output["assets/site.css"] = CSS
     return output
 
+
+STATUS_CS = {
+    "candidate": "Kandidátní",
+    "operationalization_required": "Vyžaduje operacionalizaci",
+    "experimental": "Experimentální",
+    "operational": "Operativní",
+    "validated_for_declared_scope": "Validováno pro deklarovaný rozsah",
+}
+
+def render_czech_site(framework, metrics, methods, site_config):
+    """Render only pages with complete Czech source data; never fall back to English copy."""
+    config = json.loads(json.dumps(site_config))
+    config["site_name"] = "Metodika měření DIO"
+    primary_labels = {
+        "reference-model": "Referenční model DIO/ODI",
+        "reference-vocabulary": "Referenční slovník",
+        "application-mappings": "Aplikační mapování",
+        "corpus-metadata": "Metadata korpusu",
+        "research-genealogy": "Genealogie výzkumu",
+        "external-reception": "Externí ohlasy",
+        "semantic-change-feed": "Přehled sémantických změn",
+        "methodology": "Metodika měření",
+        "mcp": "MCP",
+        "dio-odi-hub": "Centrum DIO/ODI",
+    }
+    for item in config["primary_navigation"]["items"]:
+        item["label"] = primary_labels.get(item["id"], item["label"])
+    config["project_navigation"]["items"] = [
+        {"id": "overview", "label": "Přehled", "href": config["site_url"].rstrip("/") + "/cs/"},
+        {"id": "metrics", "label": "Metriky", "href": config["site_url"].rstrip("/") + "/cs/metrics/"},
+        {"id": "methods", "label": "Metody", "href": config["site_url"].rstrip("/") + "/cs/methods/"},
+        {"id": "repository", "label": "GitHub", "href": "https://github.com/dan-beranek/dio-measurement-framework", "external": False},
+    ]
+    site_url = config["site_url"].rstrip("/")
+    layer_names = {"structural": "Strukturální", "narrative": "Narativní", "relational": "Vztahová"}
+    method_by_id = {item["id"]: item for item in methods}
+    metric_by_id = {item["id"]: item for item in metrics}
+    output = {}
+
+    def alternates(path):
+        en = site_url + path
+        cs = site_url + "/cs" + path
+        return (
+            f'<link rel="alternate" hreflang="en" href="{html.escape(en, quote=True)}">'
+            f'<link rel="alternate" hreflang="cs" href="{html.escape(cs, quote=True)}">'
+        )
+
+    def language_link(path):
+        return f'<p class="language-switch"><a href="{html.escape(site_url + path, quote=True)}" hreflang="en">English version</a></p>'
+
+    cards = []
+    for metric in metrics:
+        cards.append(
+            f'<a class="metric-card" href="{metric["slug"]}/">'
+            f'<span class="metric-id">{html.escape(metric["id"])}</span>'
+            f'<span class="status">{html.escape(STATUS_CS[metric["status"]])}</span>'
+            f'<h3>{html.escape(metric["name"])}</h3><p>{html.escape(metric["summary"])}</p>'
+            f'<small>{html.escape(metric["area"])}</small></a>'
+        )
+    orientations = "".join(
+        f'<section><p class="eyebrow">{html.escape(item["title"])}</p><p>{html.escape(item["description"])}</p></section>'
+        for item in framework["research_orientations"]
+    )
+    layers = "".join(
+        f'<article><h3>{html.escape(item["title"])}</h3><p>{html.escape(item["description"])}</p></article>'
+        for item in framework["identity_layers"]
+    )
+    home_body = (
+        language_link("/")
+        + f'<section class="page-hero"><p class="page-hero-kicker">Digital Identity Optimization / Ontology of Digital Identity</p>'
+        f'<h1>{html.escape(framework["title"])}</h1><p class="page-hero-lead">{html.escape(framework["subtitle"])}</p>'
+        f'<div class="mf-principle"><p class="eyebrow">Metodický princip</p><p>{html.escape(framework["principle"])}</p></div>'
+        f'<p class="lead">{html.escape(framework["abstract"])}</p><p><a href="metrics/">Prozkoumat metriky →</a></p></section>'
+        + f'<section><h2>Komplementární pozorování, nikoli jeden index</h2><p>{len(metrics)} specifikací metrik</p><div class="mf-grid">{"".join(cards)}</div></section>'
+        + f'<div class="mf-two-col">{orientations}</div><section><h2>Vrstvy reprezentace identity</h2><div class="mf-layer-grid">{layers}</div></section>'
+        + '<section class="mf-note"><h2>Zralost specifikací</h2><p>Zařazení do katalogu neznamená empirickou validaci. Každá metrika uvádí vlastní stav, vstupy, postup výpočtu, hranice interpretace a otevřené otázky.</p></section>'
+    )
+    output["cs/index.html"] = html_page(
+        framework["title"], home_body, config, "overview", "/cs/", "..",
+        description=framework["abstract"], head_extra=alternates("/"), lang="cs"
+    )
+
+    rows = []
+    for metric in metrics:
+        rows.append(
+            f'<a class="metric-row" href="{metric["slug"]}/"><span class="metric-id">{html.escape(metric["id"])}</span>'
+            f'<span class="metric-name"><strong>{html.escape(metric["name"])}</strong><small>{html.escape(metric["area"])}</small></span>'
+            f'<span class="status">{html.escape(STATUS_CS[metric["status"]])}</span></a>'
+        )
+    catalogue_body = (
+        language_link("/metrics/")
+        + '<section class="page-hero"><p class="page-hero-kicker">Architektura metrik</p><h1>Katalog metrik</h1>'
+        '<p class="page-hero-lead">Komplementární metriky pro pozorování různých vlastností reprezentací digitální identity a analýzu konfigurací jejich výstupů. Stav vyjadřuje zralost specifikace, nikoli relativní kvalitu.</p></section>'
+        + '<div class="metric-list" aria-label="Specifikace metrik">' + "".join(rows) + "</div>"
+    )
+    output["cs/metrics/index.html"] = html_page(
+        "Metriky digitální identity", catalogue_body, config, "metrics", "/cs/metrics/", "../..",
+        description="Český katalog dvanácti metrických specifikací metodiky DIO-MF.", head_extra=alternates("/metrics/"), lang="cs"
+    )
+
+    for metric in metrics:
+        latex = metric["equation"].get("latex")
+        eq_html = render_math_equation(latex) if latex else f'<p class="note">{html.escape(metric["equation"]["plain"])}</p>'
+        legend = "".join(
+            f'<tr><td><code>{html.escape(item["symbol"])}</code></td><td>{html.escape(item["description"])}</td></tr>'
+            for item in metric["equation"]["legend"]
+        )
+        related = "".join(
+            f'<li><a href="../{html.escape(metric_by_id[item]["slug"], quote=True)}/">{html.escape(item)} — {html.escape(metric_by_id[item]["name"])}</a></li>'
+            for item in metric["related_metrics"]
+        )
+        method_names = ", ".join(method_by_id[item]["name"] for item in metric["methods"])
+        layer_names_text = ", ".join(layer_names[item] for item in metric["layers"])
+        body = (
+            language_link("/metrics/" + metric["slug"] + "/")
+            + f'<p class="eyebrow"><a href="../">Metriky</a> / {html.escape(metric["id"])}</p>'
+            + f'<div class="metric-heading"><span class="metric-id">{html.escape(metric["id"])}</span><div><h1>{html.escape(metric["name"])}</h1>'
+            + f'<p class="subtitle">{html.escape(metric["area"])} · {html.escape(STATUS_CS[metric["status"]])}</p></div></div>'
+            + f'<p class="lead">{html.escape(metric["summary"])}</p><section><h2>Co pozoruje</h2><p>{html.escape(metric["phenomenon"])}</p></section>'
+            + f'<section><h2>Výzkumné otázky</h2><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in metric["research_questions"])}</ul></section>'
+            + f'<section><h2>Rovnice</h2>{eq_html}<p>{html.escape(metric["equation"]["plain"])}</p><h3>Legenda rovnice</h3>'
+            + f'<div class="table-wrap equation-legend-wrap" role="region" aria-label="Legenda rovnice"><table class="equation-legend"><thead><tr><th scope="col">Symbol</th><th scope="col">Význam</th></tr></thead><tbody>{legend}</tbody></table></div>'
+            + f'<h3>Poznámky k rovnici</h3><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in metric["equation"]["notes"])}</ul></section>'
+            + f'<section><h2>Vstupy</h2><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in metric["inputs"])}</ul></section>'
+            + f'<section><h2>Postup výpočtu</h2><ol>{"".join(f"<li>{html.escape(x)}</li>" for x in metric["calculation"])}</ol></section>'
+            + f'<section><h2>Výstupy, které je třeba zachovat</h2><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in metric["outputs"])}</ul></section>'
+            + f'<section><h2>Interpretace</h2><p><strong>Může indikovat:</strong> {html.escape(metric["interpretation"]["may_indicate"])}</p>'
+            + f'<p><strong>Nesmí být považováno za důkaz:</strong> {html.escape(metric["interpretation"]["must_not_establish"])}</p></section>'
+            + f'<section><h2>Širší kontext</h2><p>{html.escape(metric["context"])}</p></section>'
+            + f'<section><h2>Vztahy k dalším metrikám a metodám</h2><p><strong>Vrstvy identity:</strong> {html.escape(layer_names_text)}</p>'
+            + f'<p><strong>Metody:</strong> {html.escape(method_names)}</p><ul>{related}</ul>'
+            + f'<h3>Výzkumné otázky napříč metrikami</h3><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in metric["cross_metric_questions"])}</ul></section>'
+            + f'<section><h2>Otevřené otázky specifikace</h2><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in metric["open_questions"])}</ul></section>'
+        )
+        route = "/cs/metrics/" + metric["slug"] + "/"
+        output["cs/metrics/" + metric["slug"] + "/index.html"] = html_page(
+            f'{metric["name"]} ({metric["id"]})', body, config, "metrics", route, "../../..",
+            description=(metric["name"] + ": " + metric["summary"])[:160].rsplit(" ", 1)[0],
+            head_extra=alternates("/metrics/" + metric["slug"] + "/"), lang="cs"
+        )
+
+    method_sections = []
+    for method in methods:
+        formula = render_math_equation(method["formula"]) if method.get("formula") else ""
+        method_sections.append(
+            f'<section><h2>{html.escape(method["name"])}</h2><p class="eyebrow">{html.escape(method["category"])}</p>'
+            f'<p>{html.escape(method["description"])}</p>{formula}<p><strong>Používají metriky:</strong> {html.escape(", ".join(method["used_by"]))}</p>'
+            f'<ul>{"".join(f"<li>{html.escape(x)}</li>" for x in method["considerations"])}</ul></section>'
+        )
+    methods_body = (
+        language_link("/methods/")
+        + '<section class="page-hero"><p class="page-hero-kicker">Výpočetní vrstva</p><h1>Matematické a výpočetní metody</h1>'
+        '<p class="page-hero-lead">Metody nejsou metriky. Jedna metoda může podporovat více metrik a jedna metrika může kombinovat více metod.</p></section>'
+        + "".join(method_sections)
+    )
+    output["cs/methods/index.html"] = html_page(
+        "Matematické a výpočetní metody", methods_body, config, "methods", "/cs/methods/", "../..",
+        description="Matematické, statistické, informačně-teoretické, vektorové, grafové a vyhledávací metody používané v DIO-MF.",
+        head_extra=alternates("/methods/"), lang="cs"
+    )
+    return output
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--validate-only", action="store_true")
