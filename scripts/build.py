@@ -570,18 +570,20 @@ def html_page(title, body, site_config, active_page, canonical_path, base=".", d
         primary_navigation = primary_navigation.replace('aria-label="Primary navigation"', 'aria-label="Hlavní navigace"')
         project_navigation = project_navigation.replace('aria-label="DIO methodology navigation"', 'aria-label="Navigace metodiky DIO"')
     footer_label = "Výzkumný korpus DIO/ODI" if lang == "cs" else "DIO/ODI research corpus"
+    document_brand = site_config["site_name"] if lang == "cs" else "DIO Methodology"
+    footer_brand = site_config["site_name"] if lang == "cs" else site_config["site_name"] + " · Measurement methodology"
     return f"""<!doctype html>
 <html lang="{html.escape(lang, quote=True)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{page_description}">
 <meta name="theme-color" content="#111113">
-<title>{html.escape(title)} | {html.escape(site_config["site_name"])}</title><link rel="canonical" href="{canonical_url}"><link rel="stylesheet" href="{base}/assets/site.css?v={CSS_VERSION}">
+<title>{html.escape(title)} | {html.escape(document_brand)}</title><link rel="canonical" href="{canonical_url}"><link rel="stylesheet" href="{base}/assets/site.css?v={CSS_VERSION}">
 {metadata_head}
 {head_extra}
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head>
 <body class="page {html.escape(body_class, quote=True)}">
 <header class="mf-header">{primary_navigation}{project_navigation}</header>
 <main class="portal-main mf-main">{body}</main>
-<footer class="portal-footer mf-footer"><span>{html.escape(site_config["site_name"])}</span><a href="https://danielberanek.cz/manifest-dio/">{footer_label}</a></footer>
+<footer class="portal-footer mf-footer"><span>{html.escape(footer_brand)}</span><a href="https://danielberanek.cz/manifest-dio/">{footer_label}</a></footer>
 </body></html>"""
 
 
