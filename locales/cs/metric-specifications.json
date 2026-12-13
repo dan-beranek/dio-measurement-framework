@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "locale": "cs",
   "source": "data/metrics/*.json",
-  "coverage_scope": "full-specification-6-of-12",
+  "coverage_scope": "full-specification-7-of-12",
   "note": "Úplné lokalizační záznamy pro metriky uvedené níže. Kanonická ID, slugy, typy rovnic, LaTeX, symboly, názvy metod a vazby na další metriky se zachovávají. Nezařazené metriky nejsou přeloženy; tento soubor nepředstavuje úplné pokrytí katalogu.",
   "metrics": [
     {
@@ -494,6 +494,103 @@
         "Definovat výběr počátečních uzlů a kritéria relevance.",
         "Specifikovat zacházení se slepými uzly a odpojenými komponentami.",
         "Testovat citlivost na pokrytí grafu a vážení hran."
+      ]
+    },
+    {
+      "id": "NMC",
+      "slug": "neighborhood-message-coherence",
+      "name": "Soudržnost zpráv v sousedství",
+      "status": "candidate",
+      "order": 7,
+      "area": "Sémantika sousedství",
+      "summary": "Odhaduje sémantickou kompatibilitu mezi kanonickou reprezentací identity a agregovanou reprezentací jejího grafového sousedství.",
+      "phenomenon": "Sémantická kompatibilita mezi reprezentací identity a zprávami či reprezentacemi přispívajícími z jejího sousedství.",
+      "research_questions": [
+        "Nakolik je lokální sousedství sémanticky kompatibilní s kanonickou reprezentací identity?",
+        "Které sousední uzly nebo typy vztahů přispívají k lokálnímu sladění či odchylce?"
+      ],
+      "equation": {
+        "type": "candidate",
+        "latex": "NMC=\\operatorname{cosim}\\left(z_e,\\operatorname{Agg}\\{w_jz_j:j\\in N(e)\\}\\right)",
+        "plain": "Kosinová podobnost mezi kanonickým embeddingem entity a deklarovanou agregací vážených embeddingů jejího sousedství.",
+        "legend": [
+          {
+            "symbol": "z_e",
+            "description": "Kanonický embedding cílové reprezentace identity."
+          },
+          {
+            "symbol": "N(e)",
+            "description": "Deklarované sousedství cílové entity e."
+          },
+          {
+            "symbol": "z_j",
+            "description": "Embedding sousedního uzlu j."
+          },
+          {
+            "symbol": "w_j",
+            "description": "Zdokumentovaná váha přiřazená sousednímu uzlu j."
+          },
+          {
+            "symbol": "Agg",
+            "description": "Deklarovaná agregační funkce pro vážené embeddingy sousedství."
+          },
+          {
+            "symbol": "cosim",
+            "description": "Kosinová podobnost mezi cílovým vektorem a agregovaným vektorem sousedství."
+          }
+        ],
+        "notes": [
+          "Hranice sousedství, typy vztahů, váhy a agregační funkce jsou součástí definice metriky.",
+          "Alternativní agregační funkce mohou vést k podstatně odlišným výstupům a musí být verzovány."
+        ]
+      },
+      "inputs": [
+        "Kanonický embedding identity.",
+        "Grafové sousedství s embeddingy sousedních uzlů.",
+        "Typy vztahů a případné váhy zdrojů či relevance.",
+        "Deklarovaná agregační funkce pro sousedství."
+      ],
+      "calculation": [
+        "Vybrat cílovou reprezentaci identity a kanonický embedding.",
+        "Extrahovat deklarované grafové sousedství.",
+        "Vyřešit a zdokumentovat embeddingy sousedů, typy vztahů a váhy.",
+        "Agregovat embeddingy sousedství.",
+        "Vypočítat kosinovou podobnost a zachovat profil příspěvků jednotlivých sousedů."
+      ],
+      "outputs": [
+        "Kosinová kompatibilita mezi kanonickým embeddingem identity a agregovanou reprezentací sousedství.",
+        "Identifikátory uzlů a vztahů v sousedství.",
+        "Embeddingy nebo reprodukovatelné odkazy, váhy a postup agregace.",
+        "Rozložení podobností na úrovni příspěvků jednotlivých sousedů."
+      ],
+      "interpretation": {
+        "may_indicate": "Sémantickou kompatibilitu cílové reprezentace s deklarovaným sousedstvím; kategorie sousedů nebo vztahů přispívající k lokálnímu sladění.",
+        "must_not_establish": "Shodu sousedství jako důkaz pravdivosti identity; stejnou relevanci nebo kvalitu všech sousedů."
+      },
+      "context": "Reprezentace identity jsou zasazeny do vztahového prostředí. NMC chápe sousední entity a vztahy jako kontextové signály a současně zprůhledňuje definici sousedství a agregaci. Zachování příspěvků na úrovni uzlů pomáhá identifikovat mosty a odlehlé body.",
+      "layers": [
+        "relational",
+        "narrative"
+      ],
+      "methods": [
+        "cosine-similarity",
+        "gnn-message-passing"
+      ],
+      "related_metrics": [
+        "GAS",
+        "PPR",
+        "NME",
+        "SCI",
+        "CLC"
+      ],
+      "cross_metric_questions": [
+        "Mají soudržná sousedství také vysokou dosažitelnost v grafu od relevantních počátečních uzlů?",
+        "Které kategorie sousedů vysvětlují nízké nebo vysoké hodnoty NMC?"
+      ],
+      "open_questions": [
+        "Specifikovat konstrukci kanonického embeddingu identity.",
+        "Definovat alternativy sousedství a agregace.",
+        "Zkoumat citlivost na zašuměné nebo duplicitní důkazy od sousedů."
       ]
     }
   ]
