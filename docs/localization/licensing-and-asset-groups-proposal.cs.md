@@ -1,245 +1,142 @@
-# Návrh: skupiny assetů a licenční profily
+# Navrhovaný model licencování a skupin assetů
 
-**Stav:** návrh pro implementaci; tento dokument sám o sobě nemění licenci, autorská práva ani publikační oprávnění žádného assetu.
+**Stav: návrh k autorskému posouzení.** Tento dokument neuděluje licenci, neschvaluje profil Rights Review ani nemění žádný publikační cíl. Autoritativní zůstává strojově čitelná publikační brána.
 
-## 1. Účel
+## 1. Návrhové principy
 
-Repozitář obsahuje několik typů materiálů s odlišným právním základem a odlišnými zamýšlenými způsoby použití. Jediná licence aplikovaná na celý repozitář by mohla vytvářet falešný dojem, že všechny soubory mají stejný právní status a že autor může udělit stejná oprávnění ke všem jejich částem.
+DIO-MF by měl používat malý počet stabilních profilů práv založených na typu a účelu materiálu, nikoli samostatný profil pro každou verzi nebo každý soubor. Verzované kopie stejného typu objektu by měly podléhat stejnému pravidlu.
 
-Tento návrh zavádí explicitní **skupiny assetů** a **licenční profily**. Cílem je oddělit:
-- původ a vlastnictví;
-- autorskoprávní status;
-- právní základ pro užití a redistribuci;
-- rozsah konkrétního publikačního cíle;
-- stav kontroly a schválení.
+Samotná přípona souboru nestačí k určení licence. Zejména:
 
-Návrh je administrativní a publikační mechanismus. Není automatickým právním posudkem a sám o sobě nevytváří licenci ani oprávnění.
+- rukopis, odpověď na red-team review a redakční prompt jsou autorské texty, mají však odlišné publikační role;
+- JSON fixture je syntetický výzkumný datový soubor, zatímco reprodukční skript v Pythonu je software;
+- ZIP balíček demonstrace je kontejner kombinující dokumentaci, data, hashe a kód. Neměl by být považován za nový, homogenní autorskoprávní objekt;
+- faktické identifikátory, vzorce, metody, postupy a syntetická pozorování se nestávají výlučně chránitelnými pouze tím, že je přiřazena licence k jejich původnímu vyjádření, výběru nebo uspořádání.
 
-## 2. Základní principy
+Stávající politika **bez licence pro celý projekt** by měla zůstat zachována.
 
-1. **Licence není vlastnictví.** Licence vymezuje oprávnění k užití; neprokazuje, kdo vlastní autorská práva.
-2. **Původ není oprávnění.** Znalost zdroje nebo autora materiálu sama o sobě nedokládá právo jej dále šířit.
-3. **Právní základ musí být doložen.** Každá skupina assetů musí uvádět, proč je možné s jejími soubory zamýšleným způsobem nakládat.
-4. **Rozsah je specifický pro cíl.** Oprávnění pro GitHub Pages nemusí automaticky zahrnovat GitHub Release, Zenodo deposit nebo distribuci samostatného PDF.
-5. **Nejistota se nesmí skrývat.** Neznámý, neověřený nebo sporný stav se zaznamená explicitně; nesmí se nahradit předpokladem, že je vše volně šiřitelné.
-6. **Kontrola musí být přiměřená změně.** Běžné úpravy uvnitř již schváleného profilu nemají vyvolávat opakované právní schvalování. Nová kontrola je nutná při podstatné změně právního základu, zdrojů, oprávnění nebo publikačního rozsahu.
-7. **Strojové záznamy nenahrazují právní posouzení.** JSON manifest může zpřístupnit stav a podklady, ale sám nerozhoduje o právní otázce.
+## 2. Současná mezera v pokrytí
 
-## 3. Navrhovaný model
+Výchozí audit na commitu \`7440a8ab19cea52dec60bdd7c8813e438b270b7e\` ve větvi \`main\` zahrnoval 116 sledovaných souborů. Stávající profily pokrývají kanonická data a schémata rámce, základní dokumentaci, software a build systém, publikační metadata, CodeMeta, archivované návrhy a nástroje pro sestavení PDF.
 
-### 3.1 Skupina assetů
+Následujících 48 souborů není v současnosti přiřazeno k žádnému profilu assetů:
 
-Skupina assetů sdružuje soubory, které sdílejí relevantní vlastnosti z hlediska původu, právního základu a zamýšleného použití. Příklady:
+| Rodina souborů | Počet | Příklady |
+|---|---:|---|
+| Verzované balíčky demonstrace CMPA | 40 | \`demonstrations/cmpa-case-002/v1.0.0/\` až \`v1.0.3/\` |
+| Rukopisy preprintu a odpovědi na red-team review | 4 | \`publications/*Revision-*.md\` |
+| Redakční prompty | 2 | \`prompts/*.md\` |
+| Šablona pro příspěvky do repozitáře | 1 | \`.github/PULL_REQUEST_TEMPLATE.md\` |
+| Záznam správy práv | 1 | \`rights-review.json\` |
+| **Celkem** | **48** | |
 
-- autorský metodologický text;
-- kanonická data a specifikace vytvořené autorem;
-- zdrojový kód a build nástroje;
-- externí knihovny a závislosti;
-- obrázky, loga, ikony a další mediální assety;
-- generované výstupy;
-- uživatelské nebo klientské materiály;
-- archivní a historické materiály.
+Čtyřicet souborů demonstrací se napříč verzemi opakuje jako stejné typy objektů. Měly by být seskupeny podle typu, nikoli pro každou verzi samostatně licenčně posuzovány.
 
-Skupina není pouze adresář. Jeden adresář může obsahovat více právních kategorií a jedna skupina může zahrnovat soubory z různých adresářů. Přiřazení proto musí být explicitní a ověřitelné.
+## 3. Navrhované stabilní skupiny assetů
 
-### 3.2 Licenční profil
+| Navrhovaná skupina | Vzory cest / rodina objektů | Doporučené zacházení | Publikační role |
+|---|---|---|---|
+| **Odborné a redakční texty** | \`publications/DIO-MF-Preprint-Draft-*.md\`; \`publications/DIO-MF-Preprint-Red-Team-Response-*.md\`; historické snímky rukopisů a odpovědí v \`demonstrations/**/\`; \`prompts/*.md\` | **CC BY 4.0** pro původní autorské vyjádření a případná použitelná databázová práva. Tím se netvrdí výlučnost nad myšlenkami, metodami review, redakčními postupy ani fakty. | Zenodo preprint: pouze finální rukopis. GitHub Release: všechny zachované revize, odpovědi a prompty. |
+| **Syntetická demonstrační data** | \`demonstrations/**/DIO-MF-CMPA-Case-*.json\`; \`demonstrations/**/DIO-MF-CMPA-Expected-Diagnostics-*.json\`; \`demonstrations/**/DIO-MF-CMPA-Demonstration-SHA256-*.json\` | **CC BY 4.0** pro autorské schéma, výběr, uspořádání a případná použitelná databázová práva. U syntetických faktů, hodnot, identifikátorů a vzorců se netvrdí výlučné vlastnictví. | GitHub Release; případně Zenodo jako doplňková data pro reprodukovatelnost. |
+| **Dokumentace demonstrací** | \`demonstrations/**/README-DIO-MF-CMPA-Demonstration-*.md\` | **CC BY 4.0**, na stejném omezeném základě autorského vyjádření jako u výzkumné dokumentace. | GitHub Release; případně Zenodo společně s balíčkem demonstrace. |
+| **Software a build systém** | Stávající \`scripts/**\`, \`tests/**\`, CI/release workflow a také \`demonstrations/**/build_*.py\` a \`demonstrations/**/reproduce_*.py\` | Jednotné rozhodnutí o licenci zdrojového kódu pro veškerý původní kód. Zachovat stav **bez deklarované licence**, dokud autor nerozhodne. Doporučený permisivní výchozí návrh: **MIT**; o **Apache-2.0** uvažovat pouze tehdy, pokud je žádoucí výslovné patentové oprávnění. | GitHub Release; vybrané skripty mohou být zahrnuty do Zenodo jako doplňkový reprodukovatelnostní materiál. |
+| **Kompozitní archivy demonstrací** | \`demonstrations/**/DIO-MF-CMPA-Demonstration-v*.zip\` | **Žádná samostatná plošná licence.** Každý archiv je kontejnerem komponent s výše uvedenými licencemi. Budoucí znovu sestavené ZIP balíčky mají obsahovat strojově čitelný licenční manifest pro jednotlivé soubory. | GitHub Release; případně Zenodo jako reprodukovatelnostní balíček. |
+| **Správa repozitáře** | \`.github/PULL_REQUEST_TEMPLATE.md\`; \`rights-review.json\` | **CC BY 4.0** pro původní vysvětlující formulace a chránitelné výběry/uspořádání; faktické stavy review, identifikátory, časová razítka a rozhodnutí se neuplatňují jako výlučné vlastnictví. | Pouze GitHub Release; není součástí odborného preprintu. |
 
-Licenční profil popisuje právní základ skupiny a podmínky, za nichž lze její assety používat nebo publikovat. Měl by obsahovat:
+### Stávající skupiny, které mají zůstat zachovány
 
-- stabilní identifikátor profilu;
-- identifikátor skupiny assetů;
-- kategorii právního statusu;
-- autora nebo původce, pokud je znám;
-- licenční identifikátor a URL, pokud se licence skutečně vztahuje;
-- důkazy o oprávnění nebo právním základu;
-- povolené publikační cíle a jejich rozsah;
-- výslovná omezení a výjimky;
-- stav kontroly, schvalovatele a čas kontroly;
-- digest souborů nebo manifestu, k němuž se kontrola vztahuje.
-
-### 3.3 Publikační cíl
-
-Publikační cíl je konkrétní způsob distribuce nebo zpřístupnění. Minimální sada:
-
-| Cíl | Příklad |
-|---|---|
-| \`github_pages\` | Veřejné HTML stránky projektu |
-| \`github_repository\` | Soubory ve veřejném zdrojovém repozitáři |
-| \`github_release\` | Verzovaný archiv zdrojového kódu a dat |
-| \`zenodo_source_archive\` | Archiv zdrojového repozitáře v Zenodo |
-| \`zenodo_preprint\` | Samostatný záznam metodologického preprintu |
-| \`pdf_distribution\` | Samostatné PDF mimo běžnou webovou prezentaci |
-| \`third_party_distribution\` | Předání materiálu dalšímu vydavateli nebo platformě |
-
-Schválení jednoho cíle nesmí být automaticky interpretováno jako schválení všech ostatních.
-
-## 4. Kategorie právního statusu
-
-Doporučené kategorie:
-
-| Kategorie | Význam | Co z ní nevyplývá |
+| Existující profil | Současné rozhodnutí | Doporučení |
 |---|---|---|
-| \`author_owned\` | Autorský materiál vytvořený autorem; vlastnictví nebo kontrola práv je doložena | Automaticky nevyplývá konkrétní licence ani schválení každého publikačního cíle |
-| \`third_party_licensed\` | Materiál třetí strany používaný na základě identifikované licence | Nevyplývá, že licence dovoluje každý způsob redistribuce nebo sublicencování |
-| \`third_party_permission\` | Materiál třetí strany používaný na základě individuálního souhlasu | Nevyplývá oprávnění nad rámec výslovného souhlasu |
-| \`public_domain\` | Materiál je doloženě ve veřejné doméně nebo není chráněn příslušným právem | Nevyplývá, že neexistují ochranné známky, osobnostní práva, databázová práva nebo jiné překážky |
-| \`generated_by_project\` | Výstup vytvořený nástroji projektu | Nevyplývá, že všechny vstupy, modely nebo zdroje použité při generování jsou volně šiřitelné |
-| \`mixed_rights\` | Skupina obsahuje více právních kategorií a musí být dále rozdělena nebo omezena | Nevyplývá jednotná licence pro celou skupinu |
-| \`unknown\` | Právní základ není dostatečně zjištěn | Nesmí být interpretováno jako povolení k redistribuci |
+| \`framework-specification\` | Schváleno, CC BY 4.0 | Zachovat. Již pokrývá kanonický JSON a schémata. |
+| \`documentation-and-research-text\` | Schváleno, CC BY 4.0 | Zachovat. Již pokrývá README, dokumentaci, poznámky k vydáním a changelog. |
+| \`software-and-build-system\` | Schválený profil, bez deklarované licence | Zachovat stav bez licence, dokud nebude rozhodnuto o zdrojovém kódu. Licenci nelze odvozovat z dokumentace ani CodeMeta. |
+| \`publication-metadata\` | Schváleno, bez deklarované licence | Zachovat. Pokrývá faktická citační a archivní metadata. |
+| \`software-description-metadata\` | Schváleno, CC BY 4.0 | Vztahuje se pouze na původní chránitelné vyjádření a výběr/uspořádání v \`codemeta.json\`; nelicencuje podkladový software. |
+| \`archived-initial-drafts\` | Schváleno, CC BY 4.0 | Zachovat. |
+| \`preprint-build-tooling\` | Čeká na schválení; aktivní spouštěč \`new_external_dependency\` | Dokončit kontrolu externího toolchainu, než bude možné schválit kterýkoli z formálních publikačních cílů. |
 
-Pokud skupina obsahuje materiály s odlišným právním základem, měla by být rozdělena na menší skupiny. Stav \`mixed_rights\` je přechodné upozornění, nikoli pohodlná náhrada přesného zařazení.
+## 4. Doporučení k licenci kódu
 
-## 5. Rozlišení licencí a právních oprávnění
+Pro původní software má existovat jedno záměrné rozhodnutí, nikoli náhodná směs výchozích licencí podle adresářů.
 
-### 5.1 Autorský text a metodologický obsah
+Moje doporučení:
 
-Autorský text, definice, vysvětlení, metodologické argumenty, diagramy a další tvůrčí obsah mohou být chráněny autorským právem. Autor může udělit licenci k materiálu, k němuž má příslušná práva, nemůže však licencovat cizí obsah, který do textu začlenil bez potřebného oprávnění.
+1. Zachovat stav **bez deklarované licence**, dokud autor výslovně nerozhodne.
+2. Pokud je cílem jednoduché opětovné použití validátorů, generátorů, testů a reprodukčních skriptů, zvolit pro původní kód **MIT**.
+3. Zvolit **Apache-2.0** pouze tehdy, pokud jsou výslovné patentové oprávnění a další podmínky pro přispěvatele považovány za přínosné.
+4. Nástroje a knihovny třetích stran ponechat pod jejich vlastními upstream licencemi. Nekopírovat ani nepřibalovat jejich zdrojový kód pod projektovou licencí.
 
-### 5.2 Software a zdrojový kód
+Má jít o jeden profil práv, nikoli o samostatné licence pro jednotlivé složky: rozšířit stávající profil \`software-and-build-system\` tak, aby zahrnoval demonstrační Python skripty. Rozhodnutí má konzistentně pokrývat \`scripts/\`, \`tests/\`, build workflow a demonstrační soubory \`build_*.py\` / \`reproduce_*.py\`. Nelze je odvozovat z CC BY 4.0 aplikované na prózu, data nebo metadata CodeMeta.
 
-Software a zdrojový kód mohou vyžadovat odlišnou licenci než odborný text. Licence MIT například řeší oprávnění k užití, kopírování, úpravám, slučování, publikování, distribuci, sublicencování a prodeji kopií softwaru při zachování stanovených oznámení. Není automaticky vhodnou licencí pro metodologický paper, datový korpus, obrázky nebo obsah webových stránek.
+## 5. PDF a preprint v Zenodo
 
-### 5.3 Datové soubory a databáze
+Navrhovanou licencí pro odborný text a jeho PDF/LaTeX reprezentace je **CC BY 4.0**, pod podmínkou dokončení kontroly práv rukopisu a potvrzení, že nejsou reprodukovány žádné neevidované materiály třetích stran.
 
-Datové záznamy, výběr a uspořádání databáze mohou podléhat různým právním režimům. Je nutné rozlišovat autorskoprávní ochranu jednotlivých textových nebo tvůrčích prvků od případných práv pořizovatele databáze. Licence pro data musí být zvolena podle skutečného právního základu a zamýšleného použití.
+Soubory fontů Libertinus se instalují z upstream vydání a mohou být do PDF vloženy jako podmnožiny podle licence daného fontu. Licence fontu se automaticky nestává licencí odborného dokumentu. Build toolchain a jeho závislosti zůstávají samostatně evidovány v profilu \`preprint-build-tooling\`.
 
-### 5.4 Externí závislosti a materiály třetích stran
+Cíl Zenodo preprintu má vyžadovat:
 
-Licence projektu nemění licenci knihovny, fontu, obrázku, ikony, datového souboru nebo jiné komponenty třetí strany. Tyto materiály musí být identifikovány a musí se zachovat jejich vlastní licenční podmínky. Pokud podmínky neumožňují zamýšlenou distribuci, je třeba asset nahradit, odstranit nebo získat odpovídající souhlas.
+- profil finálního odborného rukopisu;
+- stávající profily specifikace rámce a dokumentace, které již spadají do jeho rozsahu;
+- profil nástrojů pro sestavení preprintu;
+- profil publikačních metadat.
 
-### 5.5 Generované výstupy a obsah vytvořený AI
+Pokud bude ZIP demonstrace CMPA v1.0.3 přiložen jako doplňkový soubor, měl by cíl navíc vyžadovat profily dat, dokumentace, softwaru a kompozitního archivu. Pokud přiložen nebude, může rukopis nadále odkazovat na artefakt repozitáře připnutý ke konkrétnímu commitu; dlouhodobá reprodukovatelnost je však silnější, pokud je přesný demonstrační balíček uchován společně s preprintem.
 
-Právní status výstupu může záviset na vstupních materiálech, podmínkách nástroje, lidském tvůrčím přínosu a příslušném právu. Označení \`generated_by_project\` není samo o sobě důkazem, že je výstup volně šiřitelný. U výstupů s podporou AI se musí zachovat původ, verze nástroje, relevantní vstupy a lidská kontrola, pokud jsou pro právní nebo publikační posouzení podstatné.
+Zenodo archiv zdrojového repozitáře je samostatný softwarový záznam a musí používat rozhodnutí o licenci zdrojového kódu, nikoli rozhodnutí CC BY 4.0 pro preprint. Zenodo vyžaduje informaci o licenci a u běžných otevřených depositů standardně volí CC BY 4.0.
 
-## 6. Licenční profily a příklady
+Manuální rozhraní pro deposit v Zenodo výslovně umožňuje deklarovat více licencí pro jeden záznam (například CC BY 4.0 a MIT). Dokumentované rozhraní je prezentuje jako seznam licencí na úrovni záznamu; veřejná dokumentace nepopisuje mechanismus, který by vybranou licenci přiřazoval ke každému jednotlivému souboru. REST API je omezenější: jeho pole \`metadata.license\` je jediný řetězec a dokumentace uvádí, že tato licence se vztahuje na každý soubor v depositu. Integrace GitHub/GitLab obdobně určuje jednu licenci pro softwarové vydání v tomto pořadí priority: \`.zenodo.json\`, \`CITATION.cff\`, licence repozitáře a nakonec výchozí licence Zenodo. Oba příklady metadatových souborů používají jedinou hodnotu \`license\`. Manuální rozhraní tedy umožňuje deklarovat množinu licencí v depositu se smíšenými licencemi, ale mapování souborů na licence musí zůstat explicitní přímo v uloženém balíčku, například prostřednictvím metadat REUSE a strojově čitelného manifestu pro jednotlivé soubory. Seznam licencí na úrovni záznamu nelze interpretovat jako přiřazení licencí jednotlivým souborům.
 
-Následující příklady jsou návrhové vzory, nikoli automatická rozhodnutí o licenci pro současný obsah repozitáře.
+Z toho vyplývá:
 
-| Skupina | Možný právní základ | Potřebné důkazy a omezení |
-|---|---|---|
-| Autorský metodologický text | Licence zvolená autorem pro konkrétní publikační rozsah | Ověření autorství, vyloučení neautorizovaného obsahu třetích stran a explicitní schválení cíle |
-| Kanonické záznamy metrik a metod | Samostatný profil pro data nebo databázový obsah | Ověření původu záznamů, externích převzatých definic a práv k databázovému uspořádání |
-| Zdrojový kód a build nástroje | Licence pro software, pokud ji autor zvolí | Kontrola závislostí, vložených assetů a kompatibility licencí |
-| Externí knihovny a závislosti | Licence každé závislosti | Zachování licenčních souborů a oznámení, kompatibilita a podmínky redistribuce |
-| Fonty a grafické assety | Licence nebo individuální souhlas poskytovatele | Identifikace konkrétní verze, podmínek vložení a distribuce |
-| Generované HTML a PDF | Odvozený výstup s právním základem podle zahrnutých komponent | Ověření, že publikace nešíří nepovolený materiál třetích stran |
-| Historické a archivní materiály | Původní právní základ, pokud je znám; jinak omezený nebo nepublikační režim | Zachovat historický kontext a nevyvozovat oprávnění z pouhé přítomnosti v repozitáři |
+- nikdy nespoléhat na výběr výchozí licence v Zenodo; vynechaný zdroj licence může vést k tomu, že se na otevřený deposit použije CC BY 4.0;
+- u manuálně vkládaného archivu se smíšenými licencemi deklarovat v rozhraní všechny použitelné licence a do balíčku přidat mapování pro jednotlivé soubory (anotace REUSE, odpovídající texty licencí a strojově čitelný manifest);
+- před jakýmkoli produkčním depositem ověřit metadata záznamu s více licencemi v Zenodo Sandbox; tato kontrola rozhraní nenahrazuje mapování souborů v archivu;
+- nepředpokládat, že REST API nebo integrace GitHub/GitLab dokážou reprezentovat archiv se smíšenými licencemi: tyto cesty používat pouze pro deposity, u nichž se jedna licence záměrně vztahuje na všechny soubory, případně výstup rozdělit do samostatných záznamů s jedinou licencí;
+- ponechat automatickou integraci repozitáře se Zenodo vypnutou, dokud nebude licenční zacházení s každým objektem v archivovaném snímku výslovné a zkontrolované;
+- nevytvářet deposit archivu GitHub repozitáře v Zenodo, dokud nebude mít každý zahrnutý objekt zdrojového kódu výslovné a posouzené licenční zacházení.
 
-### 6.1 Creative Commons BY 4.0
+Viz oficiální [pokyny Zenodo pro deposity s více licencemi](https://help.zenodo.org/docs/deposit/describe-records/licenses/), [pole licence v REST API](https://developers.zenodo.org/), [pokyny Zenodo pro licencování integrace GitHub/GitLab](https://support.zenodo.org/help/en-gb/24-github-integration/149-how-to-specify-a-license-for-a-software-record-on-github) a [metadata softwaru pro GitHub](https://help.zenodo.org/docs/vcs/describe-software/zenodo-json/).
 
-CC BY 4.0 může být vhodnou licencí pro autorský odborný text nebo jiný obsah, pokud autor skutečně kontroluje práva k celému licencovanému materiálu a chce umožnit jeho sdílení a adaptaci za podmínky uvedení autorství, odkazu na licenci a označení změn. Licence se nevztahuje automaticky na software ani na materiály třetích stran, které autor nemůže licencovat.
+## 6. Mapa implementace do manifestu Rights Review
 
-### 6.2 MIT
+Následující navrhované skupiny cest mají seskupovat stejné typy objektů napříč všemi verzemi:
 
-MIT může být vhodná pro software a zdrojový kód, pokud autor chce umožnit široké použití, kopírování, úpravy a distribuci při zachování licenčního oznámení a oznámení o autorských právech. Není náhradou za licenci odborného textu nebo databáze.
+- Rukopisy a redakční záznamy: \`publications/**\` a historické snímky rukopisů/odpovědí v \`demonstrations/**\`.
+- Data demonstrací: \`demonstrations/**/DIO-MF-CMPA-Case-*.json\`, \`demonstrations/**/DIO-MF-CMPA-Expected-Diagnostics-*.json\` a \`demonstrations/**/DIO-MF-CMPA-Demonstration-SHA256-*.json\`.
+- Dokumentace demonstrací: \`demonstrations/**/README-DIO-MF-CMPA-Demonstration-*.md\`.
+- Software demonstrací: rozšířit stávající profil \`software-and-build-system\` o verzované soubory \`build_*.py\` a \`reproduce_*.py\`; nevytvářet pro tuto složku samostatné licenční rozhodnutí.
+- Kompozitní archivy: verzované ZIP soubory demonstrací s licenčními manifesty na úrovni komponent.
+- Redakční prompty: \`prompts/*.md\`.
+- Materiály správy repozitáře: \`.github/PULL_REQUEST_TEMPLATE.md\` a \`rights-review.json\`.
 
-### 6.3 CC0 a veřejná doména
+Výsledný manifest má každému sledovanému souboru přiřadit právě jeden profil assetů. Soubory odpovědí v nejstarších historických snímcích demonstrací používají kratší prefix \`DIO-MF-Red-Team-Response-Revision-*.md\`; tento vzor je nutné zahrnout explicitně. Je třeba se vyhnout překrývajícím se širokým globům. Pokud ZIP obsahuje několik typů objektů, jeho záznam na úrovni balíčku má popisovat složení, nikoli přepisovat pravidla pro jednotlivé komponenty.
 
-CC0 je nástroj pro vzdání se práv nebo poskytnutí oprávnění v maximálním rozsahu, který právní řád dovoluje. Nemá se používat jen proto, že materiál vypadá jako data nebo že autor chce usnadnit interoperabilitu. Nejprve je nutné určit, která práva autor skutečně může ovlivnit, a zvážit i práva třetích stran a databázová práva.
+Pro vynucování pravidel a srozumitelnost pro čtenáře použít namísto zastaralého DEP5 současný model [**REUSE Specification 3.3**](https://reuse.software/spec/):
 
-### 6.4 Bez licence
+- publikovat vybrané texty licencí SPDX v adresáři \`LICENSES/\`;
+- používat kořenový soubor \`REUSE.toml\` pro anotace skupin cest tam, kde je nežádoucí přidávat hlavičku do každého souboru (zejména JSON fixtures a historické snímky);
+- konzistentně používat SPDX identifikátory, například \`CC-BY-4.0\`, \`MIT\` a \`Apache-2.0\`;
+- každý ZIP považovat za kompozitní archiv, jehož manifest uvádí licenční informace na úrovni komponent.
 
-Absence licence neznamená, že je obsah volně použitelný. Znamená, že nebyla udělena dodatečná veřejná oprávnění nad rámec toho, co umožňuje příslušné právo. Autor může materiál nadále publikovat, citovat a archivovat v rámci oprávnění, která má k dispozici; čtenář však nesmí předpokládat, že získal právo materiál dále šířit nebo upravovat.
+REUSE 3.3 podporuje anotace \`REUSE.toml\` založené na glob vzorech, zatímco DEP5 je ve specifikaci REUSE označen jako zastaralý. Zdroj pravdy pro právní review DIO-MF však musí zůstat \`rights-review.json\`: \`REUSE.toml\` se má generovat ze schválených profilů assetů, nebo se má přidat CI test prokazující shodu obou inventářů. Pro skupinu, která zůstává ve stavu \`no-license-asserted\`, se nesmí vymýšlet identifikátor licence; volba licence kódu musí zůstat explicitní a nevyřešená, dokud autor nerozhodne. Plnou shodu s REUSE je vhodné zapnout až poté, co má každý zahrnutý soubor platné a záměrné licenční prohlášení.
 
-## 7. Navrhovaný manifest
+## 7. Požadované zlepšení kontroly
 
-Manifest skupin assetů a licenčních profilů má být strojově čitelný, verzovaný a validovatelný proti JSON Schema. Minimální konceptuální struktura:
+Přidat CI kontrolu, která vypíše sledované soubory repozitáře a ověří, že každý soubor spadající do rozsahu vydání je přiřazen právě k jednomu profilu assetů Rights Review. Kontrola má hlásit:
 
-```json
-{
-  "schema_version": "1.0.0",
-  "asset_groups": [
-    {
-      "id": "author-methodological-text",
-      "description": "Autorský metodologický text DIO-MF.",
-      "paths": [
-        "publications/",
-        "docs/"
-      ],
-      "rights_profile_id": "author-text-profile"
-    }
-  ],
-  "rights_profiles": [
-    {
-      "id": "author-text-profile",
-      "status": "author_owned",
-      "license": null,
-      "evidence_refs": [],
-      "publication_scopes": {
-        "github_pages": "pending",
-        "github_repository": "pending",
-        "github_release": "pending",
-        "zenodo_source_archive": "pending",
-        "zenodo_preprint": "pending",
-        "pdf_distribution": "pending"
-      },
-      "review": {
-        "status": "not_reviewed",
-        "reviewed_at": null,
-        "reviewer": null,
-        "asset_digest": null
-      }
-    }
-  ]
-}
-```
+- nezařazené soubory;
+- soubory odpovídající více než jednomu profilu;
+- cesty profilů, které neodpovídají žádnému souboru.
 
-Jde o ilustrativní návrh struktury, nikoli o aktuální schválený manifest. Pole `license` zůstává `null`, dokud není licence skutečně vybrána a schválena. Hodnota `pending` není povolením k publikaci.
+Současný validátor Rights Review kontroluje vnitřní konzistenci deklarovaných profilů a cílů, nevynucuje však úplné pokrytí souborů. Tato kontrola je nutná, než lze považovat cíl GitHub Release za dokončený.
 
-### 7.1 Pravidla validace
+## 8. Rozhodnutí nutná před schválením
 
-Validátor by měl ověřit, že:
+- Potvrdit CC BY 4.0 pro odborné/redakční texty a syntetická demonstrační data.
+- Rozhodnout, zda původní zdrojový kód zůstane bez deklarované licence, nebo přejde na MIT / Apache-2.0.
+- Potvrdit, zda bude ZIP demonstrace CMPA v1.0.3 zahrnut do depositu preprintu v Zenodo.
+- Potvrdit CC BY 4.0 pro PDF jako primární licenci dokumentu.
+- Po těchto rozhodnutích implementovat skupiny assetů v \`rights-review.json\`, zaznamenat schválení externího toolchainu a samostatně schválit cíle \`github-release\` a \`zenodo-preprint\`.
 
-- každý identifikátor skupiny a profilu je jedinečný;
-- každá skupina odkazuje na existující profil;
-- každá cesta je explicitní a má stanovenou politiku zahrnutí;
-- každý publikační cíl má vlastní stav;
-- stav `approved` vyžaduje odpovídající důkazy, schvalovatele, čas kontroly a digest;
-- profil `unknown` nebo `mixed_rights` nemůže být automaticky považován za schválený pro distribuci;
-- změna assetů nebo právního základu zneplatní předchozí schválení, pokud se změna týká kontrolovaného rozsahu;
-- licence musí odpovídat kategorii materiálu a právnímu základu.
-
-Validace schématu zajišťuje konzistenci záznamu. Neověřuje pravost souhlasu, vlastnictví práv ani právní dostatečnost licence.
-
-## 8. Spouštěče nové kontroly
-
-Nová kontrola práv je nutná, pokud nastane některá z těchto změn:
-
-- přidání nového materiálu třetí strany;
-- změna licence nebo právního základu;
-- změna publikačního cíle nebo rozsahu distribuce;
-- změna, která zahrne dříve vyloučený asset;
-- změna závislosti, fontu, obrázku nebo jiné externí komponenty;
-- změna, která podstatně upraví obsah, k němuž autor nemá jednoznačná práva;
-- zjištění, že předchozí schválení vycházelo z neúplných nebo nesprávných podkladů;
-- změna digestu kontrolovaných assetů, kterou nelze vysvětlit jako běžnou úpravu v rámci již schváleného profilu.
-
-Následující změny samy o sobě novou právní kontrolu nevyžadují, pokud zůstávají uvnitř schváleného rozsahu a nemění právní základ:
-
-- běžné opravy překlepů a stylistické úpravy autorského textu;
-- úpravy CSS a prezentačního HTML;
-- změny testů, validátorů a build skriptů;
-- aktualizace vlastních záznamů metrik a metod;
-- redakční revize vlastního rukopisu bez nového materiálu třetích stran.
-
-## 9. Implementační plán
-
-1. Inventarizovat assety podle původu, typu, autora a zamýšleného cíle.
-2. Rozdělit smíšené adresáře a skupiny na jednoznačnější právní kategorie.
-3. Definovat JSON Schema pro skupiny assetů a licenční profily.
-4. Vytvořit manifest s explicitními stavy `pending`, `not_reviewed` a `approved`.
-5. Navázat publikační workflow na kontrolu konkrétního cíle, nikoli na obecný příznak schválení repozitáře.
-6. Přidat testy, které blokují publikaci při chybějícím nebo neplatném schválení.
-7. Dokumentovat právní rozhodnutí a důkazy bez ukládání zbytečných osobních údajů nebo důvěrných dokumentů do veřejného repozitáře.
-
-## 10. Co tento návrh neřeší
-
-Tento návrh neurčuje konečnou licenci celého projektu ani jednotlivých skupin. Neprokazuje vlastnictví práv, neuděluje oprávnění k materiálům třetích stran, neřeší automaticky ochranné známky, osobnostní práva, databázová práva nebo smluvní omezení. Nejde o právní radu.
-
-Konkrétní licenční rozhodnutí musí vycházet z inventáře skutečných souborů, jejich původu, relevantního práva a zamýšleného publikačního rozsahu. Do té doby zůstává nevyřešený právní stav explicitně nevyřešený.
-
-## 11. Vztah k Rights Review
-
-Tento návrh je podkladem pro cílený Rights Review a jeho strojově čitelnou implementaci. Nezavádí schvalovací proces pro každou změnu repozitáře. Kontrola se spouští při změně právního základu nebo publikačního rozsahu, nikoli při běžné údržbě v rámci již schváleného profilu.
-
-Výsledný manifest má být zdrojem strojově čitelného stavu, zatímco dokumentace Rights Review popisuje lidské rozhodovací kroky, důkazní požadavky a hranice oprávnění. Oba artefakty se musí navzájem doplňovat a nesmějí vytvářet dojem, že technická validace JSON nahrazuje právní kontrolu.
+Dokud tato rozhodnutí a kontroly nebudou dokončeny, musí oba formální publikační cíle zůstat ve stavu **pending**.
