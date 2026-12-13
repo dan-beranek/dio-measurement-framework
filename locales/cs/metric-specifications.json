@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "locale": "cs",
   "source": "data/metrics/*.json",
-  "coverage_scope": "full-specification-11-of-12",
-  "note": "Úplné lokalizační záznamy pro metriky uvedené níže. Kanonická ID, slugy, typy rovnic, LaTeX, symboly, názvy metod a vazby na další metriky se zachovávají. Nezařazené metriky nejsou přeloženy; tento soubor nepředstavuje úplné pokrytí katalogu.",
+  "coverage_scope": "full-specification-12-of-12",
+  "note": "České lokalizační záznamy pro všech 12 kanonických metrik. Kanonická ID, slugy, stavy, pořadí, typy rovnic, LaTeX, symboly, vrstvy, metody a vazby na další metriky jsou zachovány. Kandidátní a konceptuální rovnice zůstávají označeny podle kanonického zdroje; překlad nepředstavuje empirickou validaci.",
   "metrics": [
     {
       "id": "SCI",
@@ -915,6 +915,90 @@
         "Definovat taxonomie kategorií a zacházení s více štítky.",
         "Specifikovat hranice sousedství a normalizaci.",
         "Zkoumat entropii kategorií v závislosti na hustotě a velikosti grafu."
+      ]
+    },
+    {
+      "id": "LCov",
+      "slug": "layer-coverage",
+      "name": "Pokrytí vrstev",
+      "status": "operationalization_required",
+      "order": 12,
+      "area": "Pokrytí prvků identity",
+      "summary": "Popisuje pozorované pokrytí deklarované referenční množiny prvků identity napříč strukturální, narativní a vztahovou vrstvou.",
+      "phenomenon": "Přítomnost a rozložení deklarovaných prvků identity napříč vybranými vrstvami reprezentace.",
+      "research_questions": [
+        "Které prvky z deklarované referenční množiny jsou pozorovány?",
+        "Jak je pozorované pokrytí rozloženo mezi strukturální, narativní a vztahovou vrstvu?"
+      ],
+      "equation": {
+        "type": "candidate",
+        "latex": "LCov=\\frac{\\sum_{i=1}^{n}w_iI_i}{\\sum_{i=1}^{n}w_i}",
+        "plain": "Vážené pokrytí deklarované referenční množiny, vymezené konkrétním výzkumným designem.",
+        "legend": [
+          {
+            "symbol": "n",
+            "description": "Počet prvků v deklarované referenční množině."
+          },
+          {
+            "symbol": "w_i",
+            "description": "Zdokumentovaná váha přiřazená prvku i."
+          },
+          {
+            "symbol": "I_i",
+            "description": "Indikátor pozorování podle deklarovaného pravidla pro důkazy."
+          }
+        ],
+        "notes": [
+          "Referenční množina musí být vymezena pro výzkumnou otázku, typ entity nebo srovnávací design; není univerzální.",
+          "Stavy nepřítomno, neznámo, nepoužitelné a nepozorováno musí zůstat rozlišeny.",
+          "Pokrytí jednotlivých vrstev musí být možné samostatně prozkoumat."
+        ]
+      },
+      "inputs": [
+        "Deklarovaná referenční množina prvků identity.",
+        "Důkazní zdroje a pozorované reprezentace.",
+        "Pravidla přiřazování k vrstvám.",
+        "Indikátory pozorování a případné zdokumentované váhy."
+      ],
+      "calculation": [
+        "Definovat a verzovat referenční množinu pro daný výzkumný rozsah.",
+        "Shromáždit relevantní reprezentace a důkazy ze zdrojů.",
+        "Klasifikovat každý prvek jako pozorovaný, nepřítomný, neznámý nebo nepoužitelný.",
+        "Přiřadit anotace vrstev a podle potřeby zdokumentované váhy.",
+        "Vypočítat pokrytí a vykázat podrobnosti na úrovni vrstev i jednotlivých prvků."
+      ],
+      "outputs": [
+        "Vážené nebo nevážené pokrytí deklarované referenční množiny.",
+        "Definice/verze referenční množiny, důkazy k prvkům a odkazy na zdroje.",
+        "Přiřazení k vrstvám, váhy, stavy pozorování a rozlišení chybějících údajů.",
+        "Rozložení pokrytí podle vrstvy a typu prvku."
+      ],
+      "interpretation": {
+        "may_indicate": "Které prvky z deklarované referenční množiny pro konkrétní studii jsou reprezentovány a jak je pokrytí rozloženo napříč vrstvami identity.",
+        "must_not_establish": "Univerzální nedostatečnost identity; přesnost, autoritu nebo kvalitu; rovnocennost neznámých důkazů a nepřítomnosti."
+      },
+      "context": "Pokrytí vztahuje pozorovaný materiál k deklarované referenční množině. Tato množina je výzkumným nástrojem, nikoli univerzální definicí toho, co má identita obsahovat. Stavy nepřítomno, neznámo, nepoužitelné a nepozorováno musí zůstat rozlišeny.",
+      "layers": [
+        "structural",
+        "narrative",
+        "relational"
+      ],
+      "methods": [
+        "statistical-association"
+      ],
+      "related_metrics": [
+        "CLC",
+        "SCI",
+        "ERQ"
+      ],
+      "cross_metric_questions": [
+        "Souvisí prvky s nízkým pokrytím také se selháním vyhledávání nebo konflikty napříč vrstvami?",
+        "Které mezery ve vrstvách se vyskytují společně u jinak podobných profilů identity?"
+      ],
+      "open_questions": [
+        "Vytvořit pravidla návrhu a verzování referenčních množin.",
+        "Specifikovat důkazní prahy a kategorie chybějících údajů.",
+        "Testovat pokrytí jednotlivých vrstev při různých podmínkách dostupnosti zdrojů."
       ]
     }
   ]
