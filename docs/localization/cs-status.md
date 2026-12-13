@@ -17,7 +17,7 @@
 | Publikační metadata | hotovo pro českou variantu 0.1.0 | Tři české publikační routy odpovídají anglickému záznamu 0.1.0; nejde o novou verzi ani nové DOI. |
 | Paper Revision 10 | úplný český zdrojový překlad | `publications/DIO-MF-Preprint-Draft-0.1.0-Revision-10.cs.md`; všech 11 číslovaných kapitol, abstrakt, literatura, příloha a poznámka k verzi. |
 | Rovnice a odkazy | ověřeno | Všech 12 kanonických rovnic porovnáno s JSON specifikacemi; 9 DOI zachováno; počet tabulek a blokových rovnic odpovídá originálu. |
-| České PDF a LaTeX | CI ověřeno | XeLaTeX vytvořil české PDF i samostatný `.tex`; kontrola ověřila české metadata, fonty, diakritiku, front matter, obsah a přítomnost metrik. Artefakt: [workflow 49114539518](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49114293113). |
+| České PDF a LaTeX | CI ověřeno | XeLaTeX vytvořil české PDF i samostatný `.tex`; kontrola ověřila české metadata, fonty, diakritiku, front matter, obsah a přítomnost metrik. Artefakt: [workflow 49114539518](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49114539518). |
 | CMPA a demonstrace | 4/4 průvodce | Česká dokumentace verzí demonstrace 1.0.0–1.0.3 je v `docs/localization/`; protokol CMPA je přeložen v paperu. JSON fixtures a reprodukční skripty zůstávají strojovými artefakty beze změny. |
 | README a dokumentace | hotovo pro hlavní dokumenty | `README.cs.md` je úplný překlad README; `README.cs-overview.md` zachovává stručný přehled. Přeloženy jsou publishing, Rights Review, návrh skupin assetů a AI editorial pipeline. |
 | Jazykové SEO | hotovo pro generované routy | `lang=cs`, self-canonical, obousměrné `hreflang`, `inLanguage=cs`, sitemap s jazykovými alternativami a české `llms.txt` / `llms-full.txt`. |
@@ -46,7 +46,7 @@ Workflow `.github/workflows/build-preprint.yml` nyní sestavuje vedle anglickéh
 - `DIO-MF-v0.1.0-Czech-Full-Text.tex`;
 - připravený český zdroj `cs-full-text-source.md` a normalizovaný `cs-full-text.md`.
 
-Český export používá `lang=cs`, `pdflang={cs}`, Libertinus fonty, český front-matter filtr a české PDF metadata. Kontrola ověřuje jazyk úvodní strany, obsah, začátek textu, font, metadata, identifikátory metrik a poznámku o reprodukovatelnosti. Artefakt je uložen v [GitHub Actions běhu 49114293113](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49114293113). PDF ani LaTeX nejsou commitnuté do repozitáře ani nasazené na web.
+Český export používá `lang=cs`, `pdflang={cs}`, Libertinus fonty, český front-matter filtr a české PDF metadata. Kontrola ověřuje jazyk úvodní strany, obsah, začátek textu, font, metadata, identifikátory metrik a poznámku o reprodukovatelnosti. Artefakt je uložen v [GitHub Actions běhu 49114539518](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49114539518). PDF ani LaTeX nejsou commitnuté do repozitáře ani nasazené na web.
 
 ## Metodologická a překladová omezení
 
@@ -59,10 +59,10 @@ Workflow `.github/workflows/build-preprint.yml` nyní sestavuje vedle anglickéh
 
 ## CI a větev
 
-- [CI běh 49114661367](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49114293203) – úspěšný; ověřil JSON, lokalizační kontrakty, unit testy, generování českých rout, sitemap, discovery výstupy a frontend build.
-- [PDF/LaTeX běh 49114293113](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49114293113) – úspěšný; anglický i český PDF/LaTeX export prošly kontrolami a artefakt byl nahrán.
+- [CI běh 49116215805](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49116215805) – úspěšný; ověřil JSON, lokalizační kontrakty, unit testy, generování českých rout, sitemap, discovery výstupy a frontend build.
+- [PDF/LaTeX běh 49114539518](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49114539518) – úspěšný; anglický i český PDF/LaTeX export prošly kontrolami a artefakt byl nahrán.
 
-Větev `localization/czech-edition` byla při posledním porovnání **92 commitů napřed a 0 pozadu; tento status následně přidává jeden dokumentační commit** vůči `main`. PR není otevřen.
+Větev `localization/czech-edition` byla při posledním porovnání **118 commitů napřed a 0 pozadu při porovnání před touto dokumentační aktualizací** vůči `main`. PR není otevřen.
 
 ## Co zůstává
 
