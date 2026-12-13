@@ -70,9 +70,11 @@ class CzechPublicationTests(unittest.TestCase):
         for metric_file in (ROOT / "data" / "metrics").glob("*.json"):
             metric = json.loads(metric_file.read_text(encoding="utf-8"))
             latex = metric["equation"].get("latex")
-            if latex:
-                with self.subTest(metric=metric["id"]):
+            with self.subTest(metric=metric["id"]):
+                if latex:
                     self.assertIn(latex, self.markdown)
+                else:
+                    self.assertIn(f'**{metric["id"]}:** `null`', self.markdown)
         source = (ROOT / "publications/DIO-MF-Preprint-Draft-0.1.0-Revision-10.md").read_text(encoding="utf-8")
         import re
         dois = set(re.findall(r"https://doi\\.org/[^\\s)]+", source))
