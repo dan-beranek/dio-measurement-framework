@@ -149,7 +149,7 @@ def render_czech_publication_site(framework, metrics, methods, references, publi
         f'<p><strong>Verze:</strong> {version}</p><p><strong>Redakční revize:</strong> 10</p>'
         f'<p><strong>Původní datum publikace:</strong> {date}</p>'
         + (f'<p><strong>DOI:</strong> <a href="{html.escape(doi_url, quote=True)}">{html.escape(doi_url)}</a></p>' if doi_url else "")
-        '<p><strong>Referenční model:</strong> <a href="https://doi.org/10.5281/zenodo.24085589">10.5281/zenodo.24085589</a></p>'
+        + '<p><strong>Referenční model:</strong> <a href="https://doi.org/10.5281/zenodo.24085589">10.5281/zenodo.24085589</a></p>'
         '</div></header>'
         '<nav class="publication-format-links" aria-label="Publikační pohledy">'
         '<span class="publication-format-current" aria-current="page">Strukturovaný přehled</span>'
