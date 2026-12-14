@@ -170,7 +170,19 @@ jobs:
               raise SystemExit(f"Unexpected PDF title metadata: {actual!r}")
           print("PDF title metadata verified.")
           PY
-          pdfinfo "build/${{ steps.publication.outputs.pdf_filename }}" | grep -F "Author: ${{ steps.publication.outputs.author }}"
+          python - "$RUNNER_TEMP/pdfinfo.txt" "${{ steps.publication.outputs.author }}" <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+
+          report = Path(sys.argv[1]).read_text(encoding="utf-8")
+          match = re.search(r"(?m)^Author:\\s*(.*?)\\s*$", report)
+          expected = " ".join(sys.argv[2].split())
+          actual = " ".join(match.group(1).split()) if match else None
+          if actual != expected:
+              raise SystemExit(f"Unexpected PDF author metadata: {actual!r}")
+          print("PDF author metadata verified.")
+          PY
           pdffonts "build/${{ steps.publication.outputs.pdf_filename }}" | grep -q 'LibertinusSerif'
           pdftotext -layout "build/${{ steps.publication.outputs.pdf_filename }}" "$RUNNER_TEMP/full-text.txt"
           python - "$RUNNER_TEMP/full-text.txt" <<'PY'
