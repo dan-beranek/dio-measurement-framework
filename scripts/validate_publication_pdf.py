@@ -54,7 +54,7 @@ def validate(bundle: dict[str, Any], pdf_path: Path, tex_path: Path) -> dict[str
         require(str(font) in font_report, f"Required embedded PDF font is missing: {font}")
 
     extracted = run_text(["pdftotext", "-layout", str(pdf_path), "-"])
-    pages = [normalize(page) for page in extracted.split("\\f") if page.strip()]
+    pages = [normalize(page) for page in extracted.split("\f") if page.strip()]
     require(len(pages) >= 3, "PDF text extraction must expose the abstract, contents, and manuscript body.")
     full_text = normalize(" ".join(pages))
     validation = bundle.get("pdf_validation") or {}
