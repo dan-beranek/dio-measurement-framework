@@ -5,8 +5,19 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publication_id:
+        description: "Registered publication ID from data/publications.json"
+        required: false
+        type: string
+        default: "dio-mf-preprint"
   workflow_call:
     inputs:
+      publication_id:
+        description: "Registered publication ID from data/publications.json"
+        required: false
+        type: string
+        default: "dio-mf-preprint"
       source_ref:
         description: "DIO-MF source commit, branch, or tag to build"
         required: false
@@ -54,7 +65,9 @@ jobs:
       - name: Install JSON build dependencies
         run: python -m pip install -r requirements.txt
       - name: Generate publication sources
-        run: python scripts/build.py
+        env:
+          PUBLICATION_ID: ${{ inputs.publication_id || 'dio-mf-preprint' }}
+        run: python scripts/build.py --publication-id "$PUBLICATION_ID"
       - name: Resolve manifest-driven PDF metadata
         id: publication
         shell: bash
@@ -63,8 +76,10 @@ jobs:
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import json
           from pathlib import Path
-          publication = json.loads(Path("data/publication.json").read_text(encoding="utf-8"))
-          author = publication.get("author") or {}
+          publication = json.loads(Path("build/publication.json").read_text(encoding="utf-8"))
+          authors = publication.get("authors") or [publication.get("author") or {}]
+          author = authors[0] if authors else {}
+          print(f"id={publication['id']}")
           print(f"title={publication['title']}")
           print(f"author={author.get('name') or ''}")
           print(f"pdf_filename={publication['full_text']['pdf_artifact']}")
@@ -223,7 +238,7 @@ jobs:
       - name: Export the manifest-driven publication metadata bundle
         run: >-
           python scripts/export-publication-metadata.py
-          --manifest data/publication.json
+          --manifest build/publication.json
           --references data/references.json
           --full-text build/full-text-source.md
           --keyword-registry ../dio-odi-reference-model/metadata/keywords.json
