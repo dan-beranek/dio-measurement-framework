@@ -89,9 +89,9 @@ def validate(bundle: dict[str, Any], pdf_path: Path, tex_path: Path) -> dict[str
         )
 
     tex = tex_path.read_text(encoding="utf-8")
-    for marker in (r"\\documentclass", r"\\begin{document}", r"\\tableofcontents", r"\\RaggedRight"):
+    for marker in (r"\documentclass", r"\begin{document}", r"\tableofcontents", r"\RaggedRight"):
         require(marker in tex, f"LaTeX export is missing required structure: {marker}")
-    require(r"\\fancyhead" not in tex, "Unexpected running header found in the LaTeX preamble.")
+    require(r"\fancyhead" not in tex, "Unexpected running header found in the LaTeX preamble.")
 
     minimum_equations = int(validation.get("minimum_equations", 0))
     equation_count = tex.count(r"\[")
