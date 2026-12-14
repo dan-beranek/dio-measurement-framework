@@ -243,6 +243,19 @@ def build_bundle(
     figshare_limit = int(publisher.get("figshare_related_materials_limit", 5))
     if figshare_limit < 1:
         raise ValueError("Figshare related-material linkout limit must be positive.")
+    pdf_language = str(publisher.get("pdf_language") or "").strip()
+    if not pdf_language:
+        raise ValueError("Publication manifest must declare publisher_metadata.pdf_language.")
+    pdf_validation = manifest.get("pdf_validation") or {}
+    if not isinstance(pdf_validation, dict):
+        raise ValueError("pdf_validation must be an object.")
+    if int(pdf_validation.get("minimum_pages", 3)) < 1:
+        raise ValueError("pdf_validation.minimum_pages must be positive.")
+    if int(pdf_validation.get("minimum_equations", 0)) < 0:
+        raise ValueError("pdf_validation.minimum_equations cannot be negative.")
+    for key in ("required_terms", "required_sections", "same_page_groups"):
+        if key in pdf_validation and not isinstance(pdf_validation[key], list):
+            raise ValueError(f"pdf_validation.{key} must be an array.")
     return {
         "schema_version": "1.0.0",
         "publication_id": str(manifest.get("id") or ""),
@@ -251,7 +264,12 @@ def build_bundle(
         "subtitle": manifest.get("subtitle"),
         "abstract": abstract,
         "authors": authors,
-        "pdf": {"filename": file_name, "scope": archive.get("scope")},
+        "pdf": {
+            "filename": file_name,
+            "scope": archive.get("scope"),
+            "language": pdf_language,
+        },
+        "pdf_validation": pdf_validation,
         "license": {
             "name": license_data.get("name"),
             "identifier": str(license_data["identifier"]).lower(),
