@@ -175,13 +175,18 @@ def build_bundle(
         authors = [{
             "name": author.get("name"),
             "orcid": author.get("orcid"),
-            "citation_name": author.get("citation_name") or "Beránek, Daniel",
+            "citation_name": author.get("citation_name"),
         }]
     if not isinstance(authors, list) or not authors:
         raise ValueError("Publication manifest must define at least one author.")
     for author in authors:
-        if not isinstance(author, dict) or not author.get("name") or not author.get("orcid"):
-            raise ValueError("Every publisher author needs a name and ORCID.")
+        if (
+            not isinstance(author, dict)
+            or not author.get("name")
+            or not author.get("orcid")
+            or not author.get("citation_name")
+        ):
+            raise ValueError("Every publisher author needs a display name, citation name, and ORCID.")
     license_data = manifest.get("license") or {}
     if not license_data.get("identifier") or not license_data.get("url"):
         raise ValueError("Publication manifest has no complete scholarly license.")
