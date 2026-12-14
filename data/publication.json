@@ -9,7 +9,8 @@
   "main_artifact": "web-publication-pair",
   "author": {
     "name": "Daniel Beránek",
-    "orcid": "0009-0004-0050-0264"
+    "orcid": "0009-0004-0050-0264",
+    "citation_name": "Beránek, Daniel"
   },
   "archive": {
     "provider": "Zenodo",
