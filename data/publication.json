@@ -172,5 +172,16 @@
       "build_tooling",
       "repository_as_a_whole"
     ]
+  },
+  "publisher_metadata": {
+    "keyword_profile_id": "dio-mf-preprint",
+    "figshare_category_profile_id": "dio-mf",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "access_right": "open",
+    "language": "eng",
+    "figshare_related_materials_limit": 5,
+    "project_url": "https://method.danielberanek.cz/",
+    "source_repository_url": "https://github.com/dan-beranek/dio-measurement-framework"
   }
 }
