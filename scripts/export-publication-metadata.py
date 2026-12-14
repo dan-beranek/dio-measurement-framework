@@ -168,6 +168,8 @@ def build_bundle(
     registry: dict[str, Any],
     keyword_snapshot: dict[str, Any],
     registry_bytes: bytes,
+    rights_review: dict[str, Any],
+    deposit_provider: str,
 ) -> dict[str, Any]:
     publisher = manifest.get("publisher_metadata") or {}
     profile_id = publisher.get("keyword_profile_id")
@@ -216,6 +218,38 @@ def build_bundle(
     license_data = manifest.get("license") or {}
     if not license_data.get("identifier") or not license_data.get("url"):
         raise ValueError("Publication manifest has no complete scholarly license.")
+    rights_targets = publisher.get("rights_review_targets") or {}
+    rights_target_id = rights_targets.get(deposit_provider)
+    if not rights_target_id:
+        raise ValueError(
+            f"Publication manifest has no Rights Review target for deposit provider {deposit_provider!r}."
+        )
+    targets = rights_review.get("targets") or []
+    rights_target = next(
+        (item for item in targets if item.get("id") == rights_target_id),
+        None,
+    )
+    if rights_target is None:
+        raise ValueError(
+            f"Rights Review target {rights_target_id!r} is not declared in rights-review.json."
+        )
+    rights_assets = {item["id"]: item for item in rights_review.get("assets", [])}
+    required_assets = rights_target.get("required_assets") or []
+    if not required_assets or any(asset_id not in rights_assets for asset_id in required_assets):
+        raise ValueError(
+            f"Rights Review target {rights_target_id!r} refers to missing or empty asset scopes."
+        )
+    applicable_licenses = {
+        str(rights_assets[asset_id]["review"].get("license_identifier")).casefold()
+        for asset_id in required_assets
+        if rights_assets[asset_id]["review"].get("license_identifier")
+    }
+    manifest_license = str(license_data["identifier"]).casefold()
+    if not applicable_licenses or applicable_licenses != {manifest_license}:
+        raise ValueError(
+            "Publication license does not match the license decision(s) recorded for "
+            f"Rights Review target {rights_target_id!r}: {sorted(applicable_licenses)}."
+        )
     version = str(manifest.get("version") or "")
     file_name = str((manifest.get("full_text") or {}).get("pdf_artifact") or "")
     title = str(manifest.get("title") or "")
@@ -282,6 +316,12 @@ def build_bundle(
             "language": publisher.get("language", "eng"),
         },
         "keywords": keywords,
+        "rights_review": {
+            "deposit_provider": deposit_provider,
+            "target_id": rights_target_id,
+            "status": rights_target.get("status"),
+            "required_assets": required_assets,
+        },
         "keyword_profile": {
             "id": profile_id,
             "registry_version": registry["registry_version"],
@@ -308,6 +348,8 @@ def main() -> int:
     parser.add_argument("--full-text", type=Path, required=True)
     parser.add_argument("--keyword-registry", type=Path, required=True)
     parser.add_argument("--keyword-snapshot", type=Path, required=True)
+    parser.add_argument("--rights-review", type=Path, required=True)
+    parser.add_argument("--deposit-provider", choices=("zenodo", "figshare"), required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     registry_bytes = args.keyword_registry.read_bytes()
@@ -318,6 +360,8 @@ def main() -> int:
         json.loads(registry_bytes.decode("utf-8")),
         read_json(args.keyword_snapshot),
         registry_bytes,
+        read_json(args.rights_review),
+        args.deposit_provider,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(bundle, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -327,6 +371,7 @@ def main() -> int:
         "keywords": len(bundle["keywords"]),
         "references": len(bundle["references"]),
         "keyword_profile": bundle["keyword_profile"],
+        "rights_review": bundle["rights_review"],
         "output": str(args.output),
     }, ensure_ascii=False, indent=2))
     return 0
