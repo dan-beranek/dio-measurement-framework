@@ -182,6 +182,7 @@
     "language": "eng",
     "figshare_related_materials_limit": 5,
     "project_url": "https://method.danielberanek.cz/",
-    "source_repository_url": "https://github.com/dan-beranek/dio-measurement-framework"
+    "source_repository_url": "https://github.com/dan-beranek/dio-measurement-framework",
+    "legacy_title": "From Metric Values to Configurations: A Multi-Metric Methodology for Observing Digital Identity Representations"
   }
 }
