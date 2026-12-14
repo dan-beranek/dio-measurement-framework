@@ -53,6 +53,8 @@ jobs:
           cache: pip
       - run: python -m pip install -r requirements.txt
       - run: python scripts/build.py
+      - name: Build Czech publication views
+        run: python scripts/build_czech_publication.py
       - name: Verify generated frontend
         run: |
           test -s build/site/index.html
@@ -60,6 +62,11 @@ jobs:
           test -s build/site/methods/index.html
           test -s build/site/publications/index.html
           test -s build/site/publications/dio-measurement-framework/0.1.0/full-text/index.html
+          test -s build/site/cs/publications/index.html
+          test -s build/site/cs/publications/dio-measurement-framework/0.1.0/index.html
+          test -s build/site/cs/publications/dio-measurement-framework/0.1.0/full-text/index.html
+          grep -q '<html lang="cs">' build/site/cs/publications/dio-measurement-framework/0.1.0/full-text/index.html
+          grep -q '/cs/publications/dio-measurement-framework/0.1.0/full-text/' build/site/sitemap.xml
           test "$(cat build/site/019afcc7305b13a22b2760f8f18b34b6.txt)" = "019afcc7305b13a22b2760f8f18b34b6"
       - name: Upload Pages artifact only after rights approval
         if: ${{ needs.rights-review.result == 'success' && needs.rights-review.outputs.approved == 'true' }}

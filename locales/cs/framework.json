@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "locale": "cs",
+  "source": "data/framework.json",
+  "title": "Metodika měření DIO",
+  "subtitle": "Multimetrická metodika pozorování reprezentací digitální identity",
+  "abstract": "DIO-MF je multimetrická metodika měření a analýzy určená k pozorování, popisu, porovnávání a výzkumu konfigurací metrik odvozených z pozorování reprezentací digitální identity. Zachovává pozorování na úrovni jednotlivých prvků, jejich rozložení, vztahy a provenienci, které stojí za agregovanými hodnotami metrik. Analýza vzorců napříč metrikami zkoumá opakující se struktury a vztahy mezi konfiguracemi a výstupy metrik. Metodika podporuje empirický výzkum a hypotézy optimalizace podložené důkazy, aniž by pozorování převáděla na kompozitní skóre nebo předepisovala univerzální ideální konfiguraci metrik.",
+  "principle": "Metrická hodnota je agregovaný popis. Konfigurace metriky je předmětem pozorování. Vztahy mezi konfiguracemi napříč metrikami jsou předmětem výzkumu.",
+  "research_orientations": [
+    {
+      "id": "research",
+      "title": "Výzkum",
+      "description": "Na základě empirického pozorování identifikovat a porozumět nosným prvkům, vztahům, konfiguracím, opakujícím se vzorcům a odchylkám."
+    },
+    {
+      "id": "optimization",
+      "title": "Optimalizace",
+      "description": "Využívat pozorované mezery a nedostatečně zastoupené prvky k formulaci hypotéz o možných doplněních či zásazích, které se následně vyhodnotí na základě dalších pozorování."
+    }
+  ],
+  "identity_layers": [
+    {
+      "id": "structural",
+      "title": "Strukturální vrstva",
+      "description": "Explicitní složky, například názvy, identifikátory, atributy, klasifikace a faktická tvrzení."
+    },
+    {
+      "id": "narrative",
+      "title": "Narativní vrstva",
+      "description": "Popisy, biografie, shrnutí, tematické asociace a opakující se sémantická témata."
+    },
+    {
+      "id": "relational",
+      "title": "Vztahová vrstva",
+      "description": "Propojení mezi entitami, zdroji, koncepty, reprezentacemi a prvky identity."
+    }
+  ],
+  "commitments": [
+    "Multimetrická: komplementární metriky pozorují různé vlastnosti a dimenze.",
+    "Bez kompozitního skóre: hodnoty metrik se neslučují do univerzálního skóre, pořadí ani indexu vyspělosti.",
+    "Orientovaná na konfigurace: rozložení, prvky a vztahy stojící za agregovanými hodnotami zůstávají kontrolovatelné.",
+    "Mezimetrická: vztahy mezi výstupy metrik se zkoumají v samostatné analytické vrstvě.",
+    "Empirická: opakující se konfigurace se odvozují z pozorování, nikoli předepisují předem.",
+    "Dohledatelná: zachovávají se zdroje, kontext, verze metod, parametry a čas pozorování."
+  ],
+  "paper_sections": [
+    {
+      "id": "measurement-object",
+      "title": "Předmět měření",
+      "body": "Primárním předmětem je vymezená množina digitálních reprezentací spojených s entitou a pozorovaných v deklarovaném kontextu. Jedna entita může mít více reprezentací; každá reprezentace může obsahovat více prvků identity a vztahů. Metodika rozlišuje entitu, její reprezentace, prvky identity, vztahy, zdroje a časově vymezené události pozorování."
+    },
+    {
+      "id": "metric-observation",
+      "title": "Pozorování metriky a její konfigurace",
+      "body": "Pozorování metriky nelze vyčerpat jejím agregovaným výstupem. Podle povahy metriky může podkladová konfigurace zahrnovat hodnoty jednotlivých prvků, pravděpodobnostní rozložení, párové matice, grafové struktury, příslušnost ke shlukům, výjimky a provenienci na úrovni zdrojů. Uchovávaná data mají umožnit kontrolu a interpretaci agregované hodnoty."
+    },
+    {
+      "id": "cross-metric",
+      "title": "Analýza vzorců napříč metrikami",
+      "body": "Analýza vzorců napříč metrikami (CMPA) zkoumá konfigurace, které se opakují nebo vzájemně ovlivňují napříč výstupy více metrik: společně se vyskytující prvky, opakující se kombinace, asociace, shluky, odchylky, spojovací prvky a časové vzorce. CMPA je analytická vrstva, nikoli další metrika nebo kompozitní skóre."
+    },
+    {
+      "id": "optimization",
+      "title": "Výzkum a optimalizace",
+      "body": "Výzkum se ptá, které konfigurace se vyskytují, jak jsou strukturovány, které prvky či vztahy se jeví jako nosné a zda se vzorce opakují. Optimalizace využívá empirická zjištění k formulaci hypotéz o chybějících nebo potenciálně užitečných prvcích. Zásahy jsou hypotézy, které je třeba vyhodnotit, nikoli automatické důsledky hodnoty metriky."
+    },
+    {
+      "id": "comparative",
+      "title": "Komparativní a longitudinální analýza",
+      "body": "Komparativní analýza vyžaduje explicitní rozsah a dostatečně kompatibilní podmínky pozorování. Rozdíly v pokrytí zdrojů, vzorkování, jazyce, modelu, verzi metody nebo čase musí zůstat viditelné. Longitudinální analýza rozlišuje změny reprezentace od změn způsobených sběrem dat nebo metodikou."
+    },
+    {
+      "id": "provenance",
+      "title": "Data, provenience a reprodukovatelnost",
+      "body": "Pozorování mají zachovávat rozsah entity a reprezentace, identifikátory zdrojů, kontext získání, časová razítka, postupy extrakce a normalizace, verze metrik a metod, parametry, transformace, vyloučení a omezení dalšího použití."
+    },
+    {
+      "id": "development",
+      "title": "Stav vývoje",
+      "body": "Verze 0.1.0 zavádí počáteční metodickou architekturu a předběžný katalog kandidátních metrik. Zařazení do katalogu neznamená empirickou validaci, standardizaci ani prediktivní validitu. Další vývoj vyžaduje specifické operacionalizace jednotlivých metrik, případně referenční datové sady, studie opakovatelnosti a validity a podmínky srovnatelnosti."
+    }
+  ]
+}

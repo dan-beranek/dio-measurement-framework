@@ -1,0 +1,1008 @@
+{
+  "schema_version": "1.0.0",
+  "locale": "cs",
+  "source": "data/metrics/*.json",
+  "coverage_scope": "full-specification-12-of-12",
+  "note": "České lokalizační záznamy pro všech 12 kanonických metrik. Kanonická ID, slugy, stavy, pořadí, typy rovnic, LaTeX, symboly, vrstvy, metody a vazby na další metriky jsou zachovány. Kandidátní a konceptuální rovnice zůstávají označeny podle kanonického zdroje; překlad nepředstavuje empirickou validaci.",
+  "metrics": [
+    {
+      "id": "SCI",
+      "slug": "semantic-coherence-index",
+      "name": "Index sémantické soudržnosti",
+      "status": "candidate",
+      "order": 1,
+      "area": "Sémantické sladění",
+      "summary": "Odhaduje sémantické sladění více reprezentací téže identity pomocí jejich vektorových embeddingů.",
+      "phenomenon": "Párová sémantická podobnost mezi vymezenou množinou reprezentací identity.",
+      "research_questions": [
+        "Nakolik jsou vybrané reprezentace téže entity sémanticky sladěné?",
+        "Které dvojice reprezentací přispívají k nízkému nebo vysokému celkovému sladění?"
+      ],
+      "equation": {
+        "type": "candidate",
+        "latex": "SCI=\\frac{2}{n(n-1)}\\sum_{i<j}\\operatorname{cosim}(z_i,z_j)",
+        "plain": "Průměrná párová kosinová podobnost mezi embeddingy n reprezentací.",
+        "legend": [
+          {
+            "symbol": "n",
+            "description": "Počet zahrnutých reprezentací identity."
+          },
+          {
+            "symbol": "z_i, z_j",
+            "description": "Vektorové embeddingy reprezentací i a j ve vymezeném kompatibilním vektorovém prostoru."
+          },
+          {
+            "symbol": "cosim(z_i,z_j)",
+            "description": "Kosinová podobnost mezi dvěma vektorovými embeddingy."
+          }
+        ],
+        "notes": [
+          "Kandidátní operacionalizační definice, nikoli empiricky validovaný standard.",
+          "Úplná matice párových podobností je primárním výstupem pozorování; průměr představuje agregovaný popis."
+        ]
+      },
+      "inputs": [
+        "Vymezená množina reprezentací přiřazených téže entitě.",
+        "Embedding každé zahrnuté reprezentace.",
+        "Metadata modelu a verze embeddingu, jazyka, předzpracování a normalizace."
+      ],
+      "calculation": [
+        "Vybrat reprezentace spadající do rozsahu pozorování a jednoznačně je identifikovat.",
+        "Použít zdokumentovaný postup přípravy textu.",
+        "Vytvořit embeddingy pomocí deklarovaného modelu a jeho verze.",
+        "Vypočítat kosinovou podobnost pro každou zahrnutou dvojici.",
+        "Zachovat úplnou matici párových podobností a vypočítat její průměr."
+      ],
+      "outputs": [
+        "Agregovaný průměr párových podobností.",
+        "Úplná matice párových kosinových podobností.",
+        "Identifikátory reprezentací a odkazy na zdroje.",
+        "Model a verze embeddingu a podrobnosti předzpracování.",
+        "Seznam zahrnutých a vyloučených dvojic."
+      ],
+      "interpretation": {
+        "may_indicate": "Relativní sémantické sladění vybraných reprezentací při deklarovaném postupu tvorby embeddingů; odlehlé dvojice a podskupiny na úrovni jednotlivých párů.",
+        "must_not_establish": "Pravdivost, faktickou správnost, úplnost, autoritu ani legitimitu reprezentace; univerzální soudržnost identity nezávislou na modelu, jazyku nebo výběru zdrojů."
+      },
+      "context": "Matice párových podobností obsahuje více informací než samotný průměr: může odhalit podskupiny, odlehlé hodnoty a asymetrické vzorce skryté agregací. Porovnání napříč jazyky a modely vyžaduje výslovný doklad kompatibility.",
+      "layers": [
+        "narrative",
+        "structural"
+      ],
+      "methods": [
+        "cosine-similarity"
+      ],
+      "related_metrics": [
+        "CLC",
+        "NMC",
+        "IC"
+      ],
+      "cross_metric_questions": [
+        "Vykazují dvojice s nízkým SCI také rozpory napříč vrstvami?",
+        "Vyskytují se sémanticky vzdálené reprezentace v odlišných grafových sousedstvích?"
+      ],
+      "open_questions": [
+        "Vymezit kompatibilní embeddingové prostory pro porovnání napříč jazyky a modely.",
+        "Specifikovat výběr reprezentací a zacházení s duplicitami.",
+        "Vyhodnotit citlivost na délku dokumentu, dělení textu na úseky a opakovaný obsah zdrojů."
+      ]
+    },
+    {
+      "id": "DE",
+      "slug": "disambiguation-entropy",
+      "name": "Entropie rozlišování entit",
+      "status": "candidate",
+      "order": 2,
+      "area": "Rozlišování entit",
+      "summary": "Popisuje neurčitost pravděpodobnostního rozložení kandidátních entit vytvořeného procesem rozlišování.",
+      "phenomenon": "Neurčitost nebo koncentrace pravděpodobnostního rozložení kandidátních entit.",
+      "research_questions": [
+        "Jak koncentrované nebo rozptýlené je rozložení kandidátních entit?",
+        "Jak se nejednoznačnost mění při alternativních podmínkách dotazu nebo kontextu?"
+      ],
+      "equation": {
+        "type": "candidate",
+        "latex": "H(X)=-\\sum_{i=1}^{k}p(x_i)\\log_2p(x_i),\\quad DE_{\\mathrm{norm}}=\\frac{H(X)}{\\log_2 k}",
+        "plain": "Shannonova entropie rozložení kandidátů, případně normalizovaná hodnotou log2(k), pokud k > 1.",
+        "legend": [
+          {
+            "symbol": "p(x_i)",
+            "description": "Pravděpodobnost přiřazená kandidátní entitě i."
+          },
+          {
+            "symbol": "k",
+            "description": "Počet kandidátů s definovanými pravděpodobnostmi."
+          },
+          {
+            "symbol": "H(X)",
+            "description": "Nenormalizovaná entropie v bitech."
+          },
+          {
+            "symbol": "DE_norm",
+            "description": "Entropie normalizovaná do intervalu [0,1], pokud k > 1."
+          }
+        ],
+        "notes": [
+          "Kandidáti s nulovou pravděpodobností přispívají do součtu entropie nulou.",
+          "Normalizovaná entropie není definována pro množinu s jediným kandidátem; tento případ je nutné explicitně zaznamenat.",
+          "Entropie popisuje tvar rozložení, nikoli správnost kandidátů."
+        ]
+      },
+      "inputs": [
+        "Dotaz nebo vstup nesoucí informaci o identitě.",
+        "Množina kandidátních entit vytvořená deklarovaným procesem.",
+        "Normalizované pravděpodobnostní rozložení nad kandidáty."
+      ],
+      "calculation": [
+        "Vytvořit množinu kandidátů deklarovaným postupem.",
+        "Získat nebo kalibrovat pravděpodobnosti kandidátů.",
+        "Ověřit normalizaci a zachovat původní rozložení.",
+        "Vypočítat nenormalizovanou Shannonovu entropii.",
+        "Volitelně vypočítat normalizovanou entropii, pokud počet kandidátů je větší než jedna."
+      ],
+      "outputs": [
+        "Nenormalizovaná entropie a případně definovaná normalizovaná entropie.",
+        "Identifikátory kandidátů, jejich pořadí a úplné pravděpodobnostní rozložení.",
+        "Podrobnosti generování kandidátů a kalibrace pravděpodobností.",
+        "Informace o dotazu, kontextu a zdrojích."
+      ],
+      "interpretation": {
+        "may_indicate": "Míru koncentrace nebo rozptýlení pravděpodobnostní hmoty kandidátů v rámci deklarovaného procesu jejich generování.",
+        "must_not_establish": "Správnost nejvýše postaveného kandidáta bez referenční pravdy; kvalitu kalibrace pravděpodobností pouze na základě entropie; nejednoznačnost nezávislou na návrhu procesu generování kandidátů."
+      },
+      "context": "Koncentrované rozložení může být chybné, zatímco rozptýlené rozložení může odrážet nedostatek kontextu nebo skutečnou nejednoznačnost. DE popisuje tvar rozložení kandidátů; ERQ vyhodnocuje kvalitu vyhledávání vůči úsudkům o relevanci.",
+      "layers": [
+        "structural",
+        "narrative"
+      ],
+      "methods": [
+        "shannon-entropy"
+      ],
+      "related_metrics": [
+        "ERQ",
+        "SCI",
+        "NME"
+      ],
+      "cross_metric_questions": [
+        "Souvisí vysoká entropie kandidátů s nízkou kvalitou vyhledávání?",
+        "Které konfigurace reprezentací snižují nebo zvyšují neurčitost kandidátů?"
+      ],
+      "open_questions": [
+        "Specifikovat požadavky na kalibraci pravděpodobností.",
+        "Definovat zacházení s jediným kandidátem a s prázdnou množinou kandidátů.",
+        "Ověřit srovnatelnost mezi systémy generování kandidátů."
+      ]
+    },
+    {
+      "id": "GAS",
+      "slug": "graph-authority-score",
+      "name": "Skóre grafové pozice",
+      "status": "operationalization_required",
+      "order": 3,
+      "area": "Pozice a vliv v grafu",
+      "summary": "Kandidátní rodina měr popisujících strukturální pozici entity v grafu prostřednictvím významu a relevance propojených uzlů a vztahů.",
+      "phenomenon": "Strukturální pozice a vliv uzlu identity relativně vůči vymezenému grafu.",
+      "research_questions": [
+        "Jak uzel identity souvisí s významnými nebo dobře propojenými uzly?",
+        "Jak se jeho pozice v grafu mění při různých typech vztahů, vahách nebo rozsahu grafu?"
+      ],
+      "equation": {
+        "plain": "V této verzi není pro GAS stanovena jediná operativní rovnice.",
+        "notes": [
+          "Eigenvector centrality a agregace zpráv pomocí grafové neuronové sítě jsou kandidátní přístupy, nikoli jediný dohodnutý vzorec GAS.",
+          "GAS může být výsledně rodinou měr pozice v grafu, nikoli jedinou skalární hodnotou."
+        ],
+        "type": "conceptual",
+        "latex": null,
+        "legend": []
+      },
+      "inputs": [
+        "Snímek grafu s typovanými uzly a hranami.",
+        "Výslovně určený cílový uzel identity.",
+        "Směr hran, typ vztahu, váhy a provenience zdrojů."
+      ],
+      "calculation": [
+        "Vymezit hranice grafu a cílový uzel.",
+        "Zdokumentovat zahrnuté typy vztahů a váhy hran.",
+        "Vybrat a zdůvodnit algoritmus pro měření pozice v grafu.",
+        "Vypočítat výstupy na úrovni uzlů a uchovat parametry algoritmu.",
+        "Vyhodnotit, zda má relevance zdrojů a jejich provenience ovlivňovat váhy hran."
+      ],
+      "outputs": [
+        "V této verzi není stanovena jediná agregovaná hodnota.",
+        "Snímek grafu na úrovni uzlů a hran.",
+        "Sémantika hran, jejich váhy a provenience.",
+        "Výstupy algoritmu, parametry a hranice sousedství."
+      ],
+      "interpretation": {
+        "may_indicate": "Relativní pozici v grafu při deklarované konstrukci grafu a algoritmu; vazby na strukturálně vlivné uzly v pozorovaném grafu.",
+        "must_not_establish": "Vnitřní autoritu, důvěryhodnost, pravdivost ani společenskou legitimitu; stabilní vlastnost nezávislou na rozsahu grafu a sémantice hran."
+      },
+      "context": "Centralita v grafu a agregace informací ze sousedství mohou odhalit vztahovou strukturu, která není patrná z textových porovnání. Význam výsledku závisí na tom, které vztahy a zdroje jsou zastoupeny. GAS vyžaduje operativní specifikaci, než bude možné obhájit číselné porovnávání.",
+      "layers": [
+        "relational",
+        "structural"
+      ],
+      "methods": [
+        "eigenvector-centrality",
+        "gnn-message-passing"
+      ],
+      "related_metrics": [
+        "PPR",
+        "NMC",
+        "LCD",
+        "NME"
+      ],
+      "cross_metric_questions": [
+        "Mají vysoce centrální uzly také sémanticky soudržná sousedství?",
+        "Jak citlivá je pozice v grafu na vážení kvality zdrojů a typů vztahů?"
+      ],
+      "open_questions": [
+        "Rozhodnout, zda je GAS jedinou metrikou, nebo rodinou výstupů popisujících pozici v grafu.",
+        "Definovat hranice grafu, sémantiku hran a vážení provenience.",
+        "Stanovit operativní vzorec a testovat stabilitu napříč snímky grafu."
+      ]
+    },
+    {
+      "id": "IC",
+      "slug": "invariance-coefficient",
+      "name": "Koeficient invariance",
+      "status": "operationalization_required",
+      "order": 4,
+      "area": "Sémantická invariance",
+      "summary": "Zkoumá stabilitu interpretace identity napříč sémanticky ekvivalentními variantami promptů nebo dotazů.",
+      "phenomenon": "Stabilita extrahovaných faktů či prvků identity při kontrolovaných změnách vstupu, které zachovávají význam.",
+      "research_questions": [
+        "Které prvky identity zůstávají stabilní napříč ekvivalentními formulacemi dotazu?",
+        "Které změny formulace nebo kontextu vstupu mění extrahovanou reprezentaci identity?"
+      ],
+      "equation": {
+        "type": "candidate",
+        "latex": "IC=\\frac{1}{1+D_{\\mathrm{out}}}",
+        "plain": "Možná omezená transformace agregované vzdálenosti výstupů, která musí být výslovně definována; D_out zatím není operativně specifikována.",
+        "legend": [
+          {
+            "symbol": "D_out",
+            "description": "Agregovaná vzdálenost mezi výstupy z ekvivalentních variant; musí být stanovena její metrika i agregace."
+          },
+          {
+            "symbol": "IC",
+            "description": "Kandidátní transformace, jejíž hodnota klesá s rostoucí hodnotou D_out."
+          }
+        ],
+        "notes": [
+          "Pouze ilustrativní kandidátní transformace.",
+          "Primární důkazy mají tvořit extrahované výstupy a párová porovnání; skalární hodnota je až druhotná.",
+          "Lipschitzova spojitost je teoretickým rámcem pro citlivost, nikoli náhradou operativního protokolu."
+        ]
+      },
+      "inputs": [
+        "Sada sémanticky ekvivalentních variant promptu nebo dotazu.",
+        "Kontrolovaný model/systém a jeho verze.",
+        "Extrahovaná fakta identity nebo kanonické prvky identity pro každou variantu."
+      ],
+      "calculation": [
+        "Definovat základní dotaz a varianty zachovávající jeho význam.",
+        "Zdokumentovat důvody, proč jsou varianty považovány za sémanticky ekvivalentní.",
+        "Spustit každou variantu za kontrolovaných podmínek systému.",
+        "Extrahovat a normalizovat výstupy nesoucí informaci o identitě.",
+        "Vypočítat párové rozdíly mezi výstupy a vykázat jejich rozložení ještě před případnou agregovanou transformací."
+      ],
+      "outputs": [
+        "Kandidátní koeficient invariance až po specifikaci protokolu.",
+        "Všechny varianty promptů/dotazů a surové či normalizované výstupy.",
+        "Extrahované prvky identity a matice párových vzdáleností.",
+        "Metadata modelu a běhu."
+      ],
+      "interpretation": {
+        "may_indicate": "Citlivost extrahované reprezentace identity na kontrolované změny vstupu; prvky identity, které zůstávají stabilní nebo se mění napříč testovanými variantami.",
+        "must_not_establish": "Univerzální robustnost modelu na základě jediné sady promptů; pravdivost či správnost stabilních výstupů; srovnatelnost napříč verzemi modelu bez kontrolovaného protokolu."
+      },
+      "context": "Výzkum invariance se ptá, které vlastnosti přetrvávají při transformacích, jež by měly zachovat význam. Měření definují transformace vstupu, zdůvodnění ekvivalence, postup extrakce a funkce vzdálenosti.",
+      "layers": [
+        "narrative",
+        "structural"
+      ],
+      "methods": [
+        "sensitivity-analysis",
+        "euclidean-distance",
+        "cosine-similarity"
+      ],
+      "related_metrics": [
+        "SCI",
+        "CLC",
+        "ERQ"
+      ],
+      "cross_metric_questions": [
+        "Souvisí nestabilní výstupy s nízkou sémantickou soudržností napříč zdroji?",
+        "Které strukturální prvky zůstávají stabilní při změně narativní formulace?"
+      ],
+      "open_questions": [
+        "Definovat kritéria sémantické ekvivalence a kontrolované generování variant.",
+        "Zvolit reprezentaci výstupu a funkce vzdálenosti.",
+        "Posoudit opakovatelnost a citlivost na náhodnost dekódování."
+      ]
+    },
+    {
+      "id": "LCD",
+      "slug": "local-cluster-density",
+      "name": "Hustota lokálního shluku",
+      "status": "operationalization_required",
+      "order": 5,
+      "area": "Lokální struktura",
+      "summary": "Zkoumá lokální kompaktnost ze dvou odlišných hledisek: geometrické kompaktnosti v prostoru embeddingů a topologické hustoty v grafu.",
+      "phenomenon": "Koncentrace pozorování v lokálním shluku popsaná geometricky i topologicky.",
+      "research_questions": [
+        "Nakolik jsou reprezentace přiřazené lokálnímu shluku kompaktní?",
+        "Jak hustě jsou propojeny odpovídající uzly grafu?"
+      ],
+      "equation": {
+        "type": "multiple_candidate_formulas",
+        "latex": "D_{\\mathrm{geo}}(C)=\\frac{2}{m(m-1)}\\sum_{i<j}d(z_i,z_j),\\quad \\rho(C)=\\frac{2|E_C|}{m(m-1)}",
+        "plain": "Průměrná párová vzdálenost uvnitř shluku a hustota neorientovaného jednoduchého grafu; vykazují se odděleně.",
+        "legend": [
+          {
+            "symbol": "C",
+            "description": "Vymezený lokální shluk."
+          },
+          {
+            "symbol": "m",
+            "description": "Počet členů shluku."
+          },
+          {
+            "symbol": "d(z_i,z_j)",
+            "description": "Deklarovaná vzdálenost mezi členy ve vektorovém prostoru."
+          },
+          {
+            "symbol": "E_C",
+            "description": "Hrany mezi členy v indukovaném neorientovaném jednoduchém grafu."
+          },
+          {
+            "symbol": "rho(C)",
+            "description": "Podíl přítomných hran ze všech možných hran uvnitř shluku."
+          }
+        ],
+        "notes": [
+          "Geometrická kompaktnost a hustota grafu jsou odlišné vlastnosti a nesmějí být bez vysvětlení slučovány.",
+          "Vzorec hustoty grafu předpokládá neorientovaný jednoduchý graf bez smyček."
+        ]
+      },
+      "inputs": [
+        "Definovaný shluk a přiřazení jeho členství.",
+        "Embeddingy členů shluku, pokud se počítá geometrická kompaktnost.",
+        "Snímek grafu a indukovaný podgraf, pokud se počítá topologická hustota."
+      ],
+      "calculation": [
+        "Definovat členství ve shluku a jeho lokální hranice.",
+        "Podle potřeby vypočítat geometrické párové vzdálenosti.",
+        "Sestrojit indukovaný graf nad členy shluku.",
+        "Vypočítat hustotu grafu podle deklarované konvence.",
+        "Vykázat geometrické a topologické výsledky odděleně."
+      ],
+      "outputs": [
+        "Samostatné hodnoty geometrické kompaktnosti a topologické hustoty; jednotná kombinovaná hodnota LCD není stanovena.",
+        "Členství ve shluku a matice párových vzdáleností nebo jejich souhrn.",
+        "Indukovaný podgraf, množina hran, metoda shlukování a její parametry.",
+        "Rozložení vzdáleností uvnitř shluku a stupňů uzlů."
+      ],
+      "interpretation": {
+        "may_indicate": "Geometrickou koncentraci reprezentací a vztahovou propojenost členů shluku, vykazované jako dvě samostatné vlastnosti.",
+        "must_not_establish": "Že geometrická podobnost implikuje propojenost v grafu nebo naopak; vnitřní kvalitu či úplnost shluku."
+      },
+      "context": "Lokální shluk může být geometricky kompaktní, ale řídce propojený, nebo hustý v grafu, ale sémanticky různorodý. Oddělení těchto dimenzí zachovává smysluplné strukturální rozdíly a brání vzniku arbitrárního kompozitního měřítka.",
+      "layers": [
+        "narrative",
+        "relational"
+      ],
+      "methods": [
+        "euclidean-distance",
+        "graph-density",
+        "clustering"
+      ],
+      "related_metrics": [
+        "GAS",
+        "PPR",
+        "NMC",
+        "SCI"
+      ],
+      "cross_metric_questions": [
+        "Které shluky jsou zároveň sémanticky kompaktní a vztahově husté?",
+        "Zaujímají geometrické odlehlé body také neobvyklé pozice v grafu?"
+      ],
+      "open_questions": [
+        "Specifikovat metody shlukování a definice sousedství.",
+        "Zvolit kompatibilní geometrické a topologické výstupy.",
+        "Vyhodnotit chování lokální hustoty u různých typů grafů a množin reprezentací."
+      ]
+    },
+    {
+      "id": "PPR",
+      "slug": "personalized-pagerank-reachability",
+      "name": "Dosažitelnost pomocí personalizovaného PageRanku",
+      "status": "candidate",
+      "order": 6,
+      "area": "Dosažitelnost v grafu",
+      "summary": "Popisuje dosažitelnost v grafu od výslovně vymezené množiny důvěryhodných nebo relevantních počátečních uzlů pomocí personalizovaného PageRanku.",
+      "phenomenon": "Rozložení pravděpodobnostní hmoty PageRanku v grafu vzhledem k deklarovanému rozložení počátečních uzlů.",
+      "research_questions": [
+        "Nakolik je uzel identity dosažitelný z určené množiny počátečních uzlů?",
+        "Jak se profil dosažitelnosti mění při změně počátečních uzlů nebo vztahů v grafu?"
+      ],
+      "equation": {
+        "type": "candidate",
+        "latex": "r=\\alpha P^{\\mathsf T}r+(1-\\alpha)v",
+        "plain": "Stacionární rozdělení personalizovaného PageRanku s restartovacím rozdělením v a parametrem tlumení alpha.",
+        "legend": [
+          {
+            "symbol": "r",
+            "description": "Vektor stacionárních skóre PageRanku."
+          },
+          {
+            "symbol": "P",
+            "description": "Přechodová matice odvozená z deklarovaného grafu a konvence vážení hran."
+          },
+          {
+            "symbol": "alpha",
+            "description": "Parametr tlumení řídící pokračování průchodu po hranách grafu."
+          },
+          {
+            "symbol": "v",
+            "description": "Personalizované restartovací/počáteční rozdělení nad uzly grafu."
+          }
+        ],
+        "notes": [
+          "Skóre závisí na snímku grafu, pravidlech přechodu a rozdělení počátečních uzlů.",
+          "Dosažitelnost je pravděpodobnostní hmota vztažená ke konkrétnímu grafu, nikoli důkaz faktické pravdivosti nebo důvěryhodnosti."
+        ]
+      },
+      "inputs": [
+        "Snímek grafu s deklarovanými pravidly přechodu.",
+        "Množina počátečních uzlů nebo restartovací rozdělení se zdokumentovaným zdůvodněním.",
+        "Cílový uzel identity nebo množina cílových uzlů."
+      ],
+      "calculation": [
+        "Sestavit snímek grafu a přechodovou matici.",
+        "Definovat a normalizovat personalizované počáteční rozdělení.",
+        "Spustit personalizovaný PageRank se zdokumentovanými parametry a kritérii konvergence.",
+        "Získat skóre cílových uzlů a zachovat kontext grafu."
+      ],
+      "outputs": [
+        "Skóre PageRanku cílového uzlu identity v deklarovaném grafu a vzhledem k danému počátečnímu rozdělení.",
+        "Množina počátečních uzlů a zdůvodnění; snímek grafu a váhy hran.",
+        "Konvence přechodové matice, vektor skóre a parametry algoritmu.",
+        "Rozložení skóre na úrovni uzlů."
+      ],
+      "interpretation": {
+        "may_indicate": "Relativní dosažitelnost v grafu od vybraného počátečního rozdělení a pozici cílového uzlu vzhledem k deklarované výchozí množině.",
+        "must_not_establish": "Vnitřní důvěryhodnost nebo autoritu cílové entity; dosažitelnost nezávislou na výběru počátečních uzlů nebo pokrytí grafu."
+      },
+      "context": "Personalizovaný PageRank poskytuje pohled na dosažitelnost v grafu vzhledem k vybranému počátečnímu rozdělení. Změna počátečních uzlů může změnit výsledek, i když graf zůstane stejný; definice počátečních uzlů a jejich provenience proto patří do každého záznamu výsledku.",
+      "layers": [
+        "relational"
+      ],
+      "methods": [
+        "personalized-pagerank"
+      ],
+      "related_metrics": [
+        "GAS",
+        "NMC",
+        "NME",
+        "LCD"
+      ],
+      "cross_metric_questions": [
+        "Vykazují uzly dosažitelné z relevantních počátečních uzlů také sémanticky soudržná sousedství?",
+        "Které kategorie vztahů přenášejí největší část dosažitelnostní pravděpodobnostní hmoty?"
+      ],
+      "open_questions": [
+        "Definovat výběr počátečních uzlů a kritéria relevance.",
+        "Specifikovat zacházení se slepými uzly a odpojenými komponentami.",
+        "Testovat citlivost na pokrytí grafu a vážení hran."
+      ]
+    },
+    {
+      "id": "NMC",
+      "slug": "neighborhood-message-coherence",
+      "name": "Soudržnost zpráv v sousedství",
+      "status": "candidate",
+      "order": 7,
+      "area": "Sémantika sousedství",
+      "summary": "Odhaduje sémantickou kompatibilitu mezi kanonickou reprezentací identity a agregovanou reprezentací jejího grafového sousedství.",
+      "phenomenon": "Sémantická kompatibilita mezi reprezentací identity a zprávami či reprezentacemi přispívajícími z jejího sousedství.",
+      "research_questions": [
+        "Nakolik je lokální sousedství sémanticky kompatibilní s kanonickou reprezentací identity?",
+        "Které sousední uzly nebo typy vztahů přispívají k lokálnímu sladění či odchylce?"
+      ],
+      "equation": {
+        "type": "candidate",
+        "latex": "NMC=\\operatorname{cosim}\\left(z_e,\\operatorname{Agg}\\{w_jz_j:j\\in N(e)\\}\\right)",
+        "plain": "Kosinová podobnost mezi kanonickým embeddingem entity a deklarovanou agregací vážených embeddingů jejího sousedství.",
+        "legend": [
+          {
+            "symbol": "z_e",
+            "description": "Kanonický embedding cílové reprezentace identity."
+          },
+          {
+            "symbol": "N(e)",
+            "description": "Deklarované sousedství cílové entity e."
+          },
+          {
+            "symbol": "z_j",
+            "description": "Embedding sousedního uzlu j."
+          },
+          {
+            "symbol": "w_j",
+            "description": "Zdokumentovaná váha přiřazená sousednímu uzlu j."
+          },
+          {
+            "symbol": "Agg",
+            "description": "Deklarovaná agregační funkce pro vážené embeddingy sousedství."
+          },
+          {
+            "symbol": "cosim",
+            "description": "Kosinová podobnost mezi cílovým vektorem a agregovaným vektorem sousedství."
+          }
+        ],
+        "notes": [
+          "Hranice sousedství, typy vztahů, váhy a agregační funkce jsou součástí definice metriky.",
+          "Alternativní agregační funkce mohou vést k podstatně odlišným výstupům a musí být verzovány."
+        ]
+      },
+      "inputs": [
+        "Kanonický embedding identity.",
+        "Grafové sousedství s embeddingy sousedních uzlů.",
+        "Typy vztahů a případné váhy zdrojů či relevance.",
+        "Deklarovaná agregační funkce pro sousedství."
+      ],
+      "calculation": [
+        "Vybrat cílovou reprezentaci identity a kanonický embedding.",
+        "Extrahovat deklarované grafové sousedství.",
+        "Vyřešit a zdokumentovat embeddingy sousedů, typy vztahů a váhy.",
+        "Agregovat embeddingy sousedství.",
+        "Vypočítat kosinovou podobnost a zachovat profil příspěvků jednotlivých sousedů."
+      ],
+      "outputs": [
+        "Kosinová kompatibilita mezi kanonickým embeddingem identity a agregovanou reprezentací sousedství.",
+        "Identifikátory uzlů a vztahů v sousedství.",
+        "Embeddingy nebo reprodukovatelné odkazy, váhy a postup agregace.",
+        "Rozložení podobností na úrovni příspěvků jednotlivých sousedů."
+      ],
+      "interpretation": {
+        "may_indicate": "Sémantickou kompatibilitu cílové reprezentace s deklarovaným sousedstvím; kategorie sousedů nebo vztahů přispívající k lokálnímu sladění.",
+        "must_not_establish": "Shodu sousedství jako důkaz pravdivosti identity; stejnou relevanci nebo kvalitu všech sousedů."
+      },
+      "context": "Reprezentace identity jsou zasazeny do vztahového prostředí. NMC chápe sousední entity a vztahy jako kontextové signály a současně zprůhledňuje definici sousedství a agregaci. Zachování příspěvků na úrovni uzlů pomáhá identifikovat mosty a odlehlé body.",
+      "layers": [
+        "relational",
+        "narrative"
+      ],
+      "methods": [
+        "cosine-similarity",
+        "gnn-message-passing"
+      ],
+      "related_metrics": [
+        "GAS",
+        "PPR",
+        "NME",
+        "SCI",
+        "CLC"
+      ],
+      "cross_metric_questions": [
+        "Mají soudržná sousedství také vysokou dosažitelnost v grafu od relevantních počátečních uzlů?",
+        "Které kategorie sousedů vysvětlují nízké nebo vysoké hodnoty NMC?"
+      ],
+      "open_questions": [
+        "Specifikovat konstrukci kanonického embeddingu identity.",
+        "Definovat alternativy sousedství a agregace.",
+        "Zkoumat citlivost na zašuměné nebo duplicitní důkazy od sousedů."
+      ]
+    },
+    {
+      "id": "ERQ",
+      "slug": "entity-retrieval-quality",
+      "name": "Kvalita vyhledávání entit",
+      "status": "candidate",
+      "order": 8,
+      "area": "Vyhledávání a rozlišení",
+      "summary": "Vyhodnocuje, zda proces vyhledávání vrací správnou nebo relevantní entitu v seřazeném seznamu výsledků na základě explicitního posouzení relevance.",
+      "phenomenon": "Výkon vyhledávání vzhledem k deklarované sadě referenčních identit nebo úsudků o relevanci.",
+      "research_questions": [
+        "Vrací systém vyhledávání relevantní entitu mezi prvních k výsledků?",
+        "Jak vysoko je první relevantní entita umístěna napříč sadou dotazů?"
+      ],
+      "equation": {
+        "type": "multiple_candidate_formulas",
+        "latex": "\\operatorname{Hit@k}(q)=\\mathbb{1}[\\operatorname{rank}_q\\leq k],\\quad \\operatorname{MRR}=\\frac{1}{|Q|}\\sum_{q\\in Q}\\frac{1}{\\operatorname{rank}_q}",
+        "plain": "Hit@k a Mean Reciprocal Rank (MRR) nad deklarovanou sadou dotazů.",
+        "legend": [
+          {
+            "symbol": "q",
+            "description": "Dotaz nebo úloha vyhledávání."
+          },
+          {
+            "symbol": "k",
+            "description": "Hraniční pořadí pro Hit@k."
+          },
+          {
+            "symbol": "rank_q",
+            "description": "Pořadí prvního relevantního výsledku; zacházení s dotazy bez relevantního výsledku musí být stanoveno."
+          },
+          {
+            "symbol": "Q",
+            "description": "Deklarovaná sada vyhodnocovacích dotazů."
+          }
+        ],
+        "notes": [
+          "Je nutné posouzení relevance nebo referenční pravda; samotná skóre jistoty správnost neprokazují.",
+          "Zacházení s dotazy bez relevantního výsledku musí být výslovně stanoveno pro MRR i agregované vykazování."
+        ]
+      },
+      "inputs": [
+        "Deklarovaná sada dotazů pro vyhodnocení.",
+        "Seřazené seznamy výsledků vyhledávání.",
+        "Posouzení relevance nebo štítky referenčních entit.",
+        "Metadata systému vyhledávání a jeho konfigurace."
+      ],
+      "calculation": [
+        "Definovat sadu vyhodnocovacích dotazů a posouzení relevance.",
+        "Spustit systém vyhledávání a uchovat úplné seřazené seznamy.",
+        "Určit první relevantní výsledek pro každý dotaz.",
+        "Vypočítat Hit@k pro deklarované hraniční hodnoty a reciproké pořadí pro MRR.",
+        "Vykázat výsledky jednotlivých dotazů i agregované hodnoty."
+      ],
+      "outputs": [
+        "Hit@k a MRR pro deklarovanou sadu dotazů a hraniční hodnoty.",
+        "Seřazené seznamy výsledků a posouzení relevance pro jednotlivé dotazy.",
+        "Identifikátory/verze referenční pravdy a konfigurace vyhledávání či indexu.",
+        "Rozložení reciprokého pořadí a zásahů/minutí pro jednotlivé dotazy."
+      ],
+      "interpretation": {
+        "may_indicate": "Jak účinně deklarovaný systém vyhledávání zpřístupňuje relevantní entity v rámci vymezeného hodnocení.",
+        "must_not_establish": "Kvalitu mimo deklarovaný rozsah dotazů a relevance; správnost při neúplné nebo sporné referenční pravdě; jistotu rozlišení entity pouze na základě pořadí."
+      },
+      "context": "Vyhledávání entit je úloha na úrovni systému, která se vyhodnocuje vůči výslovným posouzením relevance. ERQ odděluje účinnost vyhledávání od neurčitosti kandidátů a sémantické podobnosti. Důkazy pro jednotlivé dotazy musí zůstat dostupné pro opětovné posouzení.",
+      "layers": [
+        "structural",
+        "narrative",
+        "relational"
+      ],
+      "methods": [
+        "hnsw-nearest-neighbor-search",
+        "statistical-association"
+      ],
+      "related_metrics": [
+        "DE",
+        "SCI",
+        "IC",
+        "CLC"
+      ],
+      "cross_metric_questions": [
+        "Koreluje sémantická soudržnost s úspěšností vyhledávání pro tutéž množinu identit?",
+        "Které konfigurace dotazů nebo identit vedou k selhání vyhledávání?"
+      ],
+      "open_questions": [
+        "Definovat protokoly posuzování relevance a rozhodování sporných případů.",
+        "Specifikovat zacházení s dotazy bez zásahu a pravidla agregace.",
+        "Vytvořit vyhodnocovací datové sady a referenční baseline pro zamýšlené domény."
+      ]
+    },
+    {
+      "id": "CLC",
+      "slug": "cross-layer-consistency",
+      "name": "Konzistence napříč vrstvami",
+      "status": "operationalization_required",
+      "order": 9,
+      "area": "Vztahy mezi vrstvami",
+      "summary": "Zkoumá konzistenci tvrzení o identitě napříč strukturální, narativní a vztahovou vrstvou.",
+      "phenomenon": "Shoda, komplementarita, konflikt nebo nevyřešený nesoulad mezi odpovídajícími tvrzeními o identitě napříč vrstvami.",
+      "research_questions": [
+        "Která tvrzení o identitě jsou konzistentní napříč vrstvami?",
+        "Kde se objevují rozpory nebo nevyřešené korespondence mezi vrstvami?"
+      ],
+      "equation": {
+        "type": "candidate",
+        "latex": "CLC=\\frac{\\sum_{(i,j)\\in A}w_{ij}I(c_{ij})}{\\sum_{(i,j)\\in A}w_{ij}}",
+        "plain": "Kandidátní vážená agregace odpovídajících dvojic tvrzení; pravidla korespondence a konzistence je nutné ještě specifikovat.",
+        "legend": [
+          {
+            "symbol": "A",
+            "description": "Množina dvojic tvrzení, u nichž byla posouzena korespondence napříč vrstvami."
+          },
+          {
+            "symbol": "w_ij",
+            "description": "Zdokumentovaná váha přiřazená dvojici tvrzení (i,j)."
+          },
+          {
+            "symbol": "I(c_ij)",
+            "description": "Indikátor nebo skóre přiřazené deklarovanou klasifikací konzistence."
+          }
+        ],
+        "notes": [
+          "Kandidátní tvar agregace, nikoli operativní definice.",
+          "Je nutné specifikovat párování tvrzení, taxonomii konfliktů, částečnou konzistenci a chybějící důkazy.",
+          "Zásadní rozpory nesmějí být skryty vysokou agregovanou hodnotou."
+        ]
+      },
+      "inputs": [
+        "Tvrzení/prvky identity přiřazené vrstvám reprezentace.",
+        "Postup korespondence propojující související tvrzení napříč vrstvami.",
+        "Schéma klasifikace konzistence a konfliktů.",
+        "Volitelné váhy se zdokumentovaným zdůvodněním."
+      ],
+      "calculation": [
+        "Extrahovat tvrzení a opatřit je anotacemi analytických vrstev.",
+        "Identifikovat kandidátní korespondence napříč strukturální, narativní a vztahovou vrstvou.",
+        "Klasifikovat dvojice jako konzistentní, komplementární, konfliktní nebo nevyřešené.",
+        "Zachovat důkazy na úrovni dvojic a případně vypočítat transparentní agregaci.",
+        "Zásadní konflikty vykázat samostatně."
+      ],
+      "outputs": [
+        "Kandidátní agregovaná hodnota konzistence až po stanovení operativních pravidel.",
+        "Původní tvrzení a umístění zdrojů; přiřazení k vrstvám.",
+        "Párové korespondence; štítky konfliktů a důkazy.",
+        "Váhy, nevyřešené a nejednoznačné případy; rozložení konfliktů."
+      ],
+      "interpretation": {
+        "may_indicate": "Vzorce shody nebo konfliktu mezi odpovídajícími tvrzeními o identitě napříč vrstvami.",
+        "must_not_establish": "Faktickou pravdivost; že každý rozdíl mezi vrstvami je rozporem; že nevyřešený důkaz znamená nekonzistenci."
+      },
+      "context": "Digitální identita se vyjadřuje prostřednictvím různých reprezentačních vrstev. Analýza napříč vrstvami může odhalit, zda se atributy, narativní popisy a vztahový kontext shodují, doplňují nebo dostávají do konfliktu. Skalární hodnota nemůže nahradit mapu jednotlivých konfliktů.",
+      "layers": [
+        "structural",
+        "narrative",
+        "relational"
+      ],
+      "methods": [
+        "cosine-similarity",
+        "statistical-association"
+      ],
+      "related_metrics": [
+        "SCI",
+        "IC",
+        "ERQ",
+        "LCov"
+      ],
+      "cross_metric_questions": [
+        "Obsahují dvojice s nízkým sémantickým sladěním také rozpory napříč vrstvami?",
+        "Souvisí chybějící vrstvy s nevyřešenou korespondencí tvrzení?"
+      ],
+      "open_questions": [
+        "Definovat ontologii na úrovni tvrzení a postup korespondence napříč vrstvami.",
+        "Vytvořit taxonomii pro konzistenci, konflikt, komplementaritu a neznámý stav.",
+        "Specifikovat vážení tak, aby nezakrývalo zásadní rozpory."
+      ]
+    },
+    {
+      "id": "ABI",
+      "slug": "attention-binding-indicator",
+      "name": "Indikátor vazby pozornosti",
+      "status": "experimental",
+      "order": 10,
+      "area": "Experimentální signály uvnitř modelu",
+      "summary": "Teoretický kandidát zaměřený na vzorce vah pozornosti související s prvky identity nebo kontextem nesoucím identitu uvnitř modelu.",
+      "phenomenon": "Rozložení interních signálů pozornosti modelu přiřazených deklarovaným tokenům nebo úsekům textu nesoucím identitu.",
+      "research_questions": [
+        "Mohou rozložení pozornosti poskytnout reprodukovatelný signál související s kontextem nesoucím identitu?",
+        "Nakolik jsou extrahované signály stabilní napříč vrstvami modelu, hlavami pozornosti a podmínkami vstupu?"
+      ],
+      "equation": {
+        "type": "conceptual",
+        "latex": null,
+        "plain": "Pro ABI není v této verzi definována obecně použitelná operativní rovnice.",
+        "legend": [],
+        "notes": [
+          "Váhy pozornosti jsou interní signály modelu a jejich interpretace závisí na architektuře a implementaci.",
+          "ABI je experimentální a nesmí být považováno za obecnou míru důležitosti identity, pravdivosti ani porozumění modelu."
+        ]
+      },
+      "inputs": [
+        "Model s dokumentovaným přístupem k výstupům pozornosti.",
+        "Kontrolovaný vstup obsahující deklarované tokeny nebo úseky nesoucí identitu.",
+        "Metadata architektury modelu, indexování vrstev/hlav, tokenizéru a běhu."
+      ],
+      "calculation": [
+        "Definovat experimentální úlohu a úseky nesoucí identitu.",
+        "Extrahovat tenzory pozornosti pomocí zdokumentovaného rozhraní specifického pro model.",
+        "Mapovat tokeny a rozložení pozornosti na deklarované úseky.",
+        "Analyzovat rozložení za kontrolovaných perturbací a vůči referenčním podmínkám.",
+        "Vykázat surové signály bez tvrzení o sémantické kauzalitě."
+      ],
+      "outputs": [
+        "Není definována žádná standardizovaná agregovaná hodnota.",
+        "Tenzory pozornosti, mapování tokenů/úseků, metadata modelu, prompty a kontrolní podmínky.",
+        "Kód a parametry extrakce; rozložení na úrovni vrstev, hlav a tokenů."
+      ],
+      "interpretation": {
+        "may_indicate": "Vzorce v interních rozloženích pozornosti modelu za podmínek deklarovaného experimentu.",
+        "must_not_establish": "Váhy pozornosti jako kauzální důležitost, porozumění, pravdivost nebo významnost identity; srovnatelnost napříč modely bez validace."
+      },
+      "context": "Mechanismy pozornosti zpřístupňují interní výpočetní váhy, které lze experimentálně zkoumat. Jejich vysvětlující význam závisí na architektuře a úloze. ABI zůstává výzkumným směrem, nikoli operativní metrikou.",
+      "layers": [
+        "narrative",
+        "structural"
+      ],
+      "methods": [
+        "attention-weight-extraction",
+        "sensitivity-analysis"
+      ],
+      "related_metrics": [
+        "IC",
+        "SCI"
+      ],
+      "cross_metric_questions": [
+        "Mění se vzorce pozornosti při sémanticky ekvivalentních variantách?",
+        "Odpovídají signály pozornosti nezávisle extrahovaným prvkům identity?"
+      ],
+      "open_questions": [
+        "Definovat kontrolovanou úlohu a rozhraní pro extrakci.",
+        "Posoudit reprodukovatelnost a relevanci konstruktu.",
+        "Před návrhem skalárního indikátoru vyhodnotit důkazy o interpretovatelnosti."
+      ]
+    },
+    {
+      "id": "NME",
+      "slug": "neighborhood-message-entropy",
+      "name": "Entropie zpráv v sousedství",
+      "status": "candidate",
+      "order": 11,
+      "area": "Vztahová rozmanitost",
+      "summary": "Popisuje entropii sémantických kategorií nebo kategorií vztahů zastoupených ve vymezeném sousedství uzlu identity.",
+      "phenomenon": "Rozmanitost nebo koncentrace kategoriálních přiřazení mezi sousedními uzly či zprávami.",
+      "research_questions": [
+        "Jak rozmanité jsou kategorie zastoupené v sousedství cílové identity?",
+        "Které kategorie nejvíce přispívají k rozmanitosti nebo koncentraci sousedství?"
+      ],
+      "equation": {
+        "type": "candidate",
+        "latex": "NME=-\\sum_{i=1}^{k}p(c_i)\\log_2p(c_i)",
+        "plain": "Shannonova entropie nad deklarovaným rozdělením kategorií sousedních uzlů nebo zpráv.",
+        "legend": [
+          {
+            "symbol": "c_i",
+            "description": "Kategorie v deklarované taxonomii sousedních uzlů/zpráv."
+          },
+          {
+            "symbol": "p(c_i)",
+            "description": "Relativní četnost nebo pravděpodobnost kategorie i."
+          },
+          {
+            "symbol": "k",
+            "description": "Počet kategorií s nenulovou pravděpodobností."
+          }
+        ],
+        "notes": [
+          "Taxonomie kategorií, postup přiřazování a hranice sousedství jsou součástí definice metriky.",
+          "Surová a normalizovaná entropie odpovídají na odlišné otázky a musí být výslovně rozlišeny."
+        ]
+      },
+      "inputs": [
+        "Cílový uzel identity a deklarované sousedství.",
+        "Taxonomie kategorií pro sousední uzly, zprávy nebo typy vztahů.",
+        "Postup přiřazování kategorií a jejich počítání."
+      ],
+      "calculation": [
+        "Definovat cílový uzel a hranice sousedství.",
+        "Přiřadit sousední uzly nebo zprávy ke kategoriím podle deklarované taxonomie.",
+        "Vypočítat rozdělení četností či pravděpodobností kategorií.",
+        "Vypočítat Shannonovu entropii a případně normalizovanou hodnotu.",
+        "Zachovat úplné rozdělení i uzly, které k němu přispívají."
+      ],
+      "outputs": [
+        "Shannonova entropie nad rozdělením kategorií; případně vhodná normalizovaná entropie.",
+        "Taxonomie kategorií a přiřazení; identifikátory uzlů/zpráv v sousedství.",
+        "Rozdělení četností/pravděpodobností a snímek grafu.",
+        "Četnosti kategorií a příspěvky jednotlivých kategorií k entropii."
+      ],
+      "interpretation": {
+        "may_indicate": "Rozmanitost nebo koncentraci kategorií zastoupených ve vymezeném sousedství.",
+        "must_not_establish": "Že vyšší rozmanitost je vždy lepší; že entropie zachycuje relevanci nebo kvalitu sousedů; srovnatelnost různých taxonomií bez mapování."
+      },
+      "context": "Rozmanitost sousedství doplňuje pozici v grafu a soudržnost sousedství: rozmanitost, centralita a sémantická kompatibilita jsou odlišné vztahové vlastnosti.",
+      "layers": [
+        "relational"
+      ],
+      "methods": [
+        "shannon-entropy"
+      ],
+      "related_metrics": [
+        "GAS",
+        "PPR",
+        "NMC",
+        "LCD",
+        "DE"
+      ],
+      "cross_metric_questions": [
+        "Vykazují sousedství s vysokou rozmanitostí také vysokou sémantickou soudržnost?",
+        "Které typy vztahů propojují jinak oddělené shluky?"
+      ],
+      "open_questions": [
+        "Definovat taxonomie kategorií a zacházení s více štítky.",
+        "Specifikovat hranice sousedství a normalizaci.",
+        "Zkoumat entropii kategorií v závislosti na hustotě a velikosti grafu."
+      ]
+    },
+    {
+      "id": "LCov",
+      "slug": "layer-coverage",
+      "name": "Pokrytí vrstev",
+      "status": "operationalization_required",
+      "order": 12,
+      "area": "Pokrytí prvků identity",
+      "summary": "Popisuje pozorované pokrytí deklarované referenční množiny prvků identity napříč strukturální, narativní a vztahovou vrstvou.",
+      "phenomenon": "Přítomnost a rozložení deklarovaných prvků identity napříč vybranými vrstvami reprezentace.",
+      "research_questions": [
+        "Které prvky z deklarované referenční množiny jsou pozorovány?",
+        "Jak je pozorované pokrytí rozloženo mezi strukturální, narativní a vztahovou vrstvu?"
+      ],
+      "equation": {
+        "type": "candidate",
+        "latex": "LCov=\\frac{\\sum_{i=1}^{n}w_iI_i}{\\sum_{i=1}^{n}w_i}",
+        "plain": "Vážené pokrytí deklarované referenční množiny, vymezené konkrétním výzkumným designem.",
+        "legend": [
+          {
+            "symbol": "n",
+            "description": "Počet prvků v deklarované referenční množině."
+          },
+          {
+            "symbol": "w_i",
+            "description": "Zdokumentovaná váha přiřazená prvku i."
+          },
+          {
+            "symbol": "I_i",
+            "description": "Indikátor pozorování podle deklarovaného pravidla pro důkazy."
+          }
+        ],
+        "notes": [
+          "Referenční množina musí být vymezena pro výzkumnou otázku, typ entity nebo srovnávací design; není univerzální.",
+          "Stavy nepřítomno, neznámo, nepoužitelné a nepozorováno musí zůstat rozlišeny.",
+          "Pokrytí jednotlivých vrstev musí být možné samostatně prozkoumat."
+        ]
+      },
+      "inputs": [
+        "Deklarovaná referenční množina prvků identity.",
+        "Důkazní zdroje a pozorované reprezentace.",
+        "Pravidla přiřazování k vrstvám.",
+        "Indikátory pozorování a případné zdokumentované váhy."
+      ],
+      "calculation": [
+        "Definovat a verzovat referenční množinu pro daný výzkumný rozsah.",
+        "Shromáždit relevantní reprezentace a důkazy ze zdrojů.",
+        "Klasifikovat každý prvek jako pozorovaný, nepřítomný, neznámý nebo nepoužitelný.",
+        "Přiřadit anotace vrstev a podle potřeby zdokumentované váhy.",
+        "Vypočítat pokrytí a vykázat podrobnosti na úrovni vrstev i jednotlivých prvků."
+      ],
+      "outputs": [
+        "Vážené nebo nevážené pokrytí deklarované referenční množiny.",
+        "Definice/verze referenční množiny, důkazy k prvkům a odkazy na zdroje.",
+        "Přiřazení k vrstvám, váhy, stavy pozorování a rozlišení chybějících údajů.",
+        "Rozložení pokrytí podle vrstvy a typu prvku."
+      ],
+      "interpretation": {
+        "may_indicate": "Které prvky z deklarované referenční množiny pro konkrétní studii jsou reprezentovány a jak je pokrytí rozloženo napříč vrstvami identity.",
+        "must_not_establish": "Univerzální nedostatečnost identity; přesnost, autoritu nebo kvalitu; rovnocennost neznámých důkazů a nepřítomnosti."
+      },
+      "context": "Pokrytí vztahuje pozorovaný materiál k deklarované referenční množině. Tato množina je výzkumným nástrojem, nikoli univerzální definicí toho, co má identita obsahovat. Stavy nepřítomno, neznámo, nepoužitelné a nepozorováno musí zůstat rozlišeny.",
+      "layers": [
+        "structural",
+        "narrative",
+        "relational"
+      ],
+      "methods": [
+        "statistical-association"
+      ],
+      "related_metrics": [
+        "CLC",
+        "SCI",
+        "ERQ"
+      ],
+      "cross_metric_questions": [
+        "Souvisí prvky s nízkým pokrytím také se selháním vyhledávání nebo konflikty napříč vrstvami?",
+        "Které mezery ve vrstvách se vyskytují společně u jinak podobných profilů identity?"
+      ],
+      "open_questions": [
+        "Vytvořit pravidla návrhu a verzování referenčních množin.",
+        "Specifikovat důkazní prahy a kategorie chybějících údajů.",
+        "Testovat pokrytí jednotlivých vrstev při různých podmínkách dostupnosti zdrojů."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0.0",
+  "locale": "cs",
+  "source": "data/methods.json",
+  "methods": [
+    {
+      "id": "cosine-similarity",
+      "name": "Kosínová podobnost",
+      "description": "Porovnává orientaci dvou nenulových vektorů pomocí jejich normalizovaného skalárního součinu.",
+      "category": "Vektorové porovnání",
+      "considerations": [
+        "Závisí na prostoru embeddingů a postupu reprezentace.",
+        "Vysoká podobnost neprokazuje faktickou shodu."
+      ],
+      "formula": "\\operatorname{cosim}(x,y)=\\frac{x\\cdot y}{\\|x\\|\\|y\\|}",
+      "used_by": [
+        "SCI",
+        "NMC",
+        "IC",
+        "CLC"
+      ]
+    },
+    {
+      "id": "euclidean-distance",
+      "name": "Eukleidovská vzdálenost",
+      "description": "Měří přímou vzdálenost mezi body v deklarovaném vektorovém prostoru.",
+      "category": "Vektorové porovnání",
+      "considerations": [
+        "Závisí na měřítku a geometrii prostoru reprezentace.",
+        "Není přímo srovnatelná mezi nekompatibilními embeddingy."
+      ],
+      "formula": "d(x,y)=\\sqrt{\\sum_{i=1}^{d}(x_i-y_i)^2}",
+      "used_by": [
+        "IC",
+        "LCD"
+      ]
+    },
+    {
+      "id": "shannon-entropy",
+      "name": "Shannonova entropie",
+      "description": "Popisuje neurčitost nebo rozmanitost v deklarovaném pravděpodobnostním rozložení.",
+      "category": "Teorie informace",
+      "considerations": [
+        "Popisuje tvar rozložení, nikoli správnost nebo relevanci.",
+        "Pozorované rozložení určuje konstrukce kandidátů či kategorií."
+      ],
+      "formula": "H(X)=-\\sum_i p(x_i)\\log_2p(x_i)",
+      "used_by": [
+        "DE",
+        "NME"
+      ]
+    },
+    {
+      "id": "eigenvector-centrality",
+      "name": "Vlastní vektorová centralita",
+      "description": "Přiřazuje uzlům význam odvozený rekurzivně od významu sousedních uzlů.",
+      "category": "Analýza grafů",
+      "considerations": [
+        "Je relativní vůči grafu a závisí na jeho konstrukci.",
+        "Směrované hrany a nesouvislé komponenty vyžadují explicitní zacházení."
+      ],
+      "formula": "Ax=\\lambda x",
+      "used_by": [
+        "GAS"
+      ]
+    },
+    {
+      "id": "personalized-pagerank",
+      "name": "Personalizovaný PageRank",
+      "description": "Počítá stacionární rozložení procházení grafem, které je vychýleno deklarovaným rozložením restartu či počátečních uzlů.",
+      "category": "Analýza grafů",
+      "considerations": [
+        "Rozložení počátečních uzlů je součástí kontextu měření.",
+        "Neprokazuje vnitřní důvěryhodnost."
+      ],
+      "formula": "r=\\alpha P^{\\mathsf T}r+(1-\\alpha)v",
+      "used_by": [
+        "PPR"
+      ]
+    },
+    {
+      "id": "gnn-message-passing",
+      "name": "Předávání zpráv v grafové neuronové síti",
+      "description": "Agreguje informace ze sousedství grafu prostřednictvím opakovaných aktualizačních operací nad uzly.",
+      "category": "Učení nad grafy",
+      "considerations": [
+        "Závisí na architektuře, trénovacích datech a cíli.",
+        "Bez samostatného modelování může směšovat heterogenní typy vztahů."
+      ],
+      "formula": "h_v^{(t+1)}=\\operatorname{UPDATE}(h_v^{(t)},\\operatorname{AGG}\\{h_u^{(t)}:u\\in N(v)\\})",
+      "used_by": [
+        "GAS",
+        "NMC"
+      ]
+    },
+    {
+      "id": "graph-density",
+      "name": "Hustota grafu",
+      "description": "Měří podíl existujících hran ze všech možných hran podle deklarované konvence grafu.",
+      "category": "Analýza grafů",
+      "considerations": [
+        "Uvedený vzorec předpokládá neorientovaný jednoduchý graf bez smyček.",
+        "Výsledek ovlivňuje velikost grafu a vymezení jeho hranic."
+      ],
+      "formula": "\\rho=\\frac{2|E|}{n(n-1)}",
+      "used_by": [
+        "LCD"
+      ]
+    },
+    {
+      "id": "hnsw-nearest-neighbor-search",
+      "name": "Vyhledávání nejbližších sousedů / HNSW",
+      "description": "Vyhledává přibližně nejbližší vektory; HNSW je grafový přístup k indexaci pro přibližné vyhledávání nejbližších sousedů.",
+      "category": "Vyhledávání informací",
+      "considerations": [
+        "Přibližné vyhledávání přináší kompromisy mezi indexem a hledáním.",
+        "Vyhodnocení vyžaduje explicitní posouzení relevance."
+      ],
+      "formula": null,
+      "used_by": [
+        "ERQ"
+      ]
+    },
+    {
+      "id": "clustering",
+      "name": "Shlukování",
+      "description": "Seskupuje pozorování podle deklarovaného postupu založeného na vzdálenosti, podobnosti, hustotě nebo grafu.",
+      "category": "Analýza bez učitele",
+      "considerations": [
+        "Přiřazení ke shlukům závisí na metodě a parametrech.",
+        "Shluky jsou popisná seskupení, nikoli automaticky přirozené kategorie identity."
+      ],
+      "formula": null,
+      "used_by": [
+        "SCI",
+        "LCD"
+      ]
+    },
+    {
+      "id": "statistical-association",
+      "name": "Statistická asociace",
+      "description": "Kvantifikuje vztahy mezi proměnnými nebo výstupy metrik v rámci explicitně zvoleného statistického uspořádání.",
+      "category": "Statistická analýza",
+      "considerations": [
+        "Asociace neznamená kauzalitu.",
+        "Je třeba zohlednit matoucí proměnné a vícenásobná porovnání."
+      ],
+      "formula": null,
+      "used_by": [
+        "ERQ",
+        "CLC",
+        "LCov"
+      ]
+    },
+    {
+      "id": "attention-weight-extraction",
+      "name": "Extrakce vah pozornosti",
+      "description": "Extrahuje tenzory či rozložení pozornosti z modelově specifického rozhraní běhu pro kontrolovanou analýzu.",
+      "category": "Analýza vnitřních stavů modelu",
+      "considerations": [
+        "Závisí na konkrétní architektuře.",
+        "Váhy pozornosti nejsou synonymem kauzální důležitosti ani porozumění modelu."
+      ],
+      "formula": null,
+      "used_by": [
+        "ABI"
+      ]
+    },
+    {
+      "id": "sensitivity-analysis",
+      "name": "Analýza citlivosti",
+      "description": "Zkoumá změny výstupu při kontrolovaných perturbacích vstupů, parametrů nebo podmínek modelu.",
+      "category": "Analýza robustnosti",
+      "considerations": [
+        "Perturbace mají zachovávat nebo explicitně měnit zkoumanou vlastnost.",
+        "Zjištění platí podmíněně vzhledem k použité rodině perturbací."
+      ],
+      "formula": null,
+      "used_by": [
+        "IC",
+        "ABI"
+      ]
+    }
+  ]
+}

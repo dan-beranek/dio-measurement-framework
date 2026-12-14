@@ -16,6 +16,13 @@ class CanonicalDataTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_czech_localization_covers_all_metrics_and_preserves_canonical_contracts(self):
+        framework, metrics, methods, references, publication, publication_records, publication_registry = build_script.load_and_validate()
+        locale_specs = json.loads((ROOT / "locales" / "cs" / "metric-specifications.json").read_text(encoding="utf-8"))
+        self.assertEqual({item["id"] for item in locale_specs["metrics"]}, {item["id"] for item in metrics})
+        self.assertEqual(len(locale_specs["metrics"]), len(metrics))
+        self.assertEqual(locale_specs["coverage_scope"], "full-specification-12-of-12")
+
     def test_twelve_individual_metric_records(self):
         self.assertEqual(len(list((ROOT / "data" / "metrics").glob("*.json"))), 12)
 
@@ -38,6 +45,36 @@ class CanonicalDataTests(unittest.TestCase):
         self.assertIsNone(data["source_repository_archive"]["doi"]["version"])
 
 
+
+class CzechFrontendTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        site_config = build_script.load_site_config()
+        framework = json.loads((ROOT / "locales" / "cs" / "framework.json").read_text(encoding="utf-8"))
+        metrics = json.loads((ROOT / "locales" / "cs" / "metric-specifications.json").read_text(encoding="utf-8"))["metrics"]
+        methods = json.loads((ROOT / "locales" / "cs" / "methods.json").read_text(encoding="utf-8"))["methods"]
+        cls.pages = build_script.render_czech_site(framework, metrics, methods, site_config)
+
+    def test_czech_renderer_generates_only_complete_localized_routes(self):
+        self.assertEqual(len(self.pages), 15)
+        self.assertIn("cs/index.html", self.pages)
+        self.assertIn("cs/metrics/index.html", self.pages)
+        self.assertIn("cs/methods/index.html", self.pages)
+        for metric in json.loads((ROOT / "locales" / "cs" / "metric-specifications.json").read_text(encoding="utf-8"))["metrics"]:
+            self.assertIn(f'cs/metrics/{metric["slug"]}/index.html', self.pages)
+
+    def test_czech_pages_have_language_canonical_and_alternate_metadata(self):
+        for path, document in self.pages.items():
+            with self.subTest(path=path):
+                self.assertIn('<html lang="cs">', document)
+                self.assertIn('rel="canonical" href="https://method.danielberanek.cz/cs/', document)
+                self.assertIn('hreflang="en"', document)
+                self.assertIn('hreflang="cs"', document)
+                self.assertIn('"inLanguage":"cs"', document)
+
+    def test_czech_renderer_does_not_label_english_publication_route_as_translated(self):
+        self.assertNotIn("cs/publications/index.html", self.pages)
+        self.assertNotIn('>Publications<', self.pages["cs/index.html"])
 
 class GeneratedFrontendTests(unittest.TestCase):
     @classmethod

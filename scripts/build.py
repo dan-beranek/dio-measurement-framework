@@ -30,6 +30,71 @@ def read_json(path: Path):
     with path.open("r", encoding="utf-8") as handle:
         return json.load(handle)
 
+def validate_czech_locales(framework, metrics, methods):
+    """Validate Czech translation coverage without mutating canonical records."""
+    locale_framework = read_json(ROOT / "locales" / "cs" / "framework.json")
+    locale_metrics = read_json(ROOT / "locales" / "cs" / "metrics.json")
+    locale_methods = read_json(ROOT / "locales" / "cs" / "methods.json")
+    locale_specs = read_json(ROOT / "locales" / "cs" / "metric-specifications.json")
+
+    for label, payload in (
+        ("framework", locale_framework),
+        ("metrics", locale_metrics),
+        ("methods", locale_methods),
+        ("metric specifications", locale_specs),
+    ):
+        if payload.get("schema_version") != "1.0.0" or payload.get("locale") != "cs":
+            raise ValueError(f"Invalid Czech localization metadata in {label}.")
+
+    expected_metric_ids = {item["id"] for item in metrics}
+    expected_method_ids = {item["id"] for item in methods}
+    catalog_ids = {item["id"] for item in locale_metrics.get("metrics", [])}
+    spec_records = locale_specs.get("metrics", [])
+    spec_ids = {item.get("id") for item in spec_records}
+    method_records = locale_methods.get("methods", [])
+    method_ids = {item.get("id") for item in method_records}
+
+    if catalog_ids != expected_metric_ids:
+        raise ValueError("Czech metric catalogue does not cover the canonical metric IDs exactly.")
+    if spec_ids != expected_metric_ids or len(spec_records) != len(expected_metric_ids):
+        raise ValueError("Czech metric specifications do not cover the canonical metric IDs exactly.")
+    if method_ids != expected_method_ids or len(method_records) != len(expected_method_ids):
+        raise ValueError("Czech methods catalogue does not cover the canonical method IDs exactly.")
+
+    if locale_framework.get("title") != "Metodika měření DIO":
+        raise ValueError("Czech framework title is missing.")
+    if not locale_framework.get("abstract") or not locale_framework.get("principle"):
+        raise ValueError("Czech framework abstract or methodological principle is missing.")
+
+    for canonical in metrics:
+        localized = next(item for item in spec_records if item["id"] == canonical["id"])
+        if set(localized) != set(canonical):
+            raise ValueError(f"Czech metric {canonical['id']} has a different field contract.")
+        for key in ("id", "slug", "status", "order", "layers", "methods", "related_metrics"):
+            if localized[key] != canonical[key]:
+                raise ValueError(f"Czech metric {canonical['id']} changes canonical field {key}.")
+        if set(localized["equation"]) != set(canonical["equation"]):
+            raise ValueError(f"Czech metric {canonical['id']} changes the equation field contract.")
+        for key in ("type", "latex"):
+            if localized["equation"][key] != canonical["equation"][key]:
+                raise ValueError(f"Czech metric {canonical['id']} changes equation {key}.")
+        canonical_symbols = [item["symbol"] for item in canonical["equation"]["legend"]]
+        localized_symbols = [item["symbol"] for item in localized["equation"]["legend"]]
+        if localized_symbols != canonical_symbols:
+            raise ValueError(f"Czech metric {canonical['id']} changes equation legend symbols.")
+        for key in ("name", "area", "summary", "phenomenon", "context"):
+            if not str(localized.get(key, "")).strip():
+                raise ValueError(f"Czech metric {canonical['id']} has an empty {key} translation.")
+
+    for canonical in methods:
+        localized = next(item for item in method_records if item["id"] == canonical["id"])
+        for key in ("id", "formula", "used_by"):
+            if localized.get(key) != canonical.get(key):
+                raise ValueError(f"Czech method {canonical['id']} changes canonical field {key}.")
+        for key in ("name", "description", "category"):
+            if not str(localized.get(key, "")).strip():
+                raise ValueError(f"Czech method {canonical['id']} has an empty {key} translation.")
+
 def load_site_config():
     config = read_json(ROOT / "site" / "site.json")
     if config.get("site_id") != "measurement-framework":
@@ -92,7 +157,7 @@ def load_keyword_surface_profiles(site_config):
 
     profiles = snapshot.get("surface_profiles", {})
     if len(profiles) != 18:
-        raise ValueError(f"Expected 18 methodology page keyword profiles; found {len(profiles)}.")
+        raise ValueError(f"Expected 16 methodology page keyword profiles; found {len(profiles)}.")
     chunks = snapshot.get("chunks", {})
     base_url = site_config["site_url"].rstrip("/")
     by_path, artifacts = {}, []
@@ -216,6 +281,7 @@ def load_and_validate():
     framework = read_json(DATA / "framework.json")
     metrics = [read_json(path) for path in sorted((DATA / "metrics").glob("*.json"))]
     methods = read_json(DATA / "methods.json")["methods"]
+    validate_czech_locales(framework, metrics, methods)
     references = read_json(DATA / "references.json")
     publication_registry = read_json(DATA / "publications.json")
     names = ("framework", "metric", "method", "references", "publication", "publications")
@@ -473,7 +539,7 @@ def render_project_navigation(site_config, base, active_page):
     links = []
     for item in site_config["project_navigation"]["items"]:
         href = item["href"]
-        if not item.get("external"):
+        if not item.get("external") and not urlparse(href).scheme:
             href = f'{base.rstrip("/")}/{href}'
         attrs = [f'href="{html.escape(href, quote=True)}"']
         if item["id"] == active_page:
@@ -484,31 +550,40 @@ def render_project_navigation(site_config, base, active_page):
     return '<nav class="project-nav" aria-label="DIO methodology navigation">' + "".join(links) + "</nav>"
 
 
-def html_page(title, body, site_config, active_page, canonical_path, base=".", description=None, head_extra="", body_class="page--home", keyword_metadata=None):
+def html_page(title, body, site_config, active_page, canonical_path, base=".", description=None, head_extra="", body_class="page--home", keyword_metadata=None, lang="en"):
     canonical_url = html.escape(site_config["site_url"].rstrip("/") + canonical_path, quote=True)
     page_description = html.escape(
         description or "DIO Measurement Methodology: digital identity metrics, measurement constructs, computational methods, and cross-metric pattern analysis.",
         quote=True,
     )
+    route_path = canonical_path[3:] if canonical_path.startswith("/cs/") else canonical_path
     page_type = (
-        "ScholarlyArticle" if canonical_path.startswith("/publications/") else
-        "TechArticle" if canonical_path.startswith("/metrics/") and canonical_path != "/metrics/" else
-        "CollectionPage" if canonical_path in ("/metrics/", "/methods/", "/publications/") else
+        "ScholarlyArticle" if route_path.startswith("/publications/") else
+        "TechArticle" if route_path.startswith("/metrics/") and route_path != "/metrics/" else
+        "CollectionPage" if route_path in ("/metrics/", "/methods/", "/publications/") else
         "WebPage"
     )
-    metadata_head = render_head(site_config, title, description, canonical_path, page_type, keyword_metadata=keyword_metadata)
+    metadata_head = render_head(site_config, title, description, canonical_path, page_type, keyword_metadata=keyword_metadata, lang=lang)
+    primary_navigation = render_primary_navigation(site_config)
+    project_navigation = render_project_navigation(site_config, base, active_page)
+    if lang == "cs":
+        primary_navigation = primary_navigation.replace('aria-label="Primary navigation"', 'aria-label="Hlavní navigace"')
+        project_navigation = project_navigation.replace('aria-label="DIO methodology navigation"', 'aria-label="Navigace metodiky DIO"')
+    footer_label = "Výzkumný korpus DIO/ODI" if lang == "cs" else "DIO/ODI research corpus"
+    document_brand = site_config["site_name"] if lang == "cs" else "DIO Methodology"
+    footer_brand = site_config["site_name"] if lang == "cs" else site_config["site_name"] + " · Measurement methodology"
     return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="{html.escape(lang, quote=True)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{page_description}">
 <meta name="theme-color" content="#111113">
-<title>{html.escape(title)} | DIO Methodology</title><link rel="canonical" href="{canonical_url}"><link rel="stylesheet" href="{base}/assets/site.css?v={CSS_VERSION}">
+<title>{html.escape(title)} | {html.escape(document_brand)}</title><link rel="canonical" href="{canonical_url}"><link rel="stylesheet" href="{base}/assets/site.css?v={CSS_VERSION}">
 {metadata_head}
 {head_extra}
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head>
 <body class="page {html.escape(body_class, quote=True)}">
-<header class="mf-header">{render_primary_navigation(site_config)}{render_project_navigation(site_config, base, active_page)}</header>
+<header class="mf-header">{primary_navigation}{project_navigation}</header>
 <main class="portal-main mf-main">{body}</main>
-<footer class="portal-footer mf-footer"><span>{html.escape(site_config["site_name"])} · Measurement methodology</span><a href="https://danielberanek.cz/manifest-dio/">DIO/ODI research corpus</a></footer>
+<footer class="portal-footer mf-footer"><span>{html.escape(footer_brand)}</span><a href="https://danielberanek.cz/manifest-dio/">{footer_label}</a></footer>
 </body></html>"""
 
 
@@ -587,6 +662,168 @@ def render_site(framework, metrics, methods, site_config, publication_registry, 
     output["assets/site.css"] = CSS
     return output
 
+
+STATUS_CS = {
+    "candidate": "Kandidátní",
+    "operationalization_required": "Vyžaduje operacionalizaci",
+    "experimental": "Experimentální",
+    "operational": "Operativní",
+    "validated_for_declared_scope": "Validováno pro deklarovaný rozsah",
+}
+
+def render_czech_site(framework, metrics, methods, site_config):
+    """Render only pages with complete Czech source data; never fall back to English copy."""
+    config = json.loads(json.dumps(site_config))
+    config["site_name"] = "Metodika měření DIO"
+    primary_labels = {
+        "reference-model": "Referenční model DIO/ODI",
+        "reference-vocabulary": "Referenční slovník",
+        "application-mappings": "Aplikační mapování",
+        "corpus-metadata": "Metadata korpusu",
+        "research-genealogy": "Genealogie výzkumu",
+        "external-reception": "Externí ohlasy",
+        "semantic-change-feed": "Přehled sémantických změn",
+        "methodology": "Metodika měření",
+        "mcp": "MCP",
+        "dio-odi-hub": "Centrum DIO/ODI",
+    }
+    for item in config["primary_navigation"]["items"]:
+        item["label"] = primary_labels.get(item["id"], item["label"])
+    config["project_navigation"]["items"] = [
+        {"id": "overview", "label": "Přehled", "href": config["site_url"].rstrip("/") + "/cs/"},
+        {"id": "metrics", "label": "Metriky", "href": config["site_url"].rstrip("/") + "/cs/metrics/"},
+        {"id": "methods", "label": "Metody", "href": config["site_url"].rstrip("/") + "/cs/methods/"},
+        {"id": "repository", "label": "GitHub", "href": "https://github.com/dan-beranek/dio-measurement-framework", "external": False},
+    ]
+    site_url = config["site_url"].rstrip("/")
+    layer_names = {"structural": "Strukturální", "narrative": "Narativní", "relational": "Vztahová"}
+    method_by_id = {item["id"]: item for item in methods}
+    metric_by_id = {item["id"]: item for item in metrics}
+    output = {}
+
+    def alternates(path):
+        en = site_url + path
+        cs = site_url + "/cs" + path
+        return (
+            f'<link rel="alternate" hreflang="en" href="{html.escape(en, quote=True)}">'
+            f'<link rel="alternate" hreflang="cs" href="{html.escape(cs, quote=True)}">'
+        )
+
+    def language_link(path):
+        return f'<p class="language-switch"><a href="{html.escape(site_url + path, quote=True)}" hreflang="en">English version</a></p>'
+
+    cards = []
+    for metric in metrics:
+        cards.append(
+            f'<a class="metric-card" href="metrics/{metric["slug"]}/">'
+            f'<span class="metric-id">{html.escape(metric["id"])}</span>'
+            f'<span class="status">{html.escape(STATUS_CS[metric["status"]])}</span>'
+            f'<h3>{html.escape(metric["name"])}</h3><p>{html.escape(metric["summary"])}</p>'
+            f'<small>{html.escape(metric["area"])}</small></a>'
+        )
+    orientations = "".join(
+        f'<section><p class="eyebrow">{html.escape(item["title"])}</p><p>{html.escape(item["description"])}</p></section>'
+        for item in framework["research_orientations"]
+    )
+    layers = "".join(
+        f'<article><h3>{html.escape(item["title"])}</h3><p>{html.escape(item["description"])}</p></article>'
+        for item in framework["identity_layers"]
+    )
+    home_body = (
+        language_link("/")
+        + f'<section class="page-hero"><p class="page-hero-kicker">Digital Identity Optimization / Ontology of Digital Identity</p>'
+        f'<h1>{html.escape(framework["title"])}</h1><p class="page-hero-lead">{html.escape(framework["subtitle"])}</p>'
+        f'<div class="mf-principle"><p class="eyebrow">Metodický princip</p><p>{html.escape(framework["principle"])}</p></div>'
+        f'<p class="lead">{html.escape(framework["abstract"])}</p><p><a href="metrics/">Prozkoumat metriky →</a></p></section>'
+        + f'<section><h2>Komplementární pozorování, nikoli jeden index</h2><p>{len(metrics)} specifikací metrik</p><div class="mf-grid">{"".join(cards)}</div></section>'
+        + f'<div class="mf-two-col">{orientations}</div><section><h2>Vrstvy reprezentace identity</h2><div class="mf-layer-grid">{layers}</div></section>'
+        + '<section class="mf-note"><h2>Zralost specifikací</h2><p>Zařazení do katalogu neznamená empirickou validaci. Každá metrika uvádí vlastní stav, vstupy, postup výpočtu, hranice interpretace a otevřené otázky.</p></section>'
+    )
+    output["cs/index.html"] = html_page(
+        framework["title"], home_body, config, "overview", "/cs/", "..",
+        description=framework["abstract"], head_extra=alternates("/"), lang="cs"
+    )
+
+    rows = []
+    for metric in metrics:
+        rows.append(
+            f'<a class="metric-row" href="{metric["slug"]}/"><span class="metric-id">{html.escape(metric["id"])}</span>'
+            f'<span class="metric-name"><strong>{html.escape(metric["name"])}</strong><small>{html.escape(metric["area"])}</small></span>'
+            f'<span class="status">{html.escape(STATUS_CS[metric["status"]])}</span></a>'
+        )
+    catalogue_body = (
+        language_link("/metrics/")
+        + '<section class="page-hero"><p class="page-hero-kicker">Architektura metrik</p><h1>Katalog metrik</h1>'
+        '<p class="page-hero-lead">Komplementární metriky pro pozorování různých vlastností reprezentací digitální identity a analýzu konfigurací jejich výstupů. Stav vyjadřuje zralost specifikace, nikoli relativní kvalitu.</p></section>'
+        + '<div class="metric-list" aria-label="Specifikace metrik">' + "".join(rows) + "</div>"
+    )
+    output["cs/metrics/index.html"] = html_page(
+        "Metriky digitální identity", catalogue_body, config, "metrics", "/cs/metrics/", "../..",
+        description="Český katalog dvanácti metrických specifikací metodiky DIO-MF.", head_extra=alternates("/metrics/"), lang="cs"
+    )
+
+    for metric in metrics:
+        latex = metric["equation"].get("latex")
+        eq_html = render_math_equation(latex) if latex else f'<p class="note">{html.escape(metric["equation"]["plain"])}</p>'
+        legend = "".join(
+            f'<tr><td><code>{html.escape(item["symbol"])}</code></td><td>{html.escape(item["description"])}</td></tr>'
+            for item in metric["equation"]["legend"]
+        )
+        related = "".join(
+            f'<li><a href="../{html.escape(metric_by_id[item]["slug"], quote=True)}/">{html.escape(item)} — {html.escape(metric_by_id[item]["name"])}</a></li>'
+            for item in metric["related_metrics"]
+        )
+        method_names = ", ".join(method_by_id[item]["name"] for item in metric["methods"])
+        layer_names_text = ", ".join(layer_names[item] for item in metric["layers"])
+        body = (
+            language_link("/metrics/" + metric["slug"] + "/")
+            + f'<p class="eyebrow"><a href="../">Metriky</a> / {html.escape(metric["id"])}</p>'
+            + f'<div class="metric-heading"><span class="metric-id">{html.escape(metric["id"])}</span><div><h1>{html.escape(metric["name"])}</h1>'
+            + f'<p class="subtitle">{html.escape(metric["area"])} · {html.escape(STATUS_CS[metric["status"]])}</p></div></div>'
+            + f'<p class="lead">{html.escape(metric["summary"])}</p><section><h2>Co pozoruje</h2><p>{html.escape(metric["phenomenon"])}</p></section>'
+            + f'<section><h2>Výzkumné otázky</h2><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in metric["research_questions"])}</ul></section>'
+            + f'<section><h2>Rovnice</h2>{eq_html}<p>{html.escape(metric["equation"]["plain"])}</p><h3>Legenda rovnice</h3>'
+            + f'<div class="table-wrap equation-legend-wrap" role="region" aria-label="Legenda rovnice"><table class="equation-legend"><thead><tr><th scope="col">Symbol</th><th scope="col">Význam</th></tr></thead><tbody>{legend}</tbody></table></div>'
+            + f'<h3>Poznámky k rovnici</h3><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in metric["equation"]["notes"])}</ul></section>'
+            + f'<section><h2>Vstupy</h2><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in metric["inputs"])}</ul></section>'
+            + f'<section><h2>Postup výpočtu</h2><ol>{"".join(f"<li>{html.escape(x)}</li>" for x in metric["calculation"])}</ol></section>'
+            + f'<section><h2>Výstupy, které je třeba zachovat</h2><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in metric["outputs"])}</ul></section>'
+            + f'<section><h2>Interpretace</h2><p><strong>Může indikovat:</strong> {html.escape(metric["interpretation"]["may_indicate"])}</p>'
+            + f'<p><strong>Nesmí být považováno za důkaz:</strong> {html.escape(metric["interpretation"]["must_not_establish"])}</p></section>'
+            + f'<section><h2>Širší kontext</h2><p>{html.escape(metric["context"])}</p></section>'
+            + f'<section><h2>Vztahy k dalším metrikám a metodám</h2><p><strong>Vrstvy identity:</strong> {html.escape(layer_names_text)}</p>'
+            + f'<p><strong>Metody:</strong> {html.escape(method_names)}</p><ul>{related}</ul>'
+            + f'<h3>Výzkumné otázky napříč metrikami</h3><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in metric["cross_metric_questions"])}</ul></section>'
+            + f'<section><h2>Otevřené otázky specifikace</h2><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in metric["open_questions"])}</ul></section>'
+        )
+        route = "/cs/metrics/" + metric["slug"] + "/"
+        output["cs/metrics/" + metric["slug"] + "/index.html"] = html_page(
+            f'{metric["name"]} ({metric["id"]})', body, config, "metrics", route, "../../..",
+            description=(metric["name"] + ": " + metric["summary"])[:160].rsplit(" ", 1)[0],
+            head_extra=alternates("/metrics/" + metric["slug"] + "/"), lang="cs"
+        )
+
+    method_sections = []
+    for method in methods:
+        formula = render_math_equation(method["formula"]) if method.get("formula") else ""
+        method_sections.append(
+            f'<section><h2>{html.escape(method["name"])}</h2><p class="eyebrow">{html.escape(method["category"])}</p>'
+            f'<p>{html.escape(method["description"])}</p>{formula}<p><strong>Používají metriky:</strong> {html.escape(", ".join(method["used_by"]))}</p>'
+            f'<ul>{"".join(f"<li>{html.escape(x)}</li>" for x in method["considerations"])}</ul></section>'
+        )
+    methods_body = (
+        language_link("/methods/")
+        + '<section class="page-hero"><p class="page-hero-kicker">Výpočetní vrstva</p><h1>Matematické a výpočetní metody</h1>'
+        '<p class="page-hero-lead">Metody nejsou metriky. Jedna metoda může podporovat více metrik a jedna metrika může kombinovat více metod.</p></section>'
+        + "".join(method_sections)
+    )
+    output["cs/methods/index.html"] = html_page(
+        "Matematické a výpočetní metody", methods_body, config, "methods", "/cs/methods/", "../..",
+        description="Matematické, statistické, informačně-teoretické, vektorové, grafové a vyhledávací metody používané v DIO-MF.",
+        head_extra=alternates("/methods/"), lang="cs"
+    )
+    return output
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--validate-only", action="store_true")
@@ -633,16 +870,82 @@ def main():
         write_json(BUILD / "references.json", references)
         write_json(BUILD / "publication.json", publication)
         write_json(BUILD / "publications.json", export_publications_index(publication_records))
-        for relative, content in render_site(
+
+        english_pages = render_site(
             framework, metrics, methods, site_config, publication_registry, publication_records, keyword_profiles
-        ).items():
+        )
+        locale_framework = read_json(ROOT / "locales" / "cs" / "framework.json")
+        locale_metrics = read_json(ROOT / "locales" / "cs" / "metric-specifications.json")["metrics"]
+        locale_methods = read_json(ROOT / "locales" / "cs" / "methods.json")["methods"]
+        czech_pages = render_czech_site(locale_framework, locale_metrics, locale_methods, site_config)
+
+        # Add reciprocal hreflang declarations only where both language routes exist.
+        site_url = site_config["site_url"].rstrip("/")
+        for english_path in list(english_pages):
+            if not english_path.endswith(".html"):
+                continue
+            czech_path = "cs/" + english_path
+            if czech_path not in czech_pages:
+                continue
+            route = "/" if english_path == "index.html" else "/" + english_path[:-len("index.html")]
+            en_url = site_url + route
+            cs_url = site_url + "/cs" + route
+            alternate = (
+                f'<link rel="alternate" hreflang="en" href="{html.escape(en_url, quote=True)}">'
+                f'<link rel="alternate" hreflang="cs" href="{html.escape(cs_url, quote=True)}">'
+            )
+            english_pages[english_path] = english_pages[english_path].replace("</head>", alternate + "</head>")
+
+        for relative, content in {**english_pages, **czech_pages}.items():
             target = BUILD / "site" / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(content, encoding="utf-8")
 
-        for relative, content in generate_discovery(
-            framework, metrics, methods, site_config, publication_records
-        ).items():
+        write_json(BUILD / "site" / "cs" / "data" / "framework.json", locale_framework)
+        write_json(BUILD / "site" / "cs" / "data" / "metrics.json", {"framework_id": framework["id"], "version": framework["version"], "metrics": locale_metrics})
+        write_json(BUILD / "site" / "cs" / "data" / "methods.json", {"framework_id": framework["id"], "version": framework["version"], "methods": locale_methods})
+        write_json(BUILD / "site" / "cs" / "data" / "metric-specifications.json", {"framework_id": framework["id"], "version": framework["version"], "metrics": locale_metrics})
+
+        discovery = generate_discovery(framework, metrics, methods, site_config, publication_records)
+        sitemap = discovery["sitemap.xml"]
+        sitemap = sitemap.replace(
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
+        )
+        localized_routes = ["/", "/metrics/", "/methods/"] + ["/metrics/" + item["slug"] + "/" for item in metrics]
+        for route in localized_routes:
+            en_url = site_url + route
+            cs_url = site_url + "/cs" + route
+            alternates = (
+                f'<xhtml:link rel="alternate" hreflang="en" href="{html.escape(en_url, quote=True)}" />'
+                f'<xhtml:link rel="alternate" hreflang="cs" href="{html.escape(cs_url, quote=True)}" />'
+            )
+            sitemap = sitemap.replace(f"<loc>{en_url}</loc>", f"<loc>{en_url}</loc>{alternates}")
+            sitemap = sitemap.replace("</urlset>", f"<url><loc>{cs_url}</loc>{alternates}</url></urlset>")
+        discovery["sitemap.xml"] = sitemap
+
+        cs_llms = [
+            "# Metodika měření DIO (DIO-MF)", "",
+            "> Multimetrická metodika pozorování, popisu, porovnávání a výzkumu konfigurací digitální identity.", "",
+            "## Česká verze", "",
+            "- Přehled: " + site_url + "/cs/",
+            "- Katalog metrik: " + site_url + "/cs/metrics/",
+            "- Katalog metod: " + site_url + "/cs/methods/",
+            "- Strojová data metrik: " + site_url + "/cs/data/metric-specifications.json",
+            "- Strojová data metod: " + site_url + "/cs/data/methods.json",
+            "- Anglický zdrojový repozitář: https://github.com/dan-beranek/dio-measurement-framework", "",
+            "## Metodický princip", "", locale_framework["principle"], "",
+            "## Metriky", ""
+        ]
+        for item in locale_metrics:
+            cs_llms.append(f'- {item["id"]} — {item["name"]}: {item["summary"]}')
+        cs_llms += ["", "## Metody", ""]
+        for item in locale_methods:
+            cs_llms.append(f'- {item["name"]} ({item["id"]}): {item["description"]}')
+        discovery["cs/llms.txt"] = "\n".join(cs_llms) + "\n"
+        discovery["cs/llms-full.txt"] = "\n".join(cs_llms + ["", "## Omezení", "", "Zařazení do katalogu samo o sobě neznamená empirickou validaci. CMPA je analytická vrstva, nikoli metrika nebo kompozitní index."]) + "\n"
+
+        for relative, content in discovery.items():
             target = BUILD / "site" / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(content, encoding="utf-8")

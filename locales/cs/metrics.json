@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0.0",
+  "locale": "cs",
+  "source": "data/metrics/*.json",
+  "coverage_scope": "catalogue-summary-only",
+  "note": "Tato lokalizační vrstva obsahuje české názvy, oblasti, souhrny, popisy jevu a výzkumné otázky. Nejde o úplný překlad metrických specifikací; rovnice, legendy, vstupy, výpočty, výstupy, interpretační omezení a otevřené otázky zůstávají mimo tento soubor.",
+  "metrics": [
+    {
+      "id": "SCI",
+      "slug": "semantic-coherence-index",
+      "name": "Index sémantické soudržnosti",
+      "area": "Sémantické sladění",
+      "summary": "Odhaduje sémantické sladění více reprezentací téže identity pomocí jejich vektorových embeddingů.",
+      "phenomenon": "Párová sémantická podobnost mezi vymezenou množinou reprezentací identity.",
+      "research_questions": [
+        "Nakolik jsou vybrané reprezentace téže entity sémanticky sladěné?",
+        "Které dvojice reprezentací přispívají k nízkému nebo vysokému celkovému sladění?"
+      ]
+    },
+    {
+      "id": "DE",
+      "slug": "disambiguation-entropy",
+      "name": "Entropie rozlišování entit",
+      "area": "Rozlišování entit",
+      "summary": "Popisuje neurčitost pravděpodobnostního rozložení kandidátních entit vytvořeného procesem rozlišování.",
+      "phenomenon": "Neurčitost nebo koncentrace pravděpodobnostního rozložení kandidátních entit.",
+      "research_questions": [
+        "Jak koncentrované nebo rozptýlené je rozložení kandidátních entit?",
+        "Jak se nejednoznačnost mění při alternativních podmínkách dotazu nebo kontextu?"
+      ]
+    },
+    {
+      "id": "GAS",
+      "slug": "graph-authority-score",
+      "name": "Skóre grafové pozice",
+      "area": "Pozice a vliv v grafu",
+      "summary": "Kandidátní rodina měr popisujících strukturální pozici entity v grafu prostřednictvím významu a relevance propojených uzlů a vztahů.",
+      "phenomenon": "Strukturální pozice a vliv uzlu identity relativně vůči vymezenému grafu.",
+      "research_questions": [
+        "Jak uzel identity souvisí s významnými nebo dobře propojenými uzly?",
+        "Jak se jeho pozice v grafu mění při různých typech vztahů, vahách nebo rozsahu grafu?"
+      ]
+    },
+    {
+      "id": "IC",
+      "slug": "invariance-coefficient",
+      "name": "Koeficient invariance",
+      "area": "Sémantická invariance",
+      "summary": "Zkoumá stabilitu interpretace identity napříč sémanticky ekvivalentními variantami promptů nebo dotazů.",
+      "phenomenon": "Stabilita extrahovaných faktů či prvků identity při kontrolovaných změnách vstupu, které zachovávají význam.",
+      "research_questions": [
+        "Které prvky identity zůstávají stabilní napříč ekvivalentními formulacemi dotazu?",
+        "Které změny formulace nebo kontextu vstupu mění extrahovanou reprezentaci identity?"
+      ]
+    },
+    {
+      "id": "LCD",
+      "slug": "local-cluster-density",
+      "name": "Hustota lokálního shluku",
+      "area": "Lokální struktura",
+      "summary": "Zkoumá lokální kompaktnost ze dvou odlišných hledisek: geometrické kompaktnosti v prostoru embeddingů a topologické hustoty v grafu.",
+      "phenomenon": "Koncentrace pozorování v lokálním shluku popsaná geometricky i topologicky.",
+      "research_questions": [
+        "Nakolik jsou reprezentace přiřazené lokálnímu shluku kompaktní?",
+        "Jak hustě jsou propojeny odpovídající uzly grafu?"
+      ]
+    },
+    {
+      "id": "PPR",
+      "slug": "personalized-pagerank-reachability",
+      "name": "Dosažitelnost pomocí personalizovaného PageRanku",
+      "area": "Dosažitelnost v grafu",
+      "summary": "Popisuje dosažitelnost v grafu od výslovně vymezené množiny důvěryhodných nebo relevantních počátečních uzlů pomocí personalizovaného PageRanku.",
+      "phenomenon": "Rozložení pravděpodobnostní hmoty PageRanku v grafu vzhledem k deklarovanému rozložení počátečních uzlů.",
+      "research_questions": [
+        "Nakolik je uzel identity dosažitelný z určené množiny počátečních uzlů?",
+        "Jak se profil dosažitelnosti mění při změně počátečních uzlů nebo vztahů v grafu?"
+      ]
+    },
+    {
+      "id": "NMC",
+      "slug": "neighborhood-message-coherence",
+      "name": "Soudržnost zpráv v sousedství",
+      "area": "Sémantika sousedství",
+      "summary": "Zkoumá sémantické sladění agregovaných informací ze sousedních uzlů s reprezentací cílové identity.",
+      "phenomenon": "Sémantická kompatibilita mezi reprezentací cílové identity a deklarovanou agregací jejího grafového sousedství.",
+      "research_questions": [
+        "Nakolik jsou informace v sousedství sémanticky sladěny s cílovou identitou?",
+        "Které kategorie sousedů vysvětlují nízké nebo vysoké hodnoty NMC?"
+      ]
+    },
+    {
+      "id": "ERQ",
+      "slug": "entity-retrieval-quality",
+      "name": "Kvalita vyhledávání entit",
+      "area": "Vyhledávání a rozlišení",
+      "summary": "Vyhodnocuje, zda proces vyhledávání vrací správnou nebo relevantní entitu v seřazeném seznamu výsledků na základě explicitního posouzení relevance.",
+      "phenomenon": "Výkon vyhledávání vzhledem k deklarované sadě referenčních identit nebo úsudků o relevanci.",
+      "research_questions": [
+        "Vrací systém vyhledávání relevantní entitu mezi prvních k výsledků?",
+        "Jak vysoko je první relevantní entita umístěna napříč sadou dotazů?"
+      ]
+    },
+    {
+      "id": "CLC",
+      "slug": "cross-layer-consistency",
+      "name": "Konzistence napříč vrstvami",
+      "area": "Vztahy mezi vrstvami",
+      "summary": "Zkoumá konzistenci tvrzení o identitě napříč strukturální, narativní a vztahovou vrstvou.",
+      "phenomenon": "Shoda, komplementarita, konflikt nebo nevyřešený nesoulad mezi odpovídajícími tvrzeními o identitě napříč vrstvami.",
+      "research_questions": [
+        "Která tvrzení o identitě jsou konzistentní napříč vrstvami?",
+        "Kde se objevují rozpory nebo nevyřešené korespondence mezi vrstvami?"
+      ]
+    },
+    {
+      "id": "ABI",
+      "slug": "attention-binding-indicator",
+      "name": "Indikátor vazby pozornosti",
+      "area": "Experimentální signály uvnitř modelu",
+      "summary": "Teoretický kandidát zaměřený na vzorce vah pozornosti související s prvky identity nebo kontextem nesoucím identitu uvnitř modelu.",
+      "phenomenon": "Rozložení interních signálů pozornosti modelu přiřazených deklarovaným tokenům nebo úsekům textu nesoucím identitu.",
+      "research_questions": [
+        "Mohou rozložení pozornosti poskytnout reprodukovatelný signál související s kontextem nesoucím identitu?",
+        "Nakolik jsou extrahované signály stabilní napříč vrstvami modelu, hlavami pozornosti a podmínkami vstupu?"
+      ]
+    },
+    {
+      "id": "NME",
+      "slug": "neighborhood-message-entropy",
+      "name": "Entropie zpráv v sousedství",
+      "area": "Vztahová rozmanitost",
+      "summary": "Popisuje entropii sémantických kategorií nebo kategorií vztahů zastoupených ve vymezeném sousedství uzlu identity.",
+      "phenomenon": "Rozmanitost nebo koncentrace kategoriálních přiřazení mezi sousedními uzly či zprávami.",
+      "research_questions": [
+        "Jak rozmanité jsou kategorie zastoupené v sousedství cílové identity?",
+        "Které kategorie nejvíce přispívají k rozmanitosti nebo koncentraci sousedství?"
+      ]
+    },
+    {
+      "id": "LCov",
+      "slug": "layer-coverage",
+      "name": "Pokrytí vrstev",
+      "area": "Pokrytí prvků identity",
+      "summary": "Popisuje pozorované pokrytí deklarované referenční množiny prvků identity napříč strukturální, narativní a vztahovou vrstvou.",
+      "phenomenon": "Přítomnost a rozložení deklarovaných prvků identity napříč vybranými vrstvami reprezentace.",
+      "research_questions": [
+        "Které prvky z deklarované referenční množiny jsou pozorovány?",
+        "Jak je pozorované pokrytí rozloženo mezi strukturální, narativní a vztahovou vrstvu?"
+      ]
+    }
+  ]
+}
