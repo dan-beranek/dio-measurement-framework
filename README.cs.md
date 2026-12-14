@@ -234,13 +234,13 @@ Tyto cíle jsou nezávislé. Release zdrojového repozitáře nepublikuje prepri
 
 ### Aktuální stav publikace
 
-Verze **0.1.0** byla vydána 12. prosince 2026 se dvěma propojenými stránkami: [strukturovaným přehledem](https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/) a [úplným textem rukopisu](https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/). Exporty PDF a LaTeX se vytvářejí samostatně ze stejného zdroje Markdownu úplného textu. Samostatný preprint deposit v Zenodo a archiv verzovaného zdrojového repozitáře zůstávají vypnuté.
+Verze **0.1.0** byla vydána 12. prosince 2026 se dvěma propojenými stránkami: [strukturovaným přehledem](https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/) a [úplným textem rukopisu](https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/). Exporty PDF a LaTeX se vytvářejí samostatně ze stejného zdroje Markdownu úplného textu. Samostatný PDF-only deposit metodologického preprintu byl publikován v Zenodo dne 13. prosince 2026 pod DOI [10.5281/zenodo.25141904](https://doi.org/10.5281/zenodo.25141904). Archiv verzovaného zdrojového repozitáře je samostatný cíl a zůstává vypnutý.
 
 Autoritativní stav je uveden v souborech [`data/publication.json`](data/publication.json) a [`data/publications.json`](data/publications.json).
 
 ### Volitelný export PDF
 
-Manuální workflow GitHub Actions **Build DIO-MF full-text PDF and LaTeX** generuje soubory `DIO-MF-v0.1.0-Full-Text.pdf` a `DIO-MF-v0.1.0-Full-Text.tex` ze souboru `build/full-text.md`, tedy ze stejného prezentačně připraveného vstupu Markdown, který se používá pro HTML úplného textu. Přesný redakční zdroj i připravený Markdown jsou součástí artefaktu. Stejné workflow vytváří také český export `DIO-MF-v0.1.0-Czech-Full-Text.pdf` a `DIO-MF-v0.1.0-Czech-Full-Text.tex` z českého rukopisu Revision 10. Obě jazykové varianty jsou kontrolovatelné build artefakty, nikoli automaticky publikované soubory ke stažení nebo deposit v Zenodo.
+Manuální workflow GitHub Actions **Build DIO-MF full-text PDF and LaTeX** generuje soubory `DIO-MF-v0.1.0-Full-Text.pdf` a `DIO-MF-v0.1.0-Full-Text.tex` ze souboru `build/full-text.md`, tedy ze stejného prezentačně připraveného vstupu Markdown, který se používá pro HTML úplného textu. Přesný redakční zdroj i připravený Markdown jsou součástí artefaktu. Stejné workflow vytváří také český export `DIO-MF-v0.1.0-Czech-Full-Text.pdf` a `DIO-MF-v0.1.0-Czech-Full-Text.tex` z českého rukopisu Revision 10. Anglické PDF je rovněž archivováno v samostatném PDF-only záznamu preprintu v Zenodo pod DOI [10.5281/zenodo.25141904](https://doi.org/10.5281/zenodo.25141904). Český PDF/LaTeX export je kontrolovatelný build artefakt, nikoli samostatný deposit ani nová verze publikace.
 
 Úplný publikační a DOI postup popisuje [český překlad](docs/localization/publishing.cs.md) a [původní anglická dokumentace](docs/publishing.md).
 

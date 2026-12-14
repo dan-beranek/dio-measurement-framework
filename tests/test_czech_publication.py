@@ -94,6 +94,8 @@ class CzechPublicationTests(unittest.TestCase):
         document = self.pages["cs/publications/index.html"]
         self.assertIn('href="dio-measurement-framework/0.1.0/"', document)
         self.assertIn('href="dio-measurement-framework/0.1.0/full-text/"', document)
+        overview_page = self.pages["cs/publications/dio-measurement-framework/0.1.0/index.html"]
+        self.assertIn('name="citation_doi" content="https://doi.org/10.5281/zenodo.25141904"', overview_page)
 
 
 if __name__ == "__main__":

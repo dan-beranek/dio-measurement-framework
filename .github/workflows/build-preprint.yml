@@ -151,7 +151,22 @@ jobs:
             exit 1
           fi
           pdfinfo build/DIO-MF-v0.1.0-Full-Text.pdf | grep -Eq '^Pages:[[:space:]]+[1-9][0-9]*$'
-          pdfinfo build/DIO-MF-v0.1.0-Full-Text.pdf | grep -Eq '^Title:[[:space:]]+From Metric Values to Configurations: A Multi-Metric Methodology for Observing Digital Identity Representations$'
+          pdfinfo build/DIO-MF-v0.1.0-Full-Text.pdf > "$RUNNER_TEMP/pdfinfo.txt"
+          python - "$RUNNER_TEMP/pdfinfo.txt" <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+
+          report = Path(sys.argv[1]).read_text(encoding="utf-8")
+          match = re.search(r"(?ms)^Title:\s*(.*?)(?=^[A-Za-z][A-Za-z ]*:\s*|\Z)", report)
+          expected = "From Metric Values to Configurations: A Multi-Metric Methodology for Observing Digital Identity Representations within Digital Identity Optimization (DIO)"
+          if match is None:
+              raise SystemExit("PDF title metadata is missing.")
+          actual = " ".join(match.group(1).split())
+          if actual != expected:
+              raise SystemExit(f"Unexpected PDF title metadata: {actual!r}")
+          print("PDF title metadata verified.")
+          PY
           pdfinfo build/DIO-MF-v0.1.0-Full-Text.pdf | grep -Eq '^Author:[[:space:]]+Daniel Beránek$'
           pdffonts build/DIO-MF-v0.1.0-Full-Text.pdf | grep -q 'LibertinusSerif'
           pdftotext -layout build/DIO-MF-v0.1.0-Full-Text.pdf "$RUNNER_TEMP/full-text.txt"

@@ -2,7 +2,7 @@
 
 **Pracovní větev:** `localization/czech-edition`  
 **Výchozí větev:** `main`  
-**Kontrola:** 13. 12. 2026  
+**Kontrola:** 14. 12. 2026  
 **Stav:** český zdrojový web, úplný publikační text a PDF/LaTeX export jsou implementovány a ověřeny v CI; nasazení záměrně neproběhlo.
 
 ## Pokrytí
@@ -14,7 +14,7 @@
 | Metrické specifikace | 12/12 | `locales/cs/metric-specifications.json`; přeloženy textové části všech specifikací, zachovány ID, slugy, stavy, pořadí, vztahy, typy rovnic, LaTeX a symboly. |
 | Metody | 12/12 | `locales/cs/methods.json`; názvy, kategorie, popisy a upozornění přeloženy, vzorce a vazby `used_by` zachovány. |
 | Český web | 18 HTML rout | Přehled, katalog metrik, 12 detailů metrik, metody, rozcestník publikací, strukturovaný přehled a úplný text. |
-| Publikační metadata | hotovo pro českou variantu 0.1.0 | Tři české publikační routy odpovídají anglickému záznamu 0.1.0; strukturovaný přehled zobrazuje všech devět kanonických bibliografických záznamů; nejde o novou verzi ani nové DOI. |
+| Publikační metadata | hotovo pro českou variantu 0.1.0 | Tři české publikační routy odpovídají anglickému záznamu 0.1.0; strukturovaný přehled zobrazuje všech devět kanonických bibliografických záznamů. Anglický preprint má PDF-only Zenodo DOI `10.5281/zenodo.25141904`; lokalizace nepřiděluje nový DOI. |
 | Paper Revision 10 | úplný český zdrojový překlad | `publications/DIO-MF-Preprint-Draft-0.1.0-Revision-10.cs.md`; všech 11 číslovaných kapitol, abstrakt, literatura, příloha a poznámka k verzi. |
 | Rovnice a odkazy | ověřeno | Všech 10 kanonických nenulových LaTeX výrazů porovnáno přesně s JSON specifikacemi; explicitní `null` pro GAS a ABI zachováno; 8 DOI a jeden bibliografický URL odkaz, počet tabulek a blokových rovnic odpovídá originálu. |
 | České PDF a LaTeX | CI ověřeno | XeLaTeX vytvořil české PDF i samostatný `.tex`; kontrola ověřila české metadata, fonty, diakritiku, front matter, obsah a přítomnost metrik. Artefakt: [workflow 49116805470](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49116805470). |
@@ -46,7 +46,7 @@ Workflow `.github/workflows/build-preprint.yml` nyní sestavuje vedle anglickéh
 - `DIO-MF-v0.1.0-Czech-Full-Text.tex`;
 - připravený český zdroj `cs-full-text-source.md` a normalizovaný `cs-full-text.md`.
 
-Český export používá `lang=cs`, `pdflang={cs}`, Libertinus fonty, český front-matter filtr a české PDF metadata. Kontrola ověřuje jazyk úvodní strany, obsah, začátek textu, font, metadata, identifikátory metrik a poznámku o reprodukovatelnosti. Artefakt je uložen v [GitHub Actions běhu 49116805470](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49116805470). PDF ani LaTeX nejsou commitnuté do repozitáře ani nasazené na web.
+Český export používá `lang=cs`, `pdflang={cs}`, Libertinus fonty, český front-matter filtr a české PDF metadata. Kontrola ověřuje jazyk úvodní strany, obsah, začátek textu, font, metadata, identifikátory metrik a poznámku o reprodukovatelnosti. Artefakt je uložen v [GitHub Actions běhu 49116805470](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49116805470). PDF ani LaTeX nejsou commitnuté do repozitáře ani nasazené na web. Anglický PDF preprint je samostatně archivován v Zenodo pod DOI `10.5281/zenodo.25141904`; český export není samostatným depositem.
 
 ## Metodologická a překladová omezení
 
@@ -62,7 +62,7 @@ Workflow `.github/workflows/build-preprint.yml` nyní sestavuje vedle anglickéh
 - [CI běh 49117071748](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49117071748) – úspěšný; ověřil JSON, lokalizační kontrakty, unit testy, generování českých rout, sitemap, discovery výstupy a frontend build.
 - [PDF/LaTeX běh 49116805470](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49116805470) – úspěšný; anglický i český PDF/LaTeX export prošly kontrolami a artefakt byl nahrán.
 
-Větev `localization/czech-edition` byla při posledním porovnání **128 commitů napřed a 0 pozadu při posledním porovnání před touto dokumentační aktualizací** vůči `main`. PR není otevřen.
+Větev `localization/czech-edition` byla po synchronizaci založena na aktuálním `main`; lokalizační změny jsou připraveny k review v navazujícím pull requestu.
 
 ## Co zůstává
 
@@ -72,4 +72,4 @@ Větev `localization/czech-edition` byla při posledním porovnání **128 commi
 
 ## Publikační a provozní stav
 
-Nic nebylo nasazeno. Nebyl otevřen ani sloučen PR, nebyl vytvořen GitHub Release, Zenodo deposit ani nové DOI. Licence softwaru nebyla změněna. Nasazení zůstává pod samostatným rights-review gate.
+Lokalizační změny nebyly dosud nasazeny. Tento PR nevytváří GitHub Release, nový Zenodo deposit ani nový DOI. Již publikovaný PDF-only záznam preprintu `10.5281/zenodo.25141904` zůstává nezměněn. Licence softwaru nebyla změněna. Případné nasazení webu probíhá samostatným workflow GitHub Pages a podléhá existujícímu rights-review gate.

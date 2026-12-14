@@ -196,7 +196,8 @@ def render_czech_publication_site(framework, metrics, methods, references, publi
         "datePublished": publication.get("published_at"),
     }
     structured_head = _language_alternates(site_url, en_overview_path) + (
-        '<script type="application/ld+json">' + json.dumps(structured_data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+        (f'<meta name="citation_doi" content="{html.escape(doi_url, quote=True)}">' if doi_url else "")
+        + '<script type="application/ld+json">' + json.dumps(structured_data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
     )
     overview_page = html_page(
         manuscript_title + " — Strukturovaný přehled", overview_body, cs_config,

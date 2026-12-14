@@ -46,8 +46,8 @@ class EditorialPipelineTests(unittest.TestCase):
         self.assertEqual(len(first["protected_invariants"]["metric_records"]), 12)
         self.assertEqual(first["publication_boundary"]["release_status"], "released")
         self.assertEqual(first["publication_boundary"]["document_status"], "released")
-        self.assertFalse(first["publication_boundary"]["archive_enabled"])
-        self.assertIsNone(first["publication_boundary"]["doi_version"])
+        self.assertTrue(first["publication_boundary"]["archive_enabled"])
+        self.assertEqual(first["publication_boundary"]["doi_version"], "10.5281/zenodo.25141904")
         self.assertTrue(all(len(item["sha256"]) == 64 for item in first["sources"]))
 
     def test_valid_draft_passes(self):

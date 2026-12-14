@@ -2,6 +2,7 @@
 """Verify the Czech full-text PDF and standalone LaTeX export."""
 from __future__ import annotations
 
+import re
 import subprocess
 from pathlib import Path
 
@@ -45,8 +46,10 @@ def main() -> None:
         "Od hodnot metrik ke konfiguracím: vícemetriková metodologie "
         "pro pozorování reprezentací digitální identity"
     )
-    if f"Title:           {expected_title}" not in info and expected_title not in info:
-        raise SystemExit("The Czech PDF title metadata is missing or incorrect.")
+    title_match = re.search(r"(?ms)^Title:\\s*(.*?)(?=^[A-Za-z][A-Za-z ]*:\\s*|\\Z)", info)
+    actual_title = " ".join(title_match.group(1).split()) if title_match else ""
+    if actual_title != expected_title:
+        raise SystemExit(f"The Czech PDF title metadata is missing or incorrect: {actual_title!r}")
     if "Author:          Daniel Beránek" not in info and "Daniel Beránek" not in info:
         raise SystemExit("The Czech PDF author metadata is missing.")
     if not any(line.startswith("Pages:") and int(line.split(":", 1)[1].strip()) > 0

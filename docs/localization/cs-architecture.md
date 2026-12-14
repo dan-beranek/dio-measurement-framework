@@ -74,4 +74,4 @@ CI ověřuje lokalizační kontrakty, publikační routy, `lang`, canonical, `hr
 
 ## Stav a hranice
 
-Český zdrojový rukopis, HTML renderer a PDF/LaTeX export jsou implementovány a ověřeny v CI. PDF a LaTeX jsou dostupné jako artefakt workflow, nikoli jako nasazené soubory webu. Česká edice zatím není nasazena. Nebyl vytvořen release, Zenodo deposit ani nové DOI. Nebyla změněna licence softwaru. ARD/ai-catalog a další strojová metadata vyžadují samostatné úplné review.
+Český zdrojový rukopis, HTML renderer a PDF/LaTeX export jsou implementovány a ověřeny v CI. PDF a LaTeX jsou dostupné jako artefakt workflow, nikoli jako nasazené soubory webu. Česká edice zatím není nasazena. Tato lokalizační větev nevytváří nový release, deposit ani DOI. Anglický PDF-only preprint již má DOI `10.5281/zenodo.25141904`; česká verze se na něj odkazuje jako na archiv stejného odborného díla. Nebyla změněna licence softwaru. ARD/ai-catalog a další strojová metadata vyžadují samostatné úplné review.

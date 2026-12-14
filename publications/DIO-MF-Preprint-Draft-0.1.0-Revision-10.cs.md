@@ -1,4 +1,4 @@
-# Od hodnot metrik ke konfiguracím: vícemetriková metodologie pro pozorování reprezentací digitální identity
+# Od hodnot metrik ke konfiguracím: vícemetriková metodologie pro pozorování reprezentací digitální identity v rámci optimalizace digitální identity (DIO)
 ## Metodologie měření DIO (DIO-MF)
 
 **Autor:** Daniel Beránek  

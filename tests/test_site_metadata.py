@@ -102,16 +102,51 @@ class SiteMetadataTests(unittest.TestCase):
             if path.endswith(".html"):
                 self.assertIn('name="keywords"', page, path)
                 self.assertIn('name="dio-odi:keyword-profile"', page, path)
-                self.assertIn('name="dio-odi:keyword-registry-version" content="2.12.0"', page, path)
+                self.assertIn('name="dio-odi:keyword-registry-version" content="2.13.3"', page, path)
                 self.assertIn('data-dio-odi-keyword-surface="true"', page, path)
         keyword_metadata = build.load_keyword_surface_profiles(self.config)["manifest"]
-        self.assertEqual(len(keyword_metadata["artifacts"]), 16)
-        self.assertEqual(keyword_metadata["keyword_registry"]["registry_version"], "2.12.0")
-        self.assertEqual(keyword_metadata["keyword_registry"]["source_sha256"], "ba85c2626d376b4dccd7b4b86f0a0a928a5ed815bc960f52a90f5dc5c0a16f23")
+        self.assertEqual(len(keyword_metadata["artifacts"]), 18)
+        self.assertEqual(keyword_metadata["keyword_registry"]["registry_version"], "2.13.3")
+        self.assertEqual(keyword_metadata["keyword_registry"]["source_sha256"], "8f2579405462281f9a1f1dc24e2d703720e7b65a1e046af9f94fc5d4ec28bf2e")
         self.assertEqual(keyword_metadata["artifacts"][0]["keywords"][:6], [
             "Digital Identity Optimization", "DIO", "Ontology of Digital Identity",
             "ODI", "digital identity", "identity reconstruction"
         ])
+
+    def test_versioned_publication_views_have_distinct_keyword_surface_profiles(self):
+        profiles = build.load_keyword_surface_profiles(self.config)
+        by_path = profiles["by_path"]
+        expected = {
+            "publications/dio-measurement-framework/0.1.0/index.html": (
+                "measurement-methodology-preprint-0-1-0-overview",
+                "/publications/dio-measurement-framework/0.1.0/",
+            ),
+            "publications/dio-measurement-framework/0.1.0/full-text/index.html": (
+                "measurement-methodology-preprint-0-1-0-full-text",
+                "/publications/dio-measurement-framework/0.1.0/full-text/",
+            ),
+        }
+        for path, (profile_id, canonical_path) in expected.items():
+            with self.subTest(path=path):
+                metadata = by_path[path]
+                self.assertEqual(metadata["profile_id"], profile_id)
+                self.assertEqual(metadata["registry_version"], "2.13.3")
+                self.assertNotIn("K6 Semantic Connectome", metadata["keywords"])
+                page = build.html_page(
+                    title=profile_id,
+                    body="<main>Publication page metadata test</main>",
+                    site_config=self.config,
+                    active_page="publications",
+                    canonical_path=canonical_path,
+                    keyword_metadata=metadata,
+                )
+                self.assertIn(f'name="dio-odi:keyword-profile" content="{profile_id}"', page)
+                self.assertIn('name="dio-odi:keyword-registry-version" content="2.13.3"', page)
+                self.assertIn('data-dio-odi-keyword-surface="true"', page)
+
+        artifact_ids = {item["id"] for item in profiles["manifest"]["artifacts"]}
+        self.assertIn("measurement-methodology-preprint-0-1-0-overview", artifact_ids)
+        self.assertIn("measurement-methodology-preprint-0-1-0-full-text", artifact_ids)
 
     def test_stylesheet_url_uses_content_hash_for_cache_invalidation(self):
         pages = build.render_site(

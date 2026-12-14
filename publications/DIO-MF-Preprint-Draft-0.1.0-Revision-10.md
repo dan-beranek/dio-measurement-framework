@@ -1,4 +1,4 @@
-# From Metric Values to Configurations: A Multi-Metric Methodology for Observing Digital Identity Representations
+# From Metric Values to Configurations: A Multi-Metric Methodology for Observing Digital Identity Representations within Digital Identity Optimization (DIO)
 ## DIO Measurement Methodology (DIO-MF)
 
 

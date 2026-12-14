@@ -31,15 +31,18 @@ class CanonicalDataTests(unittest.TestCase):
         self.assertEqual(len({x["id"] for x in records}), len(records))
         self.assertEqual(len({x["slug"] for x in records}), len(records))
 
-    def test_web_preprint_is_released_without_archive_or_doi(self):
+    def test_web_preprint_and_pdf_only_zenodo_archive_are_separate(self):
         data = json.loads((ROOT / "data" / "publication.json").read_text(encoding="utf-8"))
         self.assertEqual(data["document_status"], "released")
         self.assertEqual(data["release_status"], "released")
         self.assertIsNotNone(data["published_at"])
-        self.assertFalse(data["archive"]["enabled"])
-        self.assertFalse(data["source_repository_archive"]["enabled"])
-        self.assertIsNone(data["doi"]["version"])
+        self.assertTrue(data["archive"]["enabled"])
+        self.assertEqual(data["archive"]["status"], "published")
+        self.assertEqual(data["archive"]["scope"], "pdf_only_full_text_preprint")
+        self.assertEqual(data["doi"]["version"], "10.5281/zenodo.25141904")
         self.assertIsNone(data["doi"]["concept"])
+        self.assertFalse(data["source_repository_archive"]["enabled"])
+        self.assertIsNone(data["source_repository_archive"]["doi"]["version"])
 
 
 

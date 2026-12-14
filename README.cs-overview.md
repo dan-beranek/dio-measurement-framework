@@ -73,7 +73,7 @@ Reprodukovatelnost buildu nebo syntetické demonstrace sama o sobě nedokládá 
 
 ## Publikace a licence
 
-Projekt odděluje webovou prezentaci, zdrojový software a odborný paper. Licence vztahující se na odborný rukopis se automaticky nevztahuje na software ani build tooling. Tato lokalizační práce nemění licenční stav repozitáře a sama nepublikuje žádný release, Zenodo záznam ani DOI.
+Projekt odděluje webovou prezentaci, zdrojový software a odborný paper. Licence vztahující se na odborný rukopis se automaticky nevztahuje na software ani build tooling. Tato lokalizační práce nemění licenční stav repozitáře ani nevytváří nový release, Zenodo záznam nebo DOI. Anglický preprint DIO-MF 0.1.0 již má samostatný PDF-only záznam v Zenodo: [10.5281/zenodo.25141904](https://doi.org/10.5281/zenodo.25141904).
 
 ---
 
