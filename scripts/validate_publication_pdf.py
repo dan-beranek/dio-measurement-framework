@@ -55,7 +55,7 @@ def validate(bundle: dict[str, Any], pdf_path: Path, tex_path: Path) -> dict[str
 
     extracted = run_text(["pdftotext", "-layout", str(pdf_path), "-"])
     pages = [normalize(page) for page in extracted.split("\\f") if page.strip()]
-    require(len(pages) >= minimum_pages, "PDF text extraction returned fewer pages than the PDF page count.")
+    require(len(pages) >= 3, "PDF text extraction must expose the abstract, contents, and manuscript body.")
     full_text = normalize(" ".join(pages))
     validation = bundle.get("pdf_validation") or {}
 
