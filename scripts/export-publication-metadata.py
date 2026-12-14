@@ -54,10 +54,30 @@ def plain_markdown(value: str) -> str:
 
 def extract_abstract(markdown: str) -> str:
     paragraphs = extract_section(markdown, "Abstract")
-    abstract = plain_markdown(" ".join(paragraphs))
+    abstract_paragraphs = [
+        paragraph for paragraph in paragraphs
+        if not re.match(r"^\\*{0,2}Keywords:\\*{0,2}\\s*", paragraph, re.IGNORECASE)
+    ]
+    abstract = plain_markdown(" ".join(abstract_paragraphs))
     if len(abstract) < 100:
         raise ValueError("Extracted abstract is unexpectedly short.")
     return abstract
+
+
+def extract_document_keywords(markdown: str) -> list[str]:
+    """Read the manuscript's visible Keywords line for comparison with the registry."""
+    matches = [
+        line.strip()
+        for line in markdown.splitlines()
+        if re.match(r"^\\s*\\*{0,2}Keywords:\\*{0,2}\\s*", line, re.IGNORECASE)
+    ]
+    if len(matches) != 1:
+        raise ValueError(f"Expected exactly one manuscript Keywords line; found {len(matches)}.")
+    match = re.match(r"^\\s*\\*{0,2}Keywords:\\*{0,2}\\s*(.*?)\\s*$", matches[0], re.IGNORECASE)
+    values = [value.strip() for value in (match.group(1) if match else "").split(";")]
+    if not values or any(not value for value in values):
+        raise ValueError("The manuscript Keywords line is empty or malformed.")
+    return values
 
 
 def extract_references(markdown: str, reference_records: list[dict[str, Any]]) -> list[str]:
@@ -167,6 +187,12 @@ def build_bundle(
     if registry.get("status") != source.get("registry_status"):
         raise ValueError("Keyword registry status differs from the pinned web snapshot.")
     keywords = resolve_keywords(registry, str(profile_id))
+    manuscript_keywords = extract_document_keywords(full_text)
+    if manuscript_keywords != keywords:
+        raise ValueError(
+            "The manuscript Keywords line differs from the canonical work-profile sequence. "
+            "Update the manuscript revision or the approved registry profile."
+        )
     references = extract_references(full_text, references_data)
     abstract = extract_abstract(full_text)
     authors = manifest.get("authors")
