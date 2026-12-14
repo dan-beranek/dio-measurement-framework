@@ -3,7 +3,7 @@
 **Pracovní větev:** `localization/czech-edition`  
 **Výchozí větev:** `main`  
 **Kontrola:** 14. 12. 2026  
-**Stav:** český zdrojový web, úplný publikační text a PDF/LaTeX export jsou implementovány a ověřeny v CI; nasazení záměrně neproběhlo.
+**Stav:** česká lokalizace je sloučena do `main` a nasazena přes GitHub Pages dne 14. 12. 2026.
 
 ## Pokrytí
 
@@ -59,17 +59,18 @@ Workflow `.github/workflows/build-preprint.yml` nyní sestavuje vedle anglickéh
 
 ## CI a větev
 
-- [CI běh 49117071748](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49117071748) – úspěšný; ověřil JSON, lokalizační kontrakty, unit testy, generování českých rout, sitemap, discovery výstupy a frontend build.
-- [PDF/LaTeX běh 49116805470](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49116805470) – úspěšný; anglický i český PDF/LaTeX export prošly kontrolami a artefakt byl nahrán.
+- [CI běh 49210401075](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49210401075) – úspěšný; ověřil JSON, lokalizační kontrakty, unit testy, české publikační routy, sitemap, discovery výstupy a frontend build.
+- [PDF/LaTeX běh 49210400974](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49210400974) – úspěšný; anglický i český PDF/LaTeX export prošly kontrolami a artefakt byl nahrán.
+- [GitHub Pages běh 49210962707](https://github.com/dan-beranek/dio-measurement-framework/actions/runs/49210962707) – úspěšný; Rights Review, build i deploy dokončeny.
 
-Větev `localization/czech-edition` byla po synchronizaci založena na aktuálním `main`; lokalizační změny jsou připraveny k review v navazujícím pull requestu.
+[Pull request #47](https://github.com/dan-beranek/dio-measurement-framework/pull/47) byl sloučen 14. 12. 2026 squash merge do `main`. Merge commit: `a5be58c207dddd28eca1d1eb3d6a6491d237ec9b`.
 
 ## Co zůstává
 
-1. Dokončit závěrečné jazykové a odborné review českého webu, README, dokumentace a paperu před případným PR.
+1. Vizuální screenshotová kontrola webu v běžném prohlížeči nebyla v automatizovaném prostředí dostupná: Chromium navigaci blokoval správce prostředí. Byl ověřen vygenerovaný HTML artefakt, jazykové a canonical metadata, interní odkazy a CSS; nasazení GitHub Pages skončilo úspěšně. Český PDF byl navíc vyrenderován a vizuálně zkontrolován.
 2. Potvrdit, zda ARD a ai-catalog patří do tohoto repozitáře, nebo do samostatné webové vrstvy. V tomto repozitáři nejsou jejich zdrojové soubory.
 3. Historické rukopisy Revision 5–7 a red-team odpovědi uvnitř neměnných demonstračních archivů zůstávají v původní angličtině. Aktivní Revision 10 i všechny čtyři README demonstračních verzí jsou přeloženy; historické snapshoty se nemění, aby se zachovala jejich archivní integrita. Jejich překlad by byl samostatným odvozeným artefaktem, nikoli součástí aktuální lokalizace.
 
 ## Publikační a provozní stav
 
-Lokalizační změny nebyly dosud nasazeny. Tento PR nevytváří GitHub Release, nový Zenodo deposit ani nový DOI. Již publikovaný PDF-only záznam preprintu `10.5281/zenodo.25141904` zůstává nezměněn. Licence softwaru nebyla změněna. Případné nasazení webu probíhá samostatným workflow GitHub Pages a podléhá existujícímu rights-review gate.
+Česká lokalizace byla sloučena PR #47 a nasazena prostřednictvím GitHub Pages. Deployment `49210962707` je úspěšný; cílový web je [method.danielberanek.cz](https://method.danielberanek.cz/). Tato práce nevytvořila GitHub Release, nový Zenodo deposit ani nové DOI. Již publikovaný PDF-only záznam preprintu `10.5281/zenodo.25141904` zůstává nezměněn. Licence softwaru nebyla změněna.
