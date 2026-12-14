@@ -89,6 +89,7 @@ def render_czech_publication_site(framework, metrics, methods, references, publi
     orcid = html.escape(publication["author"]["orcid"], quote=True)
     date = html.escape(publication.get("published_at", ""))
     doi_url = publication.get("doi", {}).get("version_url")
+    doi_link = (f'<p class="publication-card-meta">DOI: <a href="{html.escape(doi_url, quote=True)}">{html.escape(doi_url)}</a></p>' if doi_url else "")
     full_link = f'<a href="{html.escape(site_url + cs_full_path, quote=True)}">Úplný text rukopisu</a>'
     overview_link = f'<a href="{html.escape(site_url + cs_overview_path, quote=True)}">Strukturovaný přehled</a>'
     index_body = (
@@ -99,6 +100,7 @@ def render_czech_publication_site(framework, metrics, methods, references, publi
         f'<h2>{html.escape(manuscript_title)}</h2><p class="publication-subtitle">{html.escape(manuscript_subtitle)}</p>'
         f'<p class="publication-card-meta">Autor: {author} · Verze {version}</p>'
         f'<p class="publication-card-meta">Původní publikace: {date}</p>'
+        f'{doi_link}'
         '<div class="publication-format-links" role="group" aria-label="Publikační reprezentace">'
         f'<a class="publication-format-button" href="{html.escape(cs_overview_path.removeprefix("/cs/publications/"), quote=True)}">'
         '<span class="publication-format-button-title">Strukturovaný přehled</span></a>'
@@ -146,6 +148,7 @@ def render_czech_publication_site(framework, metrics, methods, references, publi
         f'<p><strong>Autor:</strong> <a href="https://orcid.org/{orcid}">{author}</a></p>'
         f'<p><strong>Verze:</strong> {version}</p><p><strong>Redakční revize:</strong> 10</p>'
         f'<p><strong>Původní datum publikace:</strong> {date}</p>'
+        + (f'<p><strong>DOI:</strong> <a href="{html.escape(doi_url, quote=True)}">{html.escape(doi_url)}</a></p>' if doi_url else "")
         '<p><strong>Referenční model:</strong> <a href="https://doi.org/10.5281/zenodo.24085589">10.5281/zenodo.24085589</a></p>'
         '</div></header>'
         '<nav class="publication-format-links" aria-label="Publikační pohledy">'
