@@ -88,6 +88,7 @@ def render_czech_publication_site(framework, metrics, methods, references, publi
     author = html.escape(publication["author"]["name"])
     orcid = html.escape(publication["author"]["orcid"], quote=True)
     date = html.escape(publication.get("published_at", ""))
+    doi_url = publication.get("doi", {}).get("version_url")
     full_link = f'<a href="{html.escape(site_url + cs_full_path, quote=True)}">Úplný text rukopisu</a>'
     overview_link = f'<a href="{html.escape(site_url + cs_overview_path, quote=True)}">Strukturovaný přehled</a>'
     index_body = (
@@ -190,6 +191,7 @@ def render_czech_publication_site(framework, metrics, methods, references, publi
         "name": manuscript_title,
         "version": publication["version"],
         "inLanguage": "cs",
+        "identifier": doi_url,
         "isBasedOn": site_url + en_overview_path,
         "author": {"@type": "Person", "name": publication["author"]["name"], "sameAs": f"https://orcid.org/{publication['author']['orcid']}"},
         "url": site_url + cs_overview_path,
