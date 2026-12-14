@@ -134,25 +134,25 @@ jobs:
           test -s "build/${{ steps.publication.outputs.pdf_filename }}.tex"
           grep -q '\\documentclass' "build/${{ steps.publication.outputs.pdf_filename }}.tex"
           grep -q '\\begin{document}' "build/${{ steps.publication.outputs.pdf_filename }}.tex"
-          grep -Fq '\RaggedRight' build/DIO-MF-v0.1.0-Full-Text.tex
-          grep -Fq '\hyphenpenalty=10000' build/DIO-MF-v0.1.0-Full-Text.tex
-          grep -Fq '\exhyphenpenalty=10000' build/DIO-MF-v0.1.0-Full-Text.tex
-          grep -Fq '\begin{minipage}{0.90\textwidth}' build/DIO-MF-v0.1.0-Full-Text.tex
-          grep -Fq '\small\RaggedRight' build/DIO-MF-v0.1.0-Full-Text.tex
-          grep -Fq '\allowbreak' build/DIO-MF-v0.1.0-Full-Text.tex
-          grep -Fq '\tableofcontents' build/DIO-MF-v0.1.0-Full-Text.tex
-          test "$(grep -Fc '\newpage' build/DIO-MF-v0.1.0-Full-Text.tex)" -ge 2
-          grep -Fq '\section{1. Introduction}' build/DIO-MF-v0.1.0-Full-Text.tex
-          grep -Fq '\subsection{1.1 Contributions}' build/DIO-MF-v0.1.0-Full-Text.tex
-          grep -Fq '\@fleqnfalse' build/DIO-MF-v0.1.0-Full-Text.tex
-          test "$(grep -Fc '\[' build/DIO-MF-v0.1.0-Full-Text.tex)" -ge 20
-          grep -Fq '\pagestyle{plain}' build/DIO-MF-v0.1.0-Full-Text.tex
-          if grep -Fq '\fancyhead' build/DIO-MF-v0.1.0-Full-Text.tex; then
+          grep -Fq '\RaggedRight' "build/${{ steps.publication.outputs.pdf_filename }}.tex"
+          grep -Fq '\hyphenpenalty=10000' "build/${{ steps.publication.outputs.pdf_filename }}.tex"
+          grep -Fq '\exhyphenpenalty=10000' "build/${{ steps.publication.outputs.pdf_filename }}.tex"
+          grep -Fq '\begin{minipage}{0.90\textwidth}' "build/${{ steps.publication.outputs.pdf_filename }}.tex"
+          grep -Fq '\small\RaggedRight' "build/${{ steps.publication.outputs.pdf_filename }}.tex"
+          grep -Fq '\allowbreak' "build/${{ steps.publication.outputs.pdf_filename }}.tex"
+          grep -Fq '\tableofcontents' "build/${{ steps.publication.outputs.pdf_filename }}.tex"
+          test "$(grep -Fc '\newpage' "build/${{ steps.publication.outputs.pdf_filename }}.tex")" -ge 2
+          grep -Fq '\section{1. Introduction}' "build/${{ steps.publication.outputs.pdf_filename }}.tex"
+          grep -Fq '\subsection{1.1 Contributions}' "build/${{ steps.publication.outputs.pdf_filename }}.tex"
+          grep -Fq '\@fleqnfalse' "build/${{ steps.publication.outputs.pdf_filename }}.tex"
+          test "$(grep -Fc '\[' "build/${{ steps.publication.outputs.pdf_filename }}.tex")" -ge 20
+          grep -Fq '\pagestyle{plain}' "build/${{ steps.publication.outputs.pdf_filename }}.tex"
+          if grep -Fq '\fancyhead' "build/${{ steps.publication.outputs.pdf_filename }}.tex"; then
             echo 'Unexpected running header in PDF preamble.' >&2
             exit 1
           fi
           pdfinfo "build/${{ steps.publication.outputs.pdf_filename }}" | grep -Eq '^Pages:[[:space:]]+[1-9][0-9]*$'
-          pdfinfo build/DIO-MF-v0.1.0-Full-Text.pdf > "$RUNNER_TEMP/pdfinfo.txt"
+          pdfinfo "build/${{ steps.publication.outputs.pdf_filename }}" > "$RUNNER_TEMP/pdfinfo.txt"
           python - "$RUNNER_TEMP/pdfinfo.txt" "${{ steps.publication.outputs.title }}" <<'PY'
           import re
           import sys
@@ -168,7 +168,7 @@ jobs:
               raise SystemExit(f"Unexpected PDF title metadata: {actual!r}")
           print("PDF title metadata verified.")
           PY
-          pdfinfo build/DIO-MF-v0.1.0-Full-Text.pdf | grep -F "Author:"
+          pdfinfo "build/${{ steps.publication.outputs.pdf_filename }}" | grep -F "Author: ${{ steps.publication.outputs.author }}"
           pdffonts "build/${{ steps.publication.outputs.pdf_filename }}" | grep -q 'LibertinusSerif'
           pdftotext -layout "build/${{ steps.publication.outputs.pdf_filename }}" "$RUNNER_TEMP/full-text.txt"
           python - "$RUNNER_TEMP/full-text.txt" <<'PY'
@@ -229,3 +229,4 @@ jobs:
             dio-mf/build/references.json
             dio-mf/build/publication-metadata.json
           if-no-files-found: error
+
