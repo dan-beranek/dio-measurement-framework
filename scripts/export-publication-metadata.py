@@ -56,7 +56,7 @@ def extract_abstract(markdown: str) -> str:
     paragraphs = extract_section(markdown, "Abstract")
     abstract_paragraphs = [
         paragraph for paragraph in paragraphs
-        if not re.match(r"^\\*{0,2}Keywords:\\*{0,2}\\s*", paragraph, re.IGNORECASE)
+        if not re.match(r"^\*{0,2}Keywords:\*{0,2}\s*", paragraph, re.IGNORECASE)
     ]
     abstract = plain_markdown(" ".join(abstract_paragraphs))
     if len(abstract) < 100:
@@ -69,11 +69,11 @@ def extract_document_keywords(markdown: str) -> list[str]:
     matches = [
         line.strip()
         for line in markdown.splitlines()
-        if re.match(r"^\\s*\\*{0,2}Keywords:\\*{0,2}\\s*", line, re.IGNORECASE)
+        if re.match(r"^\s*\*{0,2}Keywords:\*{0,2}\s*", line, re.IGNORECASE)
     ]
     if len(matches) != 1:
         raise ValueError(f"Expected exactly one manuscript Keywords line; found {len(matches)}.")
-    match = re.match(r"^\\s*\\*{0,2}Keywords:\\*{0,2}\\s*(.*?)\\s*$", matches[0], re.IGNORECASE)
+    match = re.match(r"^\s*\*{0,2}Keywords:\*{0,2}\s*(.*?)\s*$", matches[0], re.IGNORECASE)
     values = [value.strip() for value in (match.group(1) if match else "").split(";")]
     if not values or any(not value for value in values):
         raise ValueError("The manuscript Keywords line is empty or malformed.")
