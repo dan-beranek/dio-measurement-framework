@@ -176,7 +176,7 @@ jobs:
           from pathlib import Path
 
           report = Path(sys.argv[1]).read_text(encoding="utf-8")
-          match = re.search(r"(?m)^Author:\\s*(.*?)\\s*$", report)
+          match = re.search(r"(?m)^Author:\s*(.*?)\s*$", report)
           expected = " ".join(sys.argv[2].split())
           actual = " ".join(match.group(1).split()) if match else None
           if actual != expected:
