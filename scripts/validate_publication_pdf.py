@@ -17,13 +17,13 @@ def run_text(args: list[str]) -> str:
 
 
 def normalize(value: str) -> str:
-    return re.sub(r"\\s+", " ", value).strip()
+    return re.sub(r"\s+", " ", value).strip()
 
 
 def parse_pdfinfo(value: str) -> dict[str, str]:
     fields: dict[str, str] = {}
     for line in value.splitlines():
-        match = re.match(r"^([^:]+):\\s*(.*?)\\s*$", line)
+        match = re.match(r"^([^:]+):\s*(.*?)\s*$", line)
         if match:
             fields[match.group(1).strip()] = normalize(match.group(2))
     return fields
@@ -94,7 +94,7 @@ def validate(bundle: dict[str, Any], pdf_path: Path, tex_path: Path) -> dict[str
     require(r"\\fancyhead" not in tex, "Unexpected running header found in the LaTeX preamble.")
 
     minimum_equations = int(validation.get("minimum_equations", 0))
-    equation_count = tex.count(r"\\[")
+    equation_count = tex.count(r"\[")
     require(
         equation_count >= minimum_equations,
         f"LaTeX export contains {equation_count} display equations; at least {minimum_equations} are required.",
