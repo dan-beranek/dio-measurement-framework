@@ -44,9 +44,9 @@ def main() -> None:
     info = command("pdfinfo", str(PDF))
     expected_title = (
         "Od hodnot metrik ke konfiguracím: vícemetriková metodologie "
-        "pro pozorování reprezentací digitální identity"
+        "pro pozorování reprezentací digitální identity v rámci optimalizace digitální identity (DIO)"
     )
-    title_match = re.search(r"(?ms)^Title:\\s*(.*?)(?=^[A-Za-z][A-Za-z ]*:\\s*|\\Z)", info)
+    title_match = re.search(r"(?ms)^Title:\s*(.*?)(?=^[A-Za-z][A-Za-z ]*:\s*|\Z)", info)
     actual_title = " ".join(title_match.group(1).split()) if title_match else ""
     if actual_title != expected_title:
         raise SystemExit(f"The Czech PDF title metadata is missing or incorrect: {actual_title!r}")
