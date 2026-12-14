@@ -233,7 +233,7 @@ def main():
     )
     parser.add_argument(
         "--target",
-        choices=["github-pages", "github-release", "zenodo-preprint"],
+        choices=["github-pages", "github-release", "zenodo-preprint", "figshare-preprint"],
     )
     parser.add_argument(
         "--require-approved",
