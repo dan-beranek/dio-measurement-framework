@@ -37,6 +37,8 @@ def extract_section(markdown: str, heading: str) -> list[str]:
     for line in lines[start:]:
         if re.match(r"^#{1,6}\s+", line.strip()):
             break
+        if re.fullmatch(r"[-*_]{3,}", line.strip()):
+            continue
         if line.strip():
             result.append(line.strip())
     if not result:
