@@ -141,11 +141,13 @@ jobs:
           grep -Fq '\small\RaggedRight' "build/${{ steps.publication.outputs.pdf_filename }}.tex"
           grep -Fq '\allowbreak' "build/${{ steps.publication.outputs.pdf_filename }}.tex"
           grep -Fq '\tableofcontents' "build/${{ steps.publication.outputs.pdf_filename }}.tex"
-          test "$(grep -Fc '\newpage' "build/${{ steps.publication.outputs.pdf_filename }}.tex")" -ge 2
+          newpage_count=$(grep -Fc '\\newpage' "build/${{ steps.publication.outputs.pdf_filename }}.tex")
+          test "$newpage_count" -ge 2
           grep -Fq '\section{1. Introduction}' "build/${{ steps.publication.outputs.pdf_filename }}.tex"
           grep -Fq '\subsection{1.1 Contributions}' "build/${{ steps.publication.outputs.pdf_filename }}.tex"
           grep -Fq '\@fleqnfalse' "build/${{ steps.publication.outputs.pdf_filename }}.tex"
-          test "$(grep -Fc '\[' "build/${{ steps.publication.outputs.pdf_filename }}.tex")" -ge 20
+          equation_count=$(grep -Fc '\\[' "build/${{ steps.publication.outputs.pdf_filename }}.tex")
+          test "$equation_count" -ge 20
           grep -Fq '\pagestyle{plain}' "build/${{ steps.publication.outputs.pdf_filename }}.tex"
           if grep -Fq '\fancyhead' "build/${{ steps.publication.outputs.pdf_filename }}.tex"; then
             echo 'Unexpected running header in PDF preamble.' >&2
