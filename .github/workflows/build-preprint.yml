@@ -11,6 +11,14 @@ on:
         required: false
         type: string
         default: "dio-mf-preprint"
+      deposit_provider:
+        description: "Archive provider whose approved Rights Review target is required"
+        required: true
+        type: choice
+        options:
+          - zenodo
+          - figshare
+        default: zenodo
   workflow_call:
     inputs:
       publication_id:
@@ -22,6 +30,11 @@ on:
         description: "DIO-MF source commit, branch, or tag to build"
         required: false
         type: string
+      deposit_provider:
+        description: "Archive provider whose approved Rights Review target is required"
+        required: false
+        type: string
+        default: zenodo
 permissions:
   contents: read
 jobs:
@@ -69,6 +82,8 @@ jobs:
           PUBLICATION_ID: ${{ inputs.publication_id || 'dio-mf-preprint' }}
         run: python scripts/build.py --publication-id "$PUBLICATION_ID"
       - name: Export the manifest-driven publication metadata bundle
+        env:
+          DEPOSIT_PROVIDER: ${{ inputs.deposit_provider || 'zenodo' }}
         run: >-
           python scripts/export-publication-metadata.py
           --manifest build/publication.json
@@ -76,6 +91,8 @@ jobs:
           --full-text build/full-text-source.md
           --keyword-registry ../dio-odi-reference-model/metadata/keywords.json
           --keyword-snapshot data/keyword_surface_profiles.json
+          --rights-review rights-review.json
+          --deposit-provider "$DEPOSIT_PROVIDER"
           --output build/publication-metadata.json
       - name: Resolve manifest-driven PDF metadata
         id: publication
@@ -90,15 +107,19 @@ jobs:
           author_names = [str(author.get("name") or "").strip() for author in authors]
           author_names = [name for name in author_names if name]
           publisher = publication.get("publisher_metadata") or {}
+          bundle = json.loads(Path("build/publication-metadata.json").read_text(encoding="utf-8"))
           print(f"id={publication['id']}")
           print(f"title={publication['title']}")
           print(f"author={'; '.join(author_names)}")
           print(f"pdf_filename={publication['full_text']['pdf_artifact']}")
           print(f"version={publication['version']}")
           print(f"pdf_language={publisher['pdf_language']}")
+          print(f"rights_target={bundle['rights_review']['target_id']}")
           PY
-      - name: Require approved Zenodo preprint rights scope
-        run: python scripts/check_rights_review.py --target zenodo-preprint --require-approved
+      - name: Require the selected deposit target to be explicitly rights-approved
+        env:
+          RIGHTS_TARGET: ${{ steps.publication.outputs.rights_target }}
+        run: python scripts/check_rights_review.py --target "$RIGHTS_TARGET" --require-approved
       - name: Install Pandoc and XeLaTeX
         run: >-
           sudo apt-get install -y --no-install-recommends pandoc texlive-xetex
