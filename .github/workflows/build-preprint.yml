@@ -26,6 +26,26 @@ jobs:
           repository: dan-beranek/dio-measurement-framework
           ref: ${{ inputs.source_ref || github.sha }}
           path: dio-mf
+      - name: Resolve pinned canonical keyword registry revision
+        id: keyword_registry
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          snapshot = json.loads(Path("data/keyword_surface_profiles.json").read_text(encoding="utf-8"))
+          source = snapshot["source"]
+          if source.get("registry_status") != "canonical-approved":
+              raise SystemExit("Keyword registry snapshot is not canonical-approved.")
+          print(f"ref={source['source_commit']}")
+          PY
+      - name: Check out the exact pinned DIO/ODI keyword registry
+        uses: actions/checkout@v4
+        with:
+          repository: dan-beranek/dio-odi-reference-model
+          ref: ${{ steps.keyword_registry.outputs.ref }}
+          path: dio-odi-reference-model
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -171,6 +191,15 @@ jobs:
           done
           grep -q "Version and reproducibility note" "$RUNNER_TEMP/full-text.txt"
           grep -qE '^[[:space:]]*3[.] Measurement architecture[[:space:]]*$' "$RUNNER_TEMP/full-text.txt"
+      - name: Export the manifest-driven publication metadata bundle
+        run: >-
+          python scripts/export-publication-metadata.py
+          --manifest data/publication.json
+          --references data/references.json
+          --full-text build/full-text-source.md
+          --keyword-registry ../dio-odi-reference-model/metadata/keywords.json
+          --keyword-snapshot data/keyword_surface_profiles.json
+          --output build/publication-metadata.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -183,4 +212,5 @@ jobs:
             dio-mf/build/metrics.json
             dio-mf/build/methods.json
             dio-mf/build/references.json
+            dio-mf/build/publication-metadata.json
           if-no-files-found: error
