@@ -185,7 +185,11 @@
     "project_url": "https://method.danielberanek.cz/",
     "source_repository_url": "https://github.com/dan-beranek/dio-measurement-framework",
     "legacy_title": "From Metric Values to Configurations: A Multi-Metric Methodology for Observing Digital Identity Representations",
-    "pdf_language": "en"
+    "pdf_language": "en",
+    "rights_review_targets": {
+      "zenodo": "zenodo-preprint",
+      "figshare": "figshare-preprint"
+    }
   },
   "pdf_validation": {
     "minimum_pages": 3,
