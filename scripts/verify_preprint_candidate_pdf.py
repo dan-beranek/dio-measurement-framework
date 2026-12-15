@@ -60,24 +60,25 @@ def verify_one(
         raise ValueError(f"PDF is missing keyword terms: {missing}")
     if len(pages) < 3:
         raise ValueError("Expected separate front matter, contents and manuscript pages.")
+    normalized_pages = [re.sub(r"\\s+", " ", page).casefold() for page in pages]
     abstract_page = next(
-        (index for index, page in enumerate(pages) if abstract_marker.casefold() in page.casefold()),
+        (index for index, page in enumerate(normalized_pages) if abstract_marker.casefold() in page),
         None,
     )
     keyword_page = next(
-        (index for index, page in enumerate(pages) if keyword_marker.casefold() in page.casefold()),
+        (index for index, page in enumerate(normalized_pages) if keyword_marker.casefold() in page),
         None,
     )
     contents_page = next(
         (
-            index for index, page in enumerate(pages)
-            if contents_marker.casefold() in page.casefold()
+            index for index, page in enumerate(normalized_pages)
+            if contents_marker.casefold() in page
             and index > (keyword_page if keyword_page is not None else -1)
         ),
         None,
     )
     body_page = next(
-        (index for index, page in enumerate(pages) if body_marker.casefold() in page.casefold()),
+        (index for index, page in enumerate(normalized_pages) if body_marker.casefold() in page),
         None,
     )
     if abstract_page is None or keyword_page is None or contents_page is None or body_page is None:
@@ -91,7 +92,7 @@ def verify_one(
             f"Unexpected front-matter order: abstract={abstract_page + 1}, "
             f"keywords={keyword_page + 1}, contents={contents_page + 1}, body={body_page + 1}."
         )
-    preface = " ".join(pages[:contents_page]).casefold()
+    preface = " ".join(normalized_pages[:contents_page])
     missing_frontmatter = [term for term in keywords if term.casefold() not in preface]
     if missing_frontmatter:
         raise ValueError(f"Keywords missing before the contents page: {missing_frontmatter}")
