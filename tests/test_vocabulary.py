@@ -6,7 +6,7 @@ from pathlib import Path
 from scripts.build_vocabulary import BASE, build
 
 
-class DIO-MFVocabularyBuildTests(unittest.TestCase):
+class DIOMFVocabularyBuildTests(unittest.TestCase):
     def test_rdf_serializations_use_the_same_absolute_term_uris(self):
         root = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as temporary:
