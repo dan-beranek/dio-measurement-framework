@@ -65,7 +65,6 @@ jobs:
 
       - name: Install Pandoc, XeLaTeX and PDF utilities
         run: >-
-          sudo apt-get update &&
           sudo apt-get install -y --no-install-recommends
           pandoc texlive-xetex texlive-latex-extra texlive-fonts-recommended
           texlive-lang-czechslovak lmodern poppler-utils unzip
