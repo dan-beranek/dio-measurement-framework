@@ -587,6 +587,46 @@ def html_page(title, body, site_config, active_page, canonical_path, base=".", d
 </body></html>"""
 
 
+def render_method_catalog_jsonld(methods, site_url, lang="en"):
+    """Expose each method as a stable, individually addressable DefinedTerm."""
+    base = site_url.rstrip("/") + "/methods/"
+    catalog_uri = base + "#method-catalogue"
+    graph = [{
+        "@type": "DefinedTermSet",
+        "@id": catalog_uri,
+        "url": base,
+        "name": "Matematické a výpočetní metody" if lang == "cs" else "Mathematical and Computational Methods",
+        "inLanguage": lang,
+        "hasDefinedTerm": [],
+    }]
+    seen = set()
+    for method in methods:
+        method_id = method.get("id", "")
+        if not method_id or not all(ch.islower() or ch.isdigit() or ch == "-" for ch in method_id):
+            raise ValueError(f"Invalid stable DIO-MF method identifier: {method_id!r}")
+        if method_id in seen:
+            raise ValueError(f"Duplicate DIO-MF method identifier: {method_id!r}")
+        seen.add(method_id)
+        uri = base + "#method-" + method_id
+        graph.append({
+            "@type": "DefinedTerm",
+            "@id": uri,
+            "url": uri,
+            "name": method["name"],
+            "description": method["description"],
+            "termCode": method_id,
+            "inLanguage": lang,
+            "inDefinedTermSet": {"@id": catalog_uri},
+        })
+        graph[0]["hasDefinedTerm"].append({"@id": uri})
+    payload = json.dumps(
+        {"@context": "https://schema.org", "@graph": graph},
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).replace("</", "<\\/")
+    return '<script type="application/ld+json" data-dio-mf-method-identifiers="true">' + payload + "</script>"
+
+
 CSS = (ROOT / "site" / "site.css").read_text(encoding="utf-8")
 CSS_VERSION = hashlib.sha256(CSS.encode("utf-8")).hexdigest()[:12]
 
@@ -635,17 +675,17 @@ def render_site(framework, metrics, methods, site_config, publication_registry, 
     method_sections = []
     for method in methods:
         formula = render_math_equation(method["formula"]) if method.get("formula") else ""
-        method_sections.append(f'<section><h2>{html.escape(method["name"])}</h2><p class="eyebrow">{html.escape(method["category"])}</p><p>{html.escape(method["description"])}</p>{formula}<p><strong>Used by:</strong> {html.escape(", ".join(method["used_by"]))}</p><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in method["considerations"])}</ul></section>')
+        method_sections.append(f'<section id="method-{html.escape(method["id"], quote=True)}"><h2>{html.escape(method["name"])}</h2><p class="eyebrow">{html.escape(method["category"])}</p><p>{html.escape(method["description"])}</p>{formula}<p><strong>Used by:</strong> {html.escape(", ".join(method["used_by"]))}</p><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in method["considerations"])}</ul></section>')
     methods_body = (
         render_page_hero(
             "Calculation layer",
             "Mathematical and computational methods",
             "Methods are not metrics. One method may support several metrics, and one metric may combine several methods.",
         )
-        + "".join(method_sections)
+        + '<div id="method-catalogue">' + "".join(method_sections) + "</div>"
     )
     output["methods/index.html"] = html_page(
-        "Mathematical and Computational Methods", methods_body, site_config, "methods", "/methods/", "..", description="Mathematical, statistical, information-theoretic, vector, graph, and retrieval methods used to calculate and interpret DIO digital identity metrics.", keyword_metadata=page_profiles["methods/index.html"]
+        "Mathematical and Computational Methods", methods_body, site_config, "methods", "/methods/", "..", description="Mathematical, statistical, information-theoretic, vector, graph, and retrieval methods used to calculate and interpret DIO digital identity metrics.", keyword_metadata=page_profiles["methods/index.html"], head_extra=render_method_catalog_jsonld(methods, site_config["site_url"], "en")
     )
     publications_body = render_publications_index_content(publication_registry, publication_records)
     output["publications/index.html"] = html_page(
@@ -807,7 +847,7 @@ def render_czech_site(framework, metrics, methods, site_config):
     for method in methods:
         formula = render_math_equation(method["formula"]) if method.get("formula") else ""
         method_sections.append(
-            f'<section><h2>{html.escape(method["name"])}</h2><p class="eyebrow">{html.escape(method["category"])}</p>'
+            f'<section id="method-{html.escape(method["id"], quote=True)}"><h2>{html.escape(method["name"])}</h2><p class="eyebrow">{html.escape(method["category"])}</p>'
             f'<p>{html.escape(method["description"])}</p>{formula}<p><strong>Používají metriky:</strong> {html.escape(", ".join(method["used_by"]))}</p>'
             f'<ul>{"".join(f"<li>{html.escape(x)}</li>" for x in method["considerations"])}</ul></section>'
         )
@@ -815,12 +855,12 @@ def render_czech_site(framework, metrics, methods, site_config):
         language_link("/methods/")
         + '<section class="page-hero"><p class="page-hero-kicker">Výpočetní vrstva</p><h1>Matematické a výpočetní metody</h1>'
         '<p class="page-hero-lead">Metody nejsou metriky. Jedna metoda může podporovat více metrik a jedna metrika může kombinovat více metod.</p></section>'
-        + "".join(method_sections)
+        + '<div id="method-catalogue">' + "".join(method_sections) + "</div>"
     )
     output["cs/methods/index.html"] = html_page(
         "Matematické a výpočetní metody", methods_body, config, "methods", "/cs/methods/", "../..",
         description="Matematické, statistické, informačně-teoretické, vektorové, grafové a vyhledávací metody používané v DIO-MF.",
-        head_extra=alternates("/methods/"), lang="cs"
+        head_extra=alternates("/methods/") + render_method_catalog_jsonld(methods, config["site_url"], "cs"), lang="cs"
     )
     return output
 

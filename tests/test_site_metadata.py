@@ -148,6 +148,46 @@ class SiteMetadataTests(unittest.TestCase):
         self.assertIn("measurement-methodology-preprint-0-1-0-overview", artifact_ids)
         self.assertIn("measurement-methodology-preprint-0-1-0-full-text", artifact_ids)
 
+
+    def test_method_catalogue_exposes_stable_individual_identifiers(self):
+        pages = build.render_site(
+            self.framework, self.metrics, self.methods, self.config,
+            self.registry, self.records
+        )
+        page = pages["methods/index.html"]
+        self.assertIn('id="method-catalogue"', page)
+        self.assertIn('data-dio-mf-method-identifiers="true"', page)
+        start = page.index('<script type="application/ld+json" data-dio-mf-method-identifiers="true">')
+        start = page.index(">", start) + 1
+        end = page.index("</script>", start)
+        payload = json.loads(page[start:end])
+        terms = [node for node in payload["@graph"] if node.get("@type") == "DefinedTerm"]
+        self.assertEqual(len(terms), len(self.methods))
+        expected_ids = {
+            f'{self.config["site_url"].rstrip("/")}/methods/#method-{method["id"]}'
+            for method in self.methods
+        }
+        self.assertEqual({term["@id"] for term in terms}, expected_ids)
+        for method in self.methods:
+            self.assertIn(f'id="method-{method["id"]}"', page)
+
+    def test_czech_method_catalogue_uses_the_same_stable_identifiers(self):
+        locale_methods = build.read_json(ROOT / "locales" / "cs" / "methods.json")["methods"]
+        pages = build.render_czech_site(
+            build.read_json(ROOT / "locales" / "cs" / "framework.json"),
+            build.read_json(ROOT / "locales" / "cs" / "metric-specifications.json")["metrics"],
+            locale_methods,
+            self.config,
+        )
+        page = pages["cs/methods/index.html"]
+        self.assertIn('id="method-catalogue"', page)
+        for method in locale_methods:
+            self.assertIn(f'id="method-{method["id"]}"', page)
+            self.assertIn(
+                f'https://method.danielberanek.cz/methods/#method-{method["id"]}',
+                page,
+            )
+
     def test_stylesheet_url_uses_content_hash_for_cache_invalidation(self):
         pages = build.render_site(
             self.framework, self.metrics, self.methods, self.config,
