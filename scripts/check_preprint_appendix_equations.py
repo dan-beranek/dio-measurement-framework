@@ -133,8 +133,17 @@ def verify_export_rendering(equations: dict[str, str]) -> None:
     required_math_extensions = "--from=markdown+tex_math_single_backslash+tex_math_dollars+pipe_tables"
     if required_math_extensions not in workflow or "--pdf-engine=xelatex" not in workflow:
         raise AssertionError("PDF export workflow must parse both single-backslash and dollar-delimited TeX and render with XeLaTeX.")
-    if "DIO-MF-v0.1.0-Full-Text.pdf" not in workflow or "DIO-MF-v0.1.0-Full-Text.tex" not in workflow:
-        raise AssertionError("PDF export workflow must produce the full-text PDF and standalone LaTeX source.")
+    dynamic_pdf_output = "-o build/${{ steps.publication.outputs.pdf_filename }}"
+    dynamic_latex_output = dynamic_pdf_output + ".tex"
+    if dynamic_pdf_output not in workflow or dynamic_latex_output not in workflow:
+        raise AssertionError(
+            "PDF export workflow must derive both the PDF and standalone LaTeX filenames "
+            "from the canonical publication manifest."
+        )
+    publication = json.loads(PUBLICATION_MANIFEST.read_text(encoding="utf-8"))
+    pdf_filename = publication.get("full_text", {}).get("pdf_artifact")
+    if not isinstance(pdf_filename, str) or not pdf_filename.lower().endswith(".pdf"):
+        raise AssertionError("The canonical publication manifest must identify a PDF artifact.")
     print(
         f"PASS: {len(equations)} Appendix entries match canonical JSON; "
         f"{len(non_null)} equations survive structured Markdown/HTML, full-text Markdown/HTML, Pandoc MathML, and the XeLaTeX PDF workflow."

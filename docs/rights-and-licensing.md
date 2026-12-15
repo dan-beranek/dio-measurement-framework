@@ -22,7 +22,7 @@ The review is organized around stable categories rather than individual file rev
 - **Software description metadata:** the root-level `codemeta.json` record describing the research-software source repository. CC BY 4.0 applies to its original protectable description and selection/arrangement only, not to the underlying software. It is included in the versioned software-release review, but excluded from the scholarly preprint/PDF metadata scope. The CodeMeta `license` property is intentionally omitted because it describes the software's license, which remains a separate decision.
 - **Archived initial drafts:** historical architecture, observation-model, metric-catalogue, and CMPA drafts. These are included in a versioned source release, but not in the generated frontend or the preprint scope.
 
-Each publication target declares which categories it includes. The current targets are GitHub Pages, a versioned GitHub Release, and a separate Zenodo preprint deposit. Approval of one target does not approve another. The PDF-only rendering toolchain is scoped separately so that dependencies used exclusively by the preprint workflow do not block the Pages publication target.
+Each publication target declares which categories it includes. The current targets are GitHub Pages, a versioned GitHub Release, a separate Zenodo preprint deposit, and a separate Figshare preprint deposit. Approval of one target does not approve another. The DIO-MF 0.1.0 Zenodo target is approved; the corresponding Figshare target is intentionally pending explicit approval. The PDF-only rendering toolchain is scoped separately so that dependencies used exclusively by the preprint workflow do not block the Pages publication target.
 
 ## Changes covered by an existing review
 
@@ -86,6 +86,7 @@ A publication target is approved separately. After reviewing its purpose and inc
 - GitHub Pages builds on ordinary changes. Deployment is skipped only when the target or one of its required rights profiles is pending, held, or inconsistent.
 - GitHub Release creation stops unless its target review and all included rights profiles are approved.
 - The Zenodo preprint workflow is manual; run the Zenodo target check before uploading or publishing the deposit, then explicitly select the approved license in Zenodo. Do not rely on Zenodo's default license selection.
+- The Figshare V3 preprint workflow uses its own target. A pending Figshare target blocks creation/upload; the Zenodo approval is not reused as a substitute.
 
 A pending publication decision must not turn a routine development or pull-request validation into a failed build. The publication gate and the development test suite are separate controls.
 

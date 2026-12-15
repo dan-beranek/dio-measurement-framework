@@ -108,7 +108,8 @@ function Pandoc(doc)
 
   for index, block in ipairs(doc.blocks) do
     if stage == "title" and block.t == "Header" and block.level == 1 then
-      out:extend(centred(block, "{\\LARGE\\mdseries", "}"))
+      -- Pandoc's standalone title block already renders doc.meta.title/author.
+      -- Consume the source H1 here rather than rendering the title a second time.
       stage = "subtitle"
 
     elseif stage == "subtitle" and block.t == "Header" and block.level == 2 then
