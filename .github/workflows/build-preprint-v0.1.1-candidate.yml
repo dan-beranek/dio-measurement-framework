@@ -138,7 +138,8 @@ jobs:
         working-directory: dio-mf
         run: python scripts/verify_preprint_candidate_pdf.py
 
-      - name: Upload candidate build artifacts only
+      - name: Upload candidate build artifacts for inspection
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: dio-mf-v0.1.1-candidate
