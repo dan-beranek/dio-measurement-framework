@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "vocabulary_version": "0.1.0",
+  "title": "DIO Measurement Methodology Vocabulary",
+  "namespace": "https://method.danielberanek.cz/dio-mf/",
+  "ontology_uri": "https://method.danielberanek.cz/dio-mf/",
+  "status": "proposed",
+  "terms": [
+    {
+      "id": "MetricSpecification",
+      "kind": "class",
+      "label": "Metric Specification",
+      "definition": "A machine-readable, versioned description of a metric as a methodological construct. It identifies the metric and describes its purpose, specification status, methods used, and declared relations to other metric specifications. This class does not imply empirical validation, operational readiness, standardization, or predictive validity.",
+      "scope_note": "A metric specification is distinct from an individual metric observation, measured value, dataset, or evaluation result."
+    },
+    {
+      "id": "hasMetricSpecification",
+      "kind": "object_property",
+      "label": "has metric specification",
+      "definition": "Relates a methodology or methodology component to a resource that specifies one of its metrics.",
+      "range": "MetricSpecification"
+    },
+    {
+      "id": "hasSpecificationStatus",
+      "kind": "datatype_property",
+      "label": "has specification status",
+      "definition": "Records the declared development or specification status of a metric specification as a string. The value reports the source catalogue status and must not be interpreted as empirical validation.",
+      "range_datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "allowed_values": ["candidate", "operationalization_required", "experimental", "operational", "validated_for_declared_scope"]
+    },
+    {
+      "id": "usesMethod",
+      "kind": "object_property",
+      "label": "uses method",
+      "definition": "Relates a metric specification to a mathematical, statistical, or computational method that it uses. The target identifies a method resource; it is not a claim that the method alone defines or validates the metric.",
+      "range": "https://schema.org/DefinedTerm"
+    },
+    {
+      "id": "relatedMetric",
+      "kind": "object_property",
+      "label": "related metric",
+      "definition": "Relates one metric specification to another metric specification declared as related in the source methodology. The relation is directed, non-causal, and does not imply symmetry; reciprocal assertions must be represented explicitly.",
+      "range": "MetricSpecification"
+    }
+  ],
+  "modelling_notes": [
+    "This is a DIO-MF application vocabulary, separate from the canonical DIO/ODI concept vocabulary.",
+    "Metric specifications are not additional top-level DIO/ODI SKOS concepts.",
+    "Cross-metric relationships are descriptive and non-causal.",
+    "CMPA is an analytical layer, not a metric and not a class in this vocabulary.",
+    "Metric status values preserve the canonical source enum and do not imply empirical validation.",
+    "No property domain is asserted in this initial version: the ORKG methodology resource is an individual, not a reusable OWL class.",
+    "usesMethod targets the existing DIO-MF method DefinedTerms at /methods/#method-{id}."
+  ],
+  "provenance": {
+    "framework_repository": "https://github.com/dan-beranek/dio-measurement-framework",
+    "author_orcid": "https://orcid.org/0009-0004-0050-0264",
+    "created": "2026-12-15"
+  }
+}

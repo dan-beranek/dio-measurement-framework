@@ -68,6 +68,13 @@ jobs:
           test -s build/metrics.json
           test -s build/methods.json
           test -s build/site/index.html
+          test -s build/site/dio-mf/index.html
+          test -s build/site/dio-mf/vocabulary.ttl
+          test -s build/site/dio-mf/vocabulary.jsonld
+          grep -q 'MetricSpecification' build/site/dio-mf/vocabulary.ttl
+          grep -q 'hasSpecificationStatus' build/site/dio-mf/vocabulary.jsonld
+          grep -q '/dio-mf/' build/site/sitemap.xml
+          grep -q 'DIO-MF RDF vocabulary' build/site/llms.txt
           test -s build/site/metrics/index.html
           test -s build/site/methods/index.html
           test -s build/site/publications/index.html

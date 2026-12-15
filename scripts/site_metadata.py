@@ -70,7 +70,7 @@ def _xml_sitemap(urls):
 
 def generate_discovery(framework, metrics, methods, site_config, publication_records):
     site_name=site_config["site_name"]
-    pages=["/","/metrics/","/methods/","/publications/"]
+    pages=["/","/metrics/","/methods/","/publications/","/dio-mf/"]
     pages += [f'/metrics/{m["slug"]}/' for m in metrics]
     for record in publication_records:
         manifest=record["manifest"]
@@ -127,6 +127,9 @@ def generate_discovery(framework, metrics, methods, site_config, publication_rec
       f"- Metric catalogue: {SITE}/metrics/",
       f"- Methods catalogue: {SITE}/methods/",
       f"- Publications registry: {SITE}/publications/",
+      f"- DIO-MF RDF vocabulary: {SITE}/dio-mf/",
+      f"- Vocabulary Turtle: {SITE}/dio-mf/vocabulary.ttl",
+      f"- Vocabulary JSON-LD: {SITE}/dio-mf/vocabulary.jsonld",
       f"- GitHub source repository: https://github.com/dan-beranek/dio-measurement-framework",
       f"- DIO/ODI research hub: {HUB}",
       "- DIO/ODI Reference Model and vocabulary: https://vocab.danielberanek.cz/",
@@ -157,6 +160,9 @@ def generate_discovery(framework, metrics, methods, site_config, publication_rec
       f"- Metrics JSON: {metric_url}",
       f"- Methods JSON: {methods_url}",
       f"- Publications JSON: {pubs_url}",
+      f"- DIO-MF RDF vocabulary: {SITE}/dio-mf/",
+      f"- RDF Turtle: {SITE}/dio-mf/vocabulary.ttl",
+      f"- RDF JSON-LD: {SITE}/dio-mf/vocabulary.jsonld",
       f"- Agent Resource Discovery: {_url('/.well-known/ard.json')}",
       f"- AI Catalog: {_url('/.well-known/ai-catalog.json')}",
       f"- Sitemap: {_url('/sitemap.xml')}","",
