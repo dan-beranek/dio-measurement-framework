@@ -22,7 +22,17 @@ def normalized_pdf_text(path: Path) -> tuple[str, list[str]]:
     return re.sub(r"\s+", " ", raw).casefold(), pages
 
 
-def verify_one(path: Path, expected_title: str, keywords: list[str], final_heading: str, previous_heading: str) -> dict:
+def verify_one(
+    path: Path,
+    expected_title: str,
+    keywords: list[str],
+    final_heading: str,
+    previous_heading: str,
+    abstract_marker: str,
+    keyword_marker: str,
+    contents_marker: str,
+    body_marker: str,
+) -> dict:
     if not path.is_file() or path.stat().st_size == 0:
         raise ValueError(f"PDF is missing or empty: {path}")
     info = command("pdfinfo", str(path))
@@ -33,8 +43,13 @@ def verify_one(path: Path, expected_title: str, keywords: list[str], final_headi
     title = re.search(r"(?m)^Title:\s*(.+)$", info)
     if not title or " ".join(title.group(1).split()) != expected_title:
         raise ValueError(f"PDF title metadata does not match the candidate: {path.name}")
-    if not re.search(r"(?m)^Keywords:\s*.+$", info):
+    keyword_metadata = re.search(r"(?m)^Keywords:\s*(.+)$", info)
+    if not keyword_metadata:
         raise ValueError(f"PDF keywords metadata is missing: {path.name}")
+    metadata_text = keyword_metadata.group(1).casefold()
+    missing_metadata = [term for term in keywords if term.casefold() not in metadata_text]
+    if missing_metadata:
+        raise ValueError(f"PDF metadata is missing keyword terms: {missing_metadata}")
 
     text, pages = normalized_pdf_text(path)
     for item in ("independent researcher, brno, czech republic", "dan@danielberanek.cz", final_heading.casefold()):
@@ -46,22 +61,23 @@ def verify_one(path: Path, expected_title: str, keywords: list[str], final_headi
     if len(pages) < 3:
         raise ValueError("Expected separate front matter, contents and manuscript pages.")
     abstract_page = next(
-        (index for index, page in enumerate(pages) if "abstract" in page.casefold()),
+        (index for index, page in enumerate(pages) if abstract_marker.casefold() in page.casefold()),
         None,
     )
     keyword_page = next(
-        (index for index, page in enumerate(pages) if "keywords:" in page.casefold()),
+        (index for index, page in enumerate(pages) if keyword_marker.casefold() in page.casefold()),
         None,
     )
     contents_page = next(
         (
             index for index, page in enumerate(pages)
-            if "contents" in page.casefold() and index > (keyword_page if keyword_page is not None else -1)
+            if contents_marker.casefold() in page.casefold()
+            and index > (keyword_page if keyword_page is not None else -1)
         ),
         None,
     )
     body_page = next(
-        (index for index, page in enumerate(pages) if "a digital entity rarely appears" in page.casefold()),
+        (index for index, page in enumerate(pages) if body_marker.casefold() in page.casefold()),
         None,
     )
     if abstract_page is None or keyword_page is None or contents_page is None or body_page is None:
@@ -95,6 +111,10 @@ def main() -> int:
             manifest["keyword_profile"]["resolved_keywords"],
             manifest["ai_disclosure"]["full_text_heading"],
             "Version and reproducibility note",
+            "abstract",
+            "keywords:",
+            "contents",
+            "a digital entity rarely appears",
         ),
         verify_one(
             BUILD / full["pdf_artifact_cs"],
@@ -102,6 +122,10 @@ def main() -> int:
             manifest["keyword_profile"]["czech_keyword_projection"],
             manifest["ai_disclosure"]["full_text_heading_cs"],
             "Poznámka k verzi a reprodukovatelnosti",
+            "abstrakt",
+            "klíčová slova:",
+            "obsah",
+            "digitální entita se jen zřídka vyskytuje",
         ),
     ]
     print(json.dumps({"status": "PASS", "pdfs": results}, ensure_ascii=False, indent=2))
