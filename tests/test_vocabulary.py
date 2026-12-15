@@ -28,7 +28,7 @@ class DIOMFVocabularyBuildTests(unittest.TestCase):
         self.assertFalse(any(node["@id"].startswith("#") for node in graph))
         for term in term_ids:
             uri = BASE + "#" + term
-            self.assertIn(uri, turtle)
+            self.assertIn("dio-mf:" + term, turtle)
             self.assertIn(uri, nodes)
         self.assertEqual(
             nodes[BASE + "#usesMethod"]["rdfs:range"]["@id"],
