@@ -9,7 +9,8 @@
   "main_artifact": "web-publication-pair",
   "author": {
     "name": "Daniel Beránek",
-    "orcid": "0009-0004-0050-0264"
+    "orcid": "0009-0004-0050-0264",
+    "citation_name": "Beránek, Daniel"
   },
   "archive": {
     "provider": "Zenodo",
@@ -172,5 +173,58 @@
       "build_tooling",
       "repository_as_a_whole"
     ]
+  },
+  "publisher_metadata": {
+    "keyword_profile_id": "dio-mf-preprint",
+    "figshare_category_profile_id": "dio-mf",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "access_right": "open",
+    "language": "eng",
+    "figshare_related_materials_limit": 5,
+    "project_url": "https://method.danielberanek.cz/",
+    "source_repository_url": "https://github.com/dan-beranek/dio-measurement-framework",
+    "legacy_title": "From Metric Values to Configurations: A Multi-Metric Methodology for Observing Digital Identity Representations",
+    "pdf_language": "en",
+    "rights_review_targets": {
+      "zenodo": "zenodo-preprint",
+      "figshare": "figshare-preprint"
+    }
+  },
+  "pdf_validation": {
+    "minimum_pages": 3,
+    "minimum_equations": 20,
+    "required_terms": [
+      "MRR",
+      "NMC",
+      "CMPA",
+      "SCI",
+      "DE",
+      "GAS",
+      "IC",
+      "LCD",
+      "PPR",
+      "ERQ",
+      "CLC",
+      "ABI",
+      "NME",
+      "LCov",
+      "Version and reproducibility note"
+    ],
+    "required_sections": [
+      "1. Introduction",
+      "1.1 Contributions",
+      "3. Measurement architecture"
+    ],
+    "same_page_groups": [
+      [
+        "DE:",
+        "𝐻",
+        "log2"
+      ]
+    ],
+    "body_start_marker": "A digital entity rarely appears",
+    "require_abstract_page": true,
+    "require_contents_page": true
   }
 }

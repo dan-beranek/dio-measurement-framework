@@ -37,7 +37,9 @@ To add another publication record, create its manifest in `data/` and register i
 
 The build preserves an exact copy of the registered manuscript as `build/full-text-source.md`. It also creates `build/full-text.md`, a deterministic presentation-prepared version that converts inline TeX expressions stored as code spans into math delimiters. This prepared Markdown is the identical input used by the full-text HTML renderer, Pandoc PDF generation, and standalone LaTeX export. The **Build DIO-MF full-text PDF and LaTeX** workflow runs on pushes to `publication/**` branches, pull requests targeting `main`, or manual dispatch. It uses Pandoc and XeLaTeX to produce the PDF and Pandoc to export the corresponding `.tex` source.
 
-The PDF, `.tex`, exact editorial source, and prepared Markdown are collected as a GitHub Actions build artifact for review. They are not copied to the public website or deposited in Zenodo automatically. The public full-text HTML remains available independently of the downloadable PDF.
+The PDF, `.tex`, exact editorial source, prepared Markdown, and validated publisher metadata bundle are collected as a GitHub Actions artifact for review. They are not copied to the public website automatically. The public full-text HTML remains available independently of the downloadable PDF.
+
+The reusable workflow accepts a `publication_id` input from `data/publications.json`. It selects the corresponding manifest, builds that record's manuscript, and derives the PDF name, title, authors, language, keyword profile, and PDF validation rules from the manifest. When no ID is supplied, the primary publication is selected. This allows multiple scholarly papers to share the same build workflow without hard-coded titles or artifact filenames.
 
 ## 3. Versioned source repository
 
@@ -64,10 +66,22 @@ The source-repository release does **not** require a preprint DOI.
 1. Release the corresponding web preprint and review its rendered HTML.
 2. Export a PDF only when a downloadable document is useful.
 3. Complete and approve the `zenodo-preprint` rights review, then run the gate command above.
-4. Create and publish a separate Zenodo deposit, selecting the license recorded in the approved review.
+4. Run the Zenodo publisher workflow with the registered `publication_id`; review the private draft and publish it with explicit approval, selecting the license recorded in the approved review.
 5. Zenodo assigns the preprint its own publication DOI and concept DOI. Add the DOI to the publication manifest and rebuild the website so the web record exposes the identifier.
 
-The Zenodo deposit does **not** require a GitHub Release. It is not created automatically by the build or PDF-export workflow.
+The Zenodo deposit does **not** require a GitHub Release. It remains a separate controlled API workflow; the PDF build alone never publishes a deposit.
+
+## 5. Zenodo and Figshare deposit workflows
+
+The central runner in [api-integr-runner](https://github.com/dan-beranek/api-integr-runner) consumes the metadata bundle produced by the DIO-MF build. A publisher workflow is selected by the registered `publication_id`; the author does not re-enter title, abstract, authors, references, keywords, DOI relations, or PDF filename.
+
+**Zenodo** supports the full controlled lifecycle: create a private draft, update an existing draft with the rebuilt PDF and metadata, then publish only after the draft has been reviewed and the workflow receives explicit `confirm_publish=true`. Each operation checks the manifest-derived metadata and the uploaded PDF. The workflow never chooses an existing record ID implicitly.
+
+**Figshare** currently uses the V3 item-type API. It creates a private preprint item, writes the complete author and keyword list, uploads the PDF in verified parts, and reads the item and file metadata back. Related Materials linkouts are limited to five; the full bibliography remains in the description. The V3 documentation does not currently document an item-publish endpoint. The adapter therefore does not call the legacy V2 article-publish route on a V3 item. The last publication transition remains a manual action in Figshare until a compatible V3 API operation is documented and verified.
+
+Both workflows rebuild the selected publication before creating or updating a draft. They use the manifest's keyword profile to resolve the ordered C0–C6 sequence from the pinned, approved DIO/ODI Reference Model keyword registry. No publisher-specific ten-keyword list is maintained. Each publication manifest maps providers to independent Rights Review target IDs; the build checks the target selected for the requested deposit provider. An approval for Zenodo is not implicitly reused for Figshare or for another paper. Existing public records are not modified unless an operator explicitly supplies an existing draft ID to an update operation.
+
+For DIO-MF 0.1.0, `zenodo-preprint` is approved. The separate `figshare-preprint` target remains pending explicit approval, so the Figshare workflow is deliberately blocked before creating or uploading a new V3 draft until that target is approved in `rights-review.json`. This is a rights-scope checkpoint, not a technical failure of the Figshare uploader. A new paper needs its own declared target and rights approval before deposit.
 
 ## Recommended ordering
 
