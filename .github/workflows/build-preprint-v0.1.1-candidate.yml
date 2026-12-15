@@ -1,0 +1,153 @@
+name: Build DIO-MF 0.1.1 candidate PDFs (no deposit)
+
+on:
+  push:
+    branches:
+      - revision/dio-mf-v0.1.1-ai-disclosure-affiliation
+    paths:
+      - "data/publication-candidate-v0.1.1.json"
+      - "publications/DIO-MF-Preprint-Draft-0.1.1-*"
+      - "scripts/check_preprint_candidate.py"
+      - "scripts/verify_preprint_candidate_pdf.py"
+      - "templates/pdf-preamble-v0.1.1.tex"
+      - "templates/pdf-preamble-cs-v0.1.1.tex"
+      - ".github/workflows/build-preprint-v0.1.1-candidate.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dio-mf-v0.1.1-candidate-pdf-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Validate and render unpublished 0.1.1 candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out DIO-MF candidate
+        uses: actions/checkout@v4
+        with:
+          repository: dan-beranek/dio-measurement-framework
+          ref: ${{ github.sha }}
+          path: dio-mf
+
+      - name: Check out canonical DIO/ODI keyword registry
+        uses: actions/checkout@v4
+        with:
+          repository: dan-beranek/dio-odi-reference-model
+          ref: main
+          path: dio-odi-reference-model
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: dio-mf/requirements.txt
+
+      - name: Install build dependencies
+        working-directory: dio-mf
+        run: python -m pip install -r requirements.txt
+
+      - name: Validate affiliation, AI disclosures and the complete canonical keyword sequence
+        working-directory: dio-mf
+        run: >-
+          python scripts/check_preprint_candidate.py
+          --keyword-registry ../dio-odi-reference-model/metadata/keywords.json
+          --write-build-inputs
+
+      - name: Require approved preprint rights scope
+        working-directory: dio-mf
+        run: python scripts/check_rights_review.py --target zenodo-preprint --require-approved
+
+      - name: Install Pandoc, XeLaTeX and PDF utilities
+        run: >-
+          sudo apt-get install -y --no-install-recommends
+          pandoc texlive-xetex texlive-latex-extra texlive-fonts-recommended
+          texlive-lang-czechslovak lmodern poppler-utils unzip
+
+      - name: Install pinned Libertinus fonts
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="7.051"
+          archive="$RUNNER_TEMP/Libertinus-$version.zip"
+          url="https://github.com/alerque/libertinus/releases/download/v$version/Libertinus-$version.zip"
+          expected_sha256="4d9be29b5cb380c35af8ba967abcc752ad1e07be1f738a9789c33e0dd7478c92"
+          curl --fail --location --retry 3 "$url" --output "$archive"
+          printf '%s  %s\n' "$expected_sha256" "$archive" | sha256sum --check --strict
+          unzip -q "$archive" -d "$RUNNER_TEMP"
+          font_dir="$RUNNER_TEMP/Libertinus-$version/static/OTF"
+          test -s "$font_dir/LibertinusSerif-Regular.otf"
+          test -s "$font_dir/LibertinusMath-Regular.otf"
+          test -s "$font_dir/LibertinusMono-Regular.otf"
+          sudo install -d /usr/local/share/fonts/opentype/libertinus
+          sudo install -m 0644 "$font_dir"/*.otf /usr/local/share/fonts/opentype/libertinus/
+          sudo fc-cache -f
+          for family in "Libertinus Serif" "Libertinus Mono" "Libertinus Math"; do
+            fc-match --format='%{family}\n' "$family" | grep -Fq "$family"
+          done
+
+      - name: Render English candidate PDF and LaTeX
+        working-directory: dio-mf
+        run: |
+          set -euo pipefail
+          pandoc build/v0.1.1-candidate/full-text.md --standalone \
+            --from=markdown+tex_math_single_backslash+tex_math_dollars+pipe_tables \
+            --pdf-engine=xelatex -V papersize=a4 -V geometry:margin=25mm \
+            -V fontsize=11pt -V mainfont="Libertinus Serif" \
+            -V monofont="Libertinus Mono" -V mathfont="Libertinus Math" -V lang=en \
+            --lua-filter=scripts/pdf_frontmatter.lua \
+            --include-in-header=templates/pdf-preamble-v0.1.1.tex \
+            -o "build/v0.1.1-candidate/DIO-MF-v0.1.1-Full-Text.pdf"
+          pandoc build/v0.1.1-candidate/full-text.md --standalone \
+            --from=markdown+tex_math_single_backslash+tex_math_dollars+pipe_tables \
+            --to=latex -V papersize=a4 -V geometry:margin=25mm \
+            -V fontsize=11pt -V mainfont="Libertinus Serif" \
+            -V monofont="Libertinus Mono" -V mathfont="Libertinus Math" -V lang=en \
+            --lua-filter=scripts/pdf_frontmatter.lua \
+            --include-in-header=templates/pdf-preamble-v0.1.1.tex \
+            -o "build/v0.1.1-candidate/DIO-MF-v0.1.1-Full-Text.tex"
+
+      - name: Render Czech candidate PDF and LaTeX
+        working-directory: dio-mf
+        run: |
+          set -euo pipefail
+          pandoc build/v0.1.1-candidate/cs-full-text.md --standalone \
+            --from=markdown+tex_math_single_backslash+tex_math_dollars+pipe_tables \
+            --pdf-engine=xelatex -V papersize=a4 -V geometry:margin=25mm \
+            -V fontsize=11pt -V mainfont="Libertinus Serif" \
+            -V monofont="Libertinus Mono" -V mathfont="Libertinus Math" -V lang=cs \
+            --lua-filter=scripts/pdf_frontmatter_cs.lua \
+            --include-in-header=templates/pdf-preamble-cs-v0.1.1.tex \
+            -o "build/v0.1.1-candidate/DIO-MF-v0.1.1-Czech-Full-Text.pdf"
+          pandoc build/v0.1.1-candidate/cs-full-text.md --standalone \
+            --from=markdown+tex_math_single_backslash+tex_math_dollars+pipe_tables \
+            --to=latex -V papersize=a4 -V geometry:margin=25mm \
+            -V fontsize=11pt -V mainfont="Libertinus Serif" \
+            -V monofont="Libertinus Mono" -V mathfont="Libertinus Math" -V lang=cs \
+            --lua-filter=scripts/pdf_frontmatter_cs.lua \
+            --include-in-header=templates/pdf-preamble-cs-v0.1.1.tex \
+            -o "build/v0.1.1-candidate/DIO-MF-v0.1.1-Czech-Full-Text.tex"
+
+      - name: Verify the two candidate PDFs
+        working-directory: dio-mf
+        run: python scripts/verify_preprint_candidate_pdf.py
+
+      - name: Upload candidate build artifacts for inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dio-mf-v0.1.1-candidate
+          if-no-files-found: error
+          path: |
+            dio-mf/build/v0.1.1-candidate/DIO-MF-v0.1.1-Full-Text.pdf
+            dio-mf/build/v0.1.1-candidate/DIO-MF-v0.1.1-Full-Text.tex
+            dio-mf/build/v0.1.1-candidate/DIO-MF-v0.1.1-Czech-Full-Text.pdf
+            dio-mf/build/v0.1.1-candidate/DIO-MF-v0.1.1-Czech-Full-Text.tex
+            dio-mf/build/v0.1.1-candidate/full-text-source.md
+            dio-mf/build/v0.1.1-candidate/cs-full-text-source.md
+            dio-mf/data/publication-candidate-v0.1.1.json

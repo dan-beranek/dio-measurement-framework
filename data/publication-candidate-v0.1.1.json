@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dio-mf-preprint",
+  "version": "0.1.1",
+  "title": "From Metric Values to Configurations: A Multi-Metric Methodology for Observing Digital Identity Representations within Digital Identity Optimization (DIO)",
+  "subtitle": "DIO Measurement Methodology (DIO-MF)",
+  "document_status": "ready_for_review",
+  "release_status": "release_candidate",
+  "main_artifact": "web-publication-pair",
+  "author": {
+    "name": "Daniel Beránek",
+    "given_name": "Daniel",
+    "family_name": "Beránek",
+    "affiliation": "Independent Researcher, Brno, Czech Republic",
+    "email": "dan@danielberanek.cz",
+    "orcid": "0009-0004-0050-0264"
+  },
+  "archive": {
+    "provider": "Zenodo",
+    "mode": "separate_deposit",
+    "scope": "pdf_only_full_text_preprint",
+    "doi_scope": "preprint_publication",
+    "publication_trigger": "published after draft review and explicit author approval",
+    "independent_of_source_repository_release": true,
+    "enabled": false,
+    "status": "not_deposited",
+    "publication_date": null,
+    "record_url": null,
+    "related_identifiers": [
+      {
+        "identifier": "10.1016/S0169-7552(98)00110-X",
+        "identifier_type": "DOI",
+        "relation": "cites",
+        "resource_type_general": "Text",
+        "role": "Bibliographic source listed in the published Zenodo preprint record."
+      },
+      {
+        "identifier": "10.1111/j.1745-3984.2001.tb01130.x",
+        "identifier_type": "DOI",
+        "relation": "cites",
+        "resource_type_general": "Text",
+        "role": "Bibliographic source listed in the published Zenodo preprint record."
+      },
+      {
+        "identifier": "10.14778/1920841.1920904",
+        "identifier_type": "DOI",
+        "relation": "cites",
+        "resource_type_general": "Text",
+        "role": "Bibliographic source listed in the published Zenodo preprint record."
+      },
+      {
+        "identifier": "10.1037/0003-066X.50.9.741",
+        "identifier_type": "DOI",
+        "relation": "cites",
+        "resource_type_general": "Text",
+        "role": "Bibliographic source listed in the published Zenodo preprint record."
+      },
+      {
+        "identifier": "https://ilpubs.stanford.edu:8090/422/",
+        "identifier_type": "URL",
+        "relation": "cites",
+        "resource_type_general": "Text",
+        "role": "Bibliographic source listed in the published Zenodo preprint record."
+      },
+      {
+        "identifier": "10.1002/j.1538-7305.1948.tb01338.x",
+        "identifier_type": "DOI",
+        "relation": "cites",
+        "resource_type_general": "Text",
+        "role": "Bibliographic source listed in the published Zenodo preprint record."
+      },
+      {
+        "identifier": "10.1038/sdata.2016.18",
+        "identifier_type": "DOI",
+        "relation": "cites",
+        "resource_type_general": "Text",
+        "role": "Bibliographic source listed in the published Zenodo preprint record."
+      },
+      {
+        "identifier": "10.18653/v1/N19-1100",
+        "identifier_type": "DOI",
+        "relation": "cites",
+        "resource_type_general": "Text",
+        "role": "Bibliographic source listed in the published Zenodo preprint record."
+      },
+      {
+        "identifier": "10.5281/zenodo.24085589",
+        "identifier_type": "DOI",
+        "relation": "isDerivedFrom",
+        "resource_type_general": "Software",
+        "role": "Conceptual and semantic foundation cited by the DIO-MF paper; relation already present in the published Zenodo record."
+      },
+      {
+        "identifier": "https://method.danielberanek.cz/",
+        "identifier_type": "URL",
+        "relation": "isDocumentedBy",
+        "resource_type_general": "Text",
+        "role": "Project homepage already present in the published Zenodo record."
+      },
+      {
+        "identifier": "https://github.com/dan-beranek/dio-measurement-framework",
+        "identifier_type": "URL",
+        "relation": "isSupplementedBy",
+        "resource_type_general": "Software",
+        "role": "Research-software source repository already present in the published Zenodo record; distinct from the PDF-only preprint."
+      },
+      {
+        "identifier": "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/",
+        "identifier_type": "URL",
+        "relation": "isIdenticalTo",
+        "resource_type_general": "Text",
+        "role": "First-party HTML representation of the same full-text manuscript used to render the PDF; same publication identity and version."
+      },
+      {
+        "identifier": "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/",
+        "identifier_type": "URL",
+        "relation": "isSupplementedBy",
+        "resource_type_general": "Text",
+        "role": "First-party structured overview generated from canonical JSON; complementary navigable view of the same publication version."
+      },
+      {
+        "identifier": "10.5281/zenodo.25141904",
+        "identifier_type": "DOI",
+        "relation": "isNewVersionOf",
+        "resource_type_general": "Text",
+        "role": "Previously published DIO-MF preprint version 0.1.0; this is the proposed successor version 0.1.1."
+      }
+    ]
+  },
+  "contents": [
+    "structured-overview-html",
+    "full-text-html",
+    "full-text-markdown",
+    "metrics.json",
+    "methods.json",
+    "references.json",
+    "schemas/",
+    "optional: DIO-MF-v0.1.0-Full-Text.pdf",
+    "optional: DIO-MF-v0.1.0-Full-Text.tex"
+  ],
+  "doi": {
+    "version": null,
+    "concept": null,
+    "version_url": null
+  },
+  "source_repository_archive": {
+    "provider": "Zenodo GitHub integration",
+    "mode": "GitHub_release_archival",
+    "scope": "versioned_source_repository_snapshot",
+    "doi_scope": "software_snapshot",
+    "publication_trigger": "creating a GitHub Release/tag after enabling the repository in Zenodo",
+    "independent_of_preprint_publication": true,
+    "enabled": false,
+    "doi": {
+      "version": null,
+      "concept": null
+    }
+  },
+  "web_publication": {
+    "slug": "dio-measurement-framework",
+    "format": "html"
+  },
+  "pdf_export": {
+    "enabled": true,
+    "artifact": "DIO-MF-v0.1.1-Full-Text.pdf",
+    "workflow": ".github/workflows/build-preprint-v0.1.1-candidate.yml"
+  },
+  "published_at": null,
+  "full_text": {
+    "source": "publications/DIO-MF-Preprint-Draft-0.1.1-Revision-1.md",
+    "source_cs": "publications/DIO-MF-Preprint-Draft-0.1.1-Revision-1.cs.md",
+    "route": "full-text/",
+    "editorial_revision": 1,
+    "pdf_artifact": "DIO-MF-v0.1.1-Full-Text.pdf",
+    "latex_artifact": "DIO-MF-v0.1.1-Full-Text.tex",
+    "pdf_artifact_cs": "DIO-MF-v0.1.1-Czech-Full-Text.pdf",
+    "latex_artifact_cs": "DIO-MF-v0.1.1-Czech-Full-Text.tex"
+  },
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "identifier": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "applies_to": "scholarly_preprint_and_full_text_representations",
+    "excludes": [
+      "software_source_code",
+      "build_tooling",
+      "repository_as_a_whole"
+    ]
+  },
+  "keyword_profile": {
+    "source_repository": "dan-beranek/dio-odi-reference-model",
+    "source_file": "metadata/keywords.json",
+    "registry_version": "2.13.3",
+    "profile_id": "dio-mf-preprint",
+    "resolved_keyword_count": 19,
+    "resolved_keywords": [
+      "Digital Identity Optimization",
+      "DIO",
+      "Ontology of Digital Identity",
+      "ODI",
+      "digital identity",
+      "identity reconstruction",
+      "knowledge graphs",
+      "DIO Measurement Methodology",
+      "multi-metric methodology",
+      "metric configurations",
+      "Cross-Metric Pattern Analysis",
+      "measurement validity",
+      "observation domain",
+      "semantic coherence",
+      "entity resolution",
+      "Merge Failure",
+      "Semantic Fragmentation",
+      "Temporal Discontinuity",
+      "provenance"
+    ],
+    "resolution_rule": "Export the complete ordered resolved_keywords array without manual curation, sorting, or truncation.",
+    "czech_keyword_projection": [
+      "Digital Identity Optimization",
+      "DIO",
+      "Ontology of Digital Identity",
+      "ODI",
+      "digitální identita",
+      "rekonstrukce identity",
+      "znalostní grafy",
+      "DIO Measurement Methodology",
+      "vícemetriková metodologie",
+      "konfigurace metrik",
+      "Cross-Metric Pattern Analysis",
+      "validita měření",
+      "doména pozorování",
+      "sémantická soudržnost",
+      "rozpoznávání entit",
+      "Merge Failure",
+      "Semantic Fragmentation",
+      "Temporal Discontinuity",
+      "provenience"
+    ]
+  },
+  "ai_disclosure": {
+    "full_text_heading": "Methodological Note on AI Use",
+    "full_text_heading_cs": "Metodologická poznámka k využití AI",
+    "zenodo_additional_note": {
+      "type": "Notes",
+      "language": "eng",
+      "content": "AI disclosure: This preprint was developed through a human-led, model-assisted process. Gemini and GPT-based systems (including ChatGPT) were the principal AI systems supporting exploratory dialogue, methodological critique, drafting and revision, technical formalization, source discovery, and editorial checks. Other large language models were used in the wider DIO/ODI research and development programme but did not play an equivalent primary role in DIO-MF. Outputs were treated as provisional and were selected, revised, and checked by the author. The author retains sole responsibility for the research design, claims, references, and final manuscript. The full methodological note is included as the final section of the PDF.",
+      "outside_description": true,
+      "ui_field": "Additional description",
+      "description_type": "Notes",
+      "legacy_api_mapping": "metadata.notes",
+      "current_api_mapping_status": "Must be mapped by the selected Zenodo API adapter to the current additional-descriptions schema; do not assume the deprecated legacy metadata.notes field is the current payload."
+    },
+    "secondary_platform_note_template": "AI disclosure: This work was developed through a human-led, model-assisted process. The principal AI systems used specifically in developing DIO-MF were Gemini and GPT-based systems (including ChatGPT). AI assistance supported exploratory dialogue, methodological critique, drafting and revision, technical formalization, source discovery, and editorial review. The author reviewed and revised AI-assisted material and retains sole responsibility for the paper. The full methodological note is included in the manuscript and is available in the canonical Zenodo record: {zenodo_doi_url}.",
+    "canonical_full_disclosure": "The complete note is the final section of the PDF manuscript; Zenodo carries the shorter note separately from Description.",
+    "scope": "DIO-MF manuscript; not the full DIO/ODI research programme",
+    "principal_systems": [
+      "Gemini",
+      "GPT-based systems (including ChatGPT)"
+    ],
+    "other_systems_context": "Other large language models were used in the wider DIO/ODI research and development programme, but did not play an equivalent primary role in the development of DIO-MF."
+  },
+  "deposits": {
+    "zenodo": {
+      "enabled": false,
+      "creator_affiliation_field": "creators[].affiliation",
+      "additional_note_field": "metadata.notes",
+      "publish_requires_explicit_approval": true
+    },
+    "figshare": {
+      "enabled": false,
+      "author_affiliation_support": "not_verified_as_a_dedicated_field_in_the_general_figshare.com_item_author_API",
+      "handling": "Keep the affiliation visible in the manuscript header and in the item description/notes; use a structured author-affiliation field only if the active account API schema exposes one.",
+      "publish_requires_explicit_approval": true
+    }
+  },
+  "publication_decision": {
+    "zenodo_record_id": null,
+    "figshare_record_id": null,
+    "publish_authorized": false,
+    "web_publication_authorized": false,
+    "website_versioning_decision": "pending",
+    "notes": "Candidate only. Do not deposit, publish, merge into the production site, or replace the 0.1.0 web version until the unified Zenodo + Figshare publishing system and the website versioning decision are complete."
+  }
+}
