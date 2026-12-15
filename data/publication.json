@@ -129,8 +129,9 @@
   ],
   "doi": {
     "version": "10.5281/zenodo.25141904",
-    "concept": null,
-    "version_url": "https://doi.org/10.5281/zenodo.25141904"
+    "concept": "10.5281/zenodo.25141903",
+    "version_url": "https://doi.org/10.5281/zenodo.25141904",
+    "concept_url": "https://doi.org/10.5281/zenodo.25141903"
   },
   "source_repository_archive": {
     "provider": "Zenodo GitHub integration",
