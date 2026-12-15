@@ -42,6 +42,22 @@ class DIOMFVocabularyBuildTests(unittest.TestCase):
             nodes[BASE + "#relatedMetric"]["rdfs:range"]["@id"],
             BASE + "#MetricSpecification",
         )
+        status_node = nodes[BASE + "#hasSpecificationStatus"]
+        self.assertEqual(
+            status_node["skos:example"],
+            [{"@value": value} for value in [
+                "candidate",
+                "operationalization_required",
+                "experimental",
+                "operational",
+                "validated_for_declared_scope",
+            ]],
+        )
+        self.assertIn('skos:example "candidate"', turtle)
+        self.assertEqual(
+            graph[0]["dct:title"],
+            {"@value": "DIO Measurement Methodology Vocabulary", "@language": "en"},
+        )
 
 
 if __name__ == "__main__":
