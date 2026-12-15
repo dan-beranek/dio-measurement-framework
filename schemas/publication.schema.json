@@ -48,7 +48,47 @@
       "type": "object"
     },
     "doi": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "version",
+        "concept",
+        "version_url"
+      ],
+      "properties": {
+        "concept": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^10\\.\\d{4,9}/\\S+$",
+          "description": "All-versions DOI identifying the scholarly work."
+        },
+        "concept_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri",
+          "description": "Resolver URL for the all-versions Concept DOI."
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^10\\.\\d{4,9}/\\S+$",
+          "description": "Version-specific DOI for the exact archived publication version."
+        },
+        "version_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri",
+          "description": "Resolver URL for the exact archived version DOI."
+        }
+      },
+      "additionalProperties": true
     },
     "web_publication": {
       "type": "object",
