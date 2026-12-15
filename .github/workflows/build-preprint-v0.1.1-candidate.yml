@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: dio-mf-v0.1.1-candidate-pdf
+  group: dio-mf-v0.1.1-candidate-pdf-${{ github.sha }}
   cancel-in-progress: false
 
 jobs:
