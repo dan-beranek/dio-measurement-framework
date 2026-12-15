@@ -49,9 +49,6 @@ def build(root: Path, output: Path) -> None:
         graph.append(node)
     context = {
         "owl": OWL, "rdfs": RDFS, "skos": SKOS, "dct": DCT, "rdf": RDF, "xsd": XSD,
-        "rdfs:label": {"@container": "@language"},
-        "rdfs:comment": {"@container": "@language"},
-        "skos:scopeNote": {"@container": "@language"}
     }
     jsonld = json.dumps({"@context": context, "@graph": graph}, ensure_ascii=False, indent=2) + "\n"
 
