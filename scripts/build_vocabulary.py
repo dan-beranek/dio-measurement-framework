@@ -34,7 +34,7 @@ def build(root: Path, output: Path) -> None:
     }]
     for term in terms:
         node = {
-            "@id": "#" + term["id"], "@type": kinds[term["kind"]],
+            "@id": BASE + "#" + term["id"], "@type": kinds[term["kind"]],
             "rdfs:label": {"@value": term["label"], "@language": "en"},
             "rdfs:comment": {"@value": term["definition"], "@language": "en"}
         }
@@ -49,9 +49,9 @@ def build(root: Path, output: Path) -> None:
         graph.append(node)
     context = {
         "owl": OWL, "rdfs": RDFS, "skos": SKOS, "dct": DCT, "rdf": RDF, "xsd": XSD,
-        "rdfs:label": {"@type": "rdf:langString"},
-        "rdfs:comment": {"@type": "rdf:langString"},
-        "skos:scopeNote": {"@type": "rdf:langString"}
+        "rdfs:label": {"@container": "@language"},
+        "rdfs:comment": {"@container": "@language"},
+        "skos:scopeNote": {"@container": "@language"}
     }
     jsonld = json.dumps({"@context": context, "@graph": graph}, ensure_ascii=False, indent=2) + "\n"
 
