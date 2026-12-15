@@ -60,7 +60,7 @@ def verify_one(
         raise ValueError(f"PDF is missing keyword terms: {missing}")
     if len(pages) < 3:
         raise ValueError("Expected separate front matter, contents and manuscript pages.")
-    normalized_pages = [re.sub(r"\\s+", " ", page).casefold() for page in pages]
+    normalized_pages = [re.sub(r"\s+", " ", page).casefold() for page in pages]
     abstract_page = next(
         (index for index, page in enumerate(normalized_pages) if abstract_marker.casefold() in page),
         None,
