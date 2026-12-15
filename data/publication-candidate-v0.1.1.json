@@ -243,15 +243,21 @@
     "zenodo_additional_note": {
       "type": "Notes",
       "language": "eng",
-      "content": "AI disclosure: This preprint was developed through a human-led, model-assisted process. GPT-based systems (including ChatGPT), Claude, Gemini, Perplexity, Qwen, and Kimi supported exploratory dialogue, methodological critique, drafting and revision, technical formalization, source discovery, and editorial checks at different stages. Outputs were treated as provisional and were selected, revised, and checked by the author. The author retains sole responsibility for the research design, claims, references, and final manuscript. The full methodological note is included as the final section of the PDF.",
+      "content": "AI disclosure: This preprint was developed through a human-led, model-assisted process. Gemini and GPT-based systems (including ChatGPT) were the principal AI systems supporting exploratory dialogue, methodological critique, drafting and revision, technical formalization, source discovery, and editorial checks. Other large language models were used in the wider DIO/ODI research and development programme but did not play an equivalent primary role in DIO-MF. Outputs were treated as provisional and were selected, revised, and checked by the author. The author retains sole responsibility for the research design, claims, references, and final manuscript. The full methodological note is included as the final section of the PDF.",
       "outside_description": true,
       "ui_field": "Additional description",
       "description_type": "Notes",
       "legacy_api_mapping": "metadata.notes",
       "current_api_mapping_status": "Must be mapped by the selected Zenodo API adapter to the current additional-descriptions schema; do not assume the deprecated legacy metadata.notes field is the current payload."
     },
-    "secondary_platform_note_template": "AI disclosure: This work was developed through a human-led, model-assisted process. AI systems supported exploratory dialogue, methodological critique, drafting and revision, technical formalization, source discovery, and editorial review. The author reviewed and revised AI-assisted material and retains sole responsibility for the paper. The full methodological note is included in the manuscript and is available in the canonical Zenodo record: {zenodo_doi_url}.",
-    "canonical_full_disclosure": "The complete note is the final section of the PDF manuscript; Zenodo carries the shorter note separately from Description."
+    "secondary_platform_note_template": "AI disclosure: This work was developed through a human-led, model-assisted process. The principal AI systems used specifically in developing DIO-MF were Gemini and GPT-based systems (including ChatGPT). AI assistance supported exploratory dialogue, methodological critique, drafting and revision, technical formalization, source discovery, and editorial review. The author reviewed and revised AI-assisted material and retains sole responsibility for the paper. The full methodological note is included in the manuscript and is available in the canonical Zenodo record: {zenodo_doi_url}.",
+    "canonical_full_disclosure": "The complete note is the final section of the PDF manuscript; Zenodo carries the shorter note separately from Description.",
+    "scope": "DIO-MF manuscript; not the full DIO/ODI research programme",
+    "principal_systems": [
+      "Gemini",
+      "GPT-based systems (including ChatGPT)"
+    ],
+    "other_systems_context": "Other large language models were used in the wider DIO/ODI research and development programme, but did not play an equivalent primary role in the development of DIO-MF."
   },
   "deposits": {
     "zenodo": {
