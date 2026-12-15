@@ -207,7 +207,28 @@
       "Temporal Discontinuity",
       "provenance"
     ],
-    "resolution_rule": "Export the complete ordered resolved_keywords array without manual curation, sorting, or truncation."
+    "resolution_rule": "Export the complete ordered resolved_keywords array without manual curation, sorting, or truncation.",
+    "czech_keyword_projection": [
+      "Digital Identity Optimization",
+      "DIO",
+      "Ontology of Digital Identity",
+      "ODI",
+      "digitální identita",
+      "rekonstrukce identity",
+      "znalostní grafy",
+      "DIO Measurement Methodology",
+      "vícemetriková metodologie",
+      "konfigurace metrik",
+      "Cross-Metric Pattern Analysis",
+      "validita měření",
+      "doména pozorování",
+      "sémantická soudržnost",
+      "rozpoznávání entit",
+      "Merge Failure",
+      "Semantic Fragmentation",
+      "Temporal Discontinuity",
+      "provenience"
+    ]
   },
   "ai_disclosure": {
     "full_text_heading": "Methodological Note on AI Use",
@@ -231,8 +252,8 @@
     },
     "figshare": {
       "enabled": false,
-      "creator_affiliation_field": "authors[].institution",
-      "additional_note_template": "AI disclosure: This work was developed through a human-led, model-assisted process. AI systems supported exploratory dialogue, methodological critique, drafting and revision, technical formalization, source discovery, and editorial review. The author reviewed and revised AI-assisted material and retains sole responsibility for the paper. The full methodological note is included in the manuscript and is available in the canonical Zenodo record: {zenodo_doi_url}.",
+      "author_affiliation_support": "not_verified_as_a_dedicated_field_in_the_general_figshare.com_item_author_API",
+      "handling": "Keep the affiliation visible in the manuscript header and in the item description/notes; use a structured author-affiliation field only if the active account API schema exposes one.",
       "publish_requires_explicit_approval": true
     }
   },
