@@ -278,7 +278,7 @@ def md_legend(rows):
         lines.append("| " + row["symbol"].replace("|", "\\|") + " | " + row["description"].replace("|", "\\|") + " |")
     return "\n".join(lines)
 
-def load_and_validate():
+def load_and_validate(publication_id: str | None = None):
     framework = read_json(DATA / "framework.json")
     metrics = [read_json(path) for path in sorted((DATA / "metrics").glob("*.json"))]
     methods = read_json(DATA / "methods.json")["methods"]
@@ -309,7 +309,20 @@ def load_and_validate():
                 raise ValueError(
                     f"Full-text manuscript source is missing or outside the repository: {full_text['source']}"
                 )
-    publication = next(item["manifest"] for item in publication_records if item["primary"])
+    if publication_id:
+        selected_records = [
+            item for item in publication_records
+            if str(item["manifest"].get("id")) == publication_id
+        ]
+        if len(selected_records) != 1:
+            available = [str(item["manifest"].get("id")) for item in publication_records]
+            raise ValueError(
+                f"Publication id {publication_id!r} must resolve to exactly one registered record; "
+                f"available ids: {available}."
+            )
+        publication = selected_records[0]["manifest"]
+    else:
+        publication = next(item["manifest"] for item in publication_records if item["primary"])
 
     metric_ids = [item["id"] for item in metrics]
     method_ids = [item["id"] for item in methods]
@@ -868,9 +881,13 @@ def render_czech_site(framework, metrics, methods, site_config):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--validate-only", action="store_true")
+    parser.add_argument(
+        "--publication-id",
+        help="Build one registered publication manifest instead of the primary publication.",
+    )
     args = parser.parse_args()
     try:
-        framework, metrics, methods, references, publication, publication_records, publication_registry = load_and_validate()
+        framework, metrics, methods, references, publication, publication_records, publication_registry = load_and_validate(args.publication_id)
         site_config = load_site_config()
         keyword_profiles = load_keyword_surface_profiles(site_config)
         if args.validate_only:

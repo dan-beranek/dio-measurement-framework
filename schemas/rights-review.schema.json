@@ -245,7 +245,8 @@
             "enum": [
               "github-pages",
               "github-release",
-              "zenodo-preprint"
+              "zenodo-preprint",
+              "figshare-preprint"
             ]
           },
           "description": {

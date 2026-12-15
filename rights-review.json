@@ -308,6 +308,19 @@
       "decision_note": "Approved for exactly one deposited file: DIO-MF-v0.1.0-Full-Text.pdf, generated from publications/DIO-MF-Preprint-Draft-0.1.0-Revision-10.md. The deposit is an open-access preprint under CC BY 4.0. No LaTeX source, Markdown source, JSON specifications, schemas, website bundle, software source, build tooling, repository snapshot, or other supplementary files are included. The software-and-build-system and preprint-build-tooling profiles remain no-license-asserted; this approval does not grant any software reuse license. The author authorized the PDF-only scope and publication using CC BY 4.0 on 2026-12-13.",
       "approved_content_digest": null,
       "approved_scope_digest": "e448cc6a21a099cb5769a5c2f63dcbc30a228d0ce786694bc72608e85bb770ae"
+    },
+    {
+      "id": "figshare-preprint",
+      "description": "Figshare V3 preprint item containing exactly the DIO-MF scholarly full-text PDF and its declared bibliographic metadata.",
+      "required_assets": [
+        "scholarly-publication-text"
+      ],
+      "status": "pending",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "decision_note": "Pending explicit author approval for the separate Figshare publication target. This record deliberately remains unapproved; do not create or upload a public-deposit draft until the target is reviewed and approved.",
+      "approved_content_digest": null,
+      "approved_scope_digest": null
     }
   ],
   "review_model": "rights-profile-v2"
