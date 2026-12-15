@@ -8,6 +8,7 @@ Release candidate only. This package prepares the successor manuscript and its d
 
 - Adds the author identity block: Daniel Beránek; Independent Researcher, Brno, Czech Republic; dan@danielberanek.cz; ORCID 0009-0004-0050-0264.
 - Adds the final English chapter **Methodological Note on AI Use** and its Czech counterpart.
+- Identifies Gemini and GPT-based systems (including ChatGPT) as the principal AI systems for DIO-MF; distinguishes this manuscript-level disclosure from the wider DIO/ODI programme, where other LLMs were also used.
 - Restores the full 19-term approved keyword profile `dio-mf-preprint` from registry version 2.13.3; the same ordered list is intended for paper keywords and repository metadata.
 - Adds a separate, shorter Zenodo AI disclosure in `metadata.notes`, outside the main Description.
 - Prepares a shorter secondary-platform note template that points to the canonical Zenodo record once its DOI exists.
