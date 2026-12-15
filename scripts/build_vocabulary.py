@@ -28,7 +28,7 @@ def build(root: Path, output: Path) -> None:
 
     graph = [{
         "@id": BASE, "@type": "owl:Ontology",
-        "dct:title": data["title"], "owl:versionInfo": data["vocabulary_version"],
+        "dct:title": {"@value": data["title"], "@language": "en"}, "owl:versionInfo": data["vocabulary_version"],
         "dct:creator": {"@id": data["provenance"]["author_orcid"]},
         "dct:source": {"@id": data["provenance"]["framework_repository"]}
     }]
@@ -82,6 +82,10 @@ def build(root: Path, output: Path) -> None:
         if term.get("scope_note"):
             lines[-1] += " ;"
             lines.append('    skos:scopeNote "' + term["scope_note"].replace('"', '\\"') + '"@en')
+        if term.get("allowed_values"):
+            lines[-1] += " ;"
+            examples = ", ".join('"' + value.replace('"', '\\"') + '"' for value in term["allowed_values"])
+            lines.append("    skos:example " + examples)
         lines[-1] += " ."
         lines.append("")
     turtle = "\n".join(lines)
