@@ -39,8 +39,11 @@ class CanonicalDataTests(unittest.TestCase):
         self.assertTrue(data["archive"]["enabled"])
         self.assertEqual(data["archive"]["status"], "published")
         self.assertEqual(data["archive"]["scope"], "pdf_only_full_text_preprint")
+        self.assertEqual(data["doi"]["concept"], "10.5281/zenodo.25141903")
+        self.assertEqual(data["doi"]["concept_url"], "https://doi.org/10.5281/zenodo.25141903")
         self.assertEqual(data["doi"]["version"], "10.5281/zenodo.25141904")
-        self.assertIsNone(data["doi"]["concept"])
+        self.assertEqual(data["doi"]["version_url"], "https://doi.org/10.5281/zenodo.25141904")
+        self.assertEqual(data["archive"]["record_url"], "https://zenodo.org/records/25141904")
         self.assertFalse(data["source_repository_archive"]["enabled"])
         self.assertIsNone(data["source_repository_archive"]["doi"]["version"])
 
