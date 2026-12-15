@@ -11,6 +11,8 @@ Projekt zachovává kontrolovatelná pozorování na úrovni jednotlivých prvk�
 - **Katalog metrik:** <https://method.danielberanek.cz/metrics/>
 - **Analytické metody:** <https://method.danielberanek.cz/methods/>
 - **Publikace:** <https://method.danielberanek.cz/publications/>
+- **Zenodo Concept DOI (identifikátor celého díla):** <https://doi.org/10.5281/zenodo.25141903>
+- **Zenodo Version DOI (verze 0.1.0):** <https://doi.org/10.5281/zenodo.25141904>
 - **Zdrojový repozitář:** <https://github.com/dan-beranek/dio-measurement-framework>
 
 > Hodnota metriky je souhrnným popisem. Konfigurace metriky je předmětem pozorování. Vztahy mezi konfiguracemi napříč metrikami jsou předmětem výzkumu.
