@@ -61,6 +61,13 @@ def validate(bundle: dict[str, Any], pdf_path: Path, tex_path: Path) -> dict[str
 
     if validation.get("require_abstract_page", True):
         require("Abstract" in pages[0], "The first PDF page must contain the abstract.")
+        for author in authors:
+            affiliation = normalize(str(author.get("affiliation") or ""))
+            require(bool(affiliation), "Publication author is missing an affiliation in the metadata bundle.")
+            require(
+                affiliation in pages[0],
+                f"Author affiliation is missing from the first PDF page: {affiliation}",
+            )
         require("Keywords:" in pages[0], "The first PDF page must contain the keywords.")
         for keyword in bundle.get("keywords", []):
             require(str(keyword) in pages[0], f"Keyword missing from the first PDF page: {keyword}")

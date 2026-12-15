@@ -33,6 +33,7 @@ class CanonicalDataTests(unittest.TestCase):
 
     def test_web_preprint_and_pdf_only_zenodo_archive_are_separate(self):
         data = json.loads((ROOT / "data" / "publication.json").read_text(encoding="utf-8"))
+        self.assertEqual(data["author"]["affiliation"], "SEO specialista a copywriter Daniel Beránek")
         self.assertEqual(data["document_status"], "released")
         self.assertEqual(data["release_status"], "released")
         self.assertIsNotNone(data["published_at"])

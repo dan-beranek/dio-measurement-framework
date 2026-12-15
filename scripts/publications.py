@@ -177,6 +177,7 @@ def render_publication_page_content(
     route = publication_route(publication)
     canonical_path = "/" + route
     author = publication.get("author", framework["author"])
+    affiliation = str(author.get("affiliation") or "").strip()
     doi = publication.get("doi", {})
     doi_line = (
         f'<p><strong>DOI:</strong> '
@@ -200,6 +201,10 @@ def render_publication_page_content(
         f'<p><strong>Author:</strong> '
         f'<a href="https://orcid.org/{html.escape(author["orcid"], quote=True)}">'
         f'{html.escape(author["name"])}</a></p>',
+        (
+            f'<p><strong>Affiliation:</strong> {html.escape(affiliation)}</p>'
+            if affiliation else ""
+        ),
         f'<p><strong>Version:</strong> {html.escape(publication["version"])}</p>',
         f'<p><strong>Status:</strong> {html.escape(status)}</p>',
         published_line,
@@ -353,6 +358,11 @@ def render_publication_page_content(
         },
         "url": site_config["site_url"].rstrip("/") + canonical_path,
     }
+    if affiliation:
+        structured_data["author"]["affiliation"] = {
+            "@type": "Organization",
+            "name": affiliation,
+        }
     if doi.get("version"):
         structured_data["identifier"] = "https://doi.org/" + doi["version"]
     if publication.get("published_at"):
@@ -394,7 +404,12 @@ def render_publications_index_content(registry, publication_records):
             f'<div class="publication-card-top"><span class="publication-version">v{version}</span>'
             f'<span class="publication-status">{html.escape(status)}</span></div>'
             f'{heading}<p class="publication-subtitle">{subtitle}</p>'
-            f'<p class="publication-card-meta">Author: {html.escape(publication["author"]["name"])} · Version {version}</p>'
+            f'<p class="publication-card-meta">Author: {html.escape(publication["author"]["name"])}'
+            + (
+                f' · Affiliation: {html.escape(publication["author"]["affiliation"])}'
+                if publication["author"].get("affiliation") else ""
+            )
+            + f' · Version {version}</p>'
             f'{published_line}'
             '<div class="publication-format-links" role="group" aria-label="Publication representations">'
             f'<a class="publication-format-button" href="{html.escape(href, quote=True)}">'
