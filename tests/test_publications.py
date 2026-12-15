@@ -71,6 +71,11 @@ class WebPublicationTests(unittest.TestCase):
         )
 
     def test_published_preprint_manifest_tracks_pdf_only_zenodo_record(self):
+        self.assertEqual(self.primary["doi"]["concept"], "10.5281/zenodo.25141903")
+        self.assertEqual(
+            self.primary["doi"]["concept_url"],
+            "https://doi.org/10.5281/zenodo.25141903",
+        )
         self.assertEqual(self.primary["doi"]["version"], "10.5281/zenodo.25141904")
         self.assertEqual(
             self.primary["doi"]["version_url"],

@@ -11,7 +11,8 @@ The project maintains inspectable, element-level observations, distributions, re
 - **Metric catalogue:** <https://method.danielberanek.cz/metrics/>
 - **Analytical methods:** <https://method.danielberanek.cz/methods/>
 - **Publications:** <https://method.danielberanek.cz/publications/>
-- **Zenodo preprint (v0.1.0):** <https://doi.org/10.5281/zenodo.25141904>
+- **Zenodo Concept DOI (work-level):** <https://doi.org/10.5281/zenodo.25141903>
+- **Zenodo Version DOI (v0.1.0):** <https://doi.org/10.5281/zenodo.25141904>
 - **Source repository:** <https://github.com/dan-beranek/dio-measurement-framework>
 
 > A metric value is an aggregate description. A metric configuration is the object of observation. Relationships between configurations across metrics are the subject of research.
