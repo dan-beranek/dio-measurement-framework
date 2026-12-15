@@ -116,7 +116,7 @@ def validate(manifest_path: Path, keyword_registry_path: Path) -> dict:
 
     ai = manifest.get("ai_disclosure", {})
     zenodo_note = ai.get("zenodo_additional_note", {})
-    if zenodo_note.get("api_mapping") != "metadata.notes" or zenodo_note.get("outside_description") is not True:
+    if (zenodo_note.get("legacy_api_mapping") != "metadata.notes" or zenodo_note.get("ui_field") != "Additional description" or zenodo_note.get("description_type") != "Notes" or zenodo_note.get("outside_description") is not True):
         raise ValueError("Zenodo AI note must map to the separate metadata.notes field.")
     if not zenodo_note.get("content") or zenodo_note.get("language") != "English":
         raise ValueError("Zenodo AI note or its language declaration is missing.")
