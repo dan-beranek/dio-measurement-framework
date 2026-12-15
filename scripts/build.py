@@ -14,6 +14,7 @@ from publications import (
     render_publications_index_content,
 )
 from markdown_to_html import normalize_full_text_markdown, render_markdown_document
+from build_vocabulary import build as build_vocabulary
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -984,6 +985,8 @@ def main():
             cs_llms.append(f'- {item["name"]} ({item["id"]}): {item["description"]}')
         discovery["cs/llms.txt"] = "\n".join(cs_llms) + "\n"
         discovery["cs/llms-full.txt"] = "\n".join(cs_llms + ["", "## Omezení", "", "Zařazení do katalogu samo o sobě neznamená empirickou validaci. CMPA je analytická vrstva, nikoli metrika nebo kompozitní index."]) + "\n"
+
+        build_vocabulary(ROOT, BUILD / "site" / "dio-mf")
 
         for relative, content in discovery.items():
             target = BUILD / "site" / relative
