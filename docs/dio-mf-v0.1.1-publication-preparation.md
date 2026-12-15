@@ -32,7 +32,7 @@ Digital Identity Optimization; DIO; Ontology of Digital Identity; ODI; digitáln
 ## AI disclosure placement
 
 1. **PDF / full-text manuscript:** the full methodological note is the final chapter, after References, Appendix A, and the Version and reproducibility note.
-2. **Zenodo:** the shorter text is prepared as the separate Additional Notes field (`metadata.notes` in the legacy deposit API), not appended to the main Description/abstract. The platform UI also supports additional descriptions with a Notes type and language.
+2. **Zenodo:** the shorter text is prepared as a separate **Additional description** with type **Notes** and language **English**, not appended to the main Description/abstract. The legacy Zenodo deposit API exposes this as `metadata.notes`; Zenodo documents that the Notes field has been integrated into Additional descriptions, and the legacy REST API is marked for deprecation. The future publisher must map this through the selected current API schema rather than assuming the legacy field name.
 3. **Figshare / SSRN / ResearchGate:** use the shorter secondary-platform statement. Once the Zenodo DOI is assigned, replace `{zenodo_doi_url}` with the canonical DOI URL. Do not invent a DOI in advance.
 
 ## Affiliation mapping
@@ -41,7 +41,7 @@ The affiliation is stored in the candidate manifest as `author.affiliation` and 
 
 ## Website decision — deliberately pending
 
-The candidate is not added to `data/publications.json` and is not deployed to the public site by this preparation. The 0.1.0 page therefore remains untouched. At release, the recommended scholarly versioning is to retain 0.1.0 as a historical version and publish 0.1.1 as the latest version under its own versioned URL, with an explicit supersedes/previous-version relation. Replacing the 0.1.0 page in place would weaken the historical link between the existing DOI and the exact web text it identifies. This recommendation is not implemented here.
+The candidate metadata also records the existing 0.1.0 Zenodo DOI (`10.5281/zenodo.25141904`) as `isNewVersionOf`. The candidate is not added to `data/publications.json` and is not deployed to the public site by this preparation. The 0.1.0 page therefore remains untouched. At release, the recommended scholarly versioning is to retain 0.1.0 as a historical version and publish 0.1.1 as the latest version under its own versioned URL, with an explicit supersedes/previous-version relation. Replacing the 0.1.0 page in place would weaken the historical link between the existing DOI and the exact web text it identifies. This recommendation is not implemented here.
 
 ## Publication gates
 
