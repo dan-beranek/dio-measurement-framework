@@ -175,7 +175,7 @@ class SiteMetadataTests(unittest.TestCase):
         locale_methods = build.read_json(ROOT / "locales" / "cs" / "methods.json")["methods"]
         pages = build.render_czech_site(
             build.read_json(ROOT / "locales" / "cs" / "framework.json"),
-            build.read_json(ROOT / "locales" / "cs" / "metrics.json")["metrics"],
+            build.read_json(ROOT / "locales" / "cs" / "metric-specifications.json")["metrics"],
             locale_methods,
             self.config,
         )
