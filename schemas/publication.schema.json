@@ -14,7 +14,8 @@
     "web_publication",
     "pdf_export",
     "published_at",
-    "full_text"
+    "full_text",
+    "author"
   ],
   "properties": {
     "schema_version": {
@@ -168,6 +169,34 @@
           "pattern": "^[A-Za-z0-9._-]+\\.tex$"
         }
       }
+    },
+    "author": {
+      "type": "object",
+      "required": [
+        "name",
+        "orcid",
+        "citation_name",
+        "affiliation"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "orcid": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{4}-\\d{4}-[\\dX]{4}$"
+        },
+        "citation_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "affiliation": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
     }
   },
   "additionalProperties": true

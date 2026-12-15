@@ -59,6 +59,9 @@ The source-repository release does **not** require a preprint DOI.
 
 ## 4. Separate Zenodo preprint deposit
 
+The publication manifest is the canonical source for author identity. Each author entry must include a record-specific `affiliation`; the build exports it into the publisher metadata bundle, and the full-text manuscript displays it in the first-page front matter. The Zenodo adapter maps it to the creator's `affiliation` field. The PDF validation step checks that each declared affiliation is present on the first page.
+
+
 **Artefact:** a Zenodo record for the web-first preprint and its supplementary source material. The PDF may be attached as an optional convenience format.
 
 **Publication sequence:**
