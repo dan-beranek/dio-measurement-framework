@@ -39,7 +39,7 @@ def build(root: Path, output: Path) -> None:
             "rdfs:comment": {"@value": term["definition"], "@language": "en"}
         }
         if term.get("range"):
-            node["rdfs:range"] = {"@id": term["range"] if term["range"].startswith("http") else "#" + term["range"]}
+            node["rdfs:range"] = {"@id": term["range"] if term["range"].startswith("http") else BASE + "#" + term["range"]}
         if term.get("range_datatype"):
             node["rdfs:range"] = {"@id": term["range_datatype"]}
         if term.get("scope_note"):
