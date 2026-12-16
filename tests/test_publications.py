@@ -53,7 +53,7 @@ class WebPublicationTests(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertEqual(manuscript.splitlines()[0], f"# {title}")
-        self.assertIn("**Affiliation:** SEO specialista a copywriter Daniel Beránek", manuscript)
+        self.assertIn("**Affiliation:** Independent Researcher, Brno, Czech Republic", manuscript)
         self.assertNotIn("digital identity configurations", manuscript.casefold())
         self.assertIn("metric configurations derived from observations", manuscript.casefold())
 
@@ -72,7 +72,7 @@ class WebPublicationTests(unittest.TestCase):
         )
 
     def test_published_preprint_manifest_tracks_pdf_only_zenodo_record(self):
-        self.assertEqual(self.primary["author"]["affiliation"], "SEO specialista a copywriter Daniel Beránek")
+        self.assertEqual(self.primary["author"]["affiliation"], "Independent Researcher, Brno, Czech Republic")
         self.assertEqual(self.primary["doi"]["concept"], "10.5281/zenodo.25141903")
         self.assertEqual(
             self.primary["doi"]["concept_url"],
@@ -184,8 +184,8 @@ class WebPublicationTests(unittest.TestCase):
             "/publications/dio-measurement-framework/0.1.0/",
         )
         self.assertIn("A metric value is an aggregate description", page["body"])
-        self.assertIn("Affiliation:</strong> SEO specialista a copywriter Daniel Beránek", page["body"])
-        self.assertIn("SEO specialista a copywriter Daniel Beránek", page["head_extra"])
+        self.assertIn("Affiliation:</strong> Independent Researcher, Brno, Czech Republic", page["body"])
+        self.assertIn("Independent Researcher, Brno, Czech Republic", page["head_extra"])
         self.assertIn("Cross-Metric Pattern Analysis", page["body"])
         self.assertIn("Initial metric catalogue", page["body"])
         self.assertIn("@type", page["head_extra"])

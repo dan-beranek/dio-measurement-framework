@@ -3,7 +3,7 @@
 
 
 **Author:** Daniel Beránek  
-**Affiliation:** SEO specialista a copywriter Daniel Beránek  
+**Affiliation:** Independent Researcher, Brno, Czech Republic  
 **ORCID:** [0009-0004-0050-0264](https://orcid.org/0009-0004-0050-0264)  
 **Publication:** DIO-MF version 0.1.0; complete full-text manuscript (editorial revision 10)  
 **Published:** 12 December 2026  
