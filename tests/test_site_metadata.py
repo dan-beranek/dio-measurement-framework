@@ -188,6 +188,110 @@ class SiteMetadataTests(unittest.TestCase):
                 page,
             )
 
+    def test_paired_language_switches_point_to_equivalent_page_routes(self):
+        english_pages = build.render_site(
+            self.framework, self.metrics, self.methods, self.config,
+            self.registry, self.records
+        )
+        locale_framework = build.read_json(ROOT / "locales" / "cs" / "framework.json")
+        locale_metrics = build.read_json(ROOT / "locales" / "cs" / "metric-specifications.json")["metrics"]
+        locale_methods = build.read_json(ROOT / "locales" / "cs" / "methods.json")["methods"]
+        czech_pages = build.render_czech_site(
+            locale_framework, locale_metrics, locale_methods, self.config
+        )
+        english_pages, czech_pages = build.add_paired_language_switches(
+            english_pages, czech_pages, self.config["site_url"]
+        )
+
+        paired_paths = (
+            "index.html",
+            "metrics/index.html",
+            "metrics/semantic-coherence-index/index.html",
+            "methods/index.html",
+        )
+        for path in paired_paths:
+            route = "/" if path == "index.html" else "/" + path[:-len("index.html")]
+            english = english_pages[path]
+            czech = czech_pages["cs/" + path]
+            english_switch = english.split('<nav class="language-switch"', 1)[1].split("</nav>", 1)[0]
+            czech_switch = czech.split('<nav class="language-switch"', 1)[1].split("</nav>", 1)[0]
+            with self.subTest(path=path):
+                self.assertIn(f'href="{self.config["site_url"].rstrip("/") + route}" hreflang="en" lang="en" aria-current="page"', english_switch)
+                self.assertIn(f'href="{self.config["site_url"].rstrip("/") + "/cs" + route}" hreflang="cs" lang="cs"', english_switch)
+                self.assertIn(f'href="{self.config["site_url"].rstrip("/") + route}" hreflang="en" lang="en"', czech_switch)
+                self.assertIn(f'href="{self.config["site_url"].rstrip("/") + "/cs" + route}" hreflang="cs" lang="cs" aria-current="page"', czech_switch)
+                self.assertEqual(english.count('class="language-switch"'), 1)
+                self.assertEqual(czech.count('class="language-switch"'), 1)
+                self.assertIn('hreflang="cs"', english)
+                self.assertIn('hreflang="en"', czech)
+
+    def test_global_methodology_navigation_uses_location_on_local_subpages(self):
+        home_nav = build.render_primary_navigation(self.config, "/")
+        local_nav = build.render_primary_navigation(self.config, "/metrics/semantic-coherence-index/")
+        self.assertIn('aria-current="page"', home_nav)
+        self.assertIn('aria-current="location"', local_nav)
+        self.assertNotIn('aria-current="page"', local_nav)
+
+    def test_czech_metric_and_method_names_preserve_canonical_english_labels(self):
+        canonical_metrics = {item["id"]: item["name"] for item in self.metrics}
+        canonical_methods = {item["id"]: item["name"] for item in self.methods}
+        locale_catalogue = build.read_json(ROOT / "locales" / "cs" / "metrics.json")["metrics"]
+        locale_metrics = build.read_json(ROOT / "locales" / "cs" / "metric-specifications.json")["metrics"]
+        locale_methods = build.read_json(ROOT / "locales" / "cs" / "methods.json")["methods"]
+
+        for item in locale_catalogue + locale_metrics:
+            with self.subTest(metric=item["id"], locale_record="catalogue/specification"):
+                self.assertTrue(item["name"].startswith(canonical_metrics[item["id"]] + " ("))
+        for item in locale_methods:
+            with self.subTest(method=item["id"]):
+                self.assertTrue(item["name"].startswith(canonical_methods[item["id"]] + " ("))
+
+        pages = build.render_czech_site(
+            build.read_json(ROOT / "locales" / "cs" / "framework.json"),
+            locale_metrics,
+            locale_methods,
+            self.config,
+        )
+        for metric in locale_metrics:
+            with self.subTest(metric=metric["id"], rendered_page=True):
+                page = pages[f'cs/metrics/{metric["slug"]}/index.html']
+                self.assertIn(f'<h1>{metric["name"]}</h1>', page)
+        methods_page = pages["cs/methods/index.html"]
+        for method in locale_methods:
+            with self.subTest(method=method["id"], rendered_page=True):
+                self.assertIn(f'<h2>{method["name"]}</h2>', methods_page)
+
+    def test_czech_full_text_uses_canonical_metric_and_method_names(self):
+        manuscript = (
+            ROOT / "publications" / "DIO-MF-Preprint-Draft-0.1.0-Revision-10.cs.md"
+        ).read_text(encoding="utf-8")
+        for identifier, name in (
+            ("SCI", "Semantic Coherence Index"),
+            ("DE", "Disambiguation Entropy"),
+            ("GAS", "Graph Authority Score"),
+            ("IC", "Invariance Coefficient"),
+            ("LCD", "Local Cluster Density"),
+            ("PPR", "Personalized PageRank Reachability"),
+            ("NMC", "Neighborhood Message Coherence"),
+            ("ERQ", "Entity Retrieval Quality"),
+            ("CLC", "Cross-Layer Consistency"),
+            ("ABI", "Attention Binding Indicator"),
+            ("NME", "Neighborhood Message Entropy"),
+            ("LCov", "Layer Coverage"),
+        ):
+            with self.subTest(metric=identifier):
+                self.assertIn(name, manuscript)
+        for name in (
+            "Cosine Similarity",
+            "Shannon Entropy",
+            "Personalized PageRank",
+            "Eigenvector Centrality",
+            "Graph Neural Network Message Passing",
+            "Graph Density",
+        ):
+            with self.subTest(method=name):
+                self.assertIn(name, manuscript)
+
     def test_stylesheet_url_uses_content_hash_for_cache_invalidation(self):
         pages = build.render_site(
             self.framework, self.metrics, self.methods, self.config,
