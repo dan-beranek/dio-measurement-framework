@@ -1454,3 +1454,38 @@ iframe {
     padding-inline: .25rem;
   }
 }
+
+
+/* Visible reciprocal EN/CZ navigation for paired language routes. */
+.language-switch {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: .35rem;
+  width: 100%;
+  margin: .55rem 0 0;
+  padding: .25rem .95rem 0;
+  font-size: .82rem;
+}
+.language-switch a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.35rem;
+  padding: .25rem .55rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.language-switch a:hover,
+.language-switch a[aria-current="page"] {
+  color: var(--link);
+  border-color: var(--border-strong);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.language-switch a[aria-current="page"] {
+  font-weight: 700;
+  background: var(--surface-soft);
+}
