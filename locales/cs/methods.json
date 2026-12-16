@@ -5,7 +5,7 @@
   "methods": [
     {
       "id": "cosine-similarity",
-      "name": "Kosínová podobnost",
+      "name": "Cosine Similarity (Kosínová podobnost)",
       "description": "Porovnává orientaci dvou nenulových vektorů pomocí jejich normalizovaného skalárního součinu.",
       "category": "Vektorové porovnání",
       "considerations": [
@@ -22,7 +22,7 @@
     },
     {
       "id": "euclidean-distance",
-      "name": "Eukleidovská vzdálenost",
+      "name": "Euclidean Distance (Eukleidovská vzdálenost)",
       "description": "Měří přímou vzdálenost mezi body v deklarovaném vektorovém prostoru.",
       "category": "Vektorové porovnání",
       "considerations": [
@@ -37,7 +37,7 @@
     },
     {
       "id": "shannon-entropy",
-      "name": "Shannonova entropie",
+      "name": "Shannon Entropy (Shannonova entropie)",
       "description": "Popisuje neurčitost nebo rozmanitost v deklarovaném pravděpodobnostním rozložení.",
       "category": "Teorie informace",
       "considerations": [
@@ -52,7 +52,7 @@
     },
     {
       "id": "eigenvector-centrality",
-      "name": "Vlastní vektorová centralita",
+      "name": "Eigenvector Centrality (Vlastní vektorová centralita)",
       "description": "Přiřazuje uzlům význam odvozený rekurzivně od významu sousedních uzlů.",
       "category": "Analýza grafů",
       "considerations": [
@@ -66,7 +66,7 @@
     },
     {
       "id": "personalized-pagerank",
-      "name": "Personalizovaný PageRank",
+      "name": "Personalized PageRank (Personalizovaný PageRank)",
       "description": "Počítá stacionární rozložení procházení grafem, které je vychýleno deklarovaným rozložením restartu či počátečních uzlů.",
       "category": "Analýza grafů",
       "considerations": [
@@ -80,7 +80,7 @@
     },
     {
       "id": "gnn-message-passing",
-      "name": "Předávání zpráv v grafové neuronové síti",
+      "name": "Graph Neural Network Message Passing (Předávání zpráv v grafové neuronové síti)",
       "description": "Agreguje informace ze sousedství grafu prostřednictvím opakovaných aktualizačních operací nad uzly.",
       "category": "Učení nad grafy",
       "considerations": [
@@ -95,7 +95,7 @@
     },
     {
       "id": "graph-density",
-      "name": "Hustota grafu",
+      "name": "Graph Density (Hustota grafu)",
       "description": "Měří podíl existujících hran ze všech možných hran podle deklarované konvence grafu.",
       "category": "Analýza grafů",
       "considerations": [
@@ -109,7 +109,7 @@
     },
     {
       "id": "hnsw-nearest-neighbor-search",
-      "name": "Vyhledávání nejbližších sousedů / HNSW",
+      "name": "Nearest-Neighbor Search / HNSW (Vyhledávání nejbližších sousedů / HNSW)",
       "description": "Vyhledává přibližně nejbližší vektory; HNSW je grafový přístup k indexaci pro přibližné vyhledávání nejbližších sousedů.",
       "category": "Vyhledávání informací",
       "considerations": [
@@ -123,7 +123,7 @@
     },
     {
       "id": "clustering",
-      "name": "Shlukování",
+      "name": "Clustering (Shlukování)",
       "description": "Seskupuje pozorování podle deklarovaného postupu založeného na vzdálenosti, podobnosti, hustotě nebo grafu.",
       "category": "Analýza bez učitele",
       "considerations": [
@@ -138,7 +138,7 @@
     },
     {
       "id": "statistical-association",
-      "name": "Statistická asociace",
+      "name": "Statistical Association (Statistická asociace)",
       "description": "Kvantifikuje vztahy mezi proměnnými nebo výstupy metrik v rámci explicitně zvoleného statistického uspořádání.",
       "category": "Statistická analýza",
       "considerations": [
@@ -154,7 +154,7 @@
     },
     {
       "id": "attention-weight-extraction",
-      "name": "Extrakce vah pozornosti",
+      "name": "Attention-Weight Extraction (Extrakce vah pozornosti)",
       "description": "Extrahuje tenzory či rozložení pozornosti z modelově specifického rozhraní běhu pro kontrolovanou analýzu.",
       "category": "Analýza vnitřních stavů modelu",
       "considerations": [
@@ -168,7 +168,7 @@
     },
     {
       "id": "sensitivity-analysis",
-      "name": "Analýza citlivosti",
+      "name": "Sensitivity Analysis (Analýza citlivosti)",
       "description": "Zkoumá změny výstupu při kontrolovaných perturbacích vstupů, parametrů nebo podmínek modelu.",
       "category": "Analýza robustnosti",
       "considerations": [

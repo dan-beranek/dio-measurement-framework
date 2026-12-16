@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from build import html_page, load_site_config, STATUS_CS, render_math_equation
+from build import html_page, load_site_config, STATUS_CS, render_math_equation, inject_language_switch
 from markdown_to_html import normalize_full_text_markdown, render_markdown_document
 from publications import publication_route, publication_full_text_route
 
@@ -293,6 +293,21 @@ def apply_czech_publication_outputs(pages: dict[str, str], build_site: Path, sit
                 f'<a href="{site_url}/cs/publications/">Publikace</a>' + github
             )
             target.write_text(document, encoding="utf-8")
+
+    # Put the visible EN/CZ switch on every paired publication route.
+    publication_routes = (
+        "/publications/",
+        "/publications/dio-measurement-framework/0.1.0/",
+        "/publications/dio-measurement-framework/0.1.0/full-text/",
+    )
+    for route in publication_routes:
+        for language in ("en", "cs"):
+            relative = ("/cs" + route if language == "cs" else route).lstrip("/")
+            target = build_site / relative / "index.html"
+            if target.is_file():
+                document = target.read_text(encoding="utf-8")
+                document = inject_language_switch(document, site_url, route, language)
+                target.write_text(document, encoding="utf-8")
 
     # Add reciprocal language alternates to the English publication pages.
     for route in ("/publications/", "/publications/dio-measurement-framework/0.1.0/",

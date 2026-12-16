@@ -8,7 +8,7 @@
     {
       "id": "SCI",
       "slug": "semantic-coherence-index",
-      "name": "Index sémantické soudržnosti",
+      "name": "Semantic Coherence Index (Index sémantické soudržnosti)",
       "status": "candidate",
       "order": 1,
       "area": "Sémantické sladění",
@@ -90,7 +90,7 @@
     {
       "id": "DE",
       "slug": "disambiguation-entropy",
-      "name": "Entropie rozlišování entit",
+      "name": "Disambiguation Entropy (Entropie rozlišování entit)",
       "status": "candidate",
       "order": 2,
       "area": "Rozlišování entit",
@@ -176,7 +176,7 @@
     {
       "id": "GAS",
       "slug": "graph-authority-score",
-      "name": "Skóre grafové pozice",
+      "name": "Graph Authority Score (Skóre grafové pozice)",
       "status": "operationalization_required",
       "order": 3,
       "area": "Pozice a vliv v grafu",
@@ -246,7 +246,7 @@
     {
       "id": "IC",
       "slug": "invariance-coefficient",
-      "name": "Koeficient invariance",
+      "name": "Invariance Coefficient (Koeficient invariance)",
       "status": "operationalization_required",
       "order": 4,
       "area": "Sémantická invariance",
@@ -326,7 +326,7 @@
     {
       "id": "LCD",
       "slug": "local-cluster-density",
-      "name": "Hustota lokálního shluku",
+      "name": "Local Cluster Density (Hustota lokálního shluku)",
       "status": "operationalization_required",
       "order": 5,
       "area": "Lokální struktura",
@@ -418,7 +418,7 @@
     {
       "id": "PPR",
       "slug": "personalized-pagerank-reachability",
-      "name": "Dosažitelnost pomocí personalizovaného PageRanku",
+      "name": "Personalized PageRank Reachability (Dosažitelnost pomocí personalizovaného PageRanku)",
       "status": "candidate",
       "order": 6,
       "area": "Dosažitelnost v grafu",
@@ -502,7 +502,7 @@
     {
       "id": "NMC",
       "slug": "neighborhood-message-coherence",
-      "name": "Soudržnost zpráv v sousedství",
+      "name": "Neighborhood Message Coherence (Soudržnost zpráv v sousedství)",
       "status": "candidate",
       "order": 7,
       "area": "Sémantika sousedství",
@@ -599,7 +599,7 @@
     {
       "id": "ERQ",
       "slug": "entity-retrieval-quality",
-      "name": "Kvalita vyhledávání entit",
+      "name": "Entity Retrieval Quality (Kvalita vyhledávání entit)",
       "status": "candidate",
       "order": 8,
       "area": "Vyhledávání a rozlišení",
@@ -688,7 +688,7 @@
     {
       "id": "CLC",
       "slug": "cross-layer-consistency",
-      "name": "Konzistence napříč vrstvami",
+      "name": "Cross-Layer Consistency (Konzistence napříč vrstvami)",
       "status": "operationalization_required",
       "order": 9,
       "area": "Vztahy mezi vrstvami",
@@ -774,7 +774,7 @@
     {
       "id": "ABI",
       "slug": "attention-binding-indicator",
-      "name": "Indikátor vazby pozornosti",
+      "name": "Attention Binding Indicator (Indikátor vazby pozornosti)",
       "status": "experimental",
       "order": 10,
       "area": "Experimentální signály uvnitř modelu",
@@ -841,7 +841,7 @@
     {
       "id": "NME",
       "slug": "neighborhood-message-entropy",
-      "name": "Entropie zpráv v sousedství",
+      "name": "Neighborhood Message Entropy (Entropie zpráv v sousedství)",
       "status": "candidate",
       "order": 11,
       "area": "Vztahová rozmanitost",
@@ -923,7 +923,7 @@
     {
       "id": "LCov",
       "slug": "layer-coverage",
-      "name": "Pokrytí vrstev",
+      "name": "Layer Coverage (Pokrytí vrstev)",
       "status": "operationalization_required",
       "order": 12,
       "area": "Pokrytí prvků identity",

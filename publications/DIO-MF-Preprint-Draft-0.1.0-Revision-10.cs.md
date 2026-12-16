@@ -117,7 +117,7 @@ Toto rozlišení je pro porovnávání zásadní. Změna hodnoty metriky může 
 
 Metrika definuje jev nebo konstrukt, který má být pozorován, a interpretaci, kterou lze rozumně spojit s jejími výstupy. Výpočetní metoda je postup používaný k vytvoření nebo analýze těchto výstupů. Jedna metoda může podporovat několik metrik a jedna metrika může vyžadovat několik metod.
 
-Například kosinová podobnost se v kandidátních specifikacích používá pro sémantické sladění a kompatibilitu sousedství. Její matematická operace je znovupoužitelná, konstrukty a pozorování však nejsou zaměnitelné. Shannonova entropie se používá k popisu rozložení kandidátních entit i rozložení kategorií sousedství; tím se z těchto rozložení nestávají ekvivalentní objekty. Grafové metody mohou popisovat pozici uzlu nebo dosažitelnost, žádný z těchto výsledků však nedokládá vnitřní autoritu ani důvěryhodnost.
+Například Cosine Similarity (kosinová podobnost) se v kandidátních specifikacích používá pro sémantické sladění a kompatibilitu sousedství. Její matematická operace je znovupoužitelná, konstrukty a pozorování však nejsou zaměnitelné. Shannon Entropy (Shannonova entropie) se používá k popisu rozložení kandidátních entit i rozložení kategorií sousedství; tím se z těchto rozložení nestávají ekvivalentní objekty. Grafové metody mohou popisovat pozici uzlu nebo dosažitelnost, žádný z těchto výsledků však nedokládá vnitřní autoritu ani důvěryhodnost.
 
 Toto oddělení předchází známé metodologické chybě: považovat použití zavedené matematické operace za důkaz validity samotného konstruktu metriky. Vzorec může být implementován správně, zatímco konstrukt, výběr vstupů nebo interpretace zůstávají nedostatečně specifikovány.
 
@@ -133,58 +133,58 @@ Absence kompozitního skóre neznamená, že agregace není nikdy užitečná. A
 
 Počáteční katalog DIO-MF obsahuje dvanáct specifikací metrik. Jejich stavové štítky popisují zralost specifikace, nikoli kvalitu entity nebo pořadí metrik.
 
-| ID | Metrika | Stav | Primární pozorování |
+| ID | Metrika (anglický název; český překlad) | Stav | Primární pozorování |
 |---|---|---|---|
-| SCI | Index sémantické soudržnosti | `candidate` | Párové sémantické sladění mezi vybranými reprezentacemi |
-| DE | Entropie rozlišování entit | `candidate` | Koncentrace nebo rozptýlení pravděpodobností kandidátních entit |
-| GAS | Skóre grafové pozice | `operationalization_required` | Pozice a vliv v rámci grafu |
-| IC | Koeficient invariance | `operationalization_required` | Stabilita extrahovaných identitotvorných prvků při kontrolované změně vstupu |
-| LCD | Hustota lokálního shluku | `operationalization_required` | Geometrická kompaktnost a hustota grafu, vykazované odděleně |
-| PPR | Dosažitelnost pomocí personalizovaného PageRanku | `candidate` | Dosažitelnost v grafu vzhledem k deklarovanému rozdělení počátečních uzlů |
-| NMC | Soudržnost zpráv v sousedství | `candidate` | Sémantická kompatibilita mezi cílovou reprezentací a agregovaným sousedstvím grafu |
-| ERQ | Kvalita vyhledávání entit | `candidate` | Výkon vyhledávání vzhledem k posouzení relevance |
-| CLC | Konzistence napříč vrstvami | `operationalization_required` | Shoda, komplementarita, konflikt nebo nevyřešený nesoulad napříč vrstvami |
-| ABI | Indikátor vazby pozornosti | `experimental` | Vnitřní vzorce pozornosti modelu při kontrolovaném experimentu |
-| NME | Entropie zpráv v sousedství | `candidate` | Rozmanitost nebo koncentrace kategorií sousedství |
-| LCov | Pokrytí vrstev | `operationalization_required` | Pokrytí deklarované referenční množiny napříč vrstvami reprezentace |
+| SCI | Semantic Coherence Index (Index sémantické soudržnosti) | `candidate` | Párové sémantické sladění mezi vybranými reprezentacemi |
+| DE | Disambiguation Entropy (Entropie rozlišování entit) | `candidate` | Koncentrace nebo rozptýlení pravděpodobností kandidátních entit |
+| GAS | Graph Authority Score (Skóre grafové pozice) | `operationalization_required` | Pozice a vliv v rámci grafu |
+| IC | Invariance Coefficient (Koeficient invariance) | `operationalization_required` | Stabilita extrahovaných identitotvorných prvků při kontrolované změně vstupu |
+| LCD | Local Cluster Density (Hustota lokálního shluku) | `operationalization_required` | Geometrická kompaktnost a hustota grafu, vykazované odděleně |
+| PPR | Personalized PageRank Reachability (Dosažitelnost pomocí personalizovaného PageRanku) | `candidate` | Dosažitelnost v grafu vzhledem k deklarovanému rozdělení počátečních uzlů |
+| NMC | Neighborhood Message Coherence (Soudržnost zpráv v sousedství) | `candidate` | Sémantická kompatibilita mezi cílovou reprezentací a agregovaným sousedstvím grafu |
+| ERQ | Entity Retrieval Quality (Kvalita vyhledávání entit) | `candidate` | Výkon vyhledávání vzhledem k posouzení relevance |
+| CLC | Cross-Layer Consistency (Konzistence napříč vrstvami) | `operationalization_required` | Shoda, komplementarita, konflikt nebo nevyřešený nesoulad napříč vrstvami |
+| ABI | Attention Binding Indicator (Indikátor vazby pozornosti) | `experimental` | Vnitřní vzorce pozornosti modelu při kontrolovaném experimentu |
+| NME | Neighborhood Message Entropy (Entropie zpráv v sousedství) | `candidate` | Rozmanitost nebo koncentrace kategorií sousedství |
+| LCov | Layer Coverage (Pokrytí vrstev) | `operationalization_required` | Pokrytí deklarované referenční množiny napříč vrstvami reprezentace |
 
 Šest záznamů je klasifikováno jako kandidátní, pět vyžaduje další operacionalizaci a jeden je experimentální. Žádná metrika v tomto počátečním katalogu není klasifikována jako provozní nebo validovaná pro deklarovaný rozsah. Jde o podstatné omezení současného vydání, které musí zůstat viditelné všude, kde je katalog prezentován.
 
 ### 4.1 Kandidátní specifikace
 
-**Index sémantické soudržnosti (SCI).** SCI odhaduje sémantické sladění mezi deklarovanou množinou reprezentací pomocí párových kosinových podobností:
+**Semantic Coherence Index (Index sémantické soudržnosti; SCI).** SCI odhaduje sémantické sladění mezi deklarovanou množinou reprezentací pomocí párových kosinových podobností:
 
 `SCI=\frac{2}{n(n-1)}\sum_{i<j}\operatorname{cosim}(z_i,z_j)`
 
 *Průměrná párová kosinová podobnost mezi embeddingy n reprezentací.*
 
-Párová matice je primárním výstupem pozorování; průměr je souhrnným popisem. Průměr může skrývat podskupiny, odlehlé hodnoty a podstatně odlišné párové vzorce. Vhodnost samotné kosinové podobnosti závisí na reprezentaci embeddingu a kontextu evaluace; neměla by být považována za sémantickou míru nezávislou na reprezentaci (Zhelezniak et al., 2019). Embeddingy musí náležet do deklarovaného kompatibilního vektorového prostoru. Podobnost nedokládá faktickou shodu, pravdivost, úplnost, autoritu ani legitimitu. Porovnávání napříč jazyky a modely vyžaduje explicitní důkazy kompatibility.
+Párová matice je primárním výstupem pozorování; průměr je souhrnným popisem. Průměr může skrývat podskupiny, odlehlé hodnoty a podstatně odlišné párové vzorce. Vhodnost samotné Cosine Similarity (kosinové podobnosti) závisí na reprezentaci embeddingu a kontextu evaluace; neměla by být považována za sémantickou míru nezávislou na reprezentaci (Zhelezniak et al., 2019). Embeddingy musí náležet do deklarovaného kompatibilního vektorového prostoru. Podobnost nedokládá faktickou shodu, pravdivost, úplnost, autoritu ani legitimitu. Porovnávání napříč jazyky a modely vyžaduje explicitní důkazy kompatibility.
 
-**Entropie rozlišování entit (DE).** DE popisuje rozložení pravděpodobnostní hmoty mezi kandidátními entitami:
+**Disambiguation Entropy (Entropie rozlišování entit; DE).** DE popisuje rozložení pravděpodobnostní hmoty mezi kandidátními entitami:
 
 `H(X)=-\sum_{i=1}^{k}p(x_i)\log_2p(x_i),\quad DE_{\mathrm{norm}}=\frac{H(X)}{\log_2 k}`
 
-*Shannonova entropie rozdělení kandidátů, případně normalizovaná pomocí log2(k), pokud k > 1.*
+*Shannon Entropy (Shannonova entropie) rozdělení kandidátů, případně normalizovaná pomocí log2(k), pokud k > 1.*
 
 Proces generování kandidátů a kalibrace pravděpodobností jsou součástí pozorování. Normalizovaná entropie není definována pro množinu s jediným kandidátem; tento případ musí být reprezentován explicitně. Entropie popisuje tvar rozdělení, nikoli to, zda je vedoucí kandidát správný nebo zda jsou pravděpodobnosti kalibrovány (Shannon, 1948).
 
-**Dosažitelnost pomocí personalizovaného PageRanku (PPR).** PPR popisuje dosažitelnost v grafu vzhledem k explicitně deklarovanému rozdělení počátečních uzlů nebo restartu:
+**Personalized PageRank Reachability (Dosažitelnost pomocí personalizovaného PageRanku; PPR).** PPR popisuje dosažitelnost v grafu vzhledem k explicitně deklarovanému rozdělení počátečních uzlů nebo restartu:
 
 `r=\alpha P^{\mathsf T}r+(1-\alpha)v`
 
-*Stacionární rozdělení personalizovaného PageRanku s rozdělením restartu v a tlumicím parametrem alpha.*
+*Stacionární rozdělení Personalized PageRank (personalizovaný PageRank) s rozdělením restartu v a tlumicím parametrem alpha.*
 
 Snímek grafu, pravidla přechodů, váhy hran, zdůvodnění množiny počátečních uzlů a zacházení s visícími uzly jsou součástí kontextu měření. Vysoké skóre je podmíněno těmito volbami (Brin & Page, 1998; Page et al., 1999). Nedokládá vnitřní důvěryhodnost ani autoritu.
 
-**Soudržnost zpráv v sousedství (NMC).** NMC odhaduje sémantickou kompatibilitu mezi kanonickou reprezentací entity a agregovanou reprezentací jejího deklarovaného sousedství v grafu:
+**Neighborhood Message Coherence (Soudržnost zpráv v sousedství; NMC).** NMC odhaduje sémantickou kompatibilitu mezi kanonickou reprezentací entity a agregovanou reprezentací jejího deklarovaného sousedství v grafu:
 
 `NMC=\operatorname{cosim}\left(z_e,\operatorname{Agg}\{w_jz_j:j\in N(e)\}\right)`
 
-*Kosinová podobnost mezi kanonickým embeddingem entity a deklarovanou agregací vážených embeddingů sousedství.*
+*Cosine Similarity (kosinová podobnost) mezi kanonickým embeddingem entity a deklarovanou agregací vážených embeddingů sousedství.*
 
 Hranice sousedství, typy vztahů, váhy, konstrukce embeddingů a agregační funkce musí být deklarovány a verzovány. Shoda mezi sousedy není důkazem pravdivosti a nelze předpokládat, že relevance nebo kvalita sousedů je stejná.
 
-**Kvalita vyhledávání entit (ERQ).** ERQ hodnotí seřazené výsledky vyhledávání vůči explicitnímu posouzení relevance. Dvě kandidátní míry jsou:
+**Entity Retrieval Quality (Kvalita vyhledávání entit; ERQ).** ERQ hodnotí seřazené výsledky vyhledávání vůči explicitnímu posouzení relevance. Dvě kandidátní míry jsou:
 
 `\operatorname{Hit@k}(q)=\mathbb{1}[\operatorname{rank}_q\leq k],\quad \operatorname{MRR}=\frac{1}{|Q|}\sum_{q\in Q}\frac{1}{\operatorname{rank}_q}`
 
@@ -192,19 +192,19 @@ Hranice sousedství, typy vztahů, váhy, konstrukce embeddingů a agregační f
 
 Evaluace vyžaduje deklarovanou množinu dotazů, seřazené seznamy výsledků, referenční identifikátory nebo posouzení relevance a stanovené pravidlo pro dotazy bez relevantního výsledku. Samotné hodnoty spolehlivosti nejsou referenční pravdou. Vykazovaný výkon je omezen rozsahem dotazů a posouzení relevance.
 
-**Entropie zpráv v sousedství (NME).** NME popisuje rozmanitost nebo koncentraci v deklarovaném rozdělení kategorií sousedství:
+**Neighborhood Message Entropy (Entropie zpráv v sousedství; NME).** NME popisuje rozmanitost nebo koncentraci v deklarovaném rozdělení kategorií sousedství:
 
 `NME=-\sum_{i=1}^{k}p(c_i)\log_2p(c_i)`
 
-*Shannonova entropie nad deklarovaným rozdělením kategorií sousedů nebo vztahů.*
+*Shannon Entropy (Shannonova entropie) nad deklarovaným rozdělením kategorií sousedů nebo vztahů.*
 
 Taxonomie kategorií, postup přiřazení a hranice sousedství určují výsledné rozdělení. Vyšší entropie není univerzálně lepší; nevypovídá o relevanci, přesnosti ani kvalitě reprezentovaných sousedů. Surová a normalizovaná entropie nesmějí být zaměňovány.
 
 ### 4.2 Specifikace vyžadující další operacionalizaci
 
-**Skóre grafové pozice (GAS).** GAS je v současnosti kandidátní rodinou měr pozice v grafu, nikoli jedinou pevně definovanou skalární metrikou. Možnými přístupy jsou vlastní vektorová centralita (eigenvector centrality) a předávání zpráv v grafových neuronových sítích. ***V této verzi není pro GAS stanovena jediná provozní formule.*** Ještě je třeba specifikovat hranice grafu, orientované a typované hrany, váhy hran, provenienci, odpojené komponenty a zamýšlenou rodinu výstupů. „Autorita“ v názvu nesmí být interpretována jako vnitřní autorita, pravdivost, důvěryhodnost nebo legitimita.
+**Graph Authority Score (Skóre grafové pozice; GAS).** GAS je v současnosti kandidátní rodinou měr pozice v grafu, nikoli jedinou pevně definovanou skalární metrikou. Možnými přístupy jsou Eigenvector Centrality (vlastní vektorová centralita) a Graph Neural Network Message Passing (předávání zpráv v grafové neuronové síti). ***V této verzi není pro GAS stanovena jediná provozní formule.*** Ještě je třeba specifikovat hranice grafu, orientované a typované hrany, váhy hran, provenienci, odpojené komponenty a zamýšlenou rodinu výstupů. „Autorita“ v názvu nesmí být interpretována jako vnitřní autorita, pravdivost, důvěryhodnost nebo legitimita.
 
-**Koeficient invariance (IC).** IC zkoumá stabilitu extrahovaných identitotvorných prvků napříč sémanticky ekvivalentními variantami promptů nebo dotazů. Kandidátní transformace je:
+**Invariance Coefficient (Koeficient invariance; IC).** IC zkoumá stabilitu extrahovaných identitotvorných prvků napříč sémanticky ekvivalentními variantami promptů nebo dotazů. Kandidátní transformace je:
 
 `IC=\frac{1}{1+D_{\mathrm{out}}}`
 
@@ -212,15 +212,15 @@ Taxonomie kategorií, postup přiřazení a hranice sousedství určují výsled
 
 Kritéria sémantické ekvivalence, postup generování variant, reprezentace výstupu, funkce vzdálenosti, agregace a zacházení s variabilitou dekódování vyžadují kontrolovaný protokol. Vzorec je ilustrativní; nedefinuje provozně samotnou vzdálenost výstupů.
 
-**Hustota lokálního shluku (LCD).** LCD v současnosti zahrnuje dva odlišné pohledy:
+**Local Cluster Density (Hustota lokálního shluku; LCD).** LCD v současnosti zahrnuje dva odlišné pohledy:
 
 `D_{\mathrm{geo}}(C)=\frac{2}{m(m-1)}\sum_{i<j}d(z_i,z_j),\quad \rho(C)=\frac{2|E_C|}{m(m-1)}`
 
 *Průměrná párová vzdálenost uvnitř shluku a hustota neorientovaného jednoduchého grafu, vykazované odděleně.*
 
-Geometrický výraz je průměrná vzdálenost: nižší hodnoty znamenají těsnější geometrickou koncentraci při zvolené vzdálenosti, zatímco vyšší hustota grafu znamená více hran mezi členy shluku. Jde o různé vlastnosti s odlišným směrem interpretace a odlišnými předpoklady. Musí být vykazovány odděleně; současná specifikace nedefinuje sloučenou skalární hodnotu LCD. Výraz pro hustotu grafu předpokládá neorientovaný jednoduchý graf bez smyček.
+Geometrický výraz je průměrná vzdálenost: nižší hodnoty znamenají těsnější geometrickou koncentraci při zvolené vzdálenosti, zatímco vyšší hustota grafu znamená více hran mezi členy shluku. Jde o různé vlastnosti s odlišným směrem interpretace a odlišnými předpoklady. Musí být vykazovány odděleně; současná specifikace nedefinuje sloučenou skalární hodnotu LCD. Výraz pro Graph Density (hustotu grafu) předpokládá neorientovaný jednoduchý graf bez smyček.
 
-**Konzistence napříč vrstvami (CLC).** CLC zkoumá vztahy mezi odpovídajícími tvrzeními napříč strukturální, narativní a relační vrstvou. Její kandidátní vážená agregace je:
+**Cross-Layer Consistency (Konzistence napříč vrstvami; CLC).** CLC zkoumá vztahy mezi odpovídajícími tvrzeními napříč strukturální, narativní a relační vrstvou. Její kandidátní vážená agregace je:
 
 `CLC=\frac{\sum_{(i,j)\in A}w_{ij}I(c_{ij})}{\sum_{(i,j)\in A}w_{ij}}`
 
@@ -228,7 +228,7 @@ Geometrický výraz je průměrná vzdálenost: nižší hodnoty znamenají těs
 
 Postup párování tvrzení, taxonomie konfliktů, částečná konzistence, chybějící důkazy, vážení a zacházení s nevyřešenými případy zůstávají otevřené. Vysoký agregát nesmí skrývat závažný rozpor. Podkladová tvrzení, párové korespondence, štítky konfliktů a neznámé stavy by měly zůstat kontrolovatelné.
 
-**Pokrytí vrstev (LCov).** LCov popisuje pozorované pokrytí deklarované referenční množiny:
+**Layer Coverage (Pokrytí vrstev; LCov).** LCov popisuje pozorované pokrytí deklarované referenční množiny:
 
 `LCov=\frac{\sum_{i=1}^{n}w_iI_i}{\sum_{i=1}^{n}w_i}`
 
@@ -238,7 +238,7 @@ Referenční množina musí být specifická pro typ entity, výzkumnou otázku 
 
 ### 4.3 Experimentální specifikace
 
-**Indikátor vazby pozornosti (ABI).** ABI se týká rozdělení pozornosti uvnitř modelu, které souvisí s deklarovanými identitotvornými tokeny nebo úseky textu. V této verzi není pro ABI definována žádná obecně použitelná provozní rovnice. Konstrukt je experimentální a závislý na architektuře. Váhy pozornosti nesmějí být považovány za přímý důkaz kauzální důležitosti, porozumění, pravdivosti nebo významnosti identity. ABI by nemělo být používáno jako univerzální metrika identity, dokud nebude nejprve stanoven kontrolovaný úkol, metoda extrakce, argument validity konstruktu a posouzení reprodukovatelnosti.
+**Attention Binding Indicator (Indikátor vazby pozornosti; ABI).** ABI se týká rozdělení pozornosti uvnitř modelu, které souvisí s deklarovanými identitotvornými tokeny nebo úseky textu. V této verzi není pro ABI definována žádná obecně použitelná provozní rovnice. Konstrukt je experimentální a závislý na architektuře. Váhy pozornosti nesmějí být považovány za přímý důkaz kauzální důležitosti, porozumění, pravdivosti nebo významnosti identity. ABI by nemělo být používáno jako univerzální metrika identity, dokud nebude nejprve stanoven kontrolovaný úkol, metoda extrakce, argument validity konstruktu a posouzení reprodukovatelnosti.
 
 
 ## 5. Analýza vzorců napříč metrikami
@@ -446,7 +446,7 @@ V tomto článku nejsou uváděny žádné výsledky takové validace. Nejsou tv
 
 Před nasazením dotčených metrik je rovněž nutné stanovit explicitní provozní pravidla pro několik okrajových případů:
 
-- **SCI:** při méně než dvou způsobilých reprezentacích není párový průměr definován a měl by být uveden jako nedostupný s explicitním důvodem, nikoli jako nula. Kosinová podobnost není definována pro nulový vektor. Takové páry musí zůstat zachovány jako neplatné nebo chybějící; každý agregát platných párů musí uvádět svůj jmenovatel a pokrytí. Matice kosinové podobnosti je symetrická, proto je třeba odstranit každý popis asymetrických párových vzorců nebo jej nahradit odkazem na nestejnorodé párové vztahy, odlehlé hodnoty a podskupiny. Opakované nebo odvozené kopie by měly vést k deklarované analýze citlivosti na linii původu.
+- **SCI:** při méně než dvou způsobilých reprezentacích není párový průměr definován a měl by být uveden jako nedostupný s explicitním důvodem, nikoli jako nula. Cosine Similarity (kosinová podobnost) není definována pro nulový vektor. Takové páry musí zůstat zachovány jako neplatné nebo chybějící; každý agregát platných párů musí uvádět svůj jmenovatel a pokrytí. Matice kosinové podobnosti je symetrická, proto je třeba odstranit každý popis asymetrických párových vzorců nebo jej nahradit odkazem na nestejnorodé párové vztahy, odlehlé hodnoty a podskupiny. Opakované nebo odvozené kopie by měly vést k deklarované analýze citlivosti na linii původu.
 - **DE:** rozlišovat prázdnou množinu kandidátů, jediného kandidáta (surová entropie je nula; normalizovaná entropie není definována), množinu kandidátů, v níž chybí nezávisle známý správný referent, a úlohu, pro kterou žádný odpovídající referent neexistuje. Nízká hodnota entropie nad nesprávnou nebo neúplnou množinou kandidátů není úspěšným rozlišením entity.
 - **ERQ:** rozlišovat prázdný seřazený seznam, posouzený dotaz, pro který nebyl nalezen žádný relevantní výsledek, neposouzený výsledek a úlohu bez odpovídajícího referentu. Předem deklarovat množinu dotazů a jmenovatel MRR; posouzený dotaz bez relevantního zásahu může přispět recipročním pořadím nula, zatímco neposouzené dotazy a úlohy bez entity se vykazují odděleně.
 - **PPR:** popisovat výsledek jako stacionární skórovací hmotu podmíněnou deklarovaným rozdělením restartu, snímkem grafu, pravidly přechodů a parametry. Pokud je cílový uzel zároveň součástí množiny počátečních uzlů, člen restartu přispívá hmotou přímo; skóre proto není samo o sobě důkazem podpory získané pouze průchodem grafem.
@@ -527,7 +527,7 @@ Beránek, D. (2026). *DIO/ODI Reference Model* (Version 0.9.0). Zenodo. https://
 
 Tabulka reprodukuje dvanáct kanonických identifikátorů a názvů metrik a jejich prosté textové popisy zajišťované strojově čitelnými specifikacemi. Každá níže zobrazená rovnice reprodukuje beze změny odpovídající hodnotu `equation.latex`. Zobrazené rovnice jsou umístěny mimo tabulku, aby matematické svislé čáry v LCD a ERQ nebylo možné interpretovat jako oddělovače sloupců Markdownu. Položka `null` znamená, že kanonická specifikace pro danou metriku nedefinuje obecně použitelnou rovnici. Přítomnost kandidátní rovnice neznamená operacionalizaci ani empirickou validaci.
 
-| ID | Kanonický název metriky | Český název | Kanonický textový popis – české znění |
+| ID | Kanonický název metriky | Český překlad | Kanonický textový popis – české znění |
 |---|---|---|---|
 | SCI | Semantic Coherence Index | Index sémantické soudržnosti | Průměrná párová kosinová podobnost mezi embeddingy n reprezentací. |
 | DE | Disambiguation Entropy | Entropie rozlišování entit | Shannonova entropie rozdělení kandidátů, případně normalizovaná pomocí log2(k), pokud k > 1. |
