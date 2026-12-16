@@ -525,7 +525,7 @@ def render_page_hero(kicker, title, lead):
     )
 
 
-def render_primary_navigation(site_config):
+def render_primary_navigation(site_config, canonical_path="/"):
     navigation = site_config["primary_navigation"]
     active_id = navigation["active_item_id"]
     source_site_url = navigation["source_site_url"]
@@ -536,7 +536,8 @@ def render_primary_navigation(site_config):
         href = urljoin(source_site_url, item["href"])
         attrs = [f'href="{html.escape(href, quote=True)}"']
         if item["id"] == active_id:
-            attrs.append('aria-current="page"')
+            current = "page" if canonical_path == "/" else "location"
+            attrs.append(f'aria-current="{current}"')
         if item.get("target") == "_blank":
             attrs.extend(['target="_blank"', 'rel="noopener noreferrer"'])
         links.append(f'<a {" ".join(attrs)}>{html.escape(item["label"])}</a>')
@@ -564,6 +565,35 @@ def render_project_navigation(site_config, base, active_page):
     return '<nav class="project-nav" aria-label="DIO methodology navigation">' + "".join(links) + "</nav>"
 
 
+def render_language_switch(site_url, route, current_lang):
+    """Render a visible EN/CZ switch for the equivalent route in the other language."""
+    if current_lang not in {"en", "cs"}:
+        raise ValueError("Language switch supports only 'en' and 'cs'.")
+    route = "/" + route.lstrip("/")
+    base_url = site_url.rstrip("/")
+    en_url = base_url + route
+    cs_url = base_url + "/cs" + route
+    aria_label = "Language" if current_lang == "en" else "Jazyk"
+    en_current = ' aria-current="page"' if current_lang == "en" else ""
+    cs_current = ' aria-current="page"' if current_lang == "cs" else ""
+    return (
+        f'<nav class="language-switch" aria-label="{aria_label}">'
+        f'<a href="{html.escape(en_url, quote=True)}" hreflang="en" lang="en"{en_current}>EN</a>'
+        f'<a href="{html.escape(cs_url, quote=True)}" hreflang="cs" lang="cs"{cs_current}>CZ</a>'
+        '</nav>'
+    )
+
+
+def inject_language_switch(document, site_url, route, current_lang):
+    """Insert the language switch inside the global header exactly once."""
+    if 'class="language-switch"' in document:
+        return document
+    if "</header>" not in document:
+        raise ValueError("Cannot insert the language switch: page header is missing.")
+    switch = render_language_switch(site_url, route, current_lang)
+    return document.replace("</header>", switch + "</header>", 1)
+
+
 def html_page(title, body, site_config, active_page, canonical_path, base=".", description=None, head_extra="", body_class="page--home", keyword_metadata=None, lang="en"):
     canonical_url = html.escape(site_config["site_url"].rstrip("/") + canonical_path, quote=True)
     page_description = html.escape(
@@ -578,7 +608,7 @@ def html_page(title, body, site_config, active_page, canonical_path, base=".", d
         "WebPage"
     )
     metadata_head = render_head(site_config, title, description, canonical_path, page_type, keyword_metadata=keyword_metadata, lang=lang)
-    primary_navigation = render_primary_navigation(site_config)
+    primary_navigation = render_primary_navigation(site_config, canonical_path)
     project_navigation = render_project_navigation(site_config, base, active_page)
     if lang == "cs":
         primary_navigation = primary_navigation.replace('aria-label="Primary navigation"', 'aria-label="Hlavní navigace"')
@@ -763,9 +793,6 @@ def render_czech_site(framework, metrics, methods, site_config):
             f'<link rel="alternate" hreflang="cs" href="{html.escape(cs, quote=True)}">'
         )
 
-    def language_link(path):
-        return f'<p class="language-switch"><a href="{html.escape(site_url + path, quote=True)}" hreflang="en">English version</a></p>'
-
     cards = []
     for metric in metrics:
         cards.append(
@@ -784,8 +811,7 @@ def render_czech_site(framework, metrics, methods, site_config):
         for item in framework["identity_layers"]
     )
     home_body = (
-        language_link("/")
-        + f'<section class="page-hero"><p class="page-hero-kicker">Digital Identity Optimization / Ontology of Digital Identity</p>'
+        f'<section class="page-hero"><p class="page-hero-kicker">Digital Identity Optimization / Ontology of Digital Identity</p>'
         f'<h1>{html.escape(framework["title"])}</h1><p class="page-hero-lead">{html.escape(framework["subtitle"])}</p>'
         f'<div class="mf-principle"><p class="eyebrow">Metodický princip</p><p>{html.escape(framework["principle"])}</p></div>'
         f'<p class="lead">{html.escape(framework["abstract"])}</p><p><a href="metrics/">Prozkoumat metriky →</a></p></section>'
@@ -806,8 +832,7 @@ def render_czech_site(framework, metrics, methods, site_config):
             f'<span class="status">{html.escape(STATUS_CS[metric["status"]])}</span></a>'
         )
     catalogue_body = (
-        language_link("/metrics/")
-        + '<section class="page-hero"><p class="page-hero-kicker">Architektura metrik</p><h1>Katalog metrik</h1>'
+        '<section class="page-hero"><p class="page-hero-kicker">Architektura metrik</p><h1>Katalog metrik</h1>'
         '<p class="page-hero-lead">Komplementární metriky pro pozorování různých vlastností reprezentací digitální identity a analýzu konfigurací jejich výstupů. Stav vyjadřuje zralost specifikace, nikoli relativní kvalitu.</p></section>'
         + '<div class="metric-list" aria-label="Specifikace metrik">' + "".join(rows) + "</div>"
     )
@@ -830,8 +855,7 @@ def render_czech_site(framework, metrics, methods, site_config):
         method_names = ", ".join(method_by_id[item]["name"] for item in metric["methods"])
         layer_names_text = ", ".join(layer_names[item] for item in metric["layers"])
         body = (
-            language_link("/metrics/" + metric["slug"] + "/")
-            + f'<p class="eyebrow"><a href="../">Metriky</a> / {html.escape(metric["id"])}</p>'
+            f'<p class="eyebrow"><a href="../">Metriky</a> / {html.escape(metric["id"])}</p>'
             + f'<div class="metric-heading"><span class="metric-id">{html.escape(metric["id"])}</span><div><h1>{html.escape(metric["name"])}</h1>'
             + f'<p class="subtitle">{html.escape(metric["area"])} · {html.escape(STATUS_CS[metric["status"]])}</p></div></div>'
             + f'<p class="lead">{html.escape(metric["summary"])}</p><section><h2>Co pozoruje</h2><p>{html.escape(metric["phenomenon"])}</p></section>'
@@ -866,8 +890,7 @@ def render_czech_site(framework, metrics, methods, site_config):
             f'<ul>{"".join(f"<li>{html.escape(x)}</li>" for x in method["considerations"])}</ul></section>'
         )
     methods_body = (
-        language_link("/methods/")
-        + '<section class="page-hero"><p class="page-hero-kicker">Výpočetní vrstva</p><h1>Matematické a výpočetní metody</h1>'
+        '<section class="page-hero"><p class="page-hero-kicker">Výpočetní vrstva</p><h1>Matematické a výpočetní metody</h1>'
         '<p class="page-hero-lead">Metody nejsou metriky. Jedna metoda může podporovat více metrik a jedna metrika může kombinovat více metod.</p></section>'
         + '<div id="method-catalogue">' + "".join(method_sections) + "</div>"
     )
@@ -952,7 +975,14 @@ def main():
                 f'<link rel="alternate" hreflang="en" href="{html.escape(en_url, quote=True)}">'
                 f'<link rel="alternate" hreflang="cs" href="{html.escape(cs_url, quote=True)}">'
             )
-            english_pages[english_path] = english_pages[english_path].replace("</head>", alternate + "</head>")
+            english_pages[english_path] = inject_language_switch(
+                english_pages[english_path], site_url, route, "en"
+            )
+            czech_pages[czech_path] = inject_language_switch(
+                czech_pages[czech_path], site_url, route, "cs"
+            )
+            if 'hreflang="cs"' not in english_pages[english_path]:
+                english_pages[english_path] = english_pages[english_path].replace("</head>", alternate + "</head>")
 
         for relative, content in {**english_pages, **czech_pages}.items():
             target = BUILD / "site" / relative
