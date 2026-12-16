@@ -603,6 +603,33 @@ def inject_language_switch(document, site_url, route, current_lang):
     return document.replace("</header>", switch + "</header>", 1)
 
 
+def add_paired_language_switches(english_pages, czech_pages, site_url):
+    """Add reciprocal visible switches and hreflang metadata to matched routes."""
+    base_url = site_url.rstrip("/")
+    for english_path in list(english_pages):
+        if not english_path.endswith(".html"):
+            continue
+        czech_path = "cs/" + english_path
+        if czech_path not in czech_pages:
+            continue
+        route = "/" if english_path == "index.html" else "/" + english_path[:-len("index.html")]
+        en_url = base_url + route
+        cs_url = base_url + "/cs" + route
+        alternate = (
+            f'<link rel="alternate" hreflang="en" href="{html.escape(en_url, quote=True)}">'
+            f'<link rel="alternate" hreflang="cs" href="{html.escape(cs_url, quote=True)}">'
+        )
+        english_pages[english_path] = inject_language_switch(
+            english_pages[english_path], base_url, route, "en"
+        )
+        czech_pages[czech_path] = inject_language_switch(
+            czech_pages[czech_path], base_url, route, "cs"
+        )
+        if 'hreflang="cs"' not in english_pages[english_path]:
+            english_pages[english_path] = english_pages[english_path].replace("</head>", alternate + "</head>")
+    return english_pages, czech_pages
+
+
 def html_page(title, body, site_config, active_page, canonical_path, base=".", description=None, head_extra="", body_class="page--home", keyword_metadata=None, lang="en"):
     canonical_url = html.escape(site_config["site_url"].rstrip("/") + canonical_path, quote=True)
     page_description = html.escape(
@@ -969,29 +996,11 @@ def main():
         locale_methods = read_json(ROOT / "locales" / "cs" / "methods.json")["methods"]
         czech_pages = render_czech_site(locale_framework, locale_metrics, locale_methods, site_config)
 
-        # Add reciprocal hreflang declarations only where both language routes exist.
+        # Add reciprocal hreflang declarations and visible switches on paired routes.
         site_url = site_config["site_url"].rstrip("/")
-        for english_path in list(english_pages):
-            if not english_path.endswith(".html"):
-                continue
-            czech_path = "cs/" + english_path
-            if czech_path not in czech_pages:
-                continue
-            route = "/" if english_path == "index.html" else "/" + english_path[:-len("index.html")]
-            en_url = site_url + route
-            cs_url = site_url + "/cs" + route
-            alternate = (
-                f'<link rel="alternate" hreflang="en" href="{html.escape(en_url, quote=True)}">'
-                f'<link rel="alternate" hreflang="cs" href="{html.escape(cs_url, quote=True)}">'
-            )
-            english_pages[english_path] = inject_language_switch(
-                english_pages[english_path], site_url, route, "en"
-            )
-            czech_pages[czech_path] = inject_language_switch(
-                czech_pages[czech_path], site_url, route, "cs"
-            )
-            if 'hreflang="cs"' not in english_pages[english_path]:
-                english_pages[english_path] = english_pages[english_path].replace("</head>", alternate + "</head>")
+        english_pages, czech_pages = add_paired_language_switches(
+            english_pages, czech_pages, site_url
+        )
 
         for relative, content in {**english_pages, **czech_pages}.items():
             target = BUILD / "site" / relative
