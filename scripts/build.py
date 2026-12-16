@@ -69,6 +69,12 @@ def validate_czech_locales(framework, metrics, methods):
 
     for canonical in metrics:
         localized = next(item for item in spec_records if item["id"] == canonical["id"])
+        localized_catalog = next(item for item in locale_metrics["metrics"] if item["id"] == canonical["id"])
+        required_name_prefix = canonical["name"] + " ("
+        if not localized["name"].startswith(required_name_prefix):
+            raise ValueError(f"Czech metric {canonical['id']} must retain its canonical English name before the Czech translation.")
+        if not localized_catalog["name"].startswith(required_name_prefix):
+            raise ValueError(f"Czech metric catalogue entry {canonical['id']} must retain its canonical English name.")
         if set(localized) != set(canonical):
             raise ValueError(f"Czech metric {canonical['id']} has a different field contract.")
         for key in ("id", "slug", "status", "order", "layers", "methods", "related_metrics"):
@@ -92,6 +98,9 @@ def validate_czech_locales(framework, metrics, methods):
         for key in ("id", "formula", "used_by"):
             if localized.get(key) != canonical.get(key):
                 raise ValueError(f"Czech method {canonical['id']} changes canonical field {key}.")
+        required_name_prefix = canonical["name"] + " ("
+        if not localized["name"].startswith(required_name_prefix):
+            raise ValueError(f"Czech method {canonical['id']} must retain its canonical English name before the Czech translation.")
         for key in ("name", "description", "category"):
             if not str(localized.get(key, "")).strip():
                 raise ValueError(f"Czech method {canonical['id']} has an empty {key} translation.")
